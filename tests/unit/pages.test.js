@@ -293,7 +293,7 @@ test('CamelOS 2.0: одна система Fyr без аккаунта и обл
   // все смартфоны OY, которые когда-либо выходили, и оба устройства Fyr — в списке обновления
   const all = html.slice(html.indexOf('devices__all'), html.indexOf('</ul>', html.indexOf('devices__all')));
   const phones = Object.values(PRODUCTS);
-  assert.equal(phones.length, 21);
+  assert.equal(phones.length, 22);
   for (const p of phones) assert.ok(all.includes(`href="${p.href}"`), `${p.id}: нет в списке CamelOS 2.0`);
   for (const href of ['/fyr/', '/fyr/kbook/']) assert.ok(all.includes(`href="${href}"`), href);
   // в шапке всех страниц раздел называется CamelOS
@@ -623,4 +623,40 @@ test('0X Butterfly снят: плашка, «был от» и путь к 0X5 Bu
   const html = read('butterfly/index.html');
   assert.ok(html.includes('disc-plate') && html.includes('href="/0x5butterfly/"'));
   assert.match(html, /был от/);
+});
+
+test('страница /0x5halo/: обёртка — ореол по краю окна, двенадцать глав, одна h1, якоря и точки глав сходятся, цвета и память из данных', () => {
+  const html = read('0x5halo/index.html');
+  const chapters = [...html.matchAll(/<section class="ha ha--[^"]*" id="([^"]+)"/g)].map((m) => m[1]);
+  assert.deepEqual(chapters, ['hero', 'fold', 'sides', 'dead', 'touch', 'cams', 'edges', 'bottom', 'fragile', 'chip', 'colors', 'buy', 'specs']);
+  const ids = new Set([...html.matchAll(/ id="([^"]+)"/g)].map((m) => m[1]));
+  for (const [, href] of html.matchAll(/href="#([^"]+)"/g)) assert.ok(ids.has(href), `нет #${href}`);
+  assert.equal((html.match(/<h1\b/g) || []).length, 1);
+  // точки глав на ореоле ведут на главы; у каждой главы до «Купить» — своя лента
+  const orbit = [...html.matchAll(/data-orbit-to="([^"]+)"/g)].map((m) => m[1]);
+  assert.deepEqual(orbit, chapters.slice(0, -1));
+  assert.equal((html.match(/data-band>/g) || []).length, chapters.indexOf('buy'));
+  for (const c of Object.keys(PRODUCTS['0x5halo'].colors)) assert.ok(html.includes(`data-value="${c}"`), c);
+  for (const c of PRODUCTS['0x5halo'].configs) assert.ok(html.includes(`data-value="${c.id}" data-usd="${c.usd}" data-eur="${c.eur}"`), c.id);
+  for (const re of [/Со всех/, /GP35 Ultra/, /FIG&nbsp;FourNV/, /CamelOS&nbsp;3\.5/, /«Обруч»/, /«Изнанка»/, /рулон/, /CPix&nbsp;3/, /Love Gen&nbsp;5/, /«Сквозь»/, /3,5&nbsp;мм/, /титан/, /IP54/, /Halo Care/, /Ни фронтальной/, /«Рубильник»/, /март 2035/i, /Деплой №&nbsp;106 · 0x6A/]) assert.match(html, re);
+  for (const re of [/data-rim-path/, /data-grip-cv/, /data-dead-cv/, /data-touch-zone/, /data-cam/, /data-note/, /data-torch/, /data-port="jack"/, /data-port="switch"/, /data-drop>/, /data-wall/, /data-cores/, /data-colors-buy/]) assert.match(html, re);
+  assert.ok(html.includes('href="/0x5halo/specs/"') && html.includes('href="/0x5butterfly/"'));
+  assert.ok(existsSync(join(ROOT, 'models', 'oy0x5halo.glb')));
+  assert.ok(existsSync(join(ROOT, 'og-0x5halo.jpg')));
+  assert.ok(read('os/index.html').includes('href="/0x5halo/"'), '0X5 Halo нет в списке CamelOS');
+  assert.ok(read('index.html').includes('data-model="0x5halo"'), '0X5 Halo нет на витрине');
+  assert.ok(!existsSync(join(ROOT, 'preview', 'halo-model')), 'временная витрина модели осталась');
+});
+
+test('страница /0x5halo/specs/: все стороны корпуса и все разделы, одна h1, оглавление сходится, цены из данных, хрупкость — честно', () => {
+  const html = read('0x5halo/specs/index.html');
+  assert.equal((html.match(/<h1\b/g) || []).length, 1);
+  const rows = [...html.matchAll(/<section class="ha-sp__row" id="([^"]+)"/g)].map((m) => m[1]);
+  for (const id of ['capacity', 'size', 'materials', 'water', 'care', 'face', 'screens', 'cpix', 'camera', 'video', 'selfie', 'hinge', 'spine', 'back', 'roll', 'edges', 'keys', 'torch', 'topsensors', 'bottom', 'switch', 'audio', 'chip', 'graphics', 'obod', 'cooling', 'power', 'fingerprint', 'security', 'cellular', 'location', 'sensors', 'sim', 'os', 'grip', 'dead', 'peace', 'wallet', 'calls', 'media', 'a11y', 'apps', 'environment', 'languages', 'box']) assert.ok(rows.includes(id), id);
+  const faces = [...html.matchAll(/<p class="ha-sp__face mono" aria-hidden="true"><span>([^<]+)</g)].map((m) => m[1]);
+  assert.deepEqual(faces, ['Корпус', 'Лицо', 'Корешок', 'Изнанка', 'Грани', 'Низ', 'Внутри', 'Система', 'Остальное']);
+  const ids = new Set([...html.matchAll(/ id="([^"]+)"/g)].map((m) => m[1]));
+  for (const [, href] of html.matchAll(/href="#([^"]+)"/g)) assert.ok(ids.has(href), `нет #${href}`);
+  for (const c of PRODUCTS['0x5halo'].configs) assert.ok(html.includes(`$${c.usd} · €${c.eur}`), c.id);
+  for (const re of [/IP54/, /не&nbsp;герметична/, /Halo Care/, /5G NR FDD/, /Модель OY-H5/, /фронтальной камеры у&nbsp;Halo нет/]) assert.match(html, re);
 });

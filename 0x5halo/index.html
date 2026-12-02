@@ -1,0 +1,614 @@
+<!doctype html>
+<html lang="ru" data-halo data-color="noon">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>OY 0X5 Halo — со всех сторон</title>
+  <meta name="description" content="OY 0X5 Halo — складной наружу телефон, у которого экран спереди, сзади, на сгибе и на гранях. Металл только снизу: полированный титан, USB-C и 3,5 мм. Fyr GP35 Ultra, FIG FourNV, CamelOS 3.5 с «Хватом» и мёртвыми зонами, отпечаток в любом месте экрана. От $3999. Концепт.">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#000000">
+  <link rel="canonical" href="https://oy0x.online/0x5halo/">
+
+  <!-- Превью ссылки в мессенджерах и соцсетях -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="OY">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:url" content="https://oy0x.online/0x5halo/">
+  <meta property="og:title" content="OY 0X5 Halo — со всех сторон">
+  <meta property="og:description" content="Экран спереди, сзади, на сгибе и на гранях; металл только снизу. GP35 Ultra, CamelOS 3.5, отпечаток где угодно. От $3999. Концепт.">
+  <meta property="og:image" content="https://oy0x.online/og-0x5halo.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="OY 0X5 Halo: сложенный телефон, по которому кольцом идёт свет — спереди, по сгибу и сзади">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://cdn.jsdelivr.net; worker-src 'self' blob:; form-action 'none'; base-uri 'none'; object-src 'none';">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23000'/%3E%3Ccircle cx='32' cy='32' r='19' fill='none' stroke='%23FFE2A8' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='24' fill='none' stroke='%23FFE2A8' stroke-opacity='.3' stroke-width='2'/%3E%3C/svg%3E">
+
+  <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/fonts.css?v=d612ef3c8a">
+  <link rel="stylesheet" href="/css/core.css?v=24c9a4230a">
+  <link rel="stylesheet" href="/css/0x5halo.css?v=b28ed73bf5">
+  <link rel="stylesheet" href="/css/fyr.css?v=95997399a3">
+
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/",
+      "gsap": "https://cdn.jsdelivr.net/npm/gsap@3.13.0/index.js",
+      "gsap/ScrollTrigger": "https://cdn.jsdelivr.net/npm/gsap@3.13.0/ScrollTrigger.js",
+      "lenis": "https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.mjs",
+      "/js/core/carousel.js": "/js/core/carousel.js?v=0572605637",
+      "/js/core/cpix.js": "/js/core/cpix.js?v=d557f201de",
+      "/js/core/keys.js": "/js/core/keys.js?v=a1cda1931e",
+      "/js/core/scroll.js": "/js/core/scroll.js?v=14e38d2f29",
+      "/js/core/stage.js": "/js/core/stage.js?v=7c26d5ab65",
+      "/js/core/subnav.js": "/js/core/subnav.js?v=2b8a463a67",
+      "/js/core/text.js": "/js/core/text.js?v=830a4c1222",
+      "/js/core/ui.js": "/js/core/ui.js?v=96a14cc544",
+      "/js/data/accessories.js": "/js/data/accessories.js?v=a0a53f4718",
+      "/js/data/products.js": "/js/data/products.js?v=37d71c9dd6",
+      "/js/fyr/dict.js": "/js/fyr/dict.js?v=db3e050003",
+      "/js/fyr/glitch.js": "/js/fyr/glitch.js?v=317b122e59",
+      "/js/fyr/hijack.js": "/js/fyr/hijack.js?v=7e008971a2",
+      "/js/models/fyrh1.js": "/js/models/fyrh1.js?v=cd8e7d3a55",
+      "/js/models/fyrkbook.js": "/js/models/fyrkbook.js?v=dd5e788fc7",
+      "/js/models/fyrosmium.js": "/js/models/fyrosmium.js?v=27e0885289",
+      "/js/models/oy0x0.js": "/js/models/oy0x0.js?v=7e77a9a28d",
+      "/js/models/oy0x1.js": "/js/models/oy0x1.js?v=e3148209b1",
+      "/js/models/oy0x1e.js": "/js/models/oy0x1e.js?v=022b47d4c1",
+      "/js/models/oy0x1pro.js": "/js/models/oy0x1pro.js?v=9ff564504d",
+      "/js/models/oy0x1q.js": "/js/models/oy0x1q.js?v=e4d6c075b3",
+      "/js/models/oy0x2.js": "/js/models/oy0x2.js?v=de8194b4af",
+      "/js/models/oy0x2e.js": "/js/models/oy0x2e.js?v=77fe9435db",
+      "/js/models/oy0x2pro.js": "/js/models/oy0x2pro.js?v=a0ce89870b",
+      "/js/models/oy0x2q.js": "/js/models/oy0x2q.js?v=87a3282ee6",
+      "/js/models/oy0x3e.js": "/js/models/oy0x3e.js?v=08fce2a23c",
+      "/js/models/oy0x4.js": "/js/models/oy0x4.js?v=f8652e989d",
+      "/js/models/oy0x4q.js": "/js/models/oy0x4q.js?v=e13ee7e681",
+      "/js/models/oy0x5.js": "/js/models/oy0x5.js?v=d453bdcbf9",
+      "/js/models/oy0x5butterfly.js": "/js/models/oy0x5butterfly.js?v=f92e45659f",
+      "/js/models/oy0x5e.js": "/js/models/oy0x5e.js?v=60d87aee07",
+      "/js/models/oy0x5halo.js": "/js/models/oy0x5halo.js?v=4e91f4d3aa",
+      "/js/models/oy0x5pro.js": "/js/models/oy0x5pro.js?v=2aba89fad3",
+      "/js/models/oybutterfly.js": "/js/models/oybutterfly.js?v=8f92dd0ae2",
+      "/js/models/oymoth.js": "/js/models/oymoth.js?v=7385eba81e",
+      "/js/models/oynova.js": "/js/models/oynova.js?v=3cb6753b62",
+      "/js/models/pro.js": "/js/models/pro.js?v=e89e21cb22",
+      "/js/pages/0x1.js": "/js/pages/0x1.js?v=8d2ef210fa",
+      "/js/pages/0x1e.js": "/js/pages/0x1e.js?v=02f0986f72",
+      "/js/pages/0x1pro.js": "/js/pages/0x1pro.js?v=86d8953bcb",
+      "/js/pages/0x1q.js": "/js/pages/0x1q.js?v=3765c96438",
+      "/js/pages/0x2.js": "/js/pages/0x2.js?v=58af31bffb",
+      "/js/pages/0x2e.js": "/js/pages/0x2e.js?v=011fcc2bd9",
+      "/js/pages/0x2pro-scenes.js": "/js/pages/0x2pro-scenes.js?v=957ee0c719",
+      "/js/pages/0x2pro.js": "/js/pages/0x2pro.js?v=55f1029788",
+      "/js/pages/0x2q.js": "/js/pages/0x2q.js?v=4c33d835a2",
+      "/js/pages/0x3e.js": "/js/pages/0x3e.js?v=aed814f3c3",
+      "/js/pages/0x4.js": "/js/pages/0x4.js?v=5a36989c0d",
+      "/js/pages/0x4q.js": "/js/pages/0x4q.js?v=cc97149bba",
+      "/js/pages/0x5.js": "/js/pages/0x5.js?v=29d0841133",
+      "/js/pages/0x5butterfly.js": "/js/pages/0x5butterfly.js?v=3727096b9f",
+      "/js/pages/0x5e.js": "/js/pages/0x5e.js?v=51605521d4",
+      "/js/pages/0x5halo.js": "/js/pages/0x5halo.js?v=92fb44844e",
+      "/js/pages/0x5pro.js": "/js/pages/0x5pro.js?v=0c19b9cf45",
+      "/js/pages/accessories.js": "/js/pages/accessories.js?v=7fa6737a96",
+      "/js/pages/base.js": "/js/pages/base.js?v=c27d1d73fe",
+      "/js/pages/butterfly.js": "/js/pages/butterfly.js?v=4ab67c2464",
+      "/js/pages/camelos.js": "/js/pages/camelos.js?v=ce3114864d",
+      "/js/pages/compare.js": "/js/pages/compare.js?v=35a593890a",
+      "/js/pages/fyr-chronicle.js": "/js/pages/fyr-chronicle.js?v=a201b3dac7",
+      "/js/pages/fyr-h1.js": "/js/pages/fyr-h1.js?v=4c9497d7bf",
+      "/js/pages/fyr-kbook-desk.js": "/js/pages/fyr-kbook-desk.js?v=7ee46f3521",
+      "/js/pages/fyr-kbook.js": "/js/pages/fyr-kbook.js?v=c47a43da5e",
+      "/js/pages/fyr.js": "/js/pages/fyr.js?v=89f792cb34",
+      "/js/pages/home.js": "/js/pages/home.js?v=3e54df90b9",
+      "/js/pages/moth.js": "/js/pages/moth.js?v=15299aaafe",
+      "/js/pages/nova-sky.js": "/js/pages/nova-sky.js?v=936bc241de",
+      "/js/pages/nova.js": "/js/pages/nova.js?v=89d9237b99",
+      "/js/pages/pro.js": "/js/pages/pro.js?v=7a7d92ed76"
+    }
+  }
+  </script>
+  <script>document.documentElement.classList.add('js');try{var c=localStorage.getItem('oy-x5h-color');if(/^(noon|dusk|corona|newmoon)$/.test(c))document.documentElement.dataset.color=c}catch(e){}</script>
+  <script>try{if(sessionStorage.getItem('fyr')==='1'){var r=document.documentElement;r.dataset.brand='fyr';r.classList.add('fyr-pending')}}catch(e){}</script>
+  <script type="module" src="/js/fyr/hijack.js?v=7e008971a2"></script>
+  <link rel="modulepreload" href="/js/core/stage.js?v=7c26d5ab65">
+  <script type="module" src="/js/pages/0x5halo.js?v=92fb44844e"></script>
+</head>
+<body>
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7.5 3v5.5c0 4.4-3.2 8.2-7.5 9.5-4.3-1.3-7.5-5.1-7.5-9.5V6z"/></symbol>
+    </defs>
+  </svg>
+
+  <a class="skip-link" href="#main">Перейти к содержанию</a>
+
+  <!-- Загрузка: ореол загорается по краю окна, как экран по граням Halo -->
+  <div class="loader ha-loader" id="loader" role="status" aria-live="polite">
+    <span class="loader__label mono">Ореол загорается…</span>
+  </div>
+
+  <!-- Окно браузера — корпус Halo. По краю окна идёт экран-«ореол»: бегущая строка,
+       свет прокрутки (один круг — вся страница) и главы точками по периметру.
+       Где у края окна курсор, там «ладонь»: край под ней гаснет, как у Halo. -->
+  <div class="ha-rim" aria-hidden="true" data-rim>
+    <svg class="ha-rim__svg" data-rim-svg>
+      <defs>
+        <linearGradient id="ha-rim-grad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" class="ha-rim__s1"/>
+          <stop offset=".5" class="ha-rim__s2"/>
+          <stop offset="1" class="ha-rim__s1"/>
+        </linearGradient>
+      </defs>
+      <path class="ha-rim__track" id="ha-rim-path" data-rim-path d="M0 0"/>
+      <path class="ha-rim__done" data-rim-done d="M0 0" pathLength="1000"/>
+      <path class="ha-rim__spark" data-rim-spark d="M0 0" pathLength="1000"/>
+      <text class="ha-rim__text"><textPath href="#ha-rim-path" data-rim-text startOffset="0">OY 0X5 HALO · СО ВСЕХ СТОРОН · </textPath></text>
+    </svg>
+  </div>
+  <canvas class="stage" id="stage" aria-hidden="true"></canvas>
+  <div class="ha-torchlight" aria-hidden="true" data-torchlight></div>
+
+  <header class="site-header ha-header" id="top">
+    <a class="brand" href="/" aria-label="Fyr и телефоны OY — на главную">
+      <svg class="brand__fyr" viewBox="0 0 46 30" aria-hidden="true"><path class="brand__fyr-beam" d="M23 6L42 0.5V11.5Z"/><path d="M8 24V10a4 4 0 0 1 4-4h3M4 13h9M19 12v6a4 4 0 0 0 8 0M27 12v12a4 4 0 0 1-7.4 2.2M34 24v-8a4 4 0 0 1 4-4h3"/><circle class="brand__fyr-lamp" cx="23" cy="6" r="1.8"/></svg><span class="brand__sep" aria-hidden="true">/</span><svg class="brand__mark" viewBox="0 0 64 24" aria-hidden="true"><circle cx="10" cy="12" r="8.2"/><path d="M28 6.5l8 11M36 6.5l-8 11"/><circle cx="54" cy="12" r="8.2"/></svg>
+      <span class="brand__name">OY</span>
+    </a>
+    <nav class="site-nav" aria-label="Модели">
+      <a class="site-nav__fyr" href="/fyr/">Osmium X0</a>
+      <a class="site-nav__fyr" href="/fyr/kbook/">KBook 1</a>
+      <a class="site-nav__fyr" href="/fyr/h1/">H1</a>
+      <a href="/0x5e/">0X5 Essential</a>
+      <a href="/0x4q/">0X4Q</a>
+      <a href="/moth2/">0X Moth 2</a>
+      <a href="/0x5/">0X5</a>
+      <a href="/0x5pro/">0X5 Pro</a>
+      <a href="/0x5butterfly/">0X5 Butterfly</a>
+      <a href="/0x5halo/" aria-current="page">0X5 Halo</a>
+      <a href="/os/">CamelOS</a>
+      <a href="/accessories/">Аксессуары</a>
+      <a href="/compare/">Сравнить</a>
+    </nav>
+    <a class="btn btn--accent btn--sm ha-header__buy" href="#buy">от $3999</a>
+  </header>
+
+  <!-- Главы — точками по периметру окна; JS расставляет их по контуру ореола -->
+  <nav class="ha-orbit" aria-label="Главы страницы" data-orbit>
+    <a href="#hero" data-orbit-to="hero"><i></i><span>Со всех сторон</span></a>
+    <a href="#fold" data-orbit-to="fold"><i></i><span>Сгиб</span></a>
+    <a href="#sides" data-orbit-to="sides"><i></i><span>Хват и стороны</span></a>
+    <a href="#dead" data-orbit-to="dead"><i></i><span>Мёртвые зоны</span></a>
+    <a href="#touch" data-orbit-to="touch"><i></i><span>Отпечаток</span></a>
+    <a href="#cams" data-orbit-to="cams"><i></i><span>Камеры</span></a>
+    <a href="#edges" data-orbit-to="edges"><i></i><span>Грани</span></a>
+    <a href="#bottom" data-orbit-to="bottom"><i></i><span>Титан</span></a>
+    <a href="#fragile" data-orbit-to="fragile"><i></i><span>Хрупкость</span></a>
+    <a href="#chip" data-orbit-to="chip"><i></i><span>GP35 Ultra</span></a>
+    <a href="#colors" data-orbit-to="colors"><i></i><span>Цвета</span></a>
+    <a href="#buy" data-orbit-to="buy"><i></i><span>Купить</span></a>
+  </nav>
+
+  <main id="main">
+    <!-- 00 · ЛИЦО: со всех сторон -->
+    <section class="ha ha--hero" id="hero" aria-labelledby="hero-title">
+      <p class="ha-band" aria-hidden="true" data-band>Со всех сторон · Со всех сторон · Со всех сторон ·</p>
+      <div class="ha-hero">
+        <p class="ha-tag mono" aria-hidden="true"><b>00</b><span>Лицо</span><span>март 2035</span></p>
+        <h1 class="ha-hero__title" id="hero-title">
+          <span class="ha-hero__model">OY 0X5 Halo</span>
+          <span class="ha-hero__big">Со всех <em>сторон.</em></span>
+        </h1>
+        <p class="ha-lead">Экран спереди. Экран сзади. Экран на&nbsp;сгибе, на&nbsp;верхней грани и&nbsp;на&nbsp;боковых. Сложите Halo&nbsp;— и&nbsp;у&nbsp;телефона не&nbsp;останется стороны, которая не&nbsp;светится. Металл только снизу: полированный титан, USB-C и&nbsp;разъём 3,5&nbsp;мм.</p>
+        <div class="ha-hero__buy">
+          <p class="ha-price"><span>от</span> <b>$3999</b> <span class="mono">· €4399 · 45&nbsp;990&nbsp;kr · C$5399</span></p>
+          <a class="btn btn--accent" href="#buy">Купить</a>
+          <a class="btn btn--ghost" href="/0x5halo/specs/">Характеристики</a>
+        </div>
+      </div>
+      <ul class="ha-hero__facts mono" role="list">
+        <li><b>98,3&nbsp;%</b> поверхности&nbsp;— экран</li>
+        <li><b>8,2″</b> раскрыт · <b>6,5″</b> с&nbsp;каждой стороны</li>
+        <li><b>1</b> металлическая грань</li>
+      </ul>
+      <p class="ha-hint mono" data-hint>Прокручивайте&nbsp;— телефон обойдёт вокруг себя. Край окна&nbsp;— тоже экран: поднесите к&nbsp;нему курсор.</p>
+    </section>
+
+    <!-- 01 · КОРЕШОК: сгиб, на котором тоже экран (закреплено, раскрывается по прокрутке) -->
+    <section class="ha ha--fold" id="fold" aria-labelledby="fold-title">
+      <div class="ha-pin">
+        <p class="ha-band" aria-hidden="true" data-band>Корешок · Корешок · Корешок · Корешок ·</p>
+        <div class="ha-grid">
+          <div class="ha-text">
+            <p class="ha-tag mono" aria-hidden="true"><b>01</b><span>Корешок</span><span>петля «Обруч»</span></p>
+            <h2 class="ha-h2" id="fold-title">Сгиб, на&nbsp;котором тоже экран.</h2>
+            <p class="ha-lead">Halo складывается наружу. Экран&nbsp;— одна лента: идёт по&nbsp;лицу левой половины, огибает корешок и&nbsp;продолжается по&nbsp;лицу правой. На&nbsp;сгибе&nbsp;— 16,3&nbsp;мм того&nbsp;же экрана, а&nbsp;не&nbsp;шарнир и&nbsp;не&nbsp;рамка.</p>
+            <p class="ha-small">Радиус изгиба в&nbsp;сложенном телефоне&nbsp;— 5,2&nbsp;мм, в&nbsp;двадцать раз больше, чем у&nbsp;книжек. Поэтому складки нет вовсе: экран не&nbsp;заламывается, а&nbsp;обходит корешок по&nbsp;дуге. Сзади раскрытого телефона&nbsp;— тоже экран, «Изнанка». Её&nbsp;участок на&nbsp;петле при складывании сматывается в&nbsp;рулон внутри правой половины, и&nbsp;шва на&nbsp;спине нет.</p>
+          </div>
+          <div class="ha-gap" aria-hidden="true"></div>
+          <div class="ha-demo">
+            <dl class="ha-meter mono" aria-live="off">
+              <div><dt>Угол раскрытия</dt><dd data-fold-angle>0°</dd></div>
+              <div><dt>Радиус экрана на&nbsp;сгибе</dt><dd data-fold-r>5,2&nbsp;мм</dd></div>
+              <div><dt>Экран к&nbsp;вам</dt><dd data-fold-diag>6,5″</dd></div>
+              <div><dt>Изнанка на&nbsp;петле</dt><dd data-fold-roll>0&nbsp;мм, в&nbsp;рулоне</dd></div>
+            </dl>
+            <svg class="ha-arc" viewBox="0 0 300 150" role="img" aria-label="Сечение петли: экран огибает корешок по дуге" data-fold-svg>
+              <path class="ha-arc__half" data-arc-r d=""/>
+              <path class="ha-arc__half" data-arc-l d=""/>
+              <path class="ha-arc__screen" data-arc-s d=""/>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 · ХВАТ И СТОРОНЫ -->
+    <section class="ha ha--sides" id="sides" aria-labelledby="sides-title">
+      <p class="ha-band" aria-hidden="true" data-band>Хват · Стороны · Хват · Стороны · Хват ·</p>
+      <div class="ha-grid">
+        <div class="ha-text">
+          <p class="ha-tag mono" aria-hidden="true"><b>02</b><span>CamelOS&nbsp;3.5</span><span>«Хват»</span></p>
+          <h2 class="ha-h2" id="sides-title">Он знает, какая сторона ваша.</h2>
+          <p class="ha-lead">У&nbsp;телефона, который весь экран, нет «переда». Перед там, куда вы смотрите. CamelOS&nbsp;3.5 видит ладонь всей площадью сенсора и&nbsp;гасит то, что под ней: экран не&nbsp;светит в&nbsp;руку и&nbsp;не&nbsp;слушает её. Сторона от&nbsp;вас тоже гаснет&nbsp;— или показывает то, что нужно тому, кто напротив.</p>
+          <p class="ha-small">Где ваше лицо, Halo узнаёт по&nbsp;ИК-датчикам расстояния под&nbsp;CPix на&nbsp;верхних гранях. Они видят, что лицо есть и&nbsp;где оно, но&nbsp;не&nbsp;чьё оно. Камеры для этого не&nbsp;включаются, и&nbsp;данные хвата не&nbsp;выходят из&nbsp;Love Gen&nbsp;5.</p>
+        </div>
+        <div class="ha-gap" aria-hidden="true"></div>
+        <div class="ha-demo">
+          <div class="ha-chips" role="radiogroup" aria-label="Как вы держите телефон" data-grip>
+            <button type="button" role="radio" data-value="right" aria-checked="true">Правой рукой</button>
+            <button type="button" role="radio" data-value="left" aria-checked="false" tabindex="-1">Левой</button>
+            <button type="button" role="radio" data-value="game" aria-checked="false" tabindex="-1">Двумя · игра</button>
+            <button type="button" role="radio" data-value="ear" aria-checked="false" tabindex="-1">У&nbsp;уха</button>
+            <button type="button" role="radio" data-value="table" aria-checked="false" tabindex="-1">На&nbsp;столе лицом вниз</button>
+            <button type="button" role="radio" data-value="pocket" aria-checked="false" tabindex="-1">В&nbsp;кармане</button>
+          </div>
+          <figure class="ha-net ha-net--mini">
+            <canvas class="ha-net__cv" data-grip-cv role="img" aria-label="Развёртка экрана: спина, корешок и лицо; тёмным — то, что погашено"></canvas>
+            <figcaption class="ha-net__cap mono"><span>Спина</span><span>Корешок</span><span>Лицо</span></figcaption>
+          </figure>
+          <p class="ha-out" aria-live="polite" data-grip-out></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 · МЁРТВЫЕ ЗОНЫ: редактор -->
+    <section class="ha ha--dead" id="dead" aria-labelledby="dead-title">
+      <p class="ha-band" aria-hidden="true" data-band>Мёртвые зоны · Мёртвые зоны · Мёртвые зоны ·</p>
+      <div class="ha-grid ha-grid--wide">
+        <div class="ha-text">
+          <p class="ha-tag mono" aria-hidden="true"><b>03</b><span>CamelOS&nbsp;3.5</span><span>редактор зон</span></p>
+          <h2 class="ha-h2" id="dead-title">Нарисуйте, где экрана нет.</h2>
+          <p class="ha-lead">Редактор мёртвых зон показывает экран развёрткой&nbsp;— так, как он лежит на&nbsp;корпусе. Проведите пальцем по&nbsp;участку, и&nbsp;он перестанет слушать касания, светиться или и&nbsp;то и&nbsp;другое. Зоны собираются в&nbsp;профили, а&nbsp;профили включаются сами: телефон в&nbsp;кармане, в&nbsp;держателе в&nbsp;машине, в&nbsp;игре.</p>
+          <p class="ha-small">Попробуйте: рисуйте прямо по&nbsp;развёртке. То, что вы нарисуете, тут&nbsp;же появится на&nbsp;3D-модели. Пиксели в&nbsp;мёртвой зоне не&nbsp;просто чёрные&nbsp;— они выключены и&nbsp;не&nbsp;тратят батарею.</p>
+        </div>
+        <div class="ha-demo ha-demo--wide">
+          <div class="ha-tools">
+            <div class="ha-chips" role="radiogroup" aria-label="Что выключает кисть" data-dead-mode>
+              <button type="button" role="radio" data-value="both" aria-checked="true">Касания и&nbsp;свет</button>
+              <button type="button" role="radio" data-value="touch" aria-checked="false" tabindex="-1">Только касания</button>
+              <button type="button" role="radio" data-value="light" aria-checked="false" tabindex="-1">Только свет</button>
+              <button type="button" role="radio" data-value="erase" aria-checked="false" tabindex="-1">Ластик</button>
+            </div>
+            <div class="ha-chips ha-chips--quiet" role="radiogroup" aria-label="Профиль" data-profile>
+              <button type="button" role="radio" data-value="mine" aria-checked="true">Свой</button>
+              <button type="button" role="radio" data-value="pocket" aria-checked="false" tabindex="-1">Карман</button>
+              <button type="button" role="radio" data-value="car" aria-checked="false" tabindex="-1">За&nbsp;рулём</button>
+              <button type="button" role="radio" data-value="game" aria-checked="false" tabindex="-1">Игра</button>
+            </div>
+          </div>
+          <figure class="ha-net">
+            <canvas class="ha-net__cv ha-net__cv--paint" data-dead-cv role="img" aria-label="Развёртка экрана Halo: рисуйте мышью или пальцем, чтобы отметить мёртвые зоны"></canvas>
+            <figcaption class="ha-net__cap mono"><span>Спина · 6,5″</span><span>Корешок</span><span>Лицо · 6,5″</span></figcaption>
+          </figure>
+          <div class="ha-row">
+            <p class="ha-out mono" aria-live="polite" data-dead-out>Мёртвых зон нет.</p>
+            <button type="button" class="ha-btn ha-btn--sm" data-dead-clear>Стереть всё</button>
+          </div>
+        </div>
+        <div class="ha-gap" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <!-- 04 · ОТПЕЧАТОК: вся глава — сенсор -->
+    <section class="ha ha--touch" id="touch" aria-labelledby="touch-title" data-touch-zone>
+      <canvas class="ha-touch__cv" aria-hidden="true" data-touch-cv></canvas>
+      <p class="ha-band" aria-hidden="true" data-band>Где угодно · Где угодно · Где угодно · Где угодно ·</p>
+      <div class="ha-grid">
+        <div class="ha-text">
+          <p class="ha-tag mono" aria-hidden="true"><b>04</b><span>Отпечаток</span><span>ультразвук</span></p>
+          <h2 class="ha-h2" id="touch-title">Палец&nbsp;— куда угодно.</h2>
+          <p class="ha-lead">Под всеми экранами Halo&nbsp;— ультразвуковой сканер «Сквозь». Это 98&nbsp;% корпуса: спереди, сзади, на&nbsp;сгибе и&nbsp;на&nbsp;гранях. Искать место для пальца не&nbsp;нужно. Возьмите телефон как попало, и&nbsp;он уже узнал вас: читает палец, который лёг первым.</p>
+          <p class="ha-small">Прижмите палец&nbsp;— или курсор&nbsp;— к&nbsp;любому месту этой главы и&nbsp;подержите полсекунды. Сканер читает рисунок кожи на&nbsp;глубину 0,3&nbsp;мм, поэтому мокрый палец и&nbsp;плёнка с&nbsp;отпечатком не&nbsp;мешают и&nbsp;не&nbsp;обманывают. Шаблоны десяти пальцев хранит Love Gen&nbsp;5. «Тревожный палец»&nbsp;— например, мизинец левой руки&nbsp;— открывает «Двойника».</p>
+        </div>
+        <div class="ha-gap" aria-hidden="true"></div>
+        <div class="ha-demo">
+          <p class="ha-press mono" aria-live="polite" data-touch-out>Прижмите и&nbsp;подержите&nbsp;— в&nbsp;любом месте.</p>
+          <dl class="ha-mini mono">
+            <div><dt>Площадь сканера</dt><dd>~430&nbsp;см²</dd></div>
+            <div><dt>Время</dt><dd>0,25&nbsp;с</dd></div>
+            <div><dt>Пальцев сразу</dt><dd>до&nbsp;четырёх</dd></div>
+            <div><dt>Ложное совпадение</dt><dd>1 на&nbsp;1&nbsp;000&nbsp;000</dd></div>
+          </dl>
+          <p class="ha-count mono" data-touch-count>Касаний узнано: 0</p>
+          <button type="button" class="ha-btn ha-btn--sm" data-touch-btn>Приложить палец с&nbsp;клавиатуры</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 · КАМЕРЫ: ни фронтальной, ни задней -->
+    <section class="ha ha--cams" id="cams" aria-labelledby="cams-title">
+      <p class="ha-band" aria-hidden="true" data-band>Ни перёд · ни зад · Ни перёд · ни зад ·</p>
+      <div class="ha-grid">
+        <div class="ha-text">
+          <p class="ha-tag mono" aria-hidden="true"><b>05</b><span>Камеры</span><span>CPix&nbsp;3</span></p>
+          <h2 class="ha-h2" id="cams-title">Ни фронтальной, ни&nbsp;задней.</h2>
+          <p class="ha-lead">Камер у&nbsp;Halo три, и&nbsp;все лучшие: 1″ основная, сверхширокая и&nbsp;перископ&nbsp;5×. Они спрятаны под пикселями лица левой половины. У&nbsp;сложенного телефона там спина, у&nbsp;раскрытого&nbsp;— лицо. Видоискатель загорается на&nbsp;той стороне, которая смотрит на&nbsp;вас. Селфи снимает та&nbsp;же 1″, что и&nbsp;горы.</p>
+          <p class="ha-small">Когда камеры не&nbsp;нужны, над ними обычные пиксели CPix&nbsp;3: блок экрана 16&nbsp;×&nbsp;49&nbsp;мм за&nbsp;40&nbsp;мс уезжает под соседей, камеры поднимаются пьезоэлементами. Окном управляет только Love Gen&nbsp;5, каждое открытие пишется в&nbsp;журнал «Веко».</p>
+        </div>
+        <div class="ha-gap" aria-hidden="true"></div>
+        <div class="ha-demo">
+          <div class="ha-cards" role="radiogroup" aria-label="Что снимаем" data-cam>
+            <button type="button" role="radio" data-value="world" aria-checked="true"><b>Мир · сложен</b><span>камеры сзади, видоискатель&nbsp;— к&nbsp;вам</span></button>
+            <button type="button" role="radio" data-value="selfie" aria-checked="false" tabindex="-1"><b>Себя · сложен</b><span>переверните: 1″ смотрит на&nbsp;вас</span></button>
+            <button type="button" role="radio" data-value="open" aria-checked="false" tabindex="-1"><b>Мир · раскрыт</b><span>видоискатель 8,1″ на&nbsp;изнанке</span></button>
+            <button type="button" role="radio" data-value="portrait" aria-checked="false" tabindex="-1"><b>Портрет · раскрыт</b><span>человек напротив видит кадр на&nbsp;8,2″</span></button>
+          </div>
+          <p class="ha-out" aria-live="polite" data-cam-out></p>
+          <dl class="ha-mini mono">
+            <div><dt>Основная</dt><dd>50&nbsp;Мп, 1″, 24&nbsp;мм, f/1.5</dd></div>
+            <div><dt>Сверхширокая</dt><dd>50&nbsp;Мп, 14&nbsp;мм, 120°</dd></div>
+            <div><dt>Перископ</dt><dd>50&nbsp;Мп, 5×, 120&nbsp;мм</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 · ГРАНИ: бегущая строка, фонарь под CPix -->
+    <section class="ha ha--edges" id="edges" aria-labelledby="edges-title">
+      <p class="ha-band" aria-hidden="true" data-band>Грани · Грани · Грани · Грани · Грани ·</p>
+      <div class="ha-grid">
+        <div class="ha-text">
+          <p class="ha-tag mono" aria-hidden="true"><b>06</b><span>Грани</span><span>4 полосы</span></p>
+          <h2 class="ha-h2" id="edges-title">Грани тоже говорят.</h2>
+          <p class="ha-lead">Верхние и&nbsp;боковые грани&nbsp;— экран. По&nbsp;ним бежит строка уведомлений, её&nbsp;видно, даже когда телефон лежит лицом вниз. Как край этого окна. Кнопок нет: громкость и&nbsp;питание рисуются на&nbsp;грани там, где палец, и&nbsp;отвечают щелчком вибромотора.</p>
+          <p class="ha-small">Под CPix в&nbsp;верхней грани правой половины спрятан фонарь «Маяк»: белый и&nbsp;красный, видно до&nbsp;5000&nbsp;м, как у&nbsp;самого первого OY. В&nbsp;левой грани под&nbsp;CPix&nbsp;— ИК-датчик расстояния, спектральный датчик света на&nbsp;14 каналов и&nbsp;микрофон.</p>
+        </div>
+        <div class="ha-gap" aria-hidden="true"></div>
+        <div class="ha-demo">
+          <form class="ha-note" data-note-form>
+            <label class="ha-note__label mono" for="ha-note">Уведомление на&nbsp;грани</label>
+            <div class="ha-note__row">
+              <input class="ha-note__in" id="ha-note" type="text" maxlength="40" autocomplete="off" spellcheck="false" placeholder="Напишите что-нибудь" data-note>
+              <button type="submit" class="ha-btn">Отправить</button>
+            </div>
+            <p class="ha-small mono">Строка побежит по&nbsp;граням модели и&nbsp;по&nbsp;краю этого окна.</p>
+          </form>
+          <div class="ha-chips" role="radiogroup" aria-label="Фонарь «Маяк»" data-torch>
+            <button type="button" role="radio" data-value="off" aria-checked="true">Фонарь выкл</button>
+            <button type="button" role="radio" data-value="white" aria-checked="false" tabindex="-1">Белый</button>
+            <button type="button" role="radio" data-value="red" aria-checked="false" tabindex="-1">Красный</button>
+            <button type="button" role="radio" data-value="sos" aria-checked="false" tabindex="-1">SOS</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07 · ТИТАН: единственный металл -->
+    <section class="ha ha--bottom" id="bottom" aria-labelledby="bottom-title">
+      <p class="ha-band" aria-hidden="true" data-band>Титан · Титан · Титан · Титан · Титан ·</p>
+      <div class="ha-grid">
+        <div class="ha-text">
+          <p class="ha-tag mono" aria-hidden="true"><b>07</b><span>Нижняя грань</span><span>Ti grade&nbsp;5</span></p>
+          <h2 class="ha-h2" id="bottom-title">Металл&nbsp;— один раз. Снизу.</h2>
+          <p class="ha-lead">Всё, чему нужна дырка в&nbsp;корпусе, собрано на&nbsp;одной грани из&nbsp;полированного титана: разъёмы, динамики, микрофоны, лоток SIM и&nbsp;«Рубильник». Остальные четыре динамика&nbsp;— под экраном: стекло само звучит, как мембрана.</p>
+          <p class="ha-small">Сложите телефон, и&nbsp;грани половин лягут друг на&nbsp;друга: снизу у&nbsp;сложенного Halo два этажа титана. Наведите на&nbsp;деталь, чтобы узнать, что это.</p>
+        </div>
+        <div class="ha-gap" aria-hidden="true"></div>
+        <div class="ha-demo">
+          <div class="ha-ti" data-ports>
+            <svg class="ha-ti__svg" viewBox="0 0 640 130" role="group" aria-label="Нижняя грань сложенного Halo: два этажа титана с портами">
+              <rect class="ha-ti__plate" x="20" y="14" width="600" height="46" rx="23"/>
+              <rect class="ha-ti__plate" x="20" y="70" width="600" height="46" rx="23"/>
+              <g class="ha-ti__port" tabindex="0" role="button" data-port="usb" aria-label="USB-C"><rect x="276" y="26" width="88" height="22" rx="11"/></g>
+              <g class="ha-ti__port" tabindex="0" role="button" data-port="spk1" aria-label="Динамик правой половины"><circle cx="470" cy="37" r="4"/><circle cx="488" cy="37" r="4"/><circle cx="506" cy="37" r="4"/><circle cx="524" cy="37" r="4"/><circle cx="542" cy="37" r="4"/><circle cx="560" cy="37" r="4"/><circle cx="578" cy="37" r="4"/></g>
+              <g class="ha-ti__port" tabindex="0" role="button" data-port="mic" aria-label="Микрофоны"><circle cx="90" cy="37" r="3.6"/><circle cx="410" cy="37" r="3.6"/><circle cx="90" cy="93" r="3.6"/></g>
+              <g class="ha-ti__port" tabindex="0" role="button" data-port="switch" aria-label="«Рубильник»"><rect x="150" y="27" width="70" height="20" rx="10"/><rect class="ha-ti__knob" x="154" y="30" width="26" height="14" rx="7" data-ti-knob/></g>
+              <g class="ha-ti__port" tabindex="0" role="button" data-port="jack" aria-label="Разъём 3,5 мм"><circle class="ha-ti__ring" cx="320" cy="93" r="17"/><circle cx="320" cy="93" r="12"/></g>
+              <g class="ha-ti__port" tabindex="0" role="button" data-port="spk2" aria-label="Динамик левой половины"><circle cx="470" cy="93" r="4"/><circle cx="488" cy="93" r="4"/><circle cx="506" cy="93" r="4"/><circle cx="524" cy="93" r="4"/><circle cx="542" cy="93" r="4"/><circle cx="560" cy="93" r="4"/><circle cx="578" cy="93" r="4"/></g>
+              <g class="ha-ti__port" tabindex="0" role="button" data-port="sim" aria-label="Лоток nano-SIM"><rect x="130" y="83" width="112" height="20" rx="10"/><circle cx="268" cy="93" r="3"/></g>
+            </svg>
+            <p class="ha-ti__out" aria-live="polite" data-port-out><b>Нижняя грань</b> Наведите на&nbsp;любую деталь.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 08 · ХРУПКОСТЬ: честно -->
+    <section class="ha ha--fragile" id="fragile" aria-labelledby="fragile-title">
+      <p class="ha-band" aria-hidden="true" data-band>Честно · Хрупкий · Честно · Хрупкий · Честно ·</p>
+      <div class="ha-grid ha-grid--wide">
+        <div class="ha-text">
+          <p class="ha-tag mono" aria-hidden="true"><b>08</b><span>Честно</span><span>Halo Care</span></p>
+          <h2 class="ha-h2" id="fragile-title">Он хрупкий. Мы это знаем.</h2>
+          <p class="ha-lead">У&nbsp;телефона, который весь экран, нет стороны, на&nbsp;которую можно его уронить. Чехла тоже нет: любой чехол закрыл&nbsp;бы экран. Стекло сверху&nbsp;— самое прочное, какое гнётся, но&nbsp;о&nbsp;плитку с&nbsp;полутора метров разобьётся и&nbsp;оно. Поэтому мы не&nbsp;обещаем «неубиваемость», а&nbsp;сразу включаем ремонт в&nbsp;цену.</p>
+          <ul class="ha-care" role="list">
+            <li><b>Halo Care&nbsp;— в&nbsp;цене</b><span>Две замены любой панели за&nbsp;три года. Без вопросов, как&nbsp;именно это случилось.</span></li>
+            <li><b>40 минут</b><span>Столько занимает замена панели в&nbsp;сервисе Fyr. Курьер забирает телефон и&nbsp;оставляет подменный.</span></li>
+            <li><b>$590 после</b><span>Третья замена и&nbsp;дальше. Панели «Лицо» и&nbsp;«Изнанка» меняются отдельно.</span></li>
+            <li><b>IP54</b><span>Брызги и&nbsp;пыль&nbsp;— да. Плавать с&nbsp;ним&nbsp;— нет: петля «Обруч» не&nbsp;герметична.</span></li>
+          </ul>
+        </div>
+        <div class="ha-demo ha-demo--wide">
+          <div class="ha-drop">
+            <canvas class="ha-drop__cv" data-crack-cv role="img" aria-label="Лицо Halo после падения"></canvas>
+            <div class="ha-drop__side">
+              <p class="ha-k mono">Высота</p>
+              <div class="ha-chips" role="radiogroup" aria-label="Высота падения" data-height>
+                <button type="button" role="radio" data-value="0.5" aria-checked="false" tabindex="-1">0,5&nbsp;м</button>
+                <button type="button" role="radio" data-value="1" aria-checked="true">1&nbsp;м</button>
+                <button type="button" role="radio" data-value="1.5" aria-checked="false" tabindex="-1">1,5&nbsp;м</button>
+              </div>
+              <p class="ha-k mono">Куда</p>
+              <div class="ha-chips" role="radiogroup" aria-label="Поверхность" data-surface>
+                <button type="button" role="radio" data-value="wood" aria-checked="true">Паркет</button>
+                <button type="button" role="radio" data-value="tile" aria-checked="false" tabindex="-1">Плитка</button>
+                <button type="button" role="radio" data-value="asphalt" aria-checked="false" tabindex="-1">Асфальт</button>
+              </div>
+              <button type="button" class="ha-btn ha-btn--alarm" data-drop>Уронить</button>
+              <button type="button" class="ha-btn ha-btn--sm" data-wall disabled>Обвести трещину мёртвой зоной</button>
+              <p class="ha-out" aria-live="polite" data-drop-out>Выберите, с&nbsp;какой высоты и&nbsp;куда.</p>
+            </div>
+          </div>
+        </div>
+        <div class="ha-gap" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <!-- 09 · GP35 ULTRA -->
+    <section class="ha ha--chip" id="chip" aria-labelledby="chip-title">
+      <p class="ha-band" aria-hidden="true" data-band>GP35 Ultra · FIG FourNV · GP35 Ultra · FIG FourNV ·</p>
+      <div class="ha-grid">
+        <div class="ha-text">
+          <p class="ha-tag mono" aria-hidden="true"><b>09</b><span>Fyr GP35 Ultra</span><span>1&nbsp;нм</span></p>
+          <h2 class="ha-h2" id="chip-title">Тридцать два ядра вокруг одного экрана.</h2>
+          <p class="ha-lead">Fyr GP35 Ultra&nbsp;— первый процессор нового поколения, и&nbsp;впервые он в&nbsp;Halo. Один кристалл TSMC A10: 8 больших ядер до&nbsp;5,8&nbsp;ГГц, 12 средних, 12 экономных. Графика&nbsp;— та&nbsp;же FIG&nbsp;FourNV, что у&nbsp;0X5 Butterfly, сделанная вместе с&nbsp;NVIDIA: RTX и&nbsp;DLSS.</p>
+          <p class="ha-small">Внутри&nbsp;— «Обод», движок дисплея, который ведёт семь панелей как один экран: лицо, корешок, изнанку и&nbsp;четыре грани. Картинка переходит с&nbsp;панели на&nbsp;панель без шва и&nbsp;без задержки, а&nbsp;мёртвые зоны он выключает прямо в&nbsp;матрице, до&nbsp;того как кадр нарисован.</p>
+        </div>
+        <div class="ha-gap" aria-hidden="true"></div>
+        <div class="ha-demo">
+          <svg class="ha-cores" viewBox="0 0 300 300" role="img" aria-label="Кольцо из 32 ядер GP35 Ultra вокруг графики FIG FourNV" data-cores></svg>
+          <label class="ha-range mono"><span>Нагрузка: <b data-load-out>30&nbsp;%</b></span><input type="range" min="0" max="100" value="30" data-load></label>
+          <dl class="ha-mini mono">
+            <div><dt>Нейроядро</dt><dd>420&nbsp;TOPS</dd></div>
+            <div><dt>Кеш</dt><dd>64&nbsp;МБ</dd></div>
+            <div><dt>Модем</dt><dd>Fyr FM4 Ultra</dd></div>
+            <div><dt>AnTuTu&nbsp;11</dt><dd>6&nbsp;120&nbsp;000</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10 · ЦВЕТА: четыре титана и обои к каждому (закреплено) -->
+    <section class="ha ha--colors" id="colors" aria-labelledby="colors-title">
+      <div class="ha-pin">
+        <p class="ha-band" aria-hidden="true" data-band>Полдень · Сумерки · Корона · Новолуние ·</p>
+        <div class="ha-grid">
+          <div class="ha-text">
+            <p class="ha-tag mono" aria-hidden="true"><b>10</b><span>Цвета</span><span>4 титана</span></p>
+            <h2 class="ha-h2" id="colors-title">Цвет&nbsp;— это свет. И&nbsp;немного титана.</h2>
+            <p class="ha-lead" data-color-note>«Полдень». Натуральный полированный титан и&nbsp;тёплый белый ореол.</p>
+          </div>
+          <div class="ha-gap" aria-hidden="true"></div>
+          <div class="ha-demo">
+            <div class="ha-swatches" role="radiogroup" aria-label="Цвет" data-colors>
+              <button type="button" role="radio" data-value="noon" aria-checked="true" style="--sw: #C9C4B8; --ring: #FFE2A8"><i></i><span>Полдень</span></button>
+              <button type="button" role="radio" data-value="dusk" aria-checked="false" tabindex="-1" style="--sw: #3B5596; --ring: #7D8BFF"><i></i><span>Сумерки</span></button>
+              <button type="button" role="radio" data-value="corona" aria-checked="false" tabindex="-1" style="--sw: #D4AE5E; --ring: #FFB23E"><i></i><span>Корона</span></button>
+              <button type="button" role="radio" data-value="newmoon" aria-checked="false" tabindex="-1" style="--sw: #2A2B2F; --ring: #DCE3EE"><i></i><span>Новолуние</span></button>
+            </div>
+            <p class="ha-small">Цвет корпуса у&nbsp;Halo&nbsp;— только нижняя грань. Остальное&nbsp;— обои «Ореол», нарисованные под каждый титан. Их&nbsp;можно сменить, а&nbsp;титан&nbsp;— нет.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11 · КУПИТЬ -->
+    <section class="ha ha--buy" id="buy" aria-labelledby="buy-title">
+      <div class="ha-buy">
+        <div class="ha-buy__head">
+          <p class="ha-tag mono" aria-hidden="true"><b>11</b><span>Купить</span><span>март 2035</span></p>
+          <h2 class="ha-h2" id="buy-title">Обошли кругом. Берёте?</h2>
+          <p class="ha-lead">GP35 Ultra&nbsp;— Стокгольм. Экран «Ореол», петля «Обруч» и&nbsp;титановая грань&nbsp;— команда OY в&nbsp;амбаре под Парижем. Март 2035 года: Швеция, Евросоюз, США и&nbsp;Канада в&nbsp;один день. В&nbsp;Китае Halo нет: там телефоны OY продаёт XZF.</p>
+          <p class="ha-small">Halo&nbsp;— новая линия, и&nbsp;она ничего не&nbsp;заменяет. <a class="ha-link" href="/0x5butterfly/">0X5 Butterfly</a> остаётся в&nbsp;продаже: книжке, которая запускает .exe, экран на&nbsp;спине не&nbsp;нужен.</p>
+          <ul class="ha-box" role="list">
+            <li>Телефон и&nbsp;кабель USB-C</li>
+            <li>Блок 80&nbsp;Вт</li>
+            <li>Салфетка из&nbsp;микрофибры&nbsp;— на&nbsp;весь корпус</li>
+            <li>Карточка Halo Care</li>
+            <li>Скрепка для лотка SIM</li>
+            <li>Ни&nbsp;чехла, ни&nbsp;одной подписки</li>
+          </ul>
+        </div>
+        <div class="ha-buy__panel">
+          <p class="ha-k mono">Где</p>
+          <div class="ha-tabs" role="radiogroup" aria-label="Страна" data-cur>
+            <button type="button" role="radio" data-value="usd" aria-checked="true">США</button>
+            <button type="button" role="radio" data-value="cad" aria-checked="false" tabindex="-1">Канада</button>
+            <button type="button" role="radio" data-value="eur" aria-checked="false" tabindex="-1">Евросоюз</button>
+            <button type="button" role="radio" data-value="sek" aria-checked="false" tabindex="-1">Швеция</button>
+          </div>
+          <p class="ha-k mono">Память</p>
+          <div class="ha-mem" role="radiogroup" aria-label="Память" data-mem>
+            <button type="button" role="radio" data-value="16/512" data-usd="3999" data-eur="4399" data-cad="5399" data-sek="45990" aria-checked="true"><b>512&nbsp;ГБ</b><span>16&nbsp;ГБ ОЗУ</span></button>
+            <button type="button" role="radio" data-value="24/1024" data-usd="4299" data-eur="4699" data-cad="5799" data-sek="49490" aria-checked="false" tabindex="-1"><b>1&nbsp;ТБ</b><span>24&nbsp;ГБ ОЗУ</span></button>
+            <button type="button" role="radio" data-value="32/2048" data-usd="4799" data-eur="5199" data-cad="6499" data-sek="54990" aria-checked="false" tabindex="-1"><b>2&nbsp;ТБ</b><span>32&nbsp;ГБ ОЗУ</span></button>
+          </div>
+          <p class="ha-k mono">Цвет: <span data-buy-color>Полдень</span></p>
+          <div class="ha-swatches ha-swatches--sm" role="radiogroup" aria-label="Цвет" data-colors-buy>
+            <button type="button" role="radio" data-value="noon" aria-checked="true" aria-label="Полдень" style="--sw: #C9C4B8; --ring: #FFE2A8"><i></i></button>
+            <button type="button" role="radio" data-value="dusk" aria-checked="false" tabindex="-1" aria-label="Сумерки" style="--sw: #3B5596; --ring: #7D8BFF"><i></i></button>
+            <button type="button" role="radio" data-value="corona" aria-checked="false" tabindex="-1" aria-label="Корона" style="--sw: #D4AE5E; --ring: #FFB23E"><i></i></button>
+            <button type="button" role="radio" data-value="newmoon" aria-checked="false" tabindex="-1" aria-label="Новолуние" style="--sw: #2A2B2F; --ring: #DCE3EE"><i></i></button>
+          </div>
+          <p class="ha-total"><span class="mono" data-total-k>Итого · США</span><b data-total>$3999</b></p>
+          <p class="ha-small mono" data-total-hex>Fyr пишет: 0xF9F $</p>
+          <button type="button" class="btn btn--accent btn--wide" data-buy>Купить</button>
+          <p class="ha-small ha-small--center">Купить здесь нельзя: это концепт. Зато вы&nbsp;обошли его со&nbsp;всех сторон.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- КОРОТКО -->
+    <section class="ha ha--specs" id="specs" aria-labelledby="specs-title">
+      <div class="ha-wrap">
+        <h2 class="ha-h2" id="specs-title">OY 0X5 Halo. Коротко.</h2>
+        <dl class="ha-specs">
+          <div><dt>Корпус</dt><dd>Раскрыт 142,3 × 152,0 × 5,2&nbsp;мм, сложен 68,2 × 152,0 × 10,4&nbsp;мм, 279&nbsp;г. Металл только снизу: полированный титан grade&nbsp;5</dd></div>
+          <div><dt>Экран «Ореол»</dt><dd>Одна лента LTPO OLED: 8,2″ раскрыт, 6,5″ с&nbsp;каждой стороны сложенного, 16,3&nbsp;мм на&nbsp;сгибе; «Изнанка» 8,1″ и&nbsp;четыре грани. 98,3&nbsp;% поверхности</dd></div>
+          <div><dt>Процессор</dt><dd>Fyr GP35 Ultra: 1&nbsp;нм, 32 ядра до&nbsp;5,8&nbsp;ГГц, 420&nbsp;TOPS; графика FIG&nbsp;FourNV с&nbsp;RTX и&nbsp;DLSS</dd></div>
+          <div><dt>Камеры</dt><dd>Три под CPix&nbsp;3: 50&nbsp;Мп 1″, 50&nbsp;Мп сверхширокая, 50&nbsp;Мп перископ 5×. Фронтальной нет: видоискатель&nbsp;— на&nbsp;любой стороне</dd></div>
+          <div><dt>Отпечаток</dt><dd>Ультразвуковой «Сквозь» под всеми экранами, 0,25&nbsp;с</dd></div>
+          <div><dt>Система</dt><dd>CamelOS&nbsp;3.5&nbsp;— впервые: «Хват», мёртвые зоны, профили; 8 лет обновлений</dd></div>
+          <div><dt>Безопасность</dt><dd>Love Gen&nbsp;5; «Рубильник» на&nbsp;титановой грани</dd></div>
+          <div><dt>Питание</dt><dd>5600&nbsp;мАч, 80&nbsp;Вт, XMagnum 50&nbsp;Вт сквозь экран</dd></div>
+          <div><dt>Звук и&nbsp;разъёмы</dt><dd>Шесть динамиков, четыре из&nbsp;них под экраном; USB-C и&nbsp;3,5&nbsp;мм</dd></div>
+        </dl>
+        <a class="btn btn--accent ha-specs__all" href="/0x5halo/specs/">Все характеристики</a>
+      </div>
+    </section>
+
+    <section class="footnotes" aria-label="Примечания">
+      <div class="container">
+        <ol class="footnotes__list">
+          <li id="fn-1">Доля экрана&nbsp;— от&nbsp;всей наружной поверхности сложенного телефона, включая грани и&nbsp;корешок. Раскрытый телефон показывает «Изнанку»; у&nbsp;сложенного она внутри.</li>
+          <li id="fn-2">Отпечаток на&nbsp;странице ничего не&nbsp;сканирует: узор нарисован. Мёртвые зоны, которые вы нарисуете, живут только в&nbsp;этой вкладке.</li>
+          <li id="fn-3">NVIDIA, RTX, DLSS, TSMC, AnTuTu&nbsp;— товарные знаки своих владельцев. Результаты GP35 Ultra вымышлены, как и&nbsp;сам телефон. Падение на&nbsp;странице&nbsp;— иллюстрация, а&nbsp;не&nbsp;лабораторный тест.</li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer__inner">
+      <nav class="footer__map" aria-label="Карта сайта">
+        <div><p class="footer__map-h">Fyr</p><ul><li><a href="/fyr/h1/">Fyr H1</a></li><li><a href="/fyr/">Osmium X0</a></li><li><a href="/fyr/kbook/">KBook 1</a></li><li><a href="/fyr/chronicle/">Хроника: как OY стала Fyr</a></li></ul></div>
+        <div><p class="footer__map-h">Телефоны OY</p><ul><li><a href="/0x5e/">0X5 Essential</a></li><li><a href="/0x4q/">0X4Q</a></li><li><a href="/moth2/">0X Moth 2</a></li><li><a href="/0x5/">0X5</a></li><li><a href="/0x5pro/">0X5 Pro</a></li><li><a href="/0x5butterfly/">0X5 Butterfly</a></li><li><a href="/0x5halo/">0X5 Halo</a></li></ul></div>
+        <div><p class="footer__map-h">Выбрать</p><ul><li><a href="/#phones">Все телефоны на полке</a></li><li><a href="/compare/">Сравнить модели</a></li><li><a href="/accessories/">Аксессуары</a></li><li><a href="/os/">CamelOS 2.0</a></li></ul></div>
+        <div><p class="footer__map-h">Сняты с продажи</p><ul class="footer__map-old"><li><a href="/butterfly/">0X Butterfly</a></li><li><a href="/0x2pro/">0X2 Pro</a></li><li><a href="/nova/">0X Nova</a></li><li><a href="/0x4/">0X4</a></li><li><a href="/0x3e/">0X3 Essential</a></li><li><a href="/0x2q/">0X2Q</a></li><li><a href="/moth/">Moth</a></li><li><a href="/0x2/">0X2</a></li><li><a href="/0x2e/">0X2 Essential</a></li><li><a href="/0x1pro/">0X1 Pro</a></li><li><a href="/0x1q/">0X1Q</a></li><li><a href="/0x1/">0X1</a></li><li><a href="/0x1e/">0X1 Essential</a></li><li><a href="/0x0/">0X0</a></li><li><a href="/pro/">0X0 Pro</a></li></ul></div>
+      </nav>
+      <p class="transit-plate"><b>Переходный период</b> <span>Марка OY у&nbsp;Fyr; 0X5 Halo сделали вместе Fyr в&nbsp;Стокгольме и&nbsp;команда OY в&nbsp;амбаре под Парижем. Обновления, гарантию и&nbsp;поддержку телефонов OY ведёт Fyr. В&nbsp;Китае телефоны OY продаёт XZF (Huawei). Данные из&nbsp;0X&nbsp;Cloud выгрузите: облако осталось у&nbsp;XNA.</span> <a href="/fyr/chronicle/">Хроника →</a></p>
+      <div class="footer__brand">
+        <svg class="brand__mark" viewBox="0 0 64 24" aria-hidden="true"><circle cx="10" cy="12" r="8.2"/><path d="M28 6.5l8 11M36 6.5l-8 11"/><circle cx="54" cy="12" r="8.2"/></svg>
+        <span>OY · со всех сторон</span>
+      </div>
+      <p class="footer__privacy"><button type="button" class="fyr-shield" data-fyr-shield aria-label="Щит"><svg aria-hidden="true"><use href="#i-shield"/></svg></button> Этот сайт не использует cookies и трекеры. Проверьте сами.</p>
+      <p class="footer__small mono">OY 0X5 Halo · март 2035 · Швеция, Евросоюз, США, Канада · Деплой №&nbsp;106 · 0x6A · <a href="/0x5halo/specs/">Характеристики</a> · <a href="/0x5butterfly/">0X5 Butterfly</a></p>
+      <p class="footer__concept">Концепт. OY&nbsp;0X5 Halo, Fyr GP35 Ultra, FIG&nbsp;FourNV, CPix&nbsp;3, Love Gen&nbsp;5, CamelOS, Fyr и&nbsp;компания OY вымышлены: это демонстрационный сайт, телефон не&nbsp;продаётся. Исходный код&nbsp;— на&nbsp;<a href="https://github.com/Arbuzyakaby/oy-0x0" rel="noopener">GitHub</a>.</p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

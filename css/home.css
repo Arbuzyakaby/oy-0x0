@@ -260,6 +260,7 @@
 .pick::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 6px; background: var(--c); }
 .pick::after { content: ''; position: absolute; right: -60px; top: -60px; width: 200px; height: 200px; border-radius: 50%; background: radial-gradient(closest-side, color-mix(in srgb, var(--c) 18%, transparent), transparent); pointer-events: none; }
 .pick--butterfly { --c: #C2387A; }
+.pick--0x5halo { --c: #E2B866; }
 .pick--0x5 { --c: #1E9E5A; }
 .pick--0x4q { --c: #B4532F; }
 .pick--0x5e { --c: #1F4FD8; }
@@ -267,11 +268,11 @@
 .pick--nova { --c: #A9803F; }
 .pick--0x2pro { --c: #4F76A8; }
 .pick--0x5pro { --c: #2F6F7C; }
-.choose__grid--6 .pick--butterfly { grid-column: 1 / -1; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); column-gap: clamp(24px, 4vw, 64px); }
-.choose__grid--6 .pick--butterfly > :not(.pick__list) { grid-column: 1; }
-.choose__grid--6 .pick--butterfly .pick__list { grid-column: 2; grid-row: 1 / span 4; align-self: center; }
+.choose__grid--6 .pick--0x5halo { grid-column: 1 / -1; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); column-gap: clamp(24px, 4vw, 64px); }
+.choose__grid--6 .pick--0x5halo > :not(.pick__list) { grid-column: 1; }
+.choose__grid--6 .pick--0x5halo .pick__list { grid-column: 2; grid-row: 1 / span 4; align-self: center; }
 .pick__name { font-family: var(--serif); font-weight: 400; font-size: clamp(30px, 2.6vw, 44px); letter-spacing: -.025em; line-height: 1; }
-.pick--butterfly .pick__name { font-size: clamp(38px, 3.6vw, 60px); }
+.pick--0x5halo .pick__name { font-size: clamp(38px, 3.6vw, 60px); }
 .pick__lead { font-size: 16.5px; line-height: 1.5; color: var(--fg); max-width: 34ch; text-wrap: pretty; }
 .pick__list { display: grid; gap: 10px; }
 .pick__list li { position: relative; padding-left: 20px; color: var(--muted); font-size: 14.5px; line-height: 1.5; }
@@ -344,8 +345,8 @@
   .fyr-duo--3 .fyr-card--h1 { grid-column: 1 / -1; grid-row: auto; min-height: 520px; }
   .phones__head { grid-template-columns: 1fr; }
   .shift__grid, .choose__grid, .nothing__grid { grid-template-columns: 1fr 1fr; }
-  .choose__grid--6 .pick--butterfly { grid-template-columns: 1fr; }
-  .choose__grid--6 .pick--butterfly .pick__list { grid-column: 1; grid-row: auto; }
+  .choose__grid--6 .pick--0x5halo { grid-template-columns: 1fr; }
+  .choose__grid--6 .pick--0x5halo .pick__list { grid-column: 1; grid-row: auto; }
 }
 
 @media (max-width: 760px) {
