@@ -582,7 +582,7 @@ export function createOYButterfly({ phone, scale, isRunning }) {
   }
 
   return {
-    url: '/models/oybutterfly.glb?v=86e5c0c15e',
+    url: '/models/oybutterfly.glb',
     state: { fold: 0, iris: 0, rub: 0, rub2: 0, torch: 0, screen: 1, cover: 1 },
     parts,
     setup,

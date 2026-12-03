@@ -7,6 +7,7 @@
 
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
 export const MODEL_SCALE = 10; // модель в метрах -> 1.46 единицы по высоте
@@ -192,7 +193,8 @@ export function createStage(canvas, createModel, { forceFallback = false, fitCan
     let fallback = forceFallback;
     let root = null;
     if (!fallback) {
-      const load = new GLTFLoader().loadAsync(model.url);
+      // модели на сайте сжаты meshopt (tools/glb.mjs); исходники в models/ — без сжатия
+      const load = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(model.url);
       try {
         const gltf = await Promise.race([
           load,

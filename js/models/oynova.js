@@ -475,7 +475,7 @@ export function createOYNova({ phone, scale, isRunning }) {
   }
 
   return {
-    url: '/models/oynova.glb?v=fd520d2bf5',
+    url: '/models/oynova.glb',
     state: { pen: 0, signal: 0, sos: 0, screen: 1, laser: 0, spectral: 0, flash: 0, g_ultra: 0, g_main: 0, g_tele: 0, g_peri: 0, g_mono: 0 },
     parts,
     setup,

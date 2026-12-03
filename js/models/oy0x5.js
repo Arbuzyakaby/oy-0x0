@@ -611,7 +611,7 @@ export function createOY0X5({ phone, scale, isRunning }) {
   }
 
   return {
-    url: '/models/oy0x5.glb?v=8f2080c534',
+    url: '/models/oy0x5.glb',
     state: { sw: 0, torch: 0, screen: 1 },
     parts,
     setup,

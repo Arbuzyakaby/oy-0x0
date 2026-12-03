@@ -479,7 +479,7 @@ input[type="range"] { width: 100%; accent-color: var(--accent-text); height: 28p
     top: auto; left: 0; right: 0; bottom: 0; width: auto; height: calc(56px + env(safe-area-inset-bottom));
     flex-direction: row; padding: 0 12px env(safe-area-inset-bottom);
     background: rgba(12, 12, 14, .86); border-top: 1px solid var(--line);
-    backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
   }
   .gauge__brand { display: none; }
   .gauge__now { display: flex; align-items: baseline; gap: 4px; }

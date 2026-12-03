@@ -526,7 +526,7 @@ export function createFyrOsmium() {
   }
 
   return {
-    url: '/models/fyrosmium.glb?v=3823fcc8e7',
+    url: '/models/fyrosmium.glb',
     state: { bezel: 0, crown: 0, screen: 1, dark: 0, explode: 0 },
     parts,
     setup,

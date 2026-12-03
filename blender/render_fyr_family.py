@@ -31,7 +31,7 @@ def arg(name, default=None):
     return ARGV[ARGV.index(name) + 1] if name in ARGV else default
 
 
-OUT = os.path.abspath(arg("--out", os.path.join(ROOT, "img", "fyr", "family.png")))
+OUT = os.path.abspath(arg("--out", os.path.join(ROOT, "public", "img", "fyr", "family.png")))
 SAMPLES = int(arg("--samples", "192"))
 RES = int(arg("--res", "2000"))
 MM = 0.001

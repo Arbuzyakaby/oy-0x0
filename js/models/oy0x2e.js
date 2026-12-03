@@ -360,7 +360,7 @@ export function createOY0X2E({ phone, scale, isRunning }) {
   }
 
   return {
-    url: '/models/oy0x2e.glb?v=ed59e83b0d',
+    url: '/models/oy0x2e.glb',
     state: { shutter: 0, sw1: 1, sw2: 1, signal: 0, screen: 1, red: 0, explode: 0, tesseract: 0 },
     parts,
     setup,

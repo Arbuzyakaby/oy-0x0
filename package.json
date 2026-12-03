@@ -2,9 +2,26 @@
   "name": "oy-site",
   "private": true,
   "type": "module",
-  "description": "Сайт Fyr и телефонов OY. Сборщик не нужен; package.json только для тестов.",
+  "description": "Сайт Fyr и телефонов OY. Исходники — обычные HTML, CSS и ES-модули; Vite собирает их в dist/.",
   "scripts": {
-    "stamp": "node tools/stamp.mjs",
-    "test": "node tools/stamp.mjs --check && node --test \"tests/unit/**/*.test.js\""
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "node --test \"tests/unit/**/*.test.js\""
+  },
+  "dependencies": {
+    "gsap": "3.13.0",
+    "lenis": "1.3.26",
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "@gltf-transform/core": "^4.5.1",
+    "@gltf-transform/extensions": "^4.5.1",
+    "@gltf-transform/functions": "^4.5.1",
+    "lightningcss": "^1.33.0",
+    "meshoptimizer": "^1.3.0",
+    "playwright-core": "^1.65.2",
+    "sharp": "^0.35.6",
+    "vite": "^8.4.1"
   }
 }

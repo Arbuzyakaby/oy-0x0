@@ -859,7 +859,7 @@ export function createOY0X5Butterfly({ phone, scale, isRunning }) {
   }
 
   return {
-    url: '/models/oy0x5butterfly.glb?v=64030f2f25',
+    url: '/models/oy0x5butterfly.glb',
     state: { fold: 1, tint: 0, rtx: 1, rub: 0, rub2: 0, torch: 0, screen: 1, cover: 1 },
     parts,
     setup,

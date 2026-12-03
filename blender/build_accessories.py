@@ -37,7 +37,7 @@ def arg(name, default=None):
     return ARGV[ARGV.index(name) + 1] if name in ARGV else default
 
 
-OUT_DIR = os.path.abspath(arg("--out", os.path.join(ROOT, "img", "accessories")))
+OUT_DIR = os.path.abspath(arg("--out", os.path.join(ROOT, "public", "img", "accessories")))
 ONLY = set(filter(None, (arg("--only", "") or "").split(",")))
 SAMPLES = int(arg("--samples", "128"))
 RES = int(arg("--res", "1000"))

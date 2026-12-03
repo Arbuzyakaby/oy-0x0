@@ -519,7 +519,7 @@ export function createOY0X2Q({ phone, scale, isRunning }) {
   }
 
   return {
-    url: '/models/oy0x2q.glb?v=d3241319ba',
+    url: '/models/oy0x2q.glb',
     state: { ext: 0, mod: 0, modFlip: 0, modFar: 0, key: 0, auth: 0, camLed: 0, laser: 0, signal: 0, screen: 1, explode: 0, citadel: 0, coil: 0, antenna: 0 },
     parts,
     setup,

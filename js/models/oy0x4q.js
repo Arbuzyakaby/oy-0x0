@@ -509,7 +509,7 @@ export function createOY0X4Q({ phone, scale, isRunning }) {
   }
 
   return {
-    url: '/models/oy0x4q.glb?v=7a322835ac',
+    url: '/models/oy0x4q.glb',
     state: { pull: 0, shutter: 0, key0: 0, key1: 0, torch: 0, screen: 1 },
     parts,
     setup,

@@ -740,7 +740,7 @@ export function createOY0X5Pro({ phone, scale, isRunning }) {
   }
 
   return {
-    url: '/models/oy0x5pro.glb?v=26b632c193',
+    url: '/models/oy0x5pro.glb',
     state: { sw: 0, torch: 0, screen: 1, ext: 0, pen: 0 },
     parts,
     setup,

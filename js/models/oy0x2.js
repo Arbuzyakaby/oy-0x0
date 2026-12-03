@@ -438,7 +438,7 @@ export function createOY0X2({ phone, scale, isRunning }) {
   }
 
   return {
-    url: '/models/oy0x2.glb?v=ae195d93be',
+    url: '/models/oy0x2.glb',
     state: { key1: 0, key2: 0, led1: 1, led2: 1, signal: 0, screen: 1, explode: 0, tesseract: 0, vapor: 0, coil: 0, antenna: 0 },
     parts,
     setup,

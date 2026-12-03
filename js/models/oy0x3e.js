@@ -378,7 +378,7 @@ export function createOY0X3E({ phone, scale, isRunning }) {
   }
 
   return {
-    url: '/models/oy0x3e.glb?v=ea863fee59',
+    url: '/models/oy0x3e.glb',
     state: { sw1: 1, sw2: 1, sw3: 1, sw4: 1, signal: 0, screen: 1, red: 0, explode: 0, cesium: 0, dark: 0 },
     parts,
     setup,

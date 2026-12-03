@@ -566,7 +566,7 @@ export function createOY0X2Pro({ phone, scale, isRunning }) {
   }
 
   return {
-    url: '/models/oy0x2pro.glb?v=7f499208c9',
+    url: '/models/oy0x2pro.glb',
     state: { key1: 0, key2: 0, lock1: 0, lock2: 0, led1: 1, led2: 1, signal: 0, sos: 0, screen: 1, explode: 0, citadel: 0, vapor: 0, coil: 0, antenna: 0, cpix1: 0, cpix2: 0, zoom: 0, peri: 0 },
     parts,
     setup,

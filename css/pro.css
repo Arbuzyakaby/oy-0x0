@@ -36,7 +36,6 @@
     radial-gradient(circle at 35% 30%, #FFFFFF, #ECE6DB 60%, #CFC7B8);
 }
 
-.site-nav a[aria-current="page"] { color: var(--fg); }
 
 /* Подколы */
 

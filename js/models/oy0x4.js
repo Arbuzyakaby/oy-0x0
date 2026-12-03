@@ -543,7 +543,7 @@ export function createOY0X4({ phone, scale, isRunning }) {
   }
 
   return {
-    url: '/models/oy0x4.glb?v=8ab2d903da',
+    url: '/models/oy0x4.glb',
     state: { sw: 0, torch: 0, screen: 1 },
     parts,
     setup,

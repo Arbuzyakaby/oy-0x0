@@ -36,7 +36,6 @@
 :root[data-x4] main, :root[data-x4] .site-footer { position: relative; z-index: 4; }
 :root[data-x4] .stage { z-index: 5; pointer-events: none; transition: opacity .35s linear; }
 :root[data-x4] .site-header { z-index: 60; background: rgba(243, 242, 238, .78); border-bottom-color: var(--line); }
-:root[data-x4] .site-nav a:hover { color: var(--fg); }
 :root[data-x4] .site-footer { background: var(--bg-2); padding-bottom: 70px; }
 :root[data-x4] .btn--ghost { border-color: var(--line-2); background: rgba(255, 255, 255, .45); }
 :root[data-x4] .btn--ghost:hover { border-color: var(--fg); }

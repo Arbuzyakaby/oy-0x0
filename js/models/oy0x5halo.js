@@ -725,7 +725,7 @@ export function createOY0X5Halo({ phone, scale, isRunning }) {
 
   redraw();
   return {
-    url: '/models/oy0x5halo.glb?v=f3d0a6dfe6',
+    url: '/models/oy0x5halo.glb',
     state: { fold: 1, cpix: 0, torch: 0, screen: 1 },
     parts,
     setup,

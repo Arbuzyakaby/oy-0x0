@@ -250,7 +250,7 @@ html.is-fold .site-header { position: absolute; }
 .flap__leaf { position: absolute; left: 0; right: 0; height: 50%; transform-style: preserve-3d; will-change: transform; }
 .flap__leaf--top { top: 0; transform-origin: 50% 100%; }
 .flap__leaf--bottom { top: 50%; transform-origin: 50% 0; }
-.flap__face { position: absolute; inset: 0; overflow: hidden; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.flap__face { position: absolute; inset: 0; overflow: hidden; -webkit-backface-visibility: hidden; backface-visibility: hidden; }
 .flap__face--back { transform: rotateX(180deg); }
 .flap .ch.is-clone {
   position: absolute; left: 0; width: 100%; height: 200%; min-height: 0;
@@ -828,7 +828,7 @@ html:not(.is-fold) .garland { display: none; }
     top: auto; left: 0; right: 0; bottom: 0; width: auto; height: calc(56px + env(safe-area-inset-bottom));
     flex-direction: row; padding: 0 12px env(safe-area-inset-bottom);
     background: rgba(12, 12, 14, .86); border-top: 1px solid var(--line);
-    backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
   }
   .hinge-gauge__brand { display: none; }
   .hinge-gauge__now { display: flex; align-items: baseline; gap: 4px; }

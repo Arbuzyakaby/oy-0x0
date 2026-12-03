@@ -19,99 +19,19 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Смартфоны OY 0X0 и OY 0X0 Pro">
   <meta name="twitter:card" content="summary_large_image">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://cdn.jsdelivr.net; worker-src 'self' blob:; form-action 'none'; base-uri 'none'; object-src 'none';">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; worker-src 'self' blob:; form-action 'none'; base-uri 'none'; object-src 'none';">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230A0A0B'/%3E%3Ccircle cx='17' cy='32' r='9' fill='none' stroke='%23E8434D' stroke-width='4'/%3E%3Ccircle cx='47' cy='32' r='9' fill='none' stroke='%23E8434D' stroke-width='4'/%3E%3Cpath d='M28 25l8 14M36 25l-8 14' stroke='%23F2F2F0' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E">
 
   <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/css/fonts.css?v=d612ef3c8a">
-  <link rel="stylesheet" href="/css/core.css?v=24c9a4230a">
-  <link rel="stylesheet" href="/css/home.css?v=6af1a471d4">
-  <link rel="stylesheet" href="/css/fyr.css?v=95997399a3">
+  <link rel="stylesheet" href="/css/fonts.css">
+  <link rel="stylesheet" href="/css/core.css">
+  <link rel="stylesheet" href="/css/home.css">
+  <link rel="stylesheet" href="/css/fyr.css">
 
-  <script type="importmap">
-  {
-    "imports": {
-      "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js",
-      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/",
-      "gsap": "https://cdn.jsdelivr.net/npm/gsap@3.13.0/index.js",
-      "gsap/ScrollTrigger": "https://cdn.jsdelivr.net/npm/gsap@3.13.0/ScrollTrigger.js",
-      "lenis": "https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.mjs",
-      "/js/core/carousel.js": "/js/core/carousel.js?v=0572605637",
-      "/js/core/cpix.js": "/js/core/cpix.js?v=d557f201de",
-      "/js/core/keys.js": "/js/core/keys.js?v=a1cda1931e",
-      "/js/core/scroll.js": "/js/core/scroll.js?v=14e38d2f29",
-      "/js/core/stage.js": "/js/core/stage.js?v=7c26d5ab65",
-      "/js/core/subnav.js": "/js/core/subnav.js?v=2b8a463a67",
-      "/js/core/text.js": "/js/core/text.js?v=830a4c1222",
-      "/js/core/ui.js": "/js/core/ui.js?v=96a14cc544",
-      "/js/data/accessories.js": "/js/data/accessories.js?v=a0a53f4718",
-      "/js/data/products.js": "/js/data/products.js?v=37d71c9dd6",
-      "/js/fyr/dict.js": "/js/fyr/dict.js?v=db3e050003",
-      "/js/fyr/glitch.js": "/js/fyr/glitch.js?v=317b122e59",
-      "/js/fyr/hijack.js": "/js/fyr/hijack.js?v=7e008971a2",
-      "/js/models/fyrh1.js": "/js/models/fyrh1.js?v=cd8e7d3a55",
-      "/js/models/fyrkbook.js": "/js/models/fyrkbook.js?v=dd5e788fc7",
-      "/js/models/fyrosmium.js": "/js/models/fyrosmium.js?v=27e0885289",
-      "/js/models/oy0x0.js": "/js/models/oy0x0.js?v=7e77a9a28d",
-      "/js/models/oy0x1.js": "/js/models/oy0x1.js?v=e3148209b1",
-      "/js/models/oy0x1e.js": "/js/models/oy0x1e.js?v=022b47d4c1",
-      "/js/models/oy0x1pro.js": "/js/models/oy0x1pro.js?v=9ff564504d",
-      "/js/models/oy0x1q.js": "/js/models/oy0x1q.js?v=e4d6c075b3",
-      "/js/models/oy0x2.js": "/js/models/oy0x2.js?v=de8194b4af",
-      "/js/models/oy0x2e.js": "/js/models/oy0x2e.js?v=77fe9435db",
-      "/js/models/oy0x2pro.js": "/js/models/oy0x2pro.js?v=a0ce89870b",
-      "/js/models/oy0x2q.js": "/js/models/oy0x2q.js?v=87a3282ee6",
-      "/js/models/oy0x3e.js": "/js/models/oy0x3e.js?v=08fce2a23c",
-      "/js/models/oy0x4.js": "/js/models/oy0x4.js?v=f8652e989d",
-      "/js/models/oy0x4q.js": "/js/models/oy0x4q.js?v=e13ee7e681",
-      "/js/models/oy0x5.js": "/js/models/oy0x5.js?v=d453bdcbf9",
-      "/js/models/oy0x5butterfly.js": "/js/models/oy0x5butterfly.js?v=f92e45659f",
-      "/js/models/oy0x5e.js": "/js/models/oy0x5e.js?v=60d87aee07",
-      "/js/models/oy0x5halo.js": "/js/models/oy0x5halo.js?v=4e91f4d3aa",
-      "/js/models/oy0x5pro.js": "/js/models/oy0x5pro.js?v=2aba89fad3",
-      "/js/models/oybutterfly.js": "/js/models/oybutterfly.js?v=8f92dd0ae2",
-      "/js/models/oymoth.js": "/js/models/oymoth.js?v=7385eba81e",
-      "/js/models/oynova.js": "/js/models/oynova.js?v=3cb6753b62",
-      "/js/models/pro.js": "/js/models/pro.js?v=e89e21cb22",
-      "/js/pages/0x1.js": "/js/pages/0x1.js?v=8d2ef210fa",
-      "/js/pages/0x1e.js": "/js/pages/0x1e.js?v=02f0986f72",
-      "/js/pages/0x1pro.js": "/js/pages/0x1pro.js?v=86d8953bcb",
-      "/js/pages/0x1q.js": "/js/pages/0x1q.js?v=3765c96438",
-      "/js/pages/0x2.js": "/js/pages/0x2.js?v=58af31bffb",
-      "/js/pages/0x2e.js": "/js/pages/0x2e.js?v=011fcc2bd9",
-      "/js/pages/0x2pro-scenes.js": "/js/pages/0x2pro-scenes.js?v=957ee0c719",
-      "/js/pages/0x2pro.js": "/js/pages/0x2pro.js?v=55f1029788",
-      "/js/pages/0x2q.js": "/js/pages/0x2q.js?v=4c33d835a2",
-      "/js/pages/0x3e.js": "/js/pages/0x3e.js?v=aed814f3c3",
-      "/js/pages/0x4.js": "/js/pages/0x4.js?v=5a36989c0d",
-      "/js/pages/0x4q.js": "/js/pages/0x4q.js?v=cc97149bba",
-      "/js/pages/0x5.js": "/js/pages/0x5.js?v=29d0841133",
-      "/js/pages/0x5butterfly.js": "/js/pages/0x5butterfly.js?v=3727096b9f",
-      "/js/pages/0x5e.js": "/js/pages/0x5e.js?v=51605521d4",
-      "/js/pages/0x5halo.js": "/js/pages/0x5halo.js?v=92fb44844e",
-      "/js/pages/0x5pro.js": "/js/pages/0x5pro.js?v=0c19b9cf45",
-      "/js/pages/accessories.js": "/js/pages/accessories.js?v=7fa6737a96",
-      "/js/pages/base.js": "/js/pages/base.js?v=c27d1d73fe",
-      "/js/pages/butterfly.js": "/js/pages/butterfly.js?v=4ab67c2464",
-      "/js/pages/camelos.js": "/js/pages/camelos.js?v=ce3114864d",
-      "/js/pages/compare.js": "/js/pages/compare.js?v=35a593890a",
-      "/js/pages/fyr-chronicle.js": "/js/pages/fyr-chronicle.js?v=a201b3dac7",
-      "/js/pages/fyr-h1.js": "/js/pages/fyr-h1.js?v=4c9497d7bf",
-      "/js/pages/fyr-kbook-desk.js": "/js/pages/fyr-kbook-desk.js?v=7ee46f3521",
-      "/js/pages/fyr-kbook.js": "/js/pages/fyr-kbook.js?v=c47a43da5e",
-      "/js/pages/fyr.js": "/js/pages/fyr.js?v=89f792cb34",
-      "/js/pages/home.js": "/js/pages/home.js?v=3e54df90b9",
-      "/js/pages/moth.js": "/js/pages/moth.js?v=15299aaafe",
-      "/js/pages/nova-sky.js": "/js/pages/nova-sky.js?v=936bc241de",
-      "/js/pages/nova.js": "/js/pages/nova.js?v=89d9237b99",
-      "/js/pages/pro.js": "/js/pages/pro.js?v=7a7d92ed76"
-    }
-  }
-  </script>
   <script>document.documentElement.classList.add('js');</script>
   <script>try{if(sessionStorage.getItem('fyr')==='1'){var r=document.documentElement;r.dataset.brand='fyr';r.classList.add('fyr-pending')}}catch(e){}</script>
-  <script type="module" src="/js/fyr/hijack.js?v=7e008971a2"></script>
-  <script type="module" src="/js/pages/home.js?v=3e54df90b9"></script>
+  <script type="module" src="/js/fyr/hijack.js"></script>
+  <script type="module" src="/js/pages/home.js"></script>
 </head>
 <body>
   <svg class="sprite" aria-hidden="true" focusable="false">
@@ -156,174 +76,267 @@
 
   <a class="skip-link" href="#main">Перейти к содержанию</a>
 
-  <div class="bgfx" aria-hidden="true">
-    <div class="bgfx__glow bgfx__glow--a"></div>
-    <div class="bgfx__glow bgfx__glow--b"></div>
-  </div>
-
   <header class="site-header" id="top">
-    <a class="brand" href="/" aria-label="Fyr и телефоны OY — на главную">
-      <svg class="brand__fyr" viewBox="0 0 46 30" aria-hidden="true"><path class="brand__fyr-beam" d="M23 6L42 0.5V11.5Z"/><path d="M8 24V10a4 4 0 0 1 4-4h3M4 13h9M19 12v6a4 4 0 0 0 8 0M27 12v12a4 4 0 0 1-7.4 2.2M34 24v-8a4 4 0 0 1 4-4h3"/><circle class="brand__fyr-lamp" cx="23" cy="6" r="1.8"/></svg><span class="brand__sep" aria-hidden="true">/</span><svg class="brand__mark" viewBox="0 0 64 24" aria-hidden="true"><circle cx="10" cy="12" r="8.2"/><path d="M28 6.5l8 11M36 6.5l-8 11"/><circle cx="54" cy="12" r="8.2"/></svg>
-      <span class="brand__name">OY</span>
-    </a>
-    <nav class="site-nav" aria-label="Модели">
-      <a class="site-nav__fyr" href="/fyr/">Osmium X0</a>
-      <a class="site-nav__fyr" href="/fyr/kbook/">KBook 1</a>
-      <a class="site-nav__fyr" href="/fyr/h1/">H1</a>
-      <a href="/0x5e/">0X5 Essential</a>
-      <a href="/0x4q/">0X4Q</a>
-      <a href="/moth2/">0X Moth 2</a>
-      <a href="/0x5/">0X5</a>
-      <a href="/0x5pro/">0X5 Pro</a>
-      <a href="/0x5butterfly/">0X5 Butterfly</a>
-      <a href="/0x5halo/">0X5 Halo</a>
-      <a href="/os/">CamelOS</a>
-      <a href="/accessories/">Аксессуары</a>
-      <a href="/compare/">Сравнить</a>
-    </nav>
+    <!--#gnav-->
     <div class="header-actions">
       <a class="btn btn--accent btn--sm header-cta" href="#phones">Выбрать<span class="header-cta__more"> телефон</span></a>
     </div>
   </header>
 
   <main id="main">
-    <section class="section fyr-home" id="fyr" aria-labelledby="fyr-title">
-      <div class="fyr-home__beam" aria-hidden="true"></div>
-      <div class="fyr-home__sea" aria-hidden="true"></div>
-      <div class="container fyr-home__head">
-        <p class="fyr-home__k mono">Fyr · Стокгольм · теперь официально</p>
-        <h1 class="fyr-home__title" id="fyr-title">Fyr больше не&nbsp;взлом. <em>Это теперь мы.</em></h1>
-        <p class="fyr-home__lead">OY не&nbsp;стало, и&nbsp;к&nbsp;нам пришли почти все, кто её делал. Этот сайт теперь наш. Наверху&nbsp;— то, что мы сделали сами, и&nbsp;теперь среди этого есть телефон. Телефоны ниже пока подписаны «OY», и&nbsp;это нормально.</p>
-        <nav class="home-ways" aria-label="С чего начать">
-          <a class="home-ways__a home-ways__a--main" href="#phones"><b>Выбрать телефон</b><span>семь моделей OY, от&nbsp;$509</span></a>
-          <a class="home-ways__a" href="/compare/"><b>Сравнить модели</b><span>любые три рядом</span></a>
-          <a class="home-ways__a" href="/fyr/chronicle/"><b>Что случилось с&nbsp;OY</b><span>хроника в&nbsp;восьми главах</span></a>
-          <a class="home-ways__a" href="/os/"><b>CamelOS 2.0</b><span>одна система для всего</span></a>
-          <a class="home-ways__a" href="/accessories/"><b>Аксессуары</b><span>чехлы, зарядки, ремешки</span></a>
-        </nav>
+    <h1 class="sr-only">Fyr больше не&nbsp;взлом. Это теперь мы.</h1>
+    <p class="ribbon"><span>Fyr больше не&nbsp;взлом. Это теперь мы: OY не&nbsp;стало, и&nbsp;к&nbsp;нам пришли почти все, кто её делал.</span> <a href="/fyr/chronicle/">Как OY стала Fyr&nbsp;›</a></p>
+
+    <section class="tiles" id="fyr" aria-label="Устройства Fyr и телефоны OY">
+        <article class="tile tile--hero tile--halo">
+          <div class="tile__text">
+            <p class="tile__eyebrow">Новинка</p><h2 class="tile__name">OY 0X5 Halo</h2>
+            <p class="tile__sub">Со&nbsp;всех сторон.</p><p class="tile__note">Экран спереди, сзади, на&nbsp;сгибе и&nbsp;гранях. Металл только снизу. От&nbsp;$3999.</p>
+            <p class="tile__cta"><a class="pill" href="/0x5halo/">Подробнее</a><a class="pill pill--line" href="/0x5halo/#buy">Купить</a></p>
+          </div>
+          <a class="tile__media" href="/0x5halo/" tabindex="-1" aria-hidden="true"><img class="tile__img" src="/img/home/0x5halo-1x.webp" srcset="/img/home/0x5halo-1x.webp 1x, /img/home/0x5halo.webp 2x" width="234" height="592" alt="OY 0X5 Halo цвета «Полдень», сложенный: экран спереди и на гранях" fetchpriority="high" decoding="async"></a>
+        </article>
+
+        <article class="tile tile--hero tile--h1">
+          <div class="tile__text">
+            <p class="tile__eyebrow">Телефон Fyr</p><h2 class="tile__name">Fyr H1</h2>
+            <p class="tile__sub">Мы разморозили 0X00.</p><p class="tile__note">Snapdragon 8 Elite Extreme Gen&nbsp;6, 6,94″ до&nbsp;165&nbsp;Гц, цвет снимка с&nbsp;Kodak, «Рубильник» и&nbsp;фонарь. От&nbsp;0x2BB&nbsp;$.</p>
+            <p class="tile__cta"><a class="pill" href="/fyr/h1/">Подробнее</a><a class="pill pill--line" href="/fyr/h1/#price">Купить</a></p>
+          </div>
+          <a class="tile__media" href="/fyr/h1/" tabindex="-1" aria-hidden="true"><img class="tile__img" src="/img/home/h1-1x.webp" srcset="/img/home/h1-1x.webp 1x, /img/home/h1.webp 2x" width="208" height="474" alt="Fyr H1 с экраном блокировки" loading="lazy" decoding="async"></a>
+        </article>
+
+      <div class="tiles__grid">
+        <article class="tile tile--pro">
+          <div class="tile__text">
+            <h2 class="tile__name">OY 0X5 Pro</h2>
+            <p class="tile__sub">Смотрит в&nbsp;оба.</p>
+            <p class="tile__cta"><a class="pill" href="/0x5pro/">Подробнее</a><a class="pill pill--line" href="/0x5pro/#buy">Купить</a></p>
+          </div>
+          <a class="tile__media" href="/0x5pro/" tabindex="-1" aria-hidden="true"><img class="tile__img" src="/img/home/0x5pro-1x.webp" srcset="/img/home/0x5pro-1x.webp 1x, /img/home/0x5pro.webp 2x" width="241" height="585" alt="OY 0X5 Pro цвета «Радужка» с выдвинутой шайбой камеры и E Ink на спинке" loading="lazy" decoding="async"></a>
+        </article>
+
+        <article class="tile tile--bfly">
+          <div class="tile__text">
+            <h2 class="tile__name">OY 0X5 Butterfly</h2>
+            <p class="tile__sub">Новая игра+.</p>
+            <p class="tile__cta"><a class="pill" href="/0x5butterfly/">Подробнее</a><a class="pill pill--line" href="/0x5butterfly/#buy">Купить</a></p>
+          </div>
+          <a class="tile__media" href="/0x5butterfly/" tabindex="-1" aria-hidden="true"><img class="tile__img" src="/img/home/0x5butterfly-1x.webp" srcset="/img/home/0x5butterfly-1x.webp 1x, /img/home/0x5butterfly.webp 2x" width="320" height="596" alt="OY 0X5 Butterfly цвета «Павлиний глаз», сложенный" loading="lazy" decoding="async"></a>
+        </article>
+
+        <article class="tile tile--x5">
+          <div class="tile__text">
+            <h2 class="tile__name">OY 0X5</h2>
+            <p class="tile__sub">Два сердца.</p>
+            <p class="tile__cta"><a class="pill" href="/0x5/">Подробнее</a><a class="pill pill--line" href="/0x5/#buy">Купить</a></p>
+          </div>
+          <a class="tile__media" href="/0x5/" tabindex="-1" aria-hidden="true"><img class="tile__img" src="/img/home/0x5-1x.webp" srcset="/img/home/0x5-1x.webp 1x, /img/home/0x5.webp 2x" width="244" height="582" alt="OY 0X5 цвета «Пульс»: островок с тремя камерами" loading="lazy" decoding="async"></a>
+        </article>
+
+        <article class="tile tile--e5">
+          <div class="tile__text">
+            <h2 class="tile__name">OY 0X5 Essential</h2>
+            <p class="tile__sub">Из&nbsp;одного куска.</p>
+            <p class="tile__cta"><a class="pill" href="/0x5e/">Подробнее</a><a class="pill pill--line" href="/0x5e/#buy">Купить</a></p>
+          </div>
+          <a class="tile__media" href="/0x5e/" tabindex="-1" aria-hidden="true"><img class="tile__img" src="/img/home/0x5e-1x.webp" srcset="/img/home/0x5e-1x.webp 1x, /img/home/0x5e.webp 2x" width="248" height="581" alt="OY 0X5 Essential цвета «Заготовка» с синим «Швом» на спинке" loading="lazy" decoding="async"></a>
+        </article>
+
+        <article class="tile tile--q4">
+          <div class="tile__text">
+            <h2 class="tile__name">OY 0X4Q</h2>
+            <p class="tile__sub">Сделано в&nbsp;амбаре.</p>
+            <p class="tile__cta"><a class="pill" href="/0x4q/">Подробнее</a><a class="pill pill--line" href="/0x4q/#buy">Купить</a></p>
+          </div>
+          <a class="tile__media" href="/0x4q/" tabindex="-1" aria-hidden="true"><img class="tile__img" src="/img/home/0x4q-1x.webp" srcset="/img/home/0x4q-1x.webp 1x, /img/home/0x4q.webp 2x" width="249" height="586" alt="OY 0X4Q цвета «Черепица» с «Планкой» на спинке" loading="lazy" decoding="async"></a>
+        </article>
+
+        <article class="tile tile--moth">
+          <div class="tile__text">
+            <h2 class="tile__name">OY 0X Moth&nbsp;2</h2>
+            <p class="tile__sub">Раскладушка. Двенадцать цветов.</p>
+            <p class="tile__cta"><a class="pill" href="/moth2/">Подробнее</a><a class="pill pill--line" href="/moth2/#buy">Купить</a></p>
+          </div>
+          <a class="tile__media" href="/moth2/" tabindex="-1" aria-hidden="true"><img class="tile__img" src="/img/home/moth2-1x.webp" srcset="/img/home/moth2-1x.webp 1x, /img/home/moth2.webp 2x" width="235" height="584" alt="OY 0X Moth 2 мандаринового цвета, раскрытый" loading="lazy" decoding="async"></a>
+        </article>
+
+        <article class="tile tile--osmium">
+          <div class="tile__text">
+            <p class="tile__eyebrow">Часы Fyr</p><h2 class="tile__name">Fyr Osmium X0</h2>
+            <p class="tile__sub">Год спустя.</p>
+            <p class="tile__cta"><a class="pill" href="/fyr/">Подробнее</a></p>
+          </div>
+          <a class="tile__media" href="/fyr/" tabindex="-1" aria-hidden="true"><img class="tile__img" src="/img/home/osmium-1x.webp" srcset="/img/home/osmium-1x.webp 1x, /img/home/osmium.webp 2x" width="324" height="633" alt="Часы Fyr Osmium X0 на чёрном ремешке" loading="lazy" decoding="async"></a>
+        </article>
+
+        <article class="tile tile--kbook">
+          <div class="tile__text">
+            <p class="tile__eyebrow">Ноутбук Fyr</p><h2 class="tile__name">Fyr KBook 1</h2>
+            <p class="tile__sub">899 граммов.</p>
+            <p class="tile__cta"><a class="pill" href="/fyr/kbook/">Подробнее</a></p>
+          </div>
+          <a class="tile__media" href="/fyr/kbook/" tabindex="-1" aria-hidden="true"><img class="tile__img" src="/img/home/kbook-1x.webp" srcset="/img/home/kbook-1x.webp 1x, /img/home/kbook.webp 2x" width="539" height="394" alt="Ноутбук Fyr KBook 1 с рабочим столом CamelOS" loading="lazy" decoding="async"></a>
+        </article>
+
       </div>
-      <div class="container fyr-duo fyr-duo--3">
-        <a class="fyr-card fyr-card--h1" href="/fyr/h1/" data-fyr-model="h1">
-          <canvas class="fyr-card__canvas" aria-hidden="true"></canvas>
-          <span class="fyr-card__label">
-            <span class="fyr-card__k mono">Телефон · третье устройство Fyr</span>
-            <span class="fyr-card__name">Fyr H1</span>
-            <span class="fyr-card__tag">Мы разморозили 0X00. Snapdragon 8 Elite Extreme Gen&nbsp;6, 6,94"&nbsp;до&nbsp;165&nbsp;Гц, цвет снимка с&nbsp;Kodak, «Рубильник» и&nbsp;фонарь. 199&nbsp;г.</span>
-            <span class="fyr-card__price mono"><span class="muted">от</span> 0x2BB&nbsp;$ <span class="fyr-card__go" aria-hidden="true">→</span></span>
-          </span>
-        </a>
-        <a class="fyr-card fyr-card--watch" href="/fyr/" data-fyr-model="osmium">
-          <canvas class="fyr-card__canvas" aria-hidden="true"></canvas>
-          <span class="fyr-card__label">
-            <span class="fyr-card__k mono">Часы · первое устройство Fyr</span>
-            <span class="fyr-card__name">Fyr Osmium X0</span>
-            <span class="fyr-card__tag">Осмиридиевый безель 0–F, тритий, свой процессор и&nbsp;свой чип безопасности. Без подписок.</span>
-            <span class="fyr-card__price mono"><span class="muted">от</span> 0x289&nbsp;$ <span class="fyr-card__go" aria-hidden="true">→</span></span>
-          </span>
-        </a>
-        <a class="fyr-card fyr-card--kbook" href="/fyr/kbook/" data-fyr-model="kbook">
-          <canvas class="fyr-card__canvas" aria-hidden="true"></canvas>
-          <span class="fyr-card__label">
-            <span class="fyr-card__k mono">Ноутбук · второе устройство Fyr</span>
-            <span class="fyr-card__name">Fyr KBook 1</span>
-            <span class="fyr-card__tag">899&nbsp;г, ABC Actinium&nbsp;1, CamelOS с&nbsp;открытым кодом и&nbsp;«Рубильник» на&nbsp;торце.</span>
-            <span class="fyr-card__price mono"><span class="muted">от</span> 0x383&nbsp;$ <span class="fyr-card__go" aria-hidden="true">→</span></span>
-          </span>
-        </a>
-      </div>
-      <p class="container fyr-home__chron"><a class="fyr-home__chron-link" href="/fyr/chronicle/"><span class="mono">Хроника · восемь глав</span> Как OY стала Fyr: от&nbsp;ареста CEO до&nbsp;ключа на&nbsp;дне Манхэттенского залива&nbsp;→</a></p>
     </section>
 
-    <section class="section home-hero phones paper" id="phones" aria-labelledby="home-title">
-      <div class="container phones__head">
-        <h2 class="home-title" id="home-title"><span data-split>Телефоны OY.</span> <span class="muted" data-split>Пока&nbsp;— под своим именем.</span></h2>
-        <div class="home-hero__aside phones__aside" data-reveal>
-          <p>Семь телефонов в&nbsp;продаже и&nbsp;ни&nbsp;одного трекера. У&nbsp;0X5 Halo экран со&nbsp;всех сторон, даже на&nbsp;сгибе. 0X5 Butterfly запускает .exe и&nbsp;рисует с&nbsp;RTX, 0X4Q&nbsp;— команда OY в&nbsp;амбаре под Парижем, а&nbsp;0X5 с&nbsp;двумя сердцами&nbsp;— оба города вместе. 0X5 Essential фрезеруют из&nbsp;цельного куска алюминия в&nbsp;Тулузе. У&nbsp;0X5 Pro шайба выезжает из&nbsp;корпуса на&nbsp;20&nbsp;мм. Поддержку и&nbsp;гарантию ведёт Fyr, в&nbsp;Китае телефоны продаёт XZF (Huawei). Все уже обновляются до&nbsp;CamelOS&nbsp;2.0.</p>
-          <a class="link mono" href="/compare/">Сравнить все →</a>
+    <section class="section solid win-banner" id="win" aria-labelledby="win-banner-title">
+      <div class="container">
+        <a class="win-banner__card" href="/0x2pro/">
+          <span class="win-banner__k mono">Евросоюз · впервые за историю OY</span>
+          <span class="win-banner__t" id="win-banner-title">0X2 Pro&nbsp;— №1. <span>Среди всех смартфонов.</span></span>
+          <span class="win-banner__p">На&nbsp;фоне всей этой истории OY&nbsp;0X2&nbsp;Pro стал самым продаваемым смартфоном в&nbsp;Евросоюзе. Первой в&nbsp;Европе OY уже бывала&nbsp;— с&nbsp;Moth&nbsp;2, но&nbsp;только среди раскладушек. Это величайшая победа OY.</span>
+          <span class="win-banner__rank" aria-hidden="true"><span><b>№1</b> 0X Moth 2 · среди раскладушек</span><span class="is-win"><b>№1</b> 0X2 Pro · среди всех</span></span>
+          <span class="win-banner__go">Смотреть 0X2 Pro →</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="section line" id="phones" aria-labelledby="phones-title">
+      <div class="container">
+        <div class="line__head">
+          <h2 class="line__title" id="phones-title">Какой OY ваш?</h2>
+          <a class="more" href="/compare/">Сравнить все модели</a>
         </div>
+        <ul class="line__row" role="list" data-line>
+          <li class="line__item" data-model="0x5e">
+            <a class="line__img" href="/0x5e/" tabindex="-1" aria-hidden="true"><img src="/img/home/0x5e-1x.webp" srcset="/img/home/0x5e-1x.webp 1x, /img/home/0x5e.webp 2x" width="248" height="581" alt="" loading="lazy" decoding="async"></a>
+            <span class="line__dots" aria-hidden="true"><i style="--c:#C9CCCF"></i><i style="--c:#2F4F86"></i><i style="--c:#D6C3A2"></i><i style="--c:#B3202A"></i><i style="--c:#141517"></i></span>
+            <p class="line__kind">Цельный</p>
+            <h3 class="line__name"><a href="/0x5e/">0X5 Essential</a></h3>
+            <p class="line__tag">Из&nbsp;одного куска алюминия. Зарядка&nbsp;— сквозь металл.</p>
+            <p class="line__price">от $509</p>
+            <p class="line__cta"><a class="pill pill--sm" href="/0x5e/#buy">Купить</a><a class="more" href="/0x5e/">Подробнее</a></p>
+            <p class="line__lead">Для тех, кто любит вещи из&nbsp;одного куска. Сотая операция техкарты&nbsp;— ваша.</p>
+            <ul class="line__list" role="list">
+              <li>Корпус из&nbsp;цельного алюминия: ни&nbsp;стекла сзади, ни&nbsp;винтов</li>
+              <li>«Резонанс» 6,78&nbsp;МГц: зарядка сквозь металл и&nbsp;даже сквозь стол</li>
+              <li>Cesium&nbsp;5 и&nbsp;Palladium&nbsp;5 с&nbsp;«Пломбой», отпечаток в&nbsp;кнопке</li>
+              <li>Две камеры в&nbsp;«пилюле», фонарь на&nbsp;5000&nbsp;м и&nbsp;3,5&nbsp;мм</li>
+            </ul>
+          </li>
+          <li class="line__item" data-model="0x4q">
+            <a class="line__img" href="/0x4q/" tabindex="-1" aria-hidden="true"><img src="/img/home/0x4q-1x.webp" srcset="/img/home/0x4q-1x.webp 1x, /img/home/0x4q.webp 2x" width="249" height="586" alt="" loading="lazy" decoding="async"></a>
+            <span class="line__dots" aria-hidden="true"><i style="--c:#9A4A2E"></i><i style="--c:#55665A"></i><i style="--c:#D3C8B2"></i><i style="--c:#24272B"></i></span>
+            <p class="line__kind">Модульный</p>
+            <h3 class="line__name"><a href="/0x4q/">0X4Q</a></h3>
+            <p class="line__tag">Сделано в&nbsp;амбаре: «Планка» на&nbsp;спинке и&nbsp;шесть модулей.</p>
+            <p class="line__price">от $649</p>
+            <p class="line__cta"><a class="pill pill--sm" href="/0x4q/#buy">Купить</a><a class="more" href="/0x4q/">Подробнее</a></p>
+            <p class="line__lead">Для тех, кому нужна камера под настроение: от&nbsp;тепловизора до&nbsp;шторки. Первый OY, который команда OY сделала сама, в&nbsp;Париже.</p>
+            <ul class="line__list" role="list">
+              <li>«Планка» снимается со&nbsp;спинки: шесть модулей, от&nbsp;«Ночи» до&nbsp;«Шторки»</li>
+              <li>Tesseract&nbsp;5, свой модем NC4 и&nbsp;«Эхо&nbsp;2» до&nbsp;10&nbsp;км без вышек</li>
+              <li>GP20 Slim в&nbsp;Европе, Snapdragon 8 Gen&nbsp;5 в&nbsp;США и&nbsp;Канаде</li>
+              <li>CamelOS&nbsp;2.5 первым, аккумулятор меняется за&nbsp;15 минут</li>
+            </ul>
+          </li>
+          <li class="line__item" data-model="moth2">
+            <a class="line__img" href="/moth2/" tabindex="-1" aria-hidden="true"><img src="/img/home/moth2-1x.webp" srcset="/img/home/moth2-1x.webp 1x, /img/home/moth2.webp 2x" width="235" height="584" alt="" loading="lazy" decoding="async"></a>
+            <span class="line__dots" aria-hidden="true"><i style="--c:#F6D44A"></i><i style="--c:#D7263D"></i><i style="--c:#F4A6C0"></i><i style="--c:#8DC63F"></i><i style="--c:#2F6FDB"></i><i style="--c:#F28C28"></i></span>
+            <p class="line__kind">Раскладушка</p>
+            <h3 class="line__name"><a href="/moth2/">0X Moth&nbsp;2</a></h3>
+            <p class="line__tag">Argon&nbsp;2 Semi, «Крыло» и&nbsp;двенадцать цветов.</p>
+            <p class="line__price">от $749</p>
+            <p class="line__cta"><a class="pill pill--sm" href="/moth2/#buy">Купить</a><a class="more" href="/moth2/">Подробнее</a></p>
+            <p class="line__lead">Для тех, кто полюбил Moth и&nbsp;хочет того&nbsp;же, только лучше.</p>
+            <ul class="line__list" role="list">
+              <li>Argon 2 Semi и испарительная камера: на 40 % быстрее Moth</li>
+              <li>Три камеры на крышке: появился телевик 3×, фронталка 32 МП</li>
+              <li>LTPO 144 Гц, 5100 мАч, XMagnum 40 Вт и IP67</li>
+              <li>Двенадцать цветов и блок зарядки в коробке</li>
+            </ul>
+          </li>
+          <li class="line__item" data-model="0x5">
+            <a class="line__img" href="/0x5/" tabindex="-1" aria-hidden="true"><img src="/img/home/0x5-1x.webp" srcset="/img/home/0x5-1x.webp 1x, /img/home/0x5.webp 2x" width="244" height="582" alt="" loading="lazy" decoding="async"></a>
+            <span class="line__dots" aria-hidden="true"><i style="--c:#A3202B"></i><i style="--c:#1C2333"></i><i style="--c:#C3D3BE"></i><i style="--c:#E9EAE6"></i></span>
+            <p class="line__kind">Флагман</p>
+            <h3 class="line__name"><a href="/0x5/">0X5</a></h3>
+            <p class="line__tag">Два сердца GP30 Duo: «Мир» для сети, «Дом» для вас. Перископ 5×.</p>
+            <p class="line__price">от $849</p>
+            <p class="line__cta"><a class="pill pill--sm" href="/0x5/#buy">Купить</a><a class="more" href="/0x5/">Подробнее</a></p>
+            <p class="line__lead">Для тех, кто хочет, чтобы взлом браузера не&nbsp;значил взлом всей жизни. Первый OY, который сделали оба города.</p>
+            <ul class="line__list" role="list">
+              <li>OY Vitals: два процессора GP30 Duo&nbsp;— «Мир» и&nbsp;«Дом» без единой линии к&nbsp;модему</li>
+              <li>Tesseract&nbsp;5 с&nbsp;«Клапаном» и&nbsp;«Дефибриллятором», «Рубильник» с&nbsp;«Только Дом»</li>
+              <li>Три камеры: 200&nbsp;Мп, сверхширокая с&nbsp;макро и&nbsp;«плоский перископ» 5×</li>
+              <li>Графика FIG&nbsp;Four, 6,1&nbsp;мм, 4400&nbsp;мАч</li>
+            </ul>
+          </li>
+          <li class="line__item" data-model="0x5pro">
+            <a class="line__img" href="/0x5pro/" tabindex="-1" aria-hidden="true"><img src="/img/home/0x5pro-1x.webp" srcset="/img/home/0x5pro-1x.webp 1x, /img/home/0x5pro.webp 2x" width="241" height="585" alt="" loading="lazy" decoding="async"></a>
+            <span class="line__dots" aria-hidden="true"><i style="--c:#1E4650"></i><i style="--c:#121316"></i><i style="--c:#E8E2D4"></i><i style="--c:#B85A4E"></i><i style="--c:#8E4A1C"></i></span>
+            <p class="line__kind">Pro</p>
+            <h3 class="line__name"><a href="/0x5pro/">0X5 Pro</a></h3>
+            <p class="line__tag">Шайба выезжает на&nbsp;20&nbsp;мм, сетчатка под пикселями, E&nbsp;Ink на&nbsp;спинке.</p>
+            <p class="line__price">от $1149</p>
+            <p class="line__cta"><a class="pill pill--sm" href="/0x5pro/#buy">Купить</a><a class="more" href="/0x5pro/">Подробнее</a></p>
+            <p class="line__lead">Для тех, кто хочет видеть дальше всех и&nbsp;не&nbsp;показывать никому свои глаза. Новый Pro.</p>
+            <ul class="line__list" role="list">
+              <li>Шайба выезжает из&nbsp;корпуса на&nbsp;20&nbsp;мм: «Тубус» с&nbsp;оптическим зумом 3–20×</li>
+              <li>CPix&nbsp;3 на&nbsp;магнитах и&nbsp;пьезо: фронталки и&nbsp;сканер сетчатки под пикселями</li>
+              <li>Цветной E&nbsp;Ink на&nbsp;спинке и&nbsp;0Pen&nbsp;2 в&nbsp;комплекте</li>
+              <li>Гибкий кристалл GP30 Pro и&nbsp;новый чип Love Gen&nbsp;5</li>
+            </ul>
+          </li>
+          <li class="line__item" data-model="0x5butterfly">
+            <a class="line__img" href="/0x5butterfly/" tabindex="-1" aria-hidden="true"><img src="/img/home/0x5butterfly-1x.webp" srcset="/img/home/0x5butterfly-1x.webp 1x, /img/home/0x5butterfly.webp 2x" width="320" height="596" alt="" loading="lazy" decoding="async"></a>
+            <span class="line__dots" aria-hidden="true"><i style="--c:#4A1430"></i><i style="--c:#8FA9D6"></i><i style="--c:#DCD67A"></i><i style="--c:#2B1A16"></i><i style="--c:#E6DFD5"></i></span>
+            <p class="line__kind">Книжка</p>
+            <h3 class="line__name"><a href="/0x5butterfly/">0X5 Butterfly</a></h3>
+            <p class="line__tag">Новая игра+: книжка на&nbsp;8″, .exe, RTX и&nbsp;два сканера сетчатки.</p>
+            <p class="line__price">от $1999</p>
+            <p class="line__cta"><a class="pill pill--sm" href="/0x5butterfly/#buy">Купить</a><a class="more" href="/0x5butterfly/">Подробнее</a></p>
+            <p class="line__lead">Для тех, кому нужен компьютер в&nbsp;кармане: раскрыл книжку&nbsp;— и&nbsp;запускаешь .exe, играешь с&nbsp;RTX, а&nbsp;обе двери заперты на&nbsp;разные глаза.</p>
+            <ul class="line__list" role="list">
+              <li>Книжка: 8,0″ внутри, 6,1″ снаружи, 4,2&nbsp;мм раскрыт, петля «Имаго»</li>
+              <li>Fyr GP30 Ultra и&nbsp;графика FIG&nbsp;FourNV вместе с&nbsp;NVIDIA: RTX и&nbsp;DLSS</li>
+              <li>CamelOS&nbsp;3.1&nbsp;— только у&nbsp;него: «Мираж&nbsp;3» запускает .exe</li>
+              <li>Два сканера сетчатки и&nbsp;«Затмение» над камерами вместо шторки; Love Gen&nbsp;5 Semi</li>
+            </ul>
+          </li>
+          <li class="line__item" data-model="0x5halo">
+            <a class="line__img" href="/0x5halo/" tabindex="-1" aria-hidden="true"><img src="/img/home/0x5halo-1x.webp" srcset="/img/home/0x5halo-1x.webp 1x, /img/home/0x5halo.webp 2x" width="234" height="592" alt="" loading="lazy" decoding="async"></a>
+            <span class="line__dots" aria-hidden="true"><i style="--c:#C9C4B8"></i><i style="--c:#3B5596"></i><i style="--c:#D4AE5E"></i><i style="--c:#2A2B2F"></i></span>
+            <p class="line__kind line__kind--new">Новинка</p>
+            <h3 class="line__name"><a href="/0x5halo/">0X5 Halo</a></h3>
+            <p class="line__tag">Со&nbsp;всех сторон: экран спереди, сзади, на&nbsp;сгибе и&nbsp;гранях.</p>
+            <p class="line__price">от $3999</p>
+            <p class="line__cta"><a class="pill pill--sm" href="/0x5halo/#buy">Купить</a><a class="more" href="/0x5halo/">Подробнее</a></p>
+            <p class="line__lead">Для тех, кому мало одной стороны: телефон, у&nbsp;которого нет ни&nbsp;«переда», ни&nbsp;«зада»,&nbsp;— только экран, который знает, куда вы смотрите.</p>
+            <ul class="line__list" role="list">
+              <li>Складывается наружу: 8,2″ раскрыт, 6,5″ с&nbsp;каждой стороны и&nbsp;экран на&nbsp;сгибе</li>
+              <li>98,3&nbsp;% поверхности&nbsp;— экран; металл только снизу: титан, USB-C и&nbsp;3,5&nbsp;мм</li>
+              <li>CamelOS&nbsp;3.5: «Хват и&nbsp;стороны», редактор мёртвых зон, отпечаток в&nbsp;любом месте</li>
+              <li>Fyr GP35 Ultra и&nbsp;FIG&nbsp;FourNV; три камеры под CPix&nbsp;3&nbsp;— ни&nbsp;фронтальной, ни&nbsp;задней</li>
+            </ul>
+          </li>
+        </ul>
+        <p class="line__bye"><a href="/0x0/">Спасибо, 0X0 · 2027–2031</a> · сняты с&nbsp;продажи: <a href="/butterfly/">0X Butterfly</a>, <a href="/0x2pro/">0X2 Pro</a>, <a href="/nova/">0X Nova</a>, <a href="/0x4/">0X4</a>, <a href="/0x3e/">0X3 Essential</a>, <a href="/0x2q/">0X2Q</a>, <a href="/moth/">Moth</a>, <a href="/0x2e/">0X2 Essential</a></p>
       </div>
+    </section>
 
-      <div class="container phones__bar">
-        <div class="phones__filter" role="radiogroup" aria-label="Показать телефоны" data-shelf-filter>
-          <button type="button" role="radio" data-value="all" aria-checked="true">Все</button>
-          <button type="button" role="radio" data-value="budget" aria-checked="false" tabindex="-1">До $700</button>
-          <button type="button" role="radio" data-value="fold" aria-checked="false" tabindex="-1">Складные</button>
-          <button type="button" role="radio" data-value="flagship" aria-checked="false" tabindex="-1">Флагманы</button>
-          <button type="button" role="radio" data-value="new" aria-checked="false" tabindex="-1">Новинки</button>
+    <section class="section solid mini paper paper--deep" id="mini" aria-labelledby="mini-title">
+      <div class="container">
+        <p class="eyebrow" data-reveal>Коротко</p>
+        <h2 class="h2" id="mini-title">Главные различия.</h2>
+        <div class="specs-wrap">
+          <table class="cmp cmp--mini">
+            <caption class="sr-only">Основные различия моделей OY в продаже</caption>
+            <thead><!--#mini-head--></thead>
+            <tbody><!--#mini-rows--></tbody>
+          </table>
         </div>
-        <p class="phones__hint mono" aria-hidden="true">В&nbsp;одном масштабе · по&nbsp;цене · наведите</p>
+        <p class="mini__more" data-reveal><a class="btn btn--accent" href="/compare/">Сравнить подробно</a></p>
       </div>
-
-      <div class="container lineup shelf" aria-label="Модельный ряд OY" data-shelf>
-          <a class="lineup__item shelf__item" href="/0x5e/" data-model="0x5e" data-kind="budget" style="--c: #1F4FD8">
-            <canvas class="lineup__canvas" aria-hidden="true"></canvas>
-            <span class="shelf__top"><span class="shelf__n mono">01</span><span class="shelf__kind mono">Цельный</span></span>
-            <span class="shelf__name">0X5 Essential</span>
-            <span class="shelf__tag">Из&nbsp;одного куска алюминия. Зарядка&nbsp;— сквозь металл.</span>
-            <span class="shelf__price"><span class="muted">от</span> $509 <span class="lineup__go" aria-hidden="true">→</span></span>
-          </a>
-          <a class="lineup__item shelf__item" href="/0x4q/" data-model="0x4q" data-kind="budget" style="--c: #D2693F">
-            <canvas class="lineup__canvas" aria-hidden="true"></canvas>
-            <span class="shelf__top"><span class="shelf__n mono">02</span><span class="shelf__kind mono">Модульный</span></span>
-            <span class="shelf__name">0X4Q</span>
-            <span class="shelf__tag">Сделано в&nbsp;амбаре: «Планка» на&nbsp;спинке и&nbsp;шесть модулей.</span>
-            <span class="shelf__price"><span class="muted">от</span> $649 <span class="lineup__go" aria-hidden="true">→</span></span>
-          </a>
-          <a class="lineup__item shelf__item" href="/moth2/" data-model="moth2" data-kind="fold" style="--c: #F29A3A">
-            <canvas class="lineup__canvas" aria-hidden="true"></canvas>
-            <span class="shelf__top"><span class="shelf__n mono">03</span><span class="shelf__kind mono">Раскладушка</span></span>
-            <span class="shelf__name">0X Moth&nbsp;2</span>
-            <span class="shelf__tag">Argon&nbsp;2 Semi, «Крыло» и&nbsp;двенадцать цветов.</span>
-            <span class="shelf__price"><span class="muted">от</span> $749 <span class="lineup__go" aria-hidden="true">→</span></span>
-          </a>
-          <a class="lineup__item shelf__item" href="/0x5/" data-model="0x5" data-kind="flagship" style="--c: #3FE08A">
-            <canvas class="lineup__canvas" aria-hidden="true"></canvas>
-            <span class="shelf__top"><span class="shelf__n mono">04</span><span class="shelf__kind mono">Флагман</span></span>
-            <span class="shelf__name">0X5</span>
-            <span class="shelf__tag">Два сердца GP30 Duo: «Мир» для сети, «Дом» для вас. Перископ 5×.</span>
-            <span class="shelf__price"><span class="muted">от</span> $849 <span class="lineup__go" aria-hidden="true">→</span></span>
-          </a>
-          <a class="lineup__item shelf__item" href="/0x5pro/" data-model="0x5pro" data-kind="flagship" style="--c: #3E8A97">
-            <canvas class="lineup__canvas" aria-hidden="true"></canvas>
-            <span class="shelf__top"><span class="shelf__n mono">05</span><span class="shelf__kind mono">Pro</span></span>
-            <span class="shelf__name">0X5 Pro</span>
-            <span class="shelf__tag">Шайба выезжает на&nbsp;20&nbsp;мм, сетчатка под пикселями, E&nbsp;Ink на&nbsp;спинке.</span>
-            <span class="shelf__price"><span class="muted">от</span> $1149 <span class="lineup__go" aria-hidden="true">→</span></span>
-          </a>
-          <a class="lineup__item shelf__item" href="/0x5butterfly/" data-model="0x5butterfly" data-kind="fold flagship" style="--c: #C2387A">
-            <canvas class="lineup__canvas" aria-hidden="true"></canvas>
-            <span class="shelf__top"><span class="shelf__n mono">06</span><span class="shelf__kind mono">Книжка</span></span>
-            <span class="shelf__name">0X5 Butterfly</span>
-            <span class="shelf__tag">Новая игра+: книжка на&nbsp;8″, .exe, RTX и&nbsp;два сканера сетчатки.</span>
-            <span class="shelf__price"><span class="muted">от</span> $1999 <span class="lineup__go" aria-hidden="true">→</span></span>
-          </a>
-          <a class="lineup__item shelf__item" href="/0x5halo/" data-model="0x5halo" data-kind="fold flagship new" style="--c: #E2B866">
-            <canvas class="lineup__canvas" aria-hidden="true"></canvas>
-            <span class="shelf__top"><span class="shelf__n mono">07</span><span class="shelf__kind shelf__kind--new mono">Новинка</span></span>
-            <span class="shelf__name">0X5 Halo</span>
-            <span class="shelf__tag">Со&nbsp;всех сторон: экран спереди, сзади, на&nbsp;сгибе и&nbsp;гранях. Металл только снизу.</span>
-            <span class="shelf__price"><span class="muted">от</span> $3999 <span class="lineup__go" aria-hidden="true">→</span></span>
-          </a>
-      </div>
-
-      <!-- Шкала цен: где каждый телефон стоит по деньгам -->
-      <div class="container price-scale" aria-hidden="true" data-price-scale>
-        <span class="price-scale__line"></span>
-        <span class="price-scale__dot" data-for="0x5e" data-usd="509" style="--c: #1F4FD8"><b>0X5E</b><i>$509</i></span>
-        <span class="price-scale__dot is-low" data-for="0x4q" data-usd="649" style="--c: #D2693F"><b>0X4Q</b><i>$649</i></span>
-        <span class="price-scale__dot" data-for="moth2" data-usd="749" style="--c: #F29A3A"><b>Moth 2</b><i>$749</i></span>
-        <span class="price-scale__dot is-low" data-for="0x5" data-usd="849" style="--c: #3FE08A"><b>0X5</b><i>$849</i></span>
-        <span class="price-scale__dot" data-for="0x5pro" data-usd="1149" style="--c: #3E8A97"><b>0X5 Pro</b><i>$1149</i></span>
-        <span class="price-scale__dot" data-for="0x5butterfly" data-usd="1999" style="--c: #C2387A"><b>0X5 Butterfly</b><i>$1999</i></span>
-        <span class="price-scale__dot is-low" data-for="0x5halo" data-usd="3999" style="--c: #E2B866"><b>0X5 Halo</b><i>$3999</i></span>
-      </div>
-      <p class="container lineup__bye mono"><a href="/0x0/">Спасибо, 0X0 · 2027–2031</a> · сняты с&nbsp;продажи: <a href="/butterfly/">0X Butterfly</a>, <a href="/0x2pro/">0X2 Pro</a>, <a href="/nova/">0X Nova</a>, <a href="/0x2q/">0X2Q</a>, <a href="/moth/">Moth</a>, <a href="/0x2e/">0X2 Essential</a></p>
     </section>
 
     <section class="section solid shift paper paper--deep" id="shift" aria-labelledby="shift-title">
       <div class="container">
         <p class="eyebrow" data-reveal>Хроника · коротко</p>
-        <h2 class="h2" id="shift-title" data-split>OY больше нет. Телефоны&nbsp;OY&nbsp;— есть.</h2>
+        <h2 class="h2" id="shift-title">OY больше нет. Телефоны&nbsp;OY&nbsp;— есть.</h2>
         <div class="shift__grid">
           <article class="shift__item shift__item--bye" data-reveal>
             <span class="shift__k mono">I · Арест</span>
@@ -360,132 +373,10 @@
       </div>
     </section>
 
-    <section class="section solid win-banner" id="win" aria-labelledby="win-banner-title">
-      <div class="container">
-        <a class="win-banner__card" href="/0x2pro/">
-          <span class="win-banner__k mono">Евросоюз · впервые за историю OY</span>
-          <span class="win-banner__t" id="win-banner-title">0X2 Pro&nbsp;— №1. <span>Среди всех смартфонов.</span></span>
-          <span class="win-banner__p">На&nbsp;фоне всей этой истории OY&nbsp;0X2&nbsp;Pro стал самым продаваемым смартфоном в&nbsp;Евросоюзе. Первой в&nbsp;Европе OY уже бывала&nbsp;— с&nbsp;Moth&nbsp;2, но&nbsp;только среди раскладушек. Это величайшая победа OY.</span>
-          <span class="win-banner__rank" aria-hidden="true"><span><b>№1</b> 0X Moth 2 · среди раскладушек</span><span class="is-win"><b>№1</b> 0X2 Pro · среди всех</span></span>
-          <span class="win-banner__go">Смотреть 0X2 Pro →</span>
-        </a>
-      </div>
-    </section>
-
-    <section class="section solid choose paper" id="choose" aria-labelledby="choose-title">
-      <div class="container">
-        <p class="eyebrow" data-reveal>Какой ваш</p>
-        <h2 class="h2" id="choose-title" data-split>Один принцип. Семь характеров.</h2>
-        <div class="choose__grid choose__grid--6">
-          <article class="pick pick--0x5halo" data-reveal>
-            <h3 class="pick__name">0X5 Halo</h3>
-            <p class="pick__lead">Для тех, кому мало одной стороны: телефон, у&nbsp;которого нет ни&nbsp;«переда», ни&nbsp;«зада»,&nbsp;— только экран, который знает, куда вы смотрите.</p>
-            <ul class="pick__list" role="list">
-              <li>Складывается наружу: 8,2″ раскрыт, 6,5″ с&nbsp;каждой стороны и&nbsp;экран на&nbsp;сгибе</li>
-              <li>98,3&nbsp;% поверхности&nbsp;— экран; металл только снизу: титан, USB-C и&nbsp;3,5&nbsp;мм</li>
-              <li>CamelOS&nbsp;3.5: «Хват и&nbsp;стороны», редактор мёртвых зон, отпечаток в&nbsp;любом месте</li>
-              <li>Fyr GP35 Ultra и&nbsp;FIG&nbsp;FourNV; три камеры под CPix&nbsp;3&nbsp;— ни&nbsp;фронтальной, ни&nbsp;задней</li>
-            </ul>
-            <p class="pick__price"><span class="muted">от</span> <strong>$3999</strong></p>
-            <div class="pick__cta"><a class="btn btn--ghost" href="/0x5halo/">Подробнее</a><a class="btn btn--accent" href="/0x5halo/#buy">Купить</a></div>
-          </article>
-          <article class="pick pick--butterfly" data-reveal>
-            <h3 class="pick__name">0X5 Butterfly</h3>
-            <p class="pick__lead">Для тех, кому нужен компьютер в&nbsp;кармане: раскрыл книжку&nbsp;— и&nbsp;запускаешь .exe, играешь с&nbsp;RTX, а&nbsp;обе двери заперты на&nbsp;разные глаза.</p>
-            <ul class="pick__list" role="list">
-              <li>Книжка: 8,0″ внутри, 6,1″ снаружи, 4,2&nbsp;мм раскрыт, петля «Имаго»</li>
-              <li>Fyr GP30 Ultra и&nbsp;графика FIG&nbsp;FourNV вместе с&nbsp;NVIDIA: RTX и&nbsp;DLSS</li>
-              <li>CamelOS&nbsp;3.1&nbsp;— только у&nbsp;него: «Мираж&nbsp;3» запускает .exe</li>
-              <li>Два сканера сетчатки и&nbsp;«Затмение» над камерами вместо шторки; Love Gen&nbsp;5 Semi</li>
-            </ul>
-            <p class="pick__price"><span class="muted">от</span> <strong>$1999</strong></p>
-            <div class="pick__cta"><a class="btn btn--ghost" href="/0x5butterfly/">Подробнее</a><a class="btn btn--accent" href="/0x5butterfly/#buy">Купить</a></div>
-          </article>
-          <article class="pick pick--0x5" data-reveal>
-            <h3 class="pick__name">0X5</h3>
-            <p class="pick__lead">Для тех, кто хочет, чтобы взлом браузера не&nbsp;значил взлом всей жизни. Первый OY, который сделали оба города.</p>
-            <ul class="pick__list" role="list">
-              <li>OY Vitals: два процессора GP30 Duo&nbsp;— «Мир» и&nbsp;«Дом» без единой линии к&nbsp;модему</li>
-              <li>Tesseract&nbsp;5 с&nbsp;«Клапаном» и&nbsp;«Дефибриллятором», «Рубильник» с&nbsp;«Только Дом»</li>
-              <li>Три камеры: 200&nbsp;Мп, сверхширокая с&nbsp;макро и&nbsp;«плоский перископ» 5×</li>
-              <li>Графика FIG&nbsp;Four, 6,1&nbsp;мм, 4400&nbsp;мАч</li>
-            </ul>
-            <p class="pick__price"><span class="muted">от</span> <strong>$849</strong></p>
-            <div class="pick__cta"><a class="btn btn--ghost" href="/0x5/">Подробнее</a><a class="btn btn--accent" href="/0x5/#buy">Купить</a></div>
-          </article>
-          <article class="pick pick--0x4q" data-reveal>
-            <h3 class="pick__name">0X4Q</h3>
-            <p class="pick__lead">Для тех, кому нужна камера под настроение: от&nbsp;тепловизора до&nbsp;шторки. Первый OY, который команда OY сделала сама, в&nbsp;Париже.</p>
-            <ul class="pick__list" role="list">
-              <li>«Планка» снимается со&nbsp;спинки: шесть модулей, от&nbsp;«Ночи» до&nbsp;«Шторки»</li>
-              <li>Tesseract&nbsp;5, свой модем NC4 и&nbsp;«Эхо&nbsp;2» до&nbsp;10&nbsp;км без вышек</li>
-              <li>GP20 Slim в&nbsp;Европе, Snapdragon 8 Gen&nbsp;5 в&nbsp;США и&nbsp;Канаде</li>
-              <li>CamelOS&nbsp;2.5 первым, аккумулятор меняется за&nbsp;15 минут</li>
-            </ul>
-            <p class="pick__price"><span class="muted">от</span> <strong>$649</strong></p>
-            <div class="pick__cta"><a class="btn btn--ghost" href="/0x4q/">Подробнее</a><a class="btn btn--accent" href="/0x4q/#buy">Купить</a></div>
-          </article>
-          <article class="pick pick--0x5e" data-reveal>
-            <h3 class="pick__name">0X5 Essential</h3>
-            <p class="pick__lead">Для тех, кто любит вещи из&nbsp;одного куска. Сотая операция техкарты&nbsp;— ваша.</p>
-            <ul class="pick__list" role="list">
-              <li>Корпус из&nbsp;цельного алюминия: ни&nbsp;стекла сзади, ни&nbsp;винтов</li>
-              <li>«Резонанс» 6,78&nbsp;МГц: зарядка сквозь металл и&nbsp;даже сквозь стол</li>
-              <li>Cesium&nbsp;5 и&nbsp;Palladium&nbsp;5 с&nbsp;«Пломбой», отпечаток в&nbsp;кнопке</li>
-              <li>Две камеры в&nbsp;«пилюле», фонарь на&nbsp;5000&nbsp;м и&nbsp;3,5&nbsp;мм</li>
-            </ul>
-            <p class="pick__price"><span class="muted">от</span> <strong>$509</strong></p>
-            <div class="pick__cta"><a class="btn btn--ghost" href="/0x5e/">Подробнее</a><a class="btn btn--accent" href="/0x5e/#buy">Купить</a></div>
-          </article>
-          <article class="pick pick--moth pick--moth2" data-reveal>
-            <h3 class="pick__name">0X Moth 2</h3>
-            <p class="pick__lead">Для тех, кто полюбил Moth и&nbsp;хочет того&nbsp;же, только лучше.</p>
-            <ul class="pick__list" role="list">
-              <li>Argon 2 Semi и испарительная камера: на 40 % быстрее Moth</li>
-              <li>Три камеры на крышке: появился телевик 3×, фронталка 32 МП</li>
-              <li>LTPO 144 Гц, 5100 мАч, XMagnum 40 Вт и IP67</li>
-              <li>Двенадцать цветов и блок зарядки в коробке</li>
-            </ul>
-            <p class="pick__price"><span class="muted">от</span> <strong>$749</strong></p>
-            <div class="pick__cta"><a class="btn btn--ghost" href="/moth2/">Подробнее</a><a class="btn btn--accent" href="/moth2/#buy">Купить</a></div>
-          </article>
-          <article class="pick pick--0x5pro" data-reveal>
-            <h3 class="pick__name">0X5 Pro</h3>
-            <p class="pick__lead">Для тех, кто хочет видеть дальше всех и&nbsp;не&nbsp;показывать никому свои глаза. Новый Pro.</p>
-            <ul class="pick__list" role="list">
-              <li>Шайба выезжает из&nbsp;корпуса на&nbsp;20&nbsp;мм: «Тубус» с&nbsp;оптическим зумом 3–20×</li>
-              <li>CPix&nbsp;3 на&nbsp;магнитах и&nbsp;пьезо: фронталки и&nbsp;сканер сетчатки под пикселями</li>
-              <li>Цветной E&nbsp;Ink на&nbsp;спинке и&nbsp;0Pen&nbsp;2 в&nbsp;комплекте</li>
-              <li>Гибкий кристалл GP30 Pro и&nbsp;новый чип Love Gen&nbsp;5</li>
-            </ul>
-            <p class="pick__price"><span class="muted">от</span> <strong>$1149</strong></p>
-            <div class="pick__cta"><a class="btn btn--ghost" href="/0x5pro/">Подробнее</a><a class="btn btn--accent" href="/0x5pro/#buy">Купить</a></div>
-          </article>
-        </div>
-        <p class="jab" data-reveal>Pro&nbsp;— это не&nbsp;«на 10&nbsp;% ярче за&nbsp;$300 сверху». Это отдельный компьютер для ваших секретов. Сняты с&nbsp;продажи <a class="link" href="/0x2pro/">0X2&nbsp;Pro</a>, <a class="link" href="/nova/">0X&nbsp;Nova</a>, <a class="link" href="/pro/">0X0&nbsp;Pro</a>, <a class="link" href="/0x0/">0X0</a>, <a class="link" href="/0x2e/">0X2&nbsp;Essential</a>, <a class="link" href="/0x2q/">0X2Q</a>, <a class="link" href="/0x2/">0X2</a>, <a class="link" href="/0x4/">0X4</a>, <a class="link" href="/0x3e/">0X3&nbsp;Essential</a> и&nbsp;вся 0X1: <a class="link" href="/0x1e/">Essential</a>, <a class="link" href="/0x1/">0X1</a>, <a class="link" href="/0x1q/">0X1Q</a>, <a class="link" href="/0x1pro/">Pro</a>.</p>
-
-      </div>
-    </section>
-
-    <section class="section solid mini paper paper--deep" id="mini" aria-labelledby="mini-title">
-      <div class="container">
-        <p class="eyebrow" data-reveal>Коротко</p>
-        <h2 class="h2" id="mini-title" data-split>Главные различия.</h2>
-        <div class="specs-wrap">
-          <table class="cmp cmp--mini">
-            <caption class="sr-only">Основные различия моделей OY в продаже</caption>
-            <thead data-mini-head><tr><th scope="col"><span class="sr-only">Параметр</span></th><th scope="col">0X5 Essential</th><th scope="col">0X4Q</th><th scope="col">0X Moth 2</th><th scope="col">0X5</th><th scope="col">0X5 Pro</th><th scope="col">0X Butterfly</th></tr></thead>
-            <tbody data-mini></tbody>
-          </table>
-        </div>
-        <p class="mini__more" data-reveal><a class="btn btn--accent" href="/compare/">Сравнить подробно</a></p>
-      </div>
-    </section>
-
     <section class="section solid os2h" id="os" aria-labelledby="os-title">
       <div class="container">
         <p class="eyebrow" data-reveal>Вышла CamelOS 2.0</p>
-        <h2 class="h2" id="os-title" data-split>Обещали OY&nbsp;OS&nbsp;5. Выпустили CamelOS&nbsp;2.0.</h2>
+        <h2 class="h2" id="os-title">Обещали OY&nbsp;OS&nbsp;5. Выпустили CamelOS&nbsp;2.0.</h2>
         <p class="os2h__lead" data-reveal>Вместо OY&nbsp;OS&nbsp;5 Fyr перевела все свои устройства на&nbsp;одну систему: 14 смартфонов OY, часы Osmium&nbsp;X0 и&nbsp;ноутбук KBook&nbsp;1. Дух той самой старой OY: ноль слежки, ноль компромиссов.</p>
         <div class="os2h__grid">
           <div class="os2h__item" data-reveal><h3>Без аккаунта</h3><p>OY&nbsp;ID, 0X&nbsp;Cloud и&nbsp;сервисы Google вырезаны. Первая настройка спрашивает только язык, цвет и&nbsp;шрифт.</p></div>
@@ -501,7 +392,7 @@
     <section class="section solid nothing paper" id="nothing" aria-labelledby="nothing-title">
       <div class="container">
         <p class="eyebrow" data-reveal>Честно</p>
-        <h2 class="h2" id="nothing-title" data-split>Чего здесь нет. Снова.</h2>
+        <h2 class="h2" id="nothing-title">Чего здесь нет. Снова.</h2>
         <ul class="nothing__grid" role="list">
           <li class="nope nope--new" data-reveal><span class="nope__k mono">Подписка</span><p>В&nbsp;CamelOS подписок нет. 0X&nbsp;Cloud&nbsp;Pro за&nbsp;$9,99 отмените у&nbsp;XNA. Фонарик по-прежнему бесплатно.</p></li>
           <li class="nope nope--new" data-reveal><span class="nope__k mono">Аккаунт</span><p>OY&nbsp;ID вырезан. Сначала было странно писать, что он не&nbsp;нужен. Потом&nbsp;— что нужен. Теперь снова не&nbsp;нужен.</p></li>
@@ -516,12 +407,7 @@
 
   <footer class="site-footer">
     <div class="container footer__inner">
-      <nav class="footer__map" aria-label="Карта сайта">
-        <div><p class="footer__map-h">Fyr</p><ul><li><a href="/fyr/h1/">Fyr H1</a></li><li><a href="/fyr/">Osmium X0</a></li><li><a href="/fyr/kbook/">KBook 1</a></li><li><a href="/fyr/chronicle/">Хроника: как OY стала Fyr</a></li></ul></div>
-        <div><p class="footer__map-h">Телефоны OY</p><ul><li><a href="/0x5e/">0X5 Essential</a></li><li><a href="/0x4q/">0X4Q</a></li><li><a href="/moth2/">0X Moth 2</a></li><li><a href="/0x5/">0X5</a></li><li><a href="/0x5pro/">0X5 Pro</a></li><li><a href="/0x5butterfly/">0X5 Butterfly</a></li><li><a href="/0x5halo/">0X5 Halo</a></li></ul></div>
-        <div><p class="footer__map-h">Выбрать</p><ul><li><a href="/#phones">Все телефоны на полке</a></li><li><a href="/compare/">Сравнить модели</a></li><li><a href="/accessories/">Аксессуары</a></li><li><a href="/os/">CamelOS 2.0</a></li></ul></div>
-        <div><p class="footer__map-h">Сняты с продажи</p><ul class="footer__map-old"><li><a href="/butterfly/">0X Butterfly</a></li><li><a href="/0x2pro/">0X2 Pro</a></li><li><a href="/nova/">0X Nova</a></li><li><a href="/0x4/">0X4</a></li><li><a href="/0x3e/">0X3 Essential</a></li><li><a href="/0x2q/">0X2Q</a></li><li><a href="/moth/">Moth</a></li><li><a href="/0x2/">0X2</a></li><li><a href="/0x2e/">0X2 Essential</a></li><li><a href="/0x1pro/">0X1 Pro</a></li><li><a href="/0x1q/">0X1Q</a></li><li><a href="/0x1/">0X1</a></li><li><a href="/0x1e/">0X1 Essential</a></li><li><a href="/0x0/">0X0</a></li><li><a href="/pro/">0X0 Pro</a></li></ul></div>
-      </nav>
+      <!--#sitemap-->
       <div class="footer__brand">
         <svg class="brand__mark" viewBox="0 0 64 24" aria-hidden="true"><circle cx="10" cy="12" r="8.2"/><path d="M28 6.5l8 11M36 6.5l-8 11"/><circle cx="54" cy="12" r="8.2"/></svg>
         <span>Fyr · Стокгольм · телефоны OY в&nbsp;переходный период</span>

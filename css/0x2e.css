@@ -216,7 +216,7 @@
   display: flex; align-items: center; gap: 18px;
   height: var(--console-h); padding: 0 10px 0 18px;
   background: rgba(18, 18, 20, .82); border: 1px solid var(--line-2); border-radius: 8px;
-  backdrop-filter: blur(18px) saturate(150%); -webkit-backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%); backdrop-filter: blur(18px) saturate(150%);
   box-shadow: 0 20px 60px -20px rgba(0, 0, 0, .8);
   transition: opacity .4s, translate .5s var(--ease);
 }
@@ -253,7 +253,7 @@
 /* обёртка без своего контекста наложения: иначе multiply смешается с пустотой */
 .redveil { position: static; pointer-events: none; }
 .redveil__gray, .redveil__tint { position: fixed; inset: 0; z-index: 90; pointer-events: none; opacity: 0; transition: opacity .6s var(--ease); }
-.redveil__gray { backdrop-filter: grayscale(1) contrast(1.15) brightness(.85); -webkit-backdrop-filter: grayscale(1) contrast(1.15) brightness(.85); }
+.redveil__gray { -webkit-backdrop-filter: grayscale(1) contrast(1.15) brightness(.85); backdrop-filter: grayscale(1) contrast(1.15) brightness(.85); }
 .redveil__tint { z-index: 91; background: #FF1E1E; mix-blend-mode: multiply; }
 html.is-red .redveil__gray, html.is-red .redveil__tint { opacity: 1; }
 
@@ -274,7 +274,6 @@ html:not(.anim) .frame, .reel.is-static .frame { min-height: 100svh; height: aut
 /* ---------- Телефон ---------- */
 
 @media (max-width: 860px) {
-  .site-header .site-nav { display: none; }
 }
 
 @media (max-width: 760px) {

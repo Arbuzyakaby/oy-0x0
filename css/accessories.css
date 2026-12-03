@@ -18,7 +18,6 @@
   --fyr: #2F6BFF;
 }
 
-.site-nav a[aria-current="page"] { color: var(--fg); }
 
 .acc-eyebrow { display: inline-flex; align-items: center; gap: 10px; color: var(--accent-text); }
 .acc-eyebrow--oy { color: #FF8A90; }

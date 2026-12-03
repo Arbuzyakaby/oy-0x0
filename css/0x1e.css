@@ -47,7 +47,7 @@
 .ek__cfg { grid-area: cfg; }
 .ek__screen { grid-area: screen; }
 .ek__rail { height: 300px; padding-top: 80px; }
-.ek__rail .kd__key { height: 104px; touch-action: none; user-select: none; -webkit-user-select: none; }
+.ek__rail .kd__key { height: 104px; touch-action: none; -webkit-user-select: none; user-select: none; }
 .ek__hint { display: inline-flex; align-items: center; gap: 10px; font-size: 12px; color: var(--muted); letter-spacing: .04em; }
 .ek__ring {
   --p: 0; width: 22px; height: 22px; border-radius: 50%;

@@ -510,7 +510,7 @@ export function createFyrKBook() {
   }
 
   return {
-    url: '/models/fyrkbook.glb?v=ae5bdbfe69',
+    url: '/models/fyrkbook.glb',
     state: { lid: 0, sw: 0, shut: 0, screen: 1, keys: 0, dark: 0 },
     parts,
     setup,

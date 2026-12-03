@@ -77,8 +77,8 @@
   border-radius: 16px;
   border: 1px solid var(--line);
   background: rgba(18, 18, 20, .6);
-  backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
 }
 .ks-item__n { font-family: var(--mono); color: var(--muted); font-size: 13px; }
 .ks-item__body { display: grid; gap: 2px; }
@@ -655,7 +655,7 @@
 
 .colors .stage-text { max-width: min(560px, 46vw); }
 .anim .colors { cursor: grab; touch-action: pan-y; }
-.anim .colors.is-dragging { cursor: grabbing; user-select: none; -webkit-user-select: none; }
+.anim .colors.is-dragging { cursor: grabbing; -webkit-user-select: none; user-select: none; }
 .colors button { cursor: pointer; }
 .drag-hint {
   display: inline-flex; align-items: center; gap: 10px; margin-top: 22px;
@@ -767,7 +767,7 @@ html:not(.anim) .drag-hint { display: none; }
 .final__title > span { display: block; }
 .final__cta { margin-top: 32px; display: flex; justify-content: center; }
 .final__pro { text-align: center; padding-top: 52vh; }
-.pro-teaser { display: inline-flex; align-items: baseline; gap: 14px; padding: 14px 24px; border-radius: 999px; border: 1px solid var(--line-2); background: rgba(10, 10, 11, .6); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+.pro-teaser { display: inline-flex; align-items: baseline; gap: 14px; padding: 14px 24px; border-radius: 999px; border: 1px solid var(--line-2); background: rgba(10, 10, 11, .6); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
 .pro-teaser .mono { font-size: 15px; letter-spacing: .04em; }
 .pro-teaser__soon { font-weight: 700; color: var(--accent-text); }
 

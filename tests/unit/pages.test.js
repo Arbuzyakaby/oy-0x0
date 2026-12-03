@@ -1,18 +1,28 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, readdirSync, existsSync } from 'node:fs';
+import { readFileSync, readdirSync, existsSync as fsExists } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { PRODUCTS, ON_SALE } from '../../js/data/products.js';
 import { ACCESSORIES, DEVICES } from '../../js/data/accessories.js';
+import { applyPartials } from '../../tools/partials.mjs';
 
 const ROOT = fileURLToPath(new URL('../..', import.meta.url));
-const TOP = readdirSync(ROOT).filter((d) => existsSync(join(ROOT, d, 'index.html')) && !d.startsWith('.'));
+// Страницу читаем такой, какой её отдаст сборка: с шапкой и картой сайта из
+// tools/partials.mjs. Статика (картинки, шрифты, превью) лежит в public/.
+const read = (p) => {
+  const s = readFileSync(join(ROOT, p), 'utf8');
+  return p.endsWith('.html') ? applyPartials(s, '/' + p.replace(/index\.html$/, '').replace(/\.html$/, '')) : s;
+};
+const PUBLIC = join(ROOT, 'public');
+const existsSync = (p) => fsExists(p) || (p.startsWith(ROOT) && fsExists(join(PUBLIC, p.slice(ROOT.length))));
+// dist/ — собранная копия, tools/render/ — служебная страница рендера
+const NOT_PAGES = new Set(['dist', 'node_modules', 'public', 'tools']);
+const TOP = readdirSync(ROOT).filter((d) => existsSync(join(ROOT, d, 'index.html')) && !d.startsWith('.') && !NOT_PAGES.has(d));
 // вложенные страницы: /fyr/kbook/, /fyr/chronicle/
 const NESTED = TOP.flatMap((d) => readdirSync(join(ROOT, d), { withFileTypes: true })
   .filter((e) => e.isDirectory() && existsSync(join(ROOT, d, e.name, 'index.html'))).map((e) => `${d}/${e.name}/index.html`));
 const PAGES = ['index.html', ...TOP.map((d) => `${d}/index.html`), ...NESTED];
-const read = (p) => readFileSync(join(ROOT, p), 'utf8');
 
 test('import map каждой страницы — валидный JSON, локальные модули существуют', () => {
   for (const p of PAGES) {
@@ -317,11 +327,18 @@ test('хроника /fyr/chronicle/: восемь глав по порядку,
   assert.ok(existsSync(join(ROOT, 'og-fyr-chronicle.jpg')));
 });
 
-test('главная — Fyr: Osmium X0 и KBook 1 в 3D над телефонами OY, одна h1, ссылка на хронику, 0X2 Pro — №1 только в хронике', () => {
+test('главная — плитки как у Apple: Halo, H1, телефоны, Osmium X0 и KBook 1 над модельным рядом, одна h1, ссылка на хронику, 0X2 Pro — №1 только в хронике', () => {
   const html = read('index.html');
   assert.equal((html.match(/<h1\b/g) || []).length, 1);
-  assert.ok(html.indexOf('data-fyr-model="osmium"') < html.indexOf('id="phones"'));
-  assert.ok(html.includes('data-fyr-model="kbook"'));
+  for (const t of ['halo', 'h1', 'pro', 'bfly', 'x5', 'e5', 'q4', 'moth', 'osmium', 'kbook']) {
+    const at = html.indexOf(`class="tile tile--${t}`) >= 0 ? html.indexOf(`class="tile tile--${t}`) : html.indexOf(`tile--${t}"`);
+    assert.ok(at > 0 && at < html.indexOf('id="phones"'), `нет плитки ${t} над модельным рядом`);
+  }
+  // на главной нет ни одной живой 3D-сцены: картинки сняты заранее
+  assert.ok(!html.includes('<canvas'), 'на главной остался canvas');
+  for (const f of ['h1', 'osmium', 'kbook', ...ON_SALE]) {
+    assert.ok(existsSync(join(ROOT, 'img', 'home', `${f}.webp`)) && existsSync(join(ROOT, 'img', 'home', `${f}-1x.webp`)), `нет картинки ${f}`);
+  }
   assert.ok(html.includes('href="/fyr/chronicle/"'));
   // история о №1 осталась в хронике на главной, а плашки «№1 в ЕС» у самого 0X2 Pro больше нет
   assert.ok(html.includes('id="win"') && html.includes('0X2 Pro&nbsp;— №1'));
@@ -365,7 +382,7 @@ test('страница /fyr/h1/: первый телефон Fyr — главы 
     const nav = read(p).match(/<nav class="site-nav"[^>]*>([\s\S]*?)<\/nav>/);
     if (nav) assert.ok(nav[1].includes('<a class="site-nav__fyr" href="/fyr/h1/">H1</a>'), `${p}: нет H1 в шапке`);
   }
-  assert.ok(read('index.html').includes('data-fyr-model="h1"'), 'нет карточки H1 на главной');
+  assert.ok(read('index.html').includes('class="tile tile--hero tile--h1"'), 'нет плитки H1 на главной');
   assert.ok(read('os/index.html').includes('href="/fyr/h1/"'), 'H1 нет в списке CamelOS 2.0');
 });
 
@@ -659,4 +676,47 @@ test('страница /0x5halo/specs/: все стороны корпуса и 
   for (const [, href] of html.matchAll(/href="#([^"]+)"/g)) assert.ok(ids.has(href), `нет #${href}`);
   for (const c of PRODUCTS['0x5halo'].configs) assert.ok(html.includes(`$${c.usd} · €${c.eur}`), c.id);
   for (const re of [/IP54/, /не&nbsp;герметична/, /Halo Care/, /5G NR FDD/, /Модель OY-H5/, /фронтальной камеры у&nbsp;Halo нет/]) assert.match(html, re);
+});
+
+test('глобальное меню из одного шаблона: на страницах OY метка вместо вписанной шапки, в меню — все модели в продаже, H1, снятые и текущая страница', () => {
+  for (const p of PAGES) {
+    const src = readFileSync(join(ROOT, p), 'utf8');
+    if (p.startsWith('fyr/')) continue; // у страниц Fyr своё меню глав
+    assert.ok(src.includes('<!--#gnav-->'), `${p}: нет метки <!--#gnav-->`);
+    assert.ok(!src.includes('class="site-nav"'), `${p}: старая вписанная шапка`);
+    assert.ok(src.includes('<!--#sitemap-->'), `${p}: нет метки карты сайта`);
+    const nav = read(p).match(/<nav class="gnav"[\s\S]*?<\/nav>/)[0];
+    for (const id of ON_SALE) assert.ok(nav.includes(`href="${PRODUCTS[id].href}"`), `${p}: нет ${id}`);
+    for (const x of Object.values(PRODUCTS).filter((x) => x.discontinued)) assert.ok(nav.includes(`href="${x.href}"`), `${p}: нет снятого ${x.id}`);
+    assert.ok(nav.includes('href="/fyr/h1/"'), `${p}: нет H1`);
+    const here = '/' + p.replace(/index\.html$/, '');
+    if (nav.includes(`href="${here}"`)) assert.ok(nav.includes(`href="${here}" aria-current="page"`), `${p}: текущая страница не отмечена`);
+  }
+});
+
+test('сборка: ни CDN, ни import map, ни ручных ?v= — версии ставит Vite', () => {
+  for (const p of [...PAGES, '404.html']) {
+    const s = readFileSync(join(ROOT, p), 'utf8');
+    assert.ok(!s.includes('cdn.jsdelivr.net'), `${p}: CDN`);
+    assert.ok(!s.includes('type="importmap"'), `${p}: import map`);
+    assert.ok(!/\?v=[0-9a-f]{10}/.test(s), `${p}: ручная версия`);
+  }
+  const models = readdirSync(join(ROOT, 'js', 'models')).map((f) => readFileSync(join(ROOT, 'js', 'models', f), 'utf8')).join('');
+  assert.ok(!/\.glb\?v=/.test(models), 'версия у GLB');
+});
+
+test('стили: страницы подключают только /css/*.css, порядок как в исходнике (fonts → core → …, fyr после core); префиксные пары — сначала -webkit-', () => {
+  for (const p of PAGES) {
+    const links = [...read(p).matchAll(/<link rel="stylesheet" href="([^"]+)">/g)].map((m) => m[1]);
+    for (const href of links) assert.match(href, /^\/css\/[\w-]+\.css$/, `${p}: ${href}`);
+    const at = (n) => links.indexOf(`/css/${n}.css`);
+    if (at('fonts') >= 0 && at('core') >= 0) assert.ok(at('fonts') < at('core'), `${p}: fonts.css раньше core.css`);
+    if (at('core') >= 0 && at('fyr') >= 0) assert.ok(at('core') < at('fyr'), `${p}: fyr.css после core.css`);
+  }
+  // при сжатии из пары «свойство; -webkit-свойство» остаётся последнее — префиксное
+  const bad = /(?<![-\w])([a-z-]+)\s*:[^;{}]+;\s*-webkit-\1\s*:/;
+  for (const f of readdirSync(join(ROOT, 'css')).filter((n) => n.endsWith('.css'))) {
+    const m = readFileSync(join(ROOT, 'css', f), 'utf8').match(bad);
+    assert.equal(m, null, `css/${f}: «${m?.[1]}» стоит раньше «-webkit-${m?.[1]}»`);
+  }
 });

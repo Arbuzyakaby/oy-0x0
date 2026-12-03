@@ -1,0 +1,150 @@
+// Общая шапка и карта сайта — из одного места.
+//
+// Раньше логотип, меню из тринадцати ссылок и карта сайта в подвале были
+// вписаны в каждую из 38 страниц вручную. Теперь страницы держат только своё
+// (кнопку «Купить» в шапке, свои строки в подвале), а общее Vite вставляет
+// при сборке и в разработке:
+//
+//   <a class="brand">…</a><nav class="site-nav">…</nav>  →  глобальное меню (gnav)
+//   <nav class="footer__map">…</nav>                      →  карта сайта
+//
+// Модели, цены и «снято с продажи» берутся из js/data/products.js.
+import { PRODUCTS, ON_SALE, COMPARE, COMPARE_MODELS } from '../js/data/products.js';
+
+const SHORT = (id) => PRODUCTS[id].name.replace(/^OY /, '');
+const FROM = (id) => `от $${PRODUCTS[id].configs[0].usd}`;
+// одной строкой, как в подписи под моделью на полке
+const TAG = {
+  '0x5e': 'Из одного куска алюминия',
+  '0x4q': 'Модули на спинке',
+  moth2: 'Раскладушка',
+  '0x5': 'Два сердца',
+  '0x5pro': 'Смотрит в оба',
+  '0x5butterfly': 'Книжка. Новая игра+',
+  '0x5halo': 'Экран со всех сторон',
+};
+const NEWEST = '0x5halo';
+// снятые — от новых к старым, как в старой карте сайта
+const OLD = ['butterfly', '0x2pro', 'nova', '0x4', '0x3e', '0x2q', 'moth', '0x2', '0x2e', '0x1pro', '0x1q', '0x1', '0x1e', '0x0', 'pro'];
+
+const FYR = [
+  { href: '/fyr/h1/', name: 'Fyr H1', tag: 'Первый телефон Fyr' },
+  { href: '/fyr/', name: 'Osmium X0', tag: 'Часы' },
+  { href: '/fyr/kbook/', name: 'KBook 1', tag: 'Ноутбук' },
+];
+
+export const NAV = { FYR, ON_SALE, OLD, TAG, NEWEST };
+
+const BRAND = `<a class="brand" href="/" aria-label="Fyr и телефоны OY — на главную">
+      <svg class="brand__fyr" viewBox="0 0 46 30" aria-hidden="true"><path class="brand__fyr-beam" d="M23 6L42 0.5V11.5Z"/><path d="M8 24V10a4 4 0 0 1 4-4h3M4 13h9M19 12v6a4 4 0 0 0 8 0M27 12v12a4 4 0 0 1-7.4 2.2M34 24v-8a4 4 0 0 1 4-4h3"/><circle class="brand__fyr-lamp" cx="23" cy="6" r="1.8"/></svg><span class="brand__sep" aria-hidden="true">/</span><svg class="brand__mark" viewBox="0 0 64 24" aria-hidden="true"><circle cx="10" cy="12" r="8.2"/><path d="M28 6.5l8 11M36 6.5l-8 11"/><circle cx="54" cy="12" r="8.2"/></svg>
+      <span class="brand__name">OY</span>
+    </a>`;
+
+const cur = (href, page) => (href === page ? ' aria-current="page"' : '');
+
+function gnav(page) {
+  const phone = (id) => `<li><a class="gnav__big" href="${PRODUCTS[id].href}"${cur(PRODUCTS[id].href, page)}><span>${SHORT(id)}${id === NEWEST ? ' <i class="gnav__new">Новинка</i>' : ''}</span><small>${TAG[id]} · ${FROM(id)}</small></a></li>`;
+  const fyr = (d) => `<li><a class="gnav__big" href="${d.href}"${cur(d.href, page)}><span>${d.name}</span><small>${d.tag}</small></a></li>`;
+  const old = (id) => `<li><a href="${PRODUCTS[id].href}"${cur(PRODUCTS[id].href, page)}>${SHORT(id)}</a></li>`;
+  const inPhones = [...ON_SALE, ...OLD].some((id) => PRODUCTS[id].href === page);
+  const inFyr = FYR.some((d) => d.href === page) || page === '/fyr/chronicle/';
+  const top = (href, label) => `<li class="gnav__item"><a class="gnav__top" href="${href}"${cur(href, page)}>${label}</a></li>`;
+  return `${BRAND}
+    <nav class="gnav" id="gnav" aria-label="Разделы сайта">
+      <ul class="gnav__list">
+        <li class="gnav__item gnav__item--menu${inFyr ? ' is-here' : ''}">
+          <a class="gnav__top" href="/fyr/">Fyr</a>
+          <div class="gnav__fly"><div class="gnav__fly-in">
+            <div class="gnav__col gnav__col--main"><p class="gnav__h">Устройства Fyr</p><ul>${FYR.map(fyr).join('')}</ul></div>
+            <div class="gnav__col"><p class="gnav__h">О Fyr</p><ul><li><a href="/fyr/chronicle/"${cur('/fyr/chronicle/', page)}>Хроника: как OY стала Fyr</a></li><li><a href="/os/">CamelOS 2.0</a></li></ul></div>
+          </div></div>
+        </li>
+        <li class="gnav__item gnav__item--menu${inPhones ? ' is-here' : ''}">
+          <a class="gnav__top" href="/#phones">Телефоны</a>
+          <div class="gnav__fly"><div class="gnav__fly-in">
+            <div class="gnav__col gnav__col--main gnav__col--wide"><p class="gnav__h">Телефоны OY в продаже</p><ul>${ON_SALE.map(phone).join('')}</ul></div>
+            <div class="gnav__col"><p class="gnav__h">Выбрать</p><ul><li><a href="/compare/">Сравнить модели</a></li><li><a href="/accessories/">Аксессуары</a></li><li><a href="/#phones">Все телефоны</a></li></ul></div>
+            <div class="gnav__col"><p class="gnav__h">Сняты с продажи</p><ul class="gnav__old">${OLD.map(old).join('')}</ul></div>
+          </div></div>
+        </li>
+        ${top('/os/', 'CamelOS')}
+        ${top('/accessories/', 'Аксессуары')}
+        ${top('/compare/', 'Сравнить')}
+      </ul>
+    </nav>
+    <button class="gnav__burger" type="button" aria-controls="gnav" aria-expanded="false" aria-label="Меню"><span></span><span></span></button>`;
+}
+
+function sitemap(page) {
+  const li = (href, label, cls = '') => `<li><a${cls} href="${href}"${cur(href, page)}>${label}</a></li>`;
+  return `<nav class="footer__map" aria-label="Карта сайта">
+        <div><p class="footer__map-h">Fyr</p><ul>${FYR.map((d) => li(d.href, d.name)).join('')}${li('/fyr/chronicle/', 'Хроника: как OY стала Fyr')}</ul></div>
+        <div><p class="footer__map-h">Телефоны OY</p><ul>${ON_SALE.map((id) => li(PRODUCTS[id].href, SHORT(id))).join('')}</ul></div>
+        <div><p class="footer__map-h">Выбрать</p><ul>${li('/#phones', 'Все телефоны')}${li('/compare/', 'Сравнить модели')}${li('/accessories/', 'Аксессуары')}${li('/os/', 'CamelOS 2.0')}</ul></div>
+        <div><p class="footer__map-h">Сняты с продажи</p><ul class="footer__map-old">${OLD.map((id) => li(PRODUCTS[id].href, SHORT(id))).join('')}</ul></div>
+      </nav>`;
+}
+
+// Мгновенные переходы. При наведении (moderate) браузер скачивает HTML
+// следующей страницы, а при нажатии (conservative) — готовит её целиком.
+// Полный пререндер по наведению не нужен: страницы с 3D запустили бы WebGL
+// в фоне и отняли кадры у текущей. Chrome и Edge; остальным — js/core/gnav.js.
+const RULE = (eagerness) => ({ where: { and: [{ href_matches: '/*' }, { not: { href_matches: '/*\\?*' } }, { not: { selector_matches: '[target], [download]' } }] }, eagerness });
+const SPECULATION = `<script type="speculationrules">${JSON.stringify({ prefetch: [RULE('moderate')], prerender: [RULE('conservative')] })}</script>`;
+
+// «Главные различия» на главной: таблица из js/data/products.js собирается
+// здесь, а не в браузере — главной не нужно качать 70 КБ данных ради шести строк
+function mini() {
+  const labels = { price: 'Цена', citadel: 'Безопасность', keys: 'Отключение', cams: 'Камеры', battery: 'Аккумулятор', protect: 'Защита' };
+  const N = COMPARE_MODELS.length;
+  const cols = ON_SALE.map((id) => 2 + COMPARE_MODELS.indexOf(id));
+  const head = `<tr><th scope="col"><span class="sr-only">Параметр</span></th>${ON_SALE.map((id) => `<th scope="col">${SHORT(id)}</th>`).join('')}</tr>`;
+  const rows = COMPARE.filter((r) => labels[r[2 + N]])
+    .map((r) => `<tr><th scope="row">${labels[r[2 + N]]}</th>${cols.map((c) => `<td>${r[c]}</td>`).join('')}</tr>`).join('');
+  return { head, rows };
+}
+
+// метки в исходниках страниц
+const GNAV = '<!--#gnav-->';
+const MAP = '<!--#sitemap-->';
+const MINI_HEAD = '<!--#mini-head-->';
+const MINI_ROWS = '<!--#mini-rows-->';
+// старая разметка — для одноразовой миграции (tools/partials.mjs --migrate)
+const RE_HEADER = /<a class="brand" href="\/"[^>]*>[\s\S]*?<\/a>\s*<nav class="site-nav"[^>]*>[\s\S]*?<\/nav>/g;
+const RE_MAP = /<nav class="footer__map"[^>]*>[\s\S]*?<\/nav>/g;
+
+export function applyPartials(html, page) {
+  const hasNav = html.includes(GNAV);
+  let out = html.replaceAll(GNAV, () => gnav(page)).replaceAll(MAP, () => sitemap(page));
+  if (out.includes(MINI_ROWS)) { const m = mini(); out = out.replace(MINI_HEAD, m.head).replace(MINI_ROWS, m.rows); }
+  if (hasNav) out = out.replace('</head>', '  <script type="module" src="/js/core/gnav.js"></script>\n</head>');
+  return out.replace('</head>', `  ${SPECULATION}\n</head>`);
+}
+
+export function partials() {
+  let root = '';
+  return {
+    name: 'oy-partials',
+    configResolved(c) { root = c.root.replace(/\\/g, '/').replace(/\/$/, ''); },
+    transformIndexHtml: {
+      order: 'pre',
+      handler(html, ctx) {
+        const file = ctx.filename.replace(/\\/g, '/');
+        const rel = file.startsWith(root) ? file.slice(root.length) : ctx.path;
+        const page = rel.replace(/index\.html$/, '').replace(/\.html$/, '');
+        return applyPartials(html, page || '/');
+      },
+    },
+  };
+}
+
+// node tools/partials.mjs --migrate <файлы> — заменить вписанные блоки метками
+if (process.argv.includes('--migrate')) {
+  const { readFileSync, writeFileSync } = await import('node:fs');
+  for (const f of process.argv.slice(2).filter((a) => !a.startsWith('--'))) {
+    const s = readFileSync(f, 'utf8');
+    const out = s.replace(RE_HEADER, GNAV).replace(RE_MAP, MAP);
+    if (out !== s) { writeFileSync(f, out); console.log('→', f, (out.match(/<!--#gnav-->/g) || []).length, (out.match(/<!--#sitemap-->/g) || []).length); }
+    else console.log('  ', f, 'без изменений');
+  }
+}

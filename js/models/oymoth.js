@@ -384,8 +384,8 @@ function buildFallback({ cams: CAMS, flash: FLASH } = LAYOUT[1]) {
 
 /* ---------- Описание модели для сцены ---------- */
 
-const MOTH_URL = { url: '/models/oymoth.glb?v=7e4e95d775' }.url;
-const MOTH2_URL = { url: '/models/oymoth2.glb?v=8ebc96a775' }.url;
+const MOTH_URL = { url: '/models/oymoth.glb' }.url;
+const MOTH2_URL = { url: '/models/oymoth2.glb' }.url;
 
 export function createOYMoth({ isRunning }, gen = 1) {
   const layout = LAYOUT[gen];

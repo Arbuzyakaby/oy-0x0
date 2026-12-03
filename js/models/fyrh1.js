@@ -619,7 +619,7 @@ export function createFyrH1({ phone, scale, isRunning }) {
   }
 
   return {
-    url: '/models/fyrh1.glb?v=d59cc45dea',
+    url: '/models/fyrh1.glb',
     state: { explode: 0, citadel: 0, rub: 0, torch: 0, screen: 1, dark: 0 },
     parts,
     setup,
