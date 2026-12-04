@@ -15,7 +15,7 @@ const SHORT = (id) => PRODUCTS[id].name.replace(/^OY /, '');
 const FROM = (id) => `от $${PRODUCTS[id].configs[0].usd}`;
 // одной строкой, как в подписи под моделью на полке
 const TAG = {
-  '0x5e': 'Из одного куска алюминия',
+  '0x6e': 'Тот же кусок, камеры стоя',
   '0x4q': 'Модули на спинке',
   moth2: 'Раскладушка',
   '0x6': 'Спинка под настроение',
@@ -24,9 +24,9 @@ const TAG = {
   '0x5halo': 'Экран со всех сторон',
   '0x6texas': 'Умные очки',
 };
-const NEWEST = '0x6';
+const NEWEST = '0x6e';
 // снятые — от новых к старым, как в старой карте сайта
-const OLD = ['0x5', 'butterfly', '0x2pro', 'nova', '0x4', '0x3e', '0x2q', 'moth', '0x2', '0x2e', '0x1pro', '0x1q', '0x1', '0x1e', '0x0', 'pro'];
+const OLD = ['0x5e', '0x5', 'butterfly', '0x2pro', 'nova', '0x4', '0x3e', '0x2q', 'moth', '0x2', '0x2e', '0x1pro', '0x1q', '0x1', '0x1e', '0x0', 'pro'];
 
 const FYR = [
   { href: '/fyr/h1/', name: 'Fyr H1', tag: 'Первый телефон Fyr' },

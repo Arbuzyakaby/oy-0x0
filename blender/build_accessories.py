@@ -311,9 +311,25 @@ def back(x0, x1, z0, z1, r, yB):
 SHOTS = []   # (id, коллекция, направление взгляда, объекты для кадрирования или None, запас)
 
 
-def shot(sid, c, view, frame=None, pad=1.08, lens=85, roll_floor=True, light=None, res=None):
-    """light — множители мощности ламп этого кадра, например {"Top": 0.3}; res — (ширина, высота), если кадр не квадратный."""
-    SHOTS.append(dict(id=sid, coll=c, view=Vector(view).normalized(), frame=frame, pad=pad, lens=lens, floor=roll_floor, light=light or {}, res=res))
+def shot(sid, c, view, frame=None, pad=1.08, lens=85, roll_floor=True, light=None, res=None, variants=None):
+    """light — множители мощности ламп этого кадра, например {"Top": 0.3}; res — (ширина, высота), если кадр не квадратный.
+    variants — [(ключ, [(материал, "#hex"), …]), …]: тот же кадр в других цветах, файлы <id>--<ключ>.png."""
+    SHOTS.append(dict(id=sid, coll=c, view=Vector(view).normalized(), frame=frame, pad=pad, lens=lens, floor=roll_floor, light=light or {}, res=res, variants=variants or []))
+
+
+def recolor(m, hx):
+    """Перекрашивает материал: цвет в BSDF или в градиенте, который его кормит (войлок, дерево)."""
+    nt, bsdf = nodes_of(m)
+    inp = bsdf.inputs["Base Color"]
+    col = hex_rgba(hx)
+    if inp.is_linked and inp.links[0].from_node.type == "VALTORGB":
+        els = inp.links[0].from_node.color_ramp.elements
+        els[0].color = col
+        els[-1].color = (min(col[0] * 1.2, 1), min(col[1] * 1.2, 1), min(col[2] * 1.2, 1), 1)
+    elif not inp.is_linked:
+        inp.default_value = col
+    if "Sheen Tint" in bsdf.inputs and not bsdf.inputs["Sheen Tint"].is_linked:
+        bsdf.inputs["Sheen Tint"].default_value = col
 
 
 def want(sid):
@@ -1470,16 +1486,721 @@ if want("cable-well"):
     shot("cable-well", c, (0.15, -0.6, 1.0), pad=1.12, lens=70)
 
 
-# Обложка страницы: раскладка новинок сверху — H1 в «Инее», Butterfly в «Куколке»,
-# Osmium на «Фьорде», блок Fyr 100 Вт и «Колодец». Кадр широкий
+# ----------------------------------------------------------------------------
+# Аксессуары 2036: шестое поколение, 0X5 Pro, Butterfly, Halo, 0X4Q и «Привал»
+# ----------------------------------------------------------------------------
+# Цветные варианты: shot(..., variants=[(ключ, [(материал, "#hex"), …]), …]) —
+# после основного кадра материал перекрашивается и кадр снимается ещё раз
+# в <id>--<ключ>.png. На сайте цвет-«таблетка» меняет картинку.
+
+def mat_of(objs, name):
+    """Материал из импортированного GLB: Blender мог дописать .001."""
+    for o in objs:
+        if o.type != "MESH":
+            continue
+        for m in o.data.materials:
+            if m and m.name.split(".")[0] == name:
+                return m
+    return None
+
+
+def swap_mat(objs, name, new):
+    for o in objs:
+        if o.type != "MESH":
+            continue
+        for i, m in enumerate(o.data.materials):
+            if m and m.name.split(".")[0] == name:
+                o.data.materials[i] = new
+
+
+def only_parent(objs, keep):
+    """Оставляет видимыми только детей пустышки keep (модуль «Планки» и т. п.)."""
+    for o in objs:
+        if o.type == "MESH" and (o.parent is None or o.parent.name.split(".")[0] not in keep):
+            o.hide_render = True
+
+
+def move_part(ob, c_old, c_new, turn_deg=0.0):
+    """Переносит деталь телефона по спинке (плоскость XZ, мм) с поворотом вокруг оси Y."""
+    a, b = Vector((c_old[0], 0.0, c_old[1])), Vector((c_new[0], 0.0, c_new[1]))
+    M = Matrix.Translation(b * MM) @ Matrix.Rotation(math.radians(turn_deg), 4, "Y") @ Matrix.Translation(-a * MM)
+    ob.matrix_world = M @ ob.matrix_world
+
+
+def vis_bbox(objs):
+    bpy.context.view_layer.update()
+    pts = []
+    for o in objs:
+        if o.type in {"MESH", "CURVE"} and not o.hide_render:
+            pts += [o.matrix_world @ Vector(cn) for cn in o.bound_box]
+    mn = Vector((min(p.x for p in pts), min(p.y for p in pts), min(p.z for p in pts)))
+    mx = Vector((max(p.x for p in pts), max(p.y for p in pts), max(p.z for p in pts)))
+    return mn / MM, mx / MM
+
+
+def settle(root, objs, z=0.0, xy=None):
+    """Ставит сборку на высоту z (мм); xy — куда сдвинуть центр по плану."""
+    mn, mx = vis_bbox(objs)
+    d = Vector((0.0, 0.0, z - mn.z))
+    if xy is not None:
+        d.x, d.y = xy[0] - (mn.x + mx.x) / 2, xy[1] - (mn.y + mx.y) / 2
+    root.location = root.location + d * MM
+    bpy.context.view_layer.update()
+
+
+def curve(name, pts, radius, mat, c, cyclic=False):
+    cd = bpy.data.curves.new(name, "CURVE")
+    cd.dimensions = "3D"
+    cd.bevel_depth = radius * MM
+    cd.bevel_resolution = 6
+    sp = cd.splines.new("BEZIER")
+    sp.bezier_points.add(len(pts) - 1)
+    for bp, p in zip(sp.bezier_points, pts):
+        bp.co = Vector(p) * MM
+        bp.handle_left_type = bp.handle_right_type = "AUTO"
+    sp.use_cyclic_u = cyclic
+    ob = bpy.data.objects.new(name, cd)
+    cd.materials.append(mat)
+    c.objects.link(ob)
+    return ob
+
+
+def wood(name, light="#E6CFA6", dark="#C49A62"):
+    """Шведская ель: годовые кольца — вытянутые волны, плюс мелкий шум."""
+    m = make_mat(name, light, rough=0.55)
+    nt, bsdf = nodes_of(m)
+    co = obj_coords(nt, 1.0)
+    st = nt.nodes.new("ShaderNodeMapping")
+    st.inputs["Scale"].default_value = (1.0, 7.0, 1.0)
+    nt.links.new(co, st.inputs["Vector"])
+    wave = nt.nodes.new("ShaderNodeTexWave")
+    wave.inputs["Scale"].default_value = 9.0
+    wave.inputs["Distortion"].default_value = 6.0
+    wave.inputs["Detail"].default_value = 3.0
+    nt.links.new(st.outputs["Vector"], wave.inputs["Vector"])
+    ramp = nt.nodes.new("ShaderNodeValToRGB")
+    ramp.color_ramp.elements[0].color = hex_rgba(dark)
+    ramp.color_ramp.elements[0].position = 0.15
+    ramp.color_ramp.elements[1].color = hex_rgba(light)
+    ramp.color_ramp.elements[1].position = 0.6
+    nt.links.new(wave.outputs["Fac"], ramp.inputs["Fac"])
+    nt.links.new(ramp.outputs["Color"], bsdf.inputs["Base Color"])
+    add_bump(m, wave.outputs["Fac"], 0.04, 0.02)
+    return m
+
+
+M_GRAPHITE = make_mat("Graphite", "#26282C", rough=0.55)
+M_GLOW = make_mat("SeamGlow", "#BFF2C8", rough=0.4, emission="#9BF0B0", strength=2.5)
+M_LAMP = make_mat("LampRing", "#FFB547", rough=0.35, emission="#FFB547", strength=3.0)
+M_MAGRING = make_mat("MagRing", "#5A5D63", metallic=0.6, rough=0.4)
+M_SOFT = make_mat("SoftTouch", "#F1EFEA", rough=0.7)
+
+
+# --- OY 0X6: прозрачный чехол «Витрина» с цветным кантом. Спинку «Хамелеон» видно целиком
+X6_COLORS = [("gum", "#F28DB2"), ("azure", "#3FA9F5"), ("asphalt", "#2B2D31"), ("chalk", "#ECEBE6")]
+
+
+def build_case_0x6(c, bumper="#B7E04A"):
+    objs = import_glb("oy0x6.glb", c)
+    W, H, yF, yB, R = 71.2, 150.6, -3.5, 3.55, 8.0
+    rim = once("X6Bumper", silicone, bumper)
+    cuts = [
+        side(30.0, 44.5, 1.7, -46, -30),                          # «Рубильник»
+        side(9.0, 51.5, 1.6, 30, 46),                             # питание и громкость
+        end(-20.0, 7.0, 1.7, 70, 90),                             # фонарь и микрофон
+        end(-25.5, 22.5, 1.7, -90, -70),                          # USB-C и динамик
+        back(-W / 2 + 2.6, W / 2 - 2.6, -H / 2 + 2.6, H / 2 - 2.6, R - 2.0, yB),   # спинка — прозрачная вставка
+    ]
+    case = make_case("CaseX6", rim, W, H, yF, yB, R, cuts, t=1.3, tb=1.0, lip=0.8)
+    put(case, c)
+    if "ClearTPU" not in MATS:
+        clear_tpu("ClearTPU")
+    p = Builder("CaseX6Back", ["ClearTPU", "MagRing"])
+    p.prism(rrect(W - 5.0, H - 5.0, R - 2.4, seg=12), "Y", yB + 0.02, yB + 1.0, "ClearTPU")
+    p.band(circle(23.0, 96, 0.0, -4.0), circle(21.2, 96, 0.0, -4.0), "Y", yB + 0.3, yB + 0.6, "MagRing")
+    plate = p.build()
+    cut(plate, [rprism("isl", rrect(43.6, 21.2, 10.4, seg=12, cx=8.7, cy=59.6), "Y", yB - 2, yB + 4),
+                rprism("fl", rrect(11.4, 7.4, 3.4, seg=8, cx=17.9, cy=45.1), "Y", yB - 2, yB + 4)])
+    put(mm(plate), c)
+    return objs
+
+
+if want("case-0x6"):
+    c = new_coll("case-0x6")
+    build_case_0x6(c)
+    shot("case-0x6", c, (0.55, 1.0, 0.3), variants=[(k, [("X6Bumper", h)]) for k, h in X6_COLORS])
+
+
+# --- Шнурок для 0X6 и 0X6 Essential: плетёный, через плечо, на двух карабинах
+def build_lanyard(c, color="#B7E04A"):
+    m = MATS.get("Rope") or fabric("Rope", color)
+    m.node_tree.nodes["Brick Texture"].inputs["Scale"].default_value = 0.9
+    pts = []
+    n = 26
+    for i in range(n + 1):
+        a = -math.pi * 0.15 + 2 * math.pi * 1.1 * i / n
+        r = 62 - 10 * math.sin(a * 1.5)
+        pts.append((r * math.cos(a) * 1.25, r * math.sin(a), 2.6 + (1.2 if i % 13 == 6 else 0)))
+    curve("Rope", pts, 2.6, m, c)
+    end0, end1 = Vector(pts[0]), Vector(pts[-1])
+    for i, (p, q) in enumerate(((end0, Vector(pts[1])), (end1, Vector(pts[-2])))):
+        d = (p - q).normalized()
+        ang = math.atan2(d.y, d.x)
+        b = Builder(f"Clip{i}", ["Graphite"])
+        b.prism(rrect(7.2, 7.2, 3.4, seg=8), "X", -1.0, 9.0, "Graphite", bevel_end=1.0, bevel_start=1.0, seg=3)   # обжим
+        ob = b.build()
+        ob.location = Vector((p.x, p.y, 2.6))
+        ob.rotation_euler = (0, 0, ang)
+        put(mm(ob), c)
+        # кольцо смещаем вперёд по направлению шнурка
+        ring = Builder(f"Ring{i}", ["Steel"])
+        ring.band(rrect(26.0, 15.0, 7.0, seg=12, cx=21.0), rrect(20.0, 9.4, 4.2, seg=12, cx=21.0), "Z", 0.4, 2.8, "Steel")
+        ro = ring.build()
+        ro.location = Vector((p.x, p.y, 0.0))
+        ro.rotation_euler = (0, 0, ang)
+        put(mm(ro), c)
+    # бегунок-регулятор
+    s = Builder("Slider", ["Graphite"])
+    s.prism(rrect(12.0, 20.0, 5.0, seg=8), "Z", 0.0, 7.0, "Graphite", bevel_end=1.5, seg=3)
+    so = s.build()
+    mid = Vector(pts[n // 2])
+    so.location = Vector((mid.x, mid.y, 0.0))
+    put(mm(so), c)
+
+
+if want("lanyard-0x6"):
+    c = new_coll("lanyard-0x6")
+    build_lanyard(c)
+    shot("lanyard-0x6", c, (0.2, -0.55, 1.0), pad=1.08, lens=70,
+         variants=[(k, [("Rope", h)]) for k, h in X6_COLORS])
+
+
+# --- OY 0X6 Essential: корпус 0X5 Essential, «пилюля» камер стоит вертикально (models/oy0x6e.glb)
+X6E_WIN = (21.75, 58.1, 25.0, 33.5, 9.5)    # окно чехла: «пилюля» и вспышка рядом — центр, ширина, высота, радиус
+
+
+def phone_0x6e(c, body=None):
+    objs = import_glb("oy0x6e.glb", c)
+    if body:
+        alu = MATS.get("X6EAlu_" + body[1:]) or make_mat("X6EAlu_" + body[1:], body, metallic=1.0, rough=0.34)
+        for nm in ("Body", "Frame", "Island", "PowerKey"):
+            swap_mat(objs, nm, alu)
+    # «Шов»: светящаяся петля 0,4 мм на спинке, как у 0X5 Essential
+    b = Builder("Seam6E", ["SeamGlow"])
+    b.band(rrect(66.0, 104.0, 9.0, seg=14, cy=-20.0), rrect(65.2, 103.2, 8.6, seg=14, cy=-20.0), "Y", 3.70, 3.86, "SeamGlow")
+    seam = b.build()
+    put(mm(seam), c)
+    seam.parent = named(objs, "OY0X6E")
+    return objs
+
+
+X6E_CASE = [("chalk", "#E6E3DA"), ("sage", "#8C9A7E"), ("terra", "#B0573B")]
+
+
+def build_case_0x6e(c, color="#2A2C30"):
+    objs = phone_0x6e(c)
+    W, H, yF, yB, R = 75.2, 156.4, -3.9, 3.85, 8.5
+    cx, cz, ww, wh, wr = X6E_WIN
+    m = once("Case6E", silicone, color)
+    case = make_case("Case6E", m, W, H, yF, yB, R, [
+        back(cx - ww / 2, cx + ww / 2, cz - wh / 2, cz + wh / 2, wr, yB),   # окно: «пилюля» и вспышка
+        side(41.0, 55.5, 1.7, -47, -31),                              # «Рубильник»
+        side(15.0, 37.5, 1.7, -47, -31),                              # громкость
+        side(20.5, 36.0, 1.7, 31, 47),                                # питание
+        end(-21.0, 7.0, 1.7, 72, 92),                                 # фонарь
+        end(-18.5, 23.0, 1.8, -92, -72),                              # 3,5 мм, USB-C, динамик
+    ], t=1.3, tb=1.0, lip=0.8)
+    put(case, c)
+    # «Шов» на чехле: та же светящаяся петля, вшитая в спинку, — ночью телефон находится, как без чехла
+    k = Builder("Case6EKant", ["SeamGlow"])
+    k.band(rrect(66.0, 104.0, 9.0, seg=14, cy=-20.0), rrect(65.0, 103.0, 8.5, seg=14, cy=-20.0), "Y", yB + 0.96, yB + 1.04, "SeamGlow")
+    put(mm(k.build()), c)
+    return objs
+
+
+if want("case-0x6e"):
+    c = new_coll("case-0x6e")
+    build_case_0x6e(c)
+    shot("case-0x6e", c, (-0.5, 1.0, 0.3), variants=[(k, [("Case6E", h)]) for k, h in X6E_CASE])
+
+# Картинка телефона для выбора устройства на странице: спинка, три четверти
+if want("dev-0x6e"):
+    c = new_coll("dev-0x6e")
+    phone_0x6e(c)
+    root = named(list(c.all_objects), "OY0X6E")
+    root.rotation_mode = "XYZ"
+    root.rotation_euler = (0, 0, math.radians(-24))
+    shot("dev-0x6e", c, (0.0, 1.0, 0.1), pad=1.02, lens=85, roll_floor=False)
+
+
+# --- Плита «Резонанс»: 6,78 МГц сквозь металл и столешницу до 4 см, два телефона сразу
+def build_plate(c):
+    b = Builder("Plate", ["AluGraphite", "SoftTouch", "SeamGlow", "Port"])
+    W, D = 236.0, 178.0
+    b.prism(rrect(W, D, 22.0, seg=16), "Z", 0.0, 7.4, "AluGraphite", bevel_end=1.6, bevel_start=0.8, seg=4)
+    b.prism(rrect(W - 8, D - 8, 18.0, seg=16), "Z", 7.3, 8.6, "SoftTouch", bevel_end=0.6, seg=2)
+    for cx in (-55.0, 55.0):    # два места — по светящемуся контуру
+        b.band(rrect(86.0, 164.0, 12.0, seg=12, cx=cx), rrect(85.0, 163.0, 11.5, seg=12, cx=cx), "Z", 8.55, 8.7, "SeamGlow")
+    b.prism(rrect(9.0, 3.4, 1.6, seg=6, cx=0.0, cy=-1.2), "X", W / 2 - 0.6, W / 2 + 0.05, "Port")
+    ob = b.build()
+    put(mm(ob), c)
+    return ob
+
+
+if want("plate-resonance"):
+    c = new_coll("plate-resonance")
+    build_plate(c).rotation_euler = (0, 0, math.radians(-14))
+    objs = phone_0x6e(c, "#D8BD72")   # «Солома»
+    swap_mat(objs, "Screen", MATS.get("NightWall") or wallpaper("NightWall", "#050403", "#3A2410", "#FFB547", scale=2.0, k=2.6))
+    root = named(objs, "OY0X6E")
+    root.rotation_mode = "XYZ"
+    root.rotation_euler = (math.radians(-90), 0, math.radians(-14))    # экраном вверх: спинка лежит на плите
+    bpy.context.view_layer.update()
+    a = math.radians(-14)
+    settle(root, objs, z=8.7, xy=(-55 * math.cos(a), -55 * math.sin(a)))
+    shot("plate-resonance", c, (0.25, -0.75, 0.9), pad=1.06, lens=60)
+
+
+# --- Наушники «Провод»: 3,5 мм, без батареек и пары
+def build_buds(c, shell="#F1EFEA"):
+    m = once("BudShell", make_mat, shell, rough=0.28, coat=0.6)
+    wire = once("BudWire", make_mat, shell, rough=0.45)
+    stems = []
+    for i, (x, y, rot) in enumerate(((-30.0, 34.0, 200), (22.0, 46.0, 150))):
+        b = Builder(f"Bud{i}", ["BudShell", "Port", "Steel"])
+        b.lathe([(0.01, 0.0), (5.4, 0.3), (8.2, 2.5), (8.8, 6.0), (8.0, 9.0), (5.2, 11.0), (3.0, 12.2)], 0, 0, "BudShell", seg=64)
+        b.lathe([(3.0, 12.2), (2.6, 30.0), (2.2, 31.5), (0.01, 31.6)], 0, 0, "BudShell", seg=40)
+        b.dome(4.8, 1.6, 0.0, 0.0, -0.9, "Port", seg=40, rings=5)   # сетка амбушюры
+        ob = b.build()
+        ob.rotation_euler = (0, 0, math.radians(rot))
+        ob.location = Vector((x, y, 8.8))
+        put(mm(ob), c)
+        a = math.radians(rot)
+        stems.append((x - 31.6 * math.sin(a), y + 31.6 * math.cos(a), 2.4, a))
+    # провода к сплиттеру и к штекеру
+    for k, (sx, sy, sz, a) in enumerate(stems):
+        ex, ey = sx - 12 * math.sin(a), sy + 12 * math.cos(a)
+        curve(f"Wire{k}", [(sx, sy, sz), (ex, ey, 1.2), ((ex + 0) / 2, (ey - 10) / 2, 1.2), (0, -10, 1.6)], 1.1, wire, c)
+    curve("WireMain", [(0, -10, 1.6), (-8, -40, 1.2), (-44, -62, 1.2), (-74, -40, 1.2), (-78, -6, 3.0)], 1.3, wire, c)
+    sp = Builder("Splitter", ["BudShell"])
+    sp.lathe([(0.01, -6.0), (2.6, -5.0), (3.0, 0.0), (2.6, 5.0), (0.01, 6.0)], 0, 0, "BudShell", seg=32)
+    so = sp.build()
+    so.rotation_euler = (0, 0, math.radians(15))
+    so.location = Vector((0, -10, 3.0))
+    put(mm(so), c)
+    pl = Builder("Jack", ["BudShell", "Steel", "Graphite"])
+    pl.lathe([(0.01, 0.0), (3.4, 0.2), (3.6, 4.0), (3.6, 16.0), (3.2, 18.0)], 0, 0, "BudShell", seg=40)
+    pl.lathe([(1.75, 18.0), (1.75, 32.0), (1.2, 33.0), (0.01, 33.4)], 0, 0, "Steel", seg=32)
+    for y0 in (24.0, 28.4):
+        pl.lathe([(1.78, y0), (1.78, y0 + 0.6)], 0, 0, "Graphite", seg=32)
+    po = pl.build()
+    po.rotation_euler = (0, 0, math.radians(0))
+    po.location = Vector((-78, -6 - 0.0, 3.6))
+    put(mm(po), c)
+
+
+if want("buds-wired"):
+    c = new_coll("buds-wired")
+    build_buds(c)
+    shot("buds-wired", c, (0.15, -0.6, 1.0), pad=1.1, lens=70,
+         variants=[("black", [("BudShell", "#1C1D20"), ("BudWire", "#1C1D20")])])
+
+
+# --- 0X6 Texas: шнурок на дужки
+def texas(c):
+    objs = import_glb("oy0x6texas.glb", c)
+    return objs
+
+
+if want("cord-texas"):
+    c = new_coll("cord-texas")
+    objs = texas(c)
+    root = named(objs, "OY0X6Texas")
+    root.rotation_mode = "XYZ"
+    root.rotation_euler = (0, 0, math.radians(-18))
+    bpy.context.view_layer.update()
+    cord = MATS.get("CordTexas") or fabric("CordTexas", "#C29F70")
+    cord.node_tree.nodes["Brick Texture"].inputs["Scale"].default_value = 1.2
+    # кончики дужек в мировых координатах (мм): дальний конец по Y
+    L = named(objs, "TempleBodyL")
+    Rr = named(objs, "TempleBodyR")
+    ends = []
+    for o in (L, Rr):
+        pts = [o.matrix_world @ Vector(cn) for cn in o.bound_box]
+        far = max(pts, key=lambda p: (p - root.matrix_world.translation).length)
+        ends.append(far / MM)
+    zf = -28.0 + 1.6
+    a, b2 = ends
+    side_l = Vector((a.x - 40, a.y - 70, zf))
+    side_r = Vector((b2.x + 40, b2.y - 70, zf))
+    curve("Cord", [(a.x, a.y, a.z - 2), (a.x - 25, a.y + 10, zf), tuple(side_l), (-60, -150, zf), (30, -175, zf), (95, -120, zf), tuple(side_r), (b2.x + 25, b2.y + 10, zf), (b2.x, b2.y, b2.z - 2)], 1.4, cord, c)
+    for i, e in enumerate(ends):   # силиконовые петли на кончиках
+        lp = Builder(f"Loop{i}", ["Graphite"])
+        lp.tube(3.4, 4.6, "Y", 0.0, 0.0, -9.0, 3.0, "Graphite", seg=32)
+        lo = lp.build()
+        lo.location = Vector(e)
+        lo.rotation_euler = root.rotation_euler
+        put(mm(lo), c)
+    shot("cord-texas", c, (0.3, -1.0, 0.75), pad=1.06, lens=60)
+
+
+# --- 0X5 Pro: арамидный чехол «Арамид 4» — шайба и E Ink открыты
+def build_case_0x5pro(c):
+    objs = import_glb("oy0x5pro.glb", c)
+    W, H, yF, yB, R = 77.8, 164.2, -4.2, 4.25, 9.0
+    case = make_case("Case5Pro", once("AramidX", aramid), W, H, yF, yB, R, [
+        ("Y", (0.0, 52.15, 49.6, 49.6, 24.79), yB - 1.0, yB + 8),   # шайба «Тубус»
+        back(-33.8, 33.8, -77.0, 24.0, 5.0, yB),                    # окно E Ink
+        side(33.0, 47.5, 1.7, -48, -32),                            # «Рубильник»
+        side(8.0, 55.0, 1.7, 32, 48),                               # питание и громкость
+        end(-21.5, 6.5, 1.8, 74, 94),                               # фонарь
+        end(-26.0, 23.0, 2.0, -94, -74),                            # слот 0Pen 2 и USB-C
+    ], t=1.1, tb=0.9, lip=0.8)
+    put(case, c)
+    return objs
+
+
+if want("case-0x5pro"):
+    c = new_coll("case-0x5pro")
+    build_case_0x5pro(c)
+    shot("case-0x5pro", c, (0.5, 1.0, 0.3))
+
+
+# --- 0Pen 2: запасное перо в цвет телефона
+PEN_COLORS = [("ink", "#121316"), ("paper", "#E8E2D4"), ("retina", "#B85A4E"), ("amber", "#8E4A1C")]
+
+
+def build_pen(c, color="#1E4650"):
+    once("PenBody", make_mat, color, rough=0.32, coat=0.4)
+    b = Builder("Pen2", ["PenBody", "Steel", "Graphite", "LampRing"])
+    r = 3.1
+    b.lathe([(0.01, -60.0), (0.5, -59.6), (1.1, -57.5), (r, -50.0)], 0, r, "Graphite", seg=48)
+    b.lathe([(r, -50.0), (r, 44.0)], 0, r, "PenBody", seg=48)
+    b.lathe([(r, 44.0), (r + 0.05, 47.0)], 0, r, "Steel", seg=48)
+    b.lathe([(r, 47.0), (r, 55.0), (2.6, 58.6), (1.2, 60.0), (0.01, 60.1)], 0, r, "PenBody", seg=48)
+    b.lathe([(r + 0.02, -12.0), (r + 0.02, -11.4)], 0, r, "LampRing", seg=48)   # кольцо зума
+    b.box(0.0, -20.0, r * 2 - 0.15, 1.6, 9.0, 0.5, "Steel")                       # кнопка-затвор
+    ob = b.build()
+    put(mm(ob), c)
+    return ob
+
+
+if want("pen-0x5pro"):
+    c = new_coll("pen-0x5pro")
+    build_pen(c).rotation_euler = (0, 0, math.radians(-38))
+    shot("pen-0x5pro", c, (0.25, -0.55, 1.0), pad=1.12, lens=70,
+         variants=[(k, [("PenBody", h)]) for k, h in PEN_COLORS])
+
+# --- Наконечники 0Pen 2: пять штук в алюминиевой плашке и щипцы
+if want("tips-0x5pro"):
+    c = new_coll("tips-0x5pro")
+    b = Builder("TipsCard", ["Alu", "SoftWhite", "Graphite", "Steel"])
+    b.prism(rrect(64.0, 26.0, 7.0, seg=10), "Y", 0.0, 4.0, "Alu", bevel_end=0.8, bevel_start=0.4, seg=3)
+    for i in range(5):
+        x = -24.0 + i * 10.0
+        b.lathe([(1.5, 3.0), (1.5, 6.0), (1.1, 8.4), (0.45, 9.6), (0.01, 9.8)], x, 0.0, "SoftWhite", seg=32)
+    ob = b.build()
+    ob.rotation_euler = (math.radians(90), 0, math.radians(-12))
+    put(mm(ob), c)
+    t = Builder("Tweezer", ["Steel"])
+    t.band(rrect(18.0, 18.0, 9.0, seg=16), rrect(13.0, 13.0, 6.5, seg=16), "Z", 0.0, 2.2, "Steel")
+    to = t.build(location=(42.0, -10.0, 0.0))
+    put(mm(to), c)
+    shot("tips-0x5pro", c, (0.2, -0.8, 0.85), pad=1.15, lens=70)
+
+
+# --- 0X5 Butterfly: геймпад «Крылья» по краям раскрытой книжки
+def butterfly5(c, screens=True):
+    objs = import_glb("oy0x5butterfly.glb", c)
+    if screens:
+        wp = MATS.get("GameWall") or wallpaper("GameWall", "#07040A", "#4A1430", "#FFB06A", scale=3.0, k=3.0)
+        swap_mat(objs, "Screen", wp)
+    return objs
+
+
+def build_grips(c):
+    objs = butterfly5(c)
+    if "GripMatte" not in MATS:
+        make_mat("GripMatte", "#1D1E22", rough=0.66)
+        make_mat("GripKey", "#3A3C42", rough=0.4, coat=0.5)
+    for sign in (1, -1):
+        b = Builder(f"Grip{'R' if sign > 0 else 'L'}", ["GripMatte", "GripKey", "LampRing", "Graphite"])
+        x0 = 73.0
+        prof = rounded_poly([(x0, -3.6), (x0 + 26, -3.6), (x0 + 33, 6.0), (x0 + 28, 27.0), (x0 + 12, 30.0), (x0, 6.0)], [1.2, 6.0, 10.0, 12.0, 8.0, 1.2], seg=10)
+        b.prism(prof, "Z", -58.0, 58.0, "GripMatte", bevel_end=6.0, bevel_start=6.0, seg=5)
+        # губки, что держат край телефона
+        b.prism(rrect(6.0, 5.4, 1.6, seg=6, cx=x0 + 0.5, cy=0.0), "Z", -52.0, 52.0, "GripMatte", bevel_end=1.0, bevel_start=1.0, seg=2)
+        xs = x0 + 15.0
+        # стик: на левом выше, на правом ниже
+        zs = 22.0 if sign < 0 else -14.0
+        b.lathe([(6.4, -3.7), (6.4, -5.2), (5.6, -6.4)], xs, zs, "Graphite", seg=40)
+        b.lathe([(4.6, -6.4), (5.2, -9.6), (4.0, -10.6), (0.01, -10.0)], xs, zs, "GripKey", seg=40)
+        if sign > 0:   # четыре кнопки
+            for dx, dz in ((0, 9), (0, -9), (8.5, 0), (-8.5, 0)):
+                b.lathe([(2.9, -3.7), (2.9, -5.4), (0.01, -5.9)], xs + dx * 0.8, 24.0 + dz * 0.8, "GripKey", seg=24)
+        else:          # крестовина
+            b.box(xs, -4.6, -14.0, 13.0, 2.0, 4.2, "GripKey")
+            b.box(xs, -4.6, -14.0, 4.2, 2.0, 13.0, "GripKey")
+        b.box(x0 + 14.0, 8.0, 58.4, 18.0, 9.0, 3.0, "GripKey")       # курок
+        b.lathe([(1.3, -3.7), (1.3, -4.3)], x0 + 25.0, -40.0, "LampRing", seg=16)   # огонёк связи
+        ob = b.build()
+        if sign < 0:
+            ob.data.transform(Matrix.Scale(-1, 4, (1, 0, 0)))
+            ob.data.flip_normals()
+        put(mm(ob), c)
+    return objs
+
+
+if want("grip-0x5butterfly"):
+    c = new_coll("grip-0x5butterfly")
+    build_grips(c)
+    shot("grip-0x5butterfly", c, (0.18, -1.0, 0.42), pad=1.04, lens=70, light={"Key": 1.1, "Top": 0.7})
+
+
+# --- 0X5 Butterfly: чехол «Имаго» — две половинки, петля открыта
+B5_COLORS = [("mourning", "#2B1A16"), ("pearl", "#E6DFD5")]
+
+
+def fold_shell(name, mat, x0, x1, H, yF, yB, rf, rh, cuts, t=1.1, tb=0.9, back_open=None):
+    """Половинка чехла книжки: у петли (x0) стенки нет. Строится для правой половины."""
+    def outline(xa, xb, za, zb, r_h, r_f):
+        return rounded_poly([(xa, za), (xb, za), (xb, zb), (xa, zb)], [r_h, r_f, r_f, r_h], seg=12)
+
+    b = Builder(name, [mat.name])
+    b.prism(outline(x0 + 4.5, x1 + t, -H / 2 - t, H / 2 + t, 1.0, rf + t), "Y", yF - 0.7, yB + tb, mat.name,
+            bevel_end=1.0, bevel_start=0.5, seg=4)
+    shell = b.build()
+    cutters = [rprism("cav", outline(x0 - 10.0, x1 + 0.05, -H / 2 - 0.05, H / 2 + 0.05, rh, rf), "Y", yF + 0.01, yB),
+               rprism("win", outline(x0 - 10.0, x1 - 1.6, -H / 2 + 1.6, H / 2 - 1.6, rh, rf - 1.4), "Y", yF - 5, yF + 0.3)]
+    if back_open:
+        cutters.append(rprism("bk", outline(x0 - 10.0, x1 - back_open, -H / 2 + back_open, H / 2 - back_open, rh, rf - back_open), "Y", yB - 1, yB + 6))
+    for axis, (cu, cv, w, h, r), a0, a1 in cuts:
+        cutters.append(rprism("c", rrect(w, h, r, seg=12, cx=cu, cy=cv), axis, a0, a1))
+    return mm(cut(shell, cutters))
+
+
+def build_case_b5(c, color="#4A1430"):
+    objs = butterfly5(c, screens=False)
+    m = once("Imago", leather, color)
+    right = fold_shell("ImagoR", m, 0.3, 74.3, 128.0, -2.2, 2.25, 9.0, 1.2, [
+        ("Y", (37.3, 47.0, 63.0, 21.6, 10.6), 1.0, 9.0),              # «Визор» с камерами
+        ("Y", (10.7, 42.5, 6.0, 21.6, 2.8), 1.0, 9.0),                # вспышка
+        ("Z", (33.0, 0.0, 45.0, 3.0, 1.4), 55.0, 75.0),               # «Рубильник» сверху
+        ("Z", (38.3, 0.0, 54.0, 2.8, 1.3), -75.0, -55.0),             # USB-C и динамик
+        ("X", (0.0, 6.0, 2.8, 49.5, 1.3), 70.0, 90.0),                # питание и громкость
+    ])
+    left = fold_shell("ImagoL", m, 0.3, 74.3, 128.0, -2.2, 2.25, 9.0, 1.2, [
+        ("Z", (17.3, 0.0, 13.0, 3.0, 1.4), 55.0, 75.0),
+        ("Z", (40.3, 0.0, 50.0, 2.8, 1.3), -75.0, -55.0),
+    ], back_open=1.6)                                                # спинка — внешний экран, открыт целиком
+    left.data.transform(Matrix.Scale(-1, 4, (1, 0, 0)))
+    left.data.flip_normals()
+    for o in (right, left):
+        put(o, c)
+    bpy.context.view_layer.update()
+    lft = named(objs, "Left")
+    mw = left.matrix_world.copy()
+    left.parent = lft
+    left.matrix_world = mw
+    lft.rotation_mode = "XYZ"
+    lft.rotation_euler[2] += math.radians(35)    # книжка чуть прикрыта
+    hinge = named(objs, "Hinge")
+    hinge.rotation_mode = "XYZ"
+    hinge.rotation_euler[2] += math.radians(17.5)
+    bpy.context.view_layer.update()
+    return objs
+
+
+if want("case-0x5butterfly"):
+    c = new_coll("case-0x5butterfly")
+    build_case_b5(c)
+    shot("case-0x5butterfly", c, (0.35, 1.0, 0.35), pad=1.05,
+         variants=[(k, [("Imago", h)]) for k, h in B5_COLORS])
+
+
+# --- 0X5 Halo: подставка «Подкова» держит телефон за металлическую нижнюю грань
+HALO_TI = [("dusk", "#3B5596"), ("corona", "#D4AE5E"), ("newmoon", "#2A2B2F")]
+
+
+def halo_wall():
+    """«Ореол» на экране Halo: тёплый свет от нижней грани вверх (меш в мм)."""
+    return MATS.get("HaloWallMM") or wallpaper("HaloWallMM", "#FFB45E", "#6A2E12", "#0D0806", scale=0.004, k=0.0085)
+
+
+def halo(c):
+    """Раскрытый Halo — одна лента экрана: лицо, петля и грани, металл только снизу."""
+    ti = MATS.get("HaloTi") or make_mat("HaloTi", "#C9C4B8", metallic=1.0, rough=0.16)
+    halo_wall()
+    b = Builder("Halo", ["HaloWallMM", "HaloTi", "Port"])
+    b.prism(rrect(142.0, 148.0, 9.0, seg=12, cy=2.0), "Y", 0.0, 5.2, "HaloWallMM", bevel_end=0.8, bevel_start=0.8, seg=3)
+    b.prism(rrect(142.0, 5.0, 1.2, seg=4, cy=-74.0), "Y", 0.0, 5.2, "HaloTi", bevel_end=0.5, bevel_start=0.5, seg=2)
+    for x in (-40.0, 40.0):
+        b.prism(rrect(8.6, 2.0, 0.9, seg=4, cx=x, cy=-76.4), "Y", 1.6, 3.6, "Port")
+    ob = b.build()
+    put(mm(ob), c)
+    return ob
+
+
+if want("stand-halo"):
+    c = new_coll("stand-halo")
+    root = halo(c)
+    root.location = (0, 0, (76.5 + 8.0) * MM)
+    b = Builder("Horseshoe", ["HaloTi", "Graphite"])
+    prof = rounded_poly([(-96, -30), (96, -30), (96, 22), (60, 34), (-60, 34), (-96, 22)], [16, 16, 18, 30, 30, 18], seg=14)
+    b.prism(prof, "Z", 0.0, 13.0, "HaloTi", bevel_end=3.0, bevel_start=1.0, seg=4)
+    ob = b.build()
+    cut(ob, [rprism("slot", rrect(150.0, 7.0, 3.3, seg=8, cx=0.0, cy=2.6), "Z", 6.0, 20.0)])
+    put(mm(ob), c)
+    ob.rotation_euler = (0, 0, 0)
+    bpy.context.view_layer.update()
+    shot("stand-halo", c, (0.4, -1.0, 0.35), pad=1.05, lens=70,
+         variants=[(k, [("HaloTi", h)]) for k, h in HALO_TI])
+
+# --- 0X5 Halo: войлочные «Ножны» — для сумки, не для руки
+if want("sleeve-halo"):
+    c = new_coll("sleeve-halo")
+    M_FELT_H = MATS.get("FeltHalo") or felt("FeltHalo", "#2C3038")
+    b = Builder("SleeveHalo", ["FeltHalo"])
+    b.prism(rrect(92.0, 168.0, 14.0, seg=14), "Z", 0.0, 17.0, "FeltHalo", bevel_end=5.0, bevel_start=3.0, seg=5)
+    s = b.build()
+    cut(s, [rprism("in", rrect(80.0, 190.0, 9.0, seg=12, cx=0.0, cy=14.0), "Z", 3.0, 14.0)])
+    put(mm(s), c)
+    once("TabHalo", leather, "#3A2A20", rough=0.45)
+    t = Builder("SleeveHaloTab", ["TabHalo", "LampRing"])
+    t.prism(rrect(26.0, 30.0, 8.0, seg=10, cx=0.0, cy=-78.0), "Z", 16.8, 18.0, "TabHalo", bevel_end=0.4, seg=2)
+    t.prism(circle(1.4, 24, 0.0, -86.0), "Z", 17.9, 18.15, "LampRing")
+    put(mm(t.build()), c)
+    # из «Ножен» выглядывает сложенный Halo — экран снаружи
+    halo_wall()
+    p = Builder("HaloPeek", ["HaloWallMM"])
+    p.prism(rrect(74.0, 150.0, 10.0, seg=12, cx=0.0, cy=60.0), "Z", 3.4, 13.4, "HaloWallMM", bevel_end=2.0, bevel_start=2.0, seg=4)
+    put(mm(p.build()), c)
+    shot("sleeve-halo", c, (0.35, -0.85, 0.95), pad=1.06, lens=60,
+         variants=[("gotland", [("FeltHalo", "#7C7466")])])
+
+
+# --- 0X4Q: модули «Планки» прямо из модели телефона
+Q4_COLORS = [("seine", "#55665A"), ("calcaire", "#D3C8B2"), ("ardoise", "#24272B")]
+Q4_MODULES = (("module-classic4", "ModClassic"), ("module-shutter", "ModShutter"), ("module-night", "ModNight"),
+              ("module-heat2", "ModThermal"), ("module-beam2", "ModBeam"), ("cap-0x4q", "ModCap"))
+for sid, node in Q4_MODULES:
+    if not want(sid):
+        continue
+    c = new_coll(sid)
+    objs = import_glb("oy0x4q.glb", c)
+    only_parent(objs, {node})
+    for o in objs:
+        if o.name.split(".")[0] == node:
+            o.hide_render = False
+            for ch in o.children_recursive:
+                ch.hide_render = False
+    root = named(objs, "OY0X4Q")
+    root.rotation_mode = "XYZ"
+    root.rotation_euler = (0, 0, math.radians(8))
+    bpy.context.view_layer.update()
+    settle(root, objs, z=0.0, xy=(0.0, 0.0))
+    mats = [n for n in ("Planka", "PlankaPolish", "Shutter") if mat_of(objs, n)]
+    vari = []
+    for k, h in Q4_COLORS:
+        vari.append((k, [(mat_of(objs, n).name, h) for n in mats]))
+    shot(sid, c, (0.12, 1.0, 0.42), pad=1.1, lens=85, variants=vari)
+
+
+# --- Шайба XMagnum 50: для всех телефонов OY с магнитами
+def build_puck50(c):
+    b = Builder("Puck50", ["Alu", "SoftTouch", "LampRing", "Graphite"])
+    b.lathe([(0.0, 0.0), (28.0, 0.0), (29.6, 0.8), (30.0, 2.4), (30.0, 6.0), (29.4, 7.0), (28.0, 7.4)], 0, 0, "Alu", seg=128)
+    b.lathe([(28.0, 7.4), (26.0, 7.4), (24.0, 7.1), (0.01, 7.0)], 0, 0, "SoftTouch", seg=128)
+    b.band(circle(27.2, 128), circle(26.4, 128), "Y", 7.3, 7.45, "LampRing")
+    b.prism(rrect(7.0, 4.2, 1.8, seg=8, cx=0.0, cy=3.6), "Z", 26.0, 36.0, "Graphite", bevel_end=0.8, seg=3)
+    ob = b.build()
+    ob.rotation_euler = (math.radians(90), 0, 0)
+    put(mm(ob), c)
+    curve("Cable50", [(0, -35.0, 3.6), (0, -60, 2.0), (-30, -88, 2.0), (-75, -78, 2.0), (-96, -40, 2.0)], 1.8, M_BRAID, c)
+    return ob
+
+
+if want("puck-xm50"):
+    c = new_coll("puck-xm50")
+    build_puck50(c)
+    shot("puck-xm50", c, (0.35, -0.8, 0.8), pad=1.08, lens=70)
+
+
+# --- Fyr «Привал»: ночная подставка из ели. Телефон стоит, часы и очки лежат
+def build_privaal(c):
+    once("Spruce", wood)
+    W, D, T = 330.0, 118.0, 22.0
+    b = Builder("Privaal", ["Spruce"])
+    b.prism(rrect(W, D, 18.0, seg=14), "Z", 0.0, T, "Spruce", bevel_end=2.4, bevel_start=1.2, seg=4)
+    # спинка под телефон: брусок, наклонён назад на 14°
+    back_prof = rounded_poly([(20.0, T - 1), (48.0, T - 1), (48.0 + 118 * math.tan(math.radians(14)), T + 118), (20.0 + 118 * math.tan(math.radians(14)), T + 118)], [0, 0, 6, 6], seg=8)
+    b.prism(back_prof, "X", -160.0, -70.0, "Spruce", bevel_end=2.0, bevel_start=2.0, seg=3)
+    ob = b.build()
+    cut(ob, [
+        rprism("ledge", rrect(96.0, 14.0, 3.0, seg=6, cx=-115.0, cy=8.0), "Z", T - 3.0, T + 5),   # полка под нижнюю грань
+        rprism("watch", circle(25.0, 96, -25.0, -6.0), "Z", T - 2.4, T + 5),                     # гнездо часов
+        rprism("specs", rrect(154.0, 54.0, 22.0, seg=12, cx=82.0, cy=-4.0), "Z", T - 7.0, T + 5),  # лоток очков
+    ])
+    put(mm(ob), c)
+    d = Builder("PrivaalPads", ["SoftTouch", "TitaniumDLC", "TritiumAcc", "LampRing"])
+    d.prism(circle(24.6, 96, -25.0, -6.0), "Z", T - 2.4, T - 1.6, "TitaniumDLC")
+    d.prism(rrect(152.0, 52.0, 21.0, seg=12, cx=82.0, cy=-4.0), "Z", T - 7.0, T - 6.4, "SoftTouch")
+    d.prism(circle(1.3, 24, 150.0, -48.0), "Z", T - 0.1, T + 0.15, "TritiumAcc")   # тритиевая точка
+    put(mm(d.build()), c)
+    return T
+
+
+def wall_x6(objs):
+    wp = MATS.get("NightWall") or wallpaper("NightWall", "#050403", "#3A2410", "#FFB547", scale=2.0, k=2.6)
+    swap_mat(objs, "Screen", wp)
+
+
+if want("dock-privaal"):
+    c = new_coll("dock-privaal")
+    T = build_privaal(c)
+    objs = import_glb("oy0x6.glb", c)
+    wall_x6(objs)
+    root = named(objs, "OY0X6")
+    root.rotation_mode = "XYZ"
+    root.rotation_euler = (math.radians(-14), 0, 0)
+    bpy.context.view_layer.update()
+    settle(root, objs, z=T - 3.0 + 0.2, xy=(-115.0, 14.0))
+    w = osmium(c)
+    wr = named(w, "FyrOsmium")
+    wr.rotation_euler = (math.radians(-90), 0, math.radians(20))
+    bpy.context.view_layer.update()
+    settle(wr, [o for o in w if o.type == "MESH"], z=T - 1.6, xy=(-25.0, -6.0))
+    t = texas(c)
+    tr = named(t, "OY0X6Texas")
+    tr.rotation_mode = "XYZ"
+    for nm, s_ in (("TempleL", 1), ("TempleR", -1)):
+        o = named(t, nm)
+        o.rotation_mode = "XYZ"
+        o.rotation_euler[2] += math.radians(-86 * s_)
+    tr.rotation_euler = (math.radians(-90), 0, 0)
+    bpy.context.view_layer.update()
+    settle(tr, t, z=T - 6.4, xy=(82.0, -4.0))
+    shot("dock-privaal", c, (0.25, -1.0, 0.62), pad=1.04, lens=60)
+
+
+# Обложка страницы: раскладка сверху — 0X6 в «Витрине», 0Pen 2, модуль «Тепло 2»,
+# шайба XMagnum 50, «Провод» и блок Fyr. Кадр широкий
 if want("hero"):
     c = new_coll("hero")
-    group(c, built(c, build_case_h1), loc=(-112, 18, 4.9), rot=(90, 0, 196))
-    group(c, built(c, butterfly_case, once("Mycelium_Morpho", leather, "#18264A"), 0.0), loc=(28, 28, 2.45), rot=(90, 0, 172))
-    group(c, built(c, build_strap_osmium, 90), loc=(-30, -128, 0), rot=(0, 0, 4))
-    group(c, built(c, build_power_fyr), loc=(-150, -112, 0), rot=(0, 0, 32))
-    group(c, built(c, build_cable_well), loc=(150, -108, 0), rot=(0, 0, -20))
-    shot("hero", c, (0.0, -0.42, 1.0), pad=1.04, lens=50, res=(1800, 1100))
+    g = group(c, built(c, build_case_0x6), loc=(-30, 0, 0), rot=(90, 0, 196))
+    settle(g, list(c.all_objects), z=0.0)
+    group(c, built(c, build_pen), loc=(70, 30, 0), rot=(0, 0, 70))
+    group(c, built(c, build_puck50), loc=(160, -40, 0), rot=(0, 0, -30))
+    group(c, built(c, build_buds), loc=(-185, -40, 0), rot=(0, 0, 10))
+    group(c, built(c, build_power_fyr), loc=(-150, 75, 0), rot=(0, 0, 18))
+    objs = import_glb("oy0x4q.glb", c)
+    only_parent(objs, {"ModThermal"})
+    root = named(objs, "OY0X4Q")
+    root.rotation_mode = "XYZ"
+    root.rotation_euler = (math.radians(90), 0, math.radians(-14))
+    bpy.context.view_layer.update()
+    settle(root, objs, z=0.0, xy=(150.0, 85.0))
+    shot("hero", c, (0.0, -0.38, 1.0), pad=1.03, lens=50, res=(1800, 1100))
 
 
 # ----------------------------------------------------------------------------
@@ -1557,6 +2278,7 @@ def frame_fit(center, view, pts, lens, pad, aspect=1.0):
 
 
 os.makedirs(OUT_DIR, exist_ok=True)
+bpy.context.view_layer.update()   # Blender 5: matrix_world обновляется только здесь
 for sh in SHOTS:
     for c in bpy.data.collections:
         c.hide_render = c is not sh["coll"]
@@ -1580,3 +2302,9 @@ for sh in SHOTS:
     scene.render.filepath = os.path.join(OUT_DIR, f"{sh['id']}.png")
     bpy.ops.render.render(write_still=True)
     print(f"[acc] {sh['id']}: {scene.render.filepath}")
+    for key, pairs in sh["variants"]:
+        for mname, hx in pairs:
+            recolor(bpy.data.materials[mname], hx)
+        scene.render.filepath = os.path.join(OUT_DIR, f"{sh['id']}--{key}.png")
+        bpy.ops.render.render(write_still=True)
+        print(f"[acc] {sh['id']} {key}: {scene.render.filepath}")

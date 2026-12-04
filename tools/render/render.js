@@ -2,6 +2,7 @@
 // картинка стоит в карточке одна. Готовность — window.__done.
 import { createStage } from '../../js/core/stage.js';
 import { createOY0X5E } from '../../js/models/oy0x5e.js';
+import { createOY0X6E } from '../../js/models/oy0x6e.js';
 import { createOY0X4Q } from '../../js/models/oy0x4q.js';
 import { createOYMoth2 } from '../../js/models/oymoth.js';
 import { createOY0X5 } from '../../js/models/oy0x5.js';
@@ -18,6 +19,7 @@ const PI = Math.PI;
 const phone = (h, ry, extra = {}) => ({ x: 0, y: 0, fx: 0, fy: 0, fz: 0, rx: 0.06, ry, rz: 0, dist: 4.1 * (h / 160), float: 0, screen: 1, ...extra });
 const SHOTS = {
   '0x5e': [createOY0X5E, 'blank', phone(156.4, -PI + 0.5, { seam: 1 })],
+  '0x6e': [createOY0X6E, 'blue', phone(156.4, -PI + 0.5, { seam: 1 })],
   '0x4q': [createOY0X4Q, 'tuile', phone(150.4, -PI + 0.5)],
   moth2: [createOYMoth2, 'orange', phone(166.7, -PI + 0.5)],
   '0x5': [createOY0X5, 'puls', phone(150.8, -PI + 0.5)],

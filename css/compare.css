@@ -41,17 +41,96 @@
 }
 
 .cx-col, .cx-col > * { min-width: 0; }
-.cx-select { position: relative; width: 100%; min-width: 0; }
-.cx-select select { min-width: 0; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.cx-select select {
-  -webkit-appearance: none; appearance: none; width: 100%; height: 50px; padding: 0 44px 0 18px; border-radius: 18px; cursor: pointer;
-  border: 1px solid var(--line-2); background: var(--linen); color: var(--fg); font: 600 16px var(--sans); letter-spacing: -.01em;
-  transition: border-color .2s, background-color .2s;
+/* ---------- Выбор модели: кнопка и панель ---------- */
+
+.cx-pick { position: relative; width: 100%; min-width: 0; }
+.cx-pick__btn {
+  display: flex; align-items: center; gap: 12px; width: 100%; min-width: 0; height: 58px; padding: 0 14px 0 14px; border-radius: 18px; cursor: pointer; text-align: left;
+  border: 1px solid var(--line-2); background: var(--linen); color: var(--fg); font: inherit;
+  transition: border-color .2s, background-color .2s, box-shadow .25s var(--ease);
 }
-.cx-select select:hover { border-color: var(--fg); background: #FFFDF8; }
-.cx-select select:focus-visible { outline: 2px solid var(--lamp-deep); outline-offset: 2px; }
-.cx-select select option { background: #FBF7F0; color: #2A211A; }
-.cx-select svg { position: absolute; right: 16px; top: 50%; width: 18px; height: 18px; margin-top: -9px; fill: none; stroke: var(--muted); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
+.cx-pick__btn:hover { border-color: var(--fg); background: #FFFDF8; }
+.cx-pick__btn:focus-visible { outline: 2px solid var(--lamp-deep); outline-offset: 2px; }
+.cx-pick.is-open .cx-pick__btn { border-color: var(--fg); background: #FFFDF8; box-shadow: 0 0 0 4px rgba(60, 40, 20, .06); }
+.cx-pick__txt { display: grid; min-width: 0; flex: 1; line-height: 1.15; }
+.cx-pick__txt b { font-weight: 650; font-size: 16px; letter-spacing: -.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cx-pick__txt small { margin-top: 3px; font-size: 10.5px; letter-spacing: .03em; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cx-pick__chev { flex: none; width: 18px; height: 18px; fill: none; stroke: var(--muted); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform .3s var(--ease); }
+.cx-pick.is-open .cx-pick__chev { transform: rotate(180deg); stroke: var(--fg); }
+
+/* мини-силуэт телефона в его цвете; складные — шире, с линией сгиба */
+.cx-mini {
+  position: relative; flex: none; width: 15px; height: 27px; border-radius: 4px; background: var(--c, #CFC6B8);
+  box-shadow: inset 0 0 0 1px rgba(40, 25, 10, .22), inset -3px -4px 6px rgba(0, 0, 0, .12), 0 3px 6px -3px rgba(60, 40, 20, .5);
+}
+.cx-mini::after { content: ''; position: absolute; left: 3px; top: 3px; width: 4px; height: 4px; border-radius: 50%; background: rgba(20, 16, 12, .55); box-shadow: 0 0 0 1px rgba(255, 255, 255, .25); }
+.cx-mini--fold { width: 22px; }
+.cx-mini--fold::before { content: ''; position: absolute; left: 50%; top: 2px; bottom: 2px; width: 1px; background: rgba(20, 16, 12, .22); }
+
+.cx-col.is-menu { z-index: 60; }
+.cx-menu {
+  position: absolute; z-index: 60; top: calc(100% + 8px); left: 0; width: max(100%, 340px); max-width: calc(100vw - 2 * var(--gutter));
+  display: grid; grid-template-rows: auto auto auto minmax(0, 1fr); max-height: min(560px, 70vh); text-align: left;
+  border-radius: 22px; background: #FFFDF8; border: 1px solid var(--line-2);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, .9) inset, 0 40px 80px -30px rgba(70, 40, 15, .45), 0 12px 24px -16px rgba(70, 40, 15, .35);
+  visibility: hidden; opacity: 0; transform: translateY(-8px) scale(.98); transform-origin: 50% 0;
+  transition: opacity .18s, transform .25s var(--ease), visibility 0s .25s;
+}
+.cx-col[data-col="2"] .cx-menu { left: auto; right: 0; transform-origin: 100% 0; }
+.cx-pick.is-open .cx-menu { visibility: visible; opacity: 1; transform: none; transition: opacity .2s, transform .35s var(--ease), visibility 0s; }
+.cx-menu:focus { outline: none; }
+
+.cx-menu__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 12px 4px 18px; }
+.cx-menu__title { display: grid; font-weight: 650; font-size: 15px; letter-spacing: -.01em; }
+.cx-menu__title span { font-weight: 400; font-size: 10.5px; letter-spacing: .03em; color: var(--muted); margin-top: 2px; }
+.cx-menu__close { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; border: 0; background: rgba(60, 40, 20, .06); color: var(--fg); cursor: pointer; transition: background-color .2s; }
+.cx-menu__close:hover { background: rgba(60, 40, 20, .12); }
+.cx-menu__close svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.cx-menu__close:focus-visible, .cx-menu__chip:focus-visible { outline: 2px solid var(--lamp-deep); outline-offset: 2px; }
+
+.cx-menu__search { position: relative; margin: 8px 12px 0; }
+.cx-menu__search svg { position: absolute; left: 13px; top: 50%; width: 17px; height: 17px; margin-top: -8.5px; fill: none; stroke: var(--muted); stroke-width: 2; stroke-linecap: round; pointer-events: none; }
+.cx-menu__search input {
+  width: 100%; height: 42px; padding: 0 14px 0 38px; border-radius: 13px; border: 1px solid var(--line-2); background: var(--linen);
+  color: var(--fg); font: 500 15px var(--sans); transition: border-color .2s, background-color .2s;
+}
+.cx-menu__search input::placeholder { color: var(--muted); opacity: .85; }
+.cx-menu__search input:focus { outline: none; border-color: var(--fg); background: #fff; }
+
+.cx-menu__opts { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px 8px 12px; border-bottom: 1px solid var(--line); }
+.cx-menu__chip { height: 30px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--line-2); background: transparent; color: var(--fg); font: 500 12.5px var(--sans); cursor: pointer; transition: background-color .2s, color .2s, border-color .2s; }
+.cx-menu__chip:hover { border-color: var(--fg); }
+.cx-menu__chip[aria-pressed="true"] { background: var(--linen-ink); border-color: var(--linen-ink); color: var(--linen-2); }
+.cx-menu__count { font-size: 10.5px; letter-spacing: .03em; color: var(--muted); }
+
+.cx-menu__list { position: relative; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 0 8px 10px; scrollbar-width: thin; scrollbar-color: rgba(60, 40, 20, .25) transparent; }
+.cx-menu__group[hidden], .cx-opt[hidden] { display: none; }
+.cx-menu__g {
+  position: sticky; top: 0; z-index: 1; margin: 0 -8px; padding: 12px 18px 6px; font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted);
+  background: linear-gradient(#FFFDF8 70%, rgba(255, 253, 248, 0));
+}
+.cx-opt {
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: 'mini name meta' 'mini where where'; align-items: center; column-gap: 12px;
+  min-height: 48px; padding: 7px 10px; border-radius: 12px; cursor: pointer; transition: background-color .15s;
+}
+.cx-opt .cx-mini { grid-area: mini; }
+.cx-opt__name { grid-area: name; font-weight: 600; font-size: 15px; letter-spacing: -.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cx-opt__new { font-style: normal; font-weight: 600; font-size: 9.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--lamp-deep); vertical-align: 2px; margin-left: 4px; }
+.cx-opt__meta { grid-area: meta; font-size: 11px; color: var(--muted); white-space: nowrap; }
+.cx-opt__where { grid-area: where; font-size: 10.5px; color: var(--lamp-deep); }
+.cx-opt__where:empty { display: none; }
+.cx-opt.is-off .cx-opt__name { color: color-mix(in srgb, var(--fg) 74%, transparent); font-weight: 500; }
+.cx-opt.is-off .cx-mini { filter: saturate(.55); opacity: .8; }
+.cx-opt.is-active { background: rgba(60, 40, 20, .07); }
+.cx-opt[aria-selected="true"], .cx-opt[aria-selected="true"] .cx-opt__name { background: var(--linen-ink); color: var(--linen-2); }
+.cx-opt[aria-selected="true"] .cx-opt__name { background: none; }
+.cx-opt[aria-selected="true"] .cx-opt__meta, .cx-opt[aria-selected="true"] .cx-opt__where { color: rgba(251, 247, 240, .7); }
+.cx-opt[aria-selected="true"].is-active { background: #3A2E25; }
+.cx-opt.is-other .cx-opt__where { color: var(--muted); }
+.cx-menu__empty { padding: 26px 12px; text-align: center; font-size: 14px; color: var(--muted); text-wrap: balance; }
+
+/* подложка под лист на телефоне */
+.cx-scrim { display: none; }
 
 /* телефон стоит на круглой подставке, над ним — пятно тёплого света */
 .cx-stage { position: relative; display: block; width: 100%; margin-top: 6px; }
@@ -186,8 +265,26 @@
   .cx-cols, .cx-row, .cx-sticky__inner { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
   .cx-col[data-col="2"], .cx-row > :nth-child(3), .cx-sticky__inner > :nth-child(3) { display: none; }
   .cx-col { padding: 10px 8px 20px; border-radius: 24px; }
-  .cx-select select { font-size: 14px; height: 44px; padding: 0 32px 0 12px; border-radius: 14px; }
-  .cx-select svg { right: 10px; }
+  /* на узком экране имя модели не обрезается: «0X5 Essential» и «0X6 Essential» должны читаться целиком.
+     Мини-силуэт уходит из кнопки (он есть в списке), имя при нужде переносится на вторую строку */
+  .cx-pick__btn { height: auto; min-height: 54px; gap: 6px; padding: 7px 8px 7px 12px; border-radius: 14px; }
+  .cx-pick__btn .cx-mini, .cx-pick__line { display: none; }
+  .cx-pick__txt b { font-size: 15px; white-space: normal; overflow: visible; text-overflow: clip; text-wrap: balance; line-height: 1.15; }
+  .cx-pick__txt small { font-size: 10px; }
+  .cx-pick__chev { width: 15px; height: 15px; }
+  .cx-mini { width: 12px; height: 22px; border-radius: 3.5px; }
+  .cx-mini::after { left: 2.5px; top: 2.5px; width: 3px; height: 3px; }
+  .cx-mini--fold { width: 18px; }
+  /* на телефоне выбор — лист снизу на всю ширину */
+  .cx-scrim { display: block; position: fixed; inset: 0; z-index: 59; background: rgba(30, 20, 10, .32); opacity: 0; visibility: hidden; transition: opacity .25s, visibility 0s .25s; }
+  .cx-scrim.is-on { opacity: 1; visibility: visible; transition: opacity .25s, visibility 0s; }
+  .cx-menu, .cx-col[data-col="2"] .cx-menu {
+    position: fixed; top: auto; left: 0; right: 0; bottom: 0; width: auto; max-width: none; max-height: min(82dvh, calc(100dvh - var(--header-h) - 16px));
+    border-radius: 26px 26px 0 0; padding-bottom: env(safe-area-inset-bottom); transform: translateY(40px); transform-origin: 50% 100%;
+  }
+  .cx-menu::before { content: ''; justify-self: center; width: 38px; height: 4px; border-radius: 2px; margin-top: 8px; background: rgba(60, 40, 20, .2); }
+  .cx-menu { grid-template-rows: auto auto auto auto minmax(0, 1fr); }
+  .cx-opt { min-height: 54px; }
   .cx-canvas { height: 250px; }
   .cx-price { font-size: 22px; }
   /* на телефоне цвета — одна лента, которую листают пальцем; края гаснут, если цветов больше, чем влезает */
@@ -214,5 +311,12 @@
   .cx-cell.is-open .cx-cell__v span.is-long { display: block; -webkit-line-clamp: unset; line-clamp: none; }
   .cx-unfold { display: inline-block; }
   .cx-ico { --ico: 52px; }
-  .cx-sticky__name { flex-wrap: wrap; gap: 2px 6px; font-size: 14px; }
+  /* имя сверху целиком (переносится, а не режется), цена — строкой ниже */
+  .cx-sticky__name { display: grid; grid-template-columns: auto minmax(0, auto); justify-content: center; align-items: center; gap: 1px 6px; font-size: 14px; line-height: 1.2; }
+  .cx-sticky__name b { white-space: normal; overflow: visible; text-overflow: clip; text-wrap: balance; text-align: center; }
+  .cx-sticky__name em { grid-column: 1 / -1; text-align: center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cx-menu, .cx-pick.is-open .cx-menu, .cx-col[data-col="2"] .cx-menu { transform: none; }
 }

@@ -1,14 +1,15 @@
 /* =========================================================================
    OY — сравнение моделей в духе apple.com/iphone/compare: три колонки,
    в каждой выпадающий список, живая 3D-модель, цвета, цена и кнопки, ниже —
-   разделы с крупной цифрой и характеристиками. Всё собирается из
+   разделы с крупной цифрой и характеристиками. Модель выбирают в панели:
+   поиск, линейки от новых к старым, «Только в продаже»; на телефоне — лист снизу. Всё собирается из
    js/data/products.js; выбор колонок запоминается в адресе (?models=…).
    ========================================================================= */
 
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
-import { PRODUCTS, COMPARE, COMPARE_MODELS, SHORT_NAMES } from '../data/products.js';
+import { PRODUCTS, COMPARE, COMPARE_MODELS, SHORT_NAMES, ON_SALE } from '../data/products.js';
 import { createStage } from '../core/stage.js';
 import { createOY0X0 } from '../models/oy0x0.js';
 import { createOY0X1 } from '../models/oy0x1.js';
@@ -30,6 +31,7 @@ import { createOY0X4 } from '../models/oy0x4.js';
 import { createOY0X5 } from '../models/oy0x5.js';
 import { createOY0X6 } from '../models/oy0x6.js';
 import { createOY0X5E } from '../models/oy0x5e.js';
+import { createOY0X6E } from '../models/oy0x6e.js';
 import { createOY0X5Pro } from '../models/oy0x5pro.js';
 import { createPro } from '../models/pro.js';
 import { $, $$, initRadioGroup, syncRadio, createToast } from '../core/ui.js';
@@ -49,10 +51,10 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&l
 
 /* ---------- 3D: модель в колонке ---------- */
 
-const FACTORY = { '0x1e': createOY0X1E, '0x2e': createOY0X2E, '0x3e': createOY0X3E, '0x0': createOY0X0, '0x2': createOY0X2, '0x2q': createOY0X2Q, '0x4q': createOY0X4Q, '0x4': createOY0X4, '0x5': createOY0X5, '0x6': createOY0X6, '0x5e': createOY0X5E, '0x5pro': createOY0X5Pro, '0x1': createOY0X1, '0x1q': createOY0X1Q, '0x2pro': createOY0X2Pro, moth: createOYMoth, moth2: createOYMoth2, nova: createOYNova, butterfly: createOYButterfly, '0x5butterfly': createOY0X5Butterfly, '0x5halo': createOY0X5Halo, '0x1pro': createOY0X1Pro, pro: createPro };
+const FACTORY = { '0x1e': createOY0X1E, '0x2e': createOY0X2E, '0x3e': createOY0X3E, '0x0': createOY0X0, '0x2': createOY0X2, '0x2q': createOY0X2Q, '0x4q': createOY0X4Q, '0x4': createOY0X4, '0x5': createOY0X5, '0x6': createOY0X6, '0x5e': createOY0X5E, '0x6e': createOY0X6E, '0x5pro': createOY0X5Pro, '0x1': createOY0X1, '0x1q': createOY0X1Q, '0x2pro': createOY0X2Pro, moth: createOYMoth, moth2: createOYMoth2, nova: createOYNova, butterfly: createOYButterfly, '0x5butterfly': createOY0X5Butterfly, '0x5halo': createOY0X5Halo, '0x1pro': createOY0X1Pro, pro: createPro };
 // Высота корпуса, мм: телефоны стоят на одной линии в одном масштабе, как на витрине
-const HEIGHT = { '0x1e': 152, '0x2e': 150, '0x3e': 150, '0x0': 146, '0x2': 161, '0x2q': 142.4, '0x4q': 150.4, '0x4': 151.2, '0x5': 150.8, '0x6': 150.6, '0x5e': 156.4, '0x5pro': 164.2, '0x1': 161, '0x1q': 142.4, '0x2pro': 166, moth: 166.7, moth2: 166.7, nova: 164.8, butterfly: 120, '0x5butterfly': 128, '0x5halo': 152, '0x1pro': 163.5, pro: 150 };
-const TURN = { '0x1e': -PI + 0.5, '0x2e': -PI + 0.5, '0x3e': -PI + 0.5, '0x0': -PI + 0.5, '0x2': -PI + 0.32, '0x2q': -PI + 0.5, '0x4q': -PI + 0.45, '0x4': -PI + 0.45, '0x5': -PI + 0.45, '0x6': -PI + 0.45, '0x5e': -PI + 0.45, '0x5pro': -PI + 0.5, '0x1': -PI + 0.32, '0x1q': -PI + 0.5, '0x2pro': -PI - 0.4, moth: -PI + 0.45, moth2: -PI + 0.45, nova: -PI + 0.42, butterfly: -PI + 0.45, '0x5butterfly': -PI + 0.45, '0x5halo': -0.5, '0x1pro': -PI - 0.45, pro: -PI - 0.5 };
+const HEIGHT = { '0x1e': 152, '0x2e': 150, '0x3e': 150, '0x0': 146, '0x2': 161, '0x2q': 142.4, '0x4q': 150.4, '0x4': 151.2, '0x5': 150.8, '0x6': 150.6, '0x5e': 156.4, '0x6e': 156.4, '0x5pro': 164.2, '0x1': 161, '0x1q': 142.4, '0x2pro': 166, moth: 166.7, moth2: 166.7, nova: 164.8, butterfly: 120, '0x5butterfly': 128, '0x5halo': 152, '0x1pro': 163.5, pro: 150 };
+const TURN = { '0x1e': -PI + 0.5, '0x2e': -PI + 0.5, '0x3e': -PI + 0.5, '0x0': -PI + 0.5, '0x2': -PI + 0.32, '0x2q': -PI + 0.5, '0x4q': -PI + 0.45, '0x4': -PI + 0.45, '0x5': -PI + 0.45, '0x6': -PI + 0.45, '0x5e': -PI + 0.45, '0x6e': -PI + 0.45, '0x5pro': -PI + 0.5, '0x1': -PI + 0.32, '0x1q': -PI + 0.5, '0x2pro': -PI - 0.4, moth: -PI + 0.45, moth2: -PI + 0.45, nova: -PI + 0.42, butterfly: -PI + 0.45, '0x5butterfly': -PI + 0.45, '0x5halo': -0.5, '0x1pro': -PI - 0.45, pro: -PI - 0.5 };
 // Butterfly стоит сложенным, «Глазом» к вам
 const pose = (id) => ({ x: 0, y: -0.9, fx: 0, fy: -HEIGHT[id] / 200, fz: 0, rx: 0.04, ry: TURN[id], rz: 0, dist: 4.3, float: 0.25, screen: 1, ...(id === 'butterfly' || id === '0x5butterfly' || id === '0x5halo' ? { fold: 1 } : {}) });
 
@@ -206,14 +208,15 @@ const plural = (n, one, few, many) => (n % 10 === 1 && n % 100 !== 11 ? one : n 
 /* ---------- Готовые наборы ---------- */
 
 const PRESETS = [
-  ['Последние', ['0x5e', '0x6', '0x5pro']],
+  ['Последние', ['0x6e', '0x6', '0x5pro']],
+  ['Essential: 0X5E и 0X6E', ['0x3e', '0x5e', '0x6e']],
   ['Базовые: 0X4, 0X5, 0X6', ['0x4', '0x5', '0x6']],
   ['Флагманы', ['0x5pro', '0x5butterfly', '0x5halo']],
   ['Halo: со всех сторон', ['0x5halo', '0x5butterfly', '0x5pro']],
   ['Butterfly: новая игра+', ['butterfly', '0x5butterfly', 'moth2']],
   ['Pro: тогда и сейчас', ['pro', '0x2pro', '0x5pro']],
   ['Складные', ['moth2', '0x5butterfly', '0x5halo']],
-  ['Недорогие', ['0x5e', '0x4q', '0x6']],
+  ['Недорогие', ['0x6e', '0x4q', '0x6']],
   ['Тогда и сейчас', ['0x0', '0x2pro', '0x5pro']],
 ].filter(([, ids]) => ids.every((id) => PRODUCTS[id]));
 
@@ -225,7 +228,61 @@ const colorOf = {};
 const cols = $$('.cx-col');
 const stages = [];
 
-const optionsHtml = COMPARE_MODELS.map((id) => `<option value="${id}">${esc(SHORT_NAMES[id])}${PRODUCTS[id].discontinued ? ' — снят с продажи' : ''}</option>`).join('');
+/* ---------- Выбор модели: кнопка и панель с поиском, модели по линейкам ---------- */
+
+// Линейки — от новых к старым; модель, которую забыли вписать, попадёт в «Другие»
+const LINES = [
+  ['Essential', ['0x6e', '0x5e', '0x3e', '0x2e', '0x1e'], 'e эссеншл ессеншл недорогой'],
+  ['Базовые', ['0x6', '0x5', '0x4', '0x2', '0x1', '0x0'], 'базовый обычный'],
+  ['Q · модульные', ['0x4q', '0x2q', '0x1q'], 'q кью модуль модульный'],
+  ['Складные', ['0x5halo', '0x5butterfly', 'moth2', 'butterfly', 'moth'], 'складной складные книжка раскладушка fold'],
+  ['Pro', ['0x5pro', '0x2pro', 'nova', '0x1pro', 'pro'], 'про флагман'],
+].map(([name, ids, alias]) => [name, ids.filter((id) => COMPARE_MODELS.includes(id)), alias]);
+{
+  const listed = new Set(LINES.flatMap(([, ids]) => ids));
+  const rest = COMPARE_MODELS.filter((id) => !listed.has(id));
+  if (rest.length) LINES.push(['Другие', rest, '']);
+}
+const LINE_OF = Object.fromEntries(LINES.flatMap(([name, ids]) => ids.map((id) => [id, name])));
+const FOLD = new Set(['moth', 'moth2', 'butterfly', '0x5butterfly', '0x5halo']);
+// поиск понимает и кириллическую «х» в «0Х6», и «складные», и «про»
+const norm = (s) => String(s).toLowerCase().replace(/х/g, 'x').replace(/ё/g, 'е').replace(/\s+/g, ' ').trim();
+const priceLine = (p) => (p.discontinued ? `снят · был от $${p.configs[0].usd}` : `от $${p.configs[0].usd.toLocaleString('en-US')}`);
+const swatchOf = (id) => PRODUCTS[id].swatches[colorOf[id] || PRODUCTS[id].defaultColor];
+const forms = (n) => `${n} ${plural(n, 'модель', 'модели', 'моделей')}`;
+
+const ICON_SEARCH = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></svg>';
+const ICON_CLOSE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+
+function optHtml(i, id) {
+  const p = PRODUCTS[id];
+  const key = norm(`${id} ${SHORT_NAMES[id]} ${p.name} ${LINE_OF[id]} ${LINES.find(([n]) => n === LINE_OF[id])?.[2] || ''} ${p.discontinued ? 'снят' : 'в продаже'}`);
+  return `<div class="cx-opt${p.discontinued ? ' is-off' : ''}" role="option" id="cx-o-${i}-${id}" data-id="${id}" data-q="${esc(key)}" aria-selected="false">
+    <i class="cx-mini${FOLD.has(id) ? ' cx-mini--fold' : ''}" aria-hidden="true"></i>
+    <span class="cx-opt__name">${esc(SHORT_NAMES[id])}${p.tag === 'Новинка' ? ' <em class="cx-opt__new">новинка</em>' : ''}</span>
+    <span class="cx-opt__meta mono">${esc(priceLine(p))}</span>
+    <span class="cx-opt__where mono" data-where></span>
+  </div>`;
+}
+
+function menuHtml(i) {
+  return `<div class="cx-menu__head">
+      <p class="cx-menu__title">Колонка ${i + 1}<span class="mono">${forms(COMPARE_MODELS.length)} · ${ON_SALE.length} в продаже</span></p>
+      <button type="button" class="cx-menu__close" data-menu-close aria-label="Закрыть">${ICON_CLOSE}</button>
+    </div>
+    <div class="cx-menu__search">${ICON_SEARCH}<input type="text" inputmode="search" enterkeyhint="done" autocomplete="off" spellcheck="false" placeholder="Найти: 0X6, Pro, складные…" aria-label="Найти модель" role="combobox" aria-expanded="true" aria-autocomplete="list" aria-controls="cx-list-${i}" data-menu-q></div>
+    <div class="cx-menu__opts">
+      <button type="button" class="cx-menu__chip" aria-pressed="false" data-menu-sale>Только в продаже</button>
+      <span class="cx-menu__count mono" aria-live="polite" data-menu-count></span>
+    </div>
+    <div class="cx-menu__list" role="listbox" id="cx-list-${i}" aria-label="Модели OY" data-lenis-prevent data-menu-list>
+      ${LINES.map(([name, ids], g) => `<div class="cx-menu__group" role="group" aria-labelledby="cx-g-${i}-${g}" data-group>
+        <p class="cx-menu__g mono" id="cx-g-${i}-${g}">${esc(name)}</p>
+        ${ids.map((id) => optHtml(i, id)).join('')}
+      </div>`).join('')}
+      <p class="cx-menu__empty" data-menu-empty hidden>Такой модели нет. Попробуйте «0X6», «Pro» или&nbsp;«складные».</p>
+    </div>`;
+}
 
 function mountStage(i) {
   const col = cols[i];
@@ -264,7 +321,12 @@ function renderCol(i) {
   const id = picks[i];
   const p = PRODUCTS[id];
   const color = colorOf[id] || p.defaultColor;
-  $('[data-pick]', col).value = id;
+  $('[data-pick-name]', col).textContent = SHORT_NAMES[id];
+  // линейка прячется на узком экране: там важнее статус, чем «Essential» ещё раз
+  $('[data-pick-sub]', col).innerHTML = `<span class="cx-pick__line">${esc(LINE_OF[id])} · </span>${p.discontinued ? 'снят<span class="cx-pick__line"> с продажи</span>' : p.tag === 'Новинка' ? 'новинка' : 'в продаже'}`;
+  const m = $('[data-pick-mini]', col);
+  m.classList.toggle('cx-mini--fold', FOLD.has(id));
+  m.style.setProperty('--c', p.swatches[color]);
   $('[data-stage-link]', col).href = p.href;
   const sw = $('[data-swatches]', col);
   sw.innerHTML = Object.entries(p.swatches).map(([c, hex]) =>
@@ -392,9 +454,156 @@ $('[data-share]').addEventListener('click', async () => {
   }
 });
 
+/* ---------- Панель выбора: открыть, найти, выбрать ---------- */
+
+const scrim = $('[data-scrim]');
+const sheetMQ = window.matchMedia('(max-width: 760px)');
+let openIdx = -1;
+
+function choose(i, next) {
+  if (picks[i] === next) return;
+  const j = picks.indexOf(next);
+  // Модель уже стоит в другой колонке — меняем их местами, как у Apple
+  if (j !== -1 && j !== i) {
+    picks[j] = picks[i];
+    renderCol(j);
+    mountStage(j);
+  }
+  picks[i] = next;
+  renderCol(i);
+  mountStage(i);
+  renderBody();
+}
+
+const visibleOpts = (menu) => $$('.cx-opt', menu).filter((o) => !o.hidden);
+function setActiveOpt(menu, opt) {
+  $$('.cx-opt.is-active', menu).forEach((o) => o.classList.toggle('is-active', false));
+  const q = $('[data-menu-q]', menu);
+  if (!opt) { q.setAttribute('aria-activedescendant', ''); return; }
+  opt.classList.add('is-active');
+  q.setAttribute('aria-activedescendant', opt.id);
+  // прокрутка только внутри списка, страница стоит на месте
+  const list = $('[data-menu-list]', menu);
+  const top = opt.offsetTop;
+  if (top < list.scrollTop + 34) list.scrollTop = Math.max(0, top - 34);
+  else if (top + opt.offsetHeight > list.scrollTop + list.clientHeight) list.scrollTop = top + opt.offsetHeight - list.clientHeight + 8;
+}
+
+function filterMenu(menu) {
+  const words = norm($('[data-menu-q]', menu).value).split(' ').filter(Boolean);
+  const saleOnly = $('[data-menu-sale]', menu).getAttribute('aria-pressed') === 'true';
+  let shown = 0;
+  $$('.cx-opt', menu).forEach((o) => {
+    const ok = words.every((w) => o.dataset.q.includes(w)) && !(saleOnly && o.classList.contains('is-off'));
+    o.hidden = !ok;
+    if (ok) shown++;
+  });
+  $$('[data-group]', menu).forEach((g) => { g.hidden = !$$('.cx-opt', g).some((o) => !o.hidden); });
+  $('[data-menu-empty]', menu).hidden = shown > 0;
+  $('[data-menu-count]', menu).textContent = words.length || saleOnly ? `найдено: ${shown}` : forms(shown);
+  const active = $('.cx-opt.is-active', menu);
+  if (!active || active.hidden) setActiveOpt(menu, visibleOpts(menu)[0] || null);
+}
+
+function openMenu(i) {
+  if (openIdx === i) return;
+  closeMenu(false);
+  openIdx = i;
+  const col = cols[i];
+  const menu = $('[data-menu]', col);
+  // на телефоне колонок две: третья не видна, и её модель для выбора — просто модель
+  const shown = sheetMQ.matches ? 2 : 3;
+  $$('.cx-opt', menu).forEach((o) => {
+    const k = picks.indexOf(o.dataset.id);
+    const at = k < shown ? k : -1;
+    o.setAttribute('aria-selected', String(at === i));
+    o.classList.toggle('is-other', at !== -1 && at !== i);
+    $('[data-where]', o).textContent = at === i ? 'выбрана' : at !== -1 ? `в колонке ${at + 1} · поменяются` : '';
+    $('.cx-mini', o).style.setProperty('--c', swatchOf(o.dataset.id));
+  });
+  $('[data-menu-q]', menu).value = '';
+  filterMenu(menu);
+  $('[data-picker]', col).classList.add('is-open');
+  col.classList.add('is-menu');
+  $('[data-pick-btn]', col).setAttribute('aria-expanded', 'true');
+  scrim.classList.add('is-on');
+  if (sheetMQ.matches) smooth.lenis?.stop();
+  setActiveOpt(menu, document.getElementById(`cx-o-${i}-${picks[i]}`));
+  // на телефоне не открываем клавиатуру сразу: сначала виден весь список
+  requestAnimationFrame(() => (sheetMQ.matches ? menu : $('[data-menu-q]', menu)).focus({ preventScroll: true }));
+}
+
+function closeMenu(returnFocus = true) {
+  if (openIdx < 0) return;
+  const col = cols[openIdx];
+  openIdx = -1;
+  $('[data-picker]', col).classList.toggle('is-open', false);
+  col.classList.toggle('is-menu', false);
+  const btn = $('[data-pick-btn]', col);
+  btn.setAttribute('aria-expanded', 'false');
+  scrim.classList.toggle('is-on', false);
+  smooth.lenis?.start();
+  if (returnFocus) btn.focus({ preventScroll: true });
+}
+
+scrim.addEventListener('click', () => closeMenu());
+document.addEventListener('pointerdown', (e) => {
+  if (openIdx >= 0 && !$('[data-picker]', cols[openIdx]).contains(e.target)) closeMenu(false);
+});
+sheetMQ.addEventListener('change', () => closeMenu(false));
+
 cols.forEach((col, i) => {
-  const sel = $('[data-pick]', col);
-  sel.innerHTML = optionsHtml;
+  const btn = $('[data-pick-btn]', col);
+  const menu = $('[data-menu]', col);
+  menu.innerHTML = menuHtml(i);
+  menu.tabIndex = -1;
+  const q = $('[data-menu-q]', menu);
+  btn.addEventListener('click', () => (openIdx === i ? closeMenu() : openMenu(i)));
+  btn.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); openMenu(i); }
+  });
+  $('[data-menu-close]', menu).addEventListener('click', () => closeMenu());
+  q.addEventListener('input', () => filterMenu(menu));
+  const sale = $('[data-menu-sale]', menu);
+  sale.addEventListener('click', () => {
+    sale.setAttribute('aria-pressed', String(sale.getAttribute('aria-pressed') !== 'true'));
+    filterMenu(menu);
+  });
+  const list = $('[data-menu-list]', menu);
+  list.addEventListener('click', (e) => {
+    const o = e.target.closest('.cx-opt');
+    if (!o) return;
+    closeMenu();
+    choose(i, o.dataset.id);
+  });
+  list.addEventListener('pointermove', (e) => {
+    const o = e.target.closest('.cx-opt');
+    if (o && e.pointerType === 'mouse' && !o.classList.contains('is-active')) setActiveOpt(menu, o);
+  });
+  menu.addEventListener('keydown', (e) => {
+    const opts = visibleOpts(menu);
+    const k = opts.indexOf($('.cx-opt.is-active', menu));
+    if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); closeMenu(); }
+    else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      e.preventDefault();
+      if (!opts.length) return;
+      const n = e.key === 'ArrowDown' ? Math.min(opts.length - 1, k + 1) : Math.max(0, k - 1);
+      setActiveOpt(menu, opts[n]);
+      if (document.activeElement === menu) q.focus({ preventScroll: true });
+    } else if ((e.key === 'PageDown' || e.key === 'PageUp') && opts.length) {
+      e.preventDefault();
+      setActiveOpt(menu, opts[e.key === 'PageDown' ? Math.min(opts.length - 1, k + 6) : Math.max(0, k - 6)]);
+    } else if (e.key === 'Enter' && k !== -1 && !e.target.closest('button')) {
+      e.preventDefault();
+      const id = opts[k].dataset.id;
+      closeMenu();
+      choose(i, id);
+    }
+  });
+  // фокус ушёл из панели клавишей Tab — закрываем
+  $('[data-picker]', col).addEventListener('focusout', (e) => {
+    if (openIdx === i && e.relatedTarget && !$('[data-picker]', col).contains(e.relatedTarget)) closeMenu(false);
+  });
   // Цвет: один обработчик на колонку, модель берётся текущая
   const sw = $('[data-swatches]', col);
   initRadioGroup(sw, (c) => {
@@ -406,20 +615,7 @@ cols.forEach((col, i) => {
     stages[i]?.setBodyColor(c);
     const dot = $$('.cx-sticky__name i', names)[i];
     if (dot) dot.style.setProperty('--c', PRODUCTS[id].swatches[c]);
-  });
-  sel.addEventListener('change', () => {
-    const next = sel.value;
-    const j = picks.indexOf(next);
-    // Модель уже стоит в другой колонке — меняем их местами, как у Apple
-    if (j !== -1 && j !== i) {
-      picks[j] = picks[i];
-      renderCol(j);
-      mountStage(j);
-    }
-    picks[i] = next;
-    renderCol(i);
-    mountStage(i);
-    renderBody();
+    $('[data-pick-mini]', col).style.setProperty('--c', PRODUCTS[id].swatches[c]);
   });
   renderCol(i);
 });
@@ -468,7 +664,7 @@ gsap.matchMedia().add({ reduce: '(prefers-reduced-motion: reduce)', motion: '(pr
   $$('[data-reveal]').forEach((el) => {
     gsap.fromTo(el, { opacity: 0, y: reduce ? 0 : 24 }, { opacity: 1, y: 0, duration: reduce ? 0.4 : 0.9, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 94%' } });
   });
-  if (!reduce) gsap.from('.cx-col', { y: 40, opacity: 0, duration: 1.1, ease: 'expo.out', stagger: 0.08, delay: 0.15 });
+  if (!reduce) gsap.from('.cx-col', { y: 40, opacity: 0, duration: 1.1, ease: 'expo.out', stagger: 0.08, delay: 0.15, clearProps: 'transform,opacity' }); // без transform: лист выбора на телефоне — position: fixed
   return () => splits.unsplitAll();
 });
 window.addEventListener('load', () => ScrollTrigger.refresh());

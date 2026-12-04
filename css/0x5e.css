@@ -315,6 +315,12 @@ html.e-dark .e--torch .e-small { color: rgba(244, 246, 255, .6); }
 .e-total span { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
 .e-total b { font-size: clamp(34px, 3vw, 46px); letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
 .e-total + .e-small { margin-top: 6px; text-align: right; }
+/* снят с продажи: плашка и карточка преемника */
+.disc-plate { display: inline-flex; align-items: center; gap: 8px; width: fit-content; margin: 0 0 16px; padding: 6px 12px; border: 1px solid var(--line-2); border-radius: 999px; background: var(--panel); font-size: 12px; letter-spacing: .04em; color: var(--fg); }
+.disc-plate::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: #C8102E; }
+.disc-plate a { color: var(--accent-text); text-decoration: underline; text-underline-offset: 3px; }
+.e-buy__panel--disc .e-total { margin-top: 0; padding-top: 0; border-top: 0; }
+.e-buy__panel--disc .e-total + .e-small { text-align: left; }
 .e-buy__panel .btn--wide { margin-top: 18px; }
 
 /* Коротко */
@@ -392,7 +398,7 @@ html.e-dark .e--torch .e-small { color: rgba(244, 246, 255, .6); }
   .e--glow .e-split__text { background: rgba(6, 8, 10, .88); border-color: rgba(92, 242, 214, .3); }
   .e--seam .e-split__text { grid-template-columns: 1fr; }
   .e--seam .e-loop { display: none; }
-  .e-mill { grid-template-columns: 1fr; align-content: start; gap: 8px; padding-top: calc(var(--header-h) + 14px); }
+  .e-mill { grid-template-columns: minmax(0, 1fr); align-content: start; gap: 8px; padding-top: calc(var(--header-h) + 14px); }
   .e-mill__text .e-h2 { font-size: 26px; }
   .e-mill__text .e-lead { display: none; }
   .e-steps { margin-top: 10px; }
@@ -418,3 +424,9 @@ html.e-dark .e--torch .e-small { color: rgba(244, 246, 255, .6); }
 
 /* ?og — кадр для превью ссылки */
 html.e-og .e-card, html.e-og .e-scroll, html.e-og .e-bar { display: none; }
+
+/* узкие телефоны: кристалл сжимается, подписи блоков переносятся по словам, а не уезжают за край */
+@media (max-width: 400px) {
+  .e-die { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 3px; padding: 6px; }
+  .e-die__b { padding: 0 2px; font-size: 10px; line-height: 1.2; letter-spacing: -.01em; }
+}

@@ -60,30 +60,31 @@ test('сравнение: цены совпадают с конфигураци�
   for (const r of COMPARE) assert.ok(r.length >= 2 + n && r.slice(0, 2 + n).every((x) => typeof x === 'string' && x.length));
 });
 
-test('в продаже семь моделей OY: весной 2031-го сняты 0X0, 0X2 Essential и вся линейка 0X1, зимой вышел 0X Butterfly, весной 2032-го — 0X4Q, а 0X2Q снят, осенью — 0X4, а 0X2 снят, весной 2033-го — 0X5 и 0X5 Essential, а 0X4 и 0X3 Essential сняты, в марте 2034-го — 0X5 Pro, а 0X2 Pro и Nova сняты, в августе — 0X5 Butterfly, а 0X Butterfly снят, в марте 2035-го — 0X5 Halo, и никто не снят, в апреле 2036-го — 0X6, а 0X5 снят', async () => {
+test('в продаже семь моделей OY: весной 2031-го сняты 0X0, 0X2 Essential и вся линейка 0X1, зимой вышел 0X Butterfly, весной 2032-го — 0X4Q, а 0X2Q снят, осенью — 0X4, а 0X2 снят, весной 2033-го — 0X5 и 0X5 Essential, а 0X4 и 0X3 Essential сняты, в марте 2034-го — 0X5 Pro, а 0X2 Pro и Nova сняты, в августе — 0X5 Butterfly, а 0X Butterfly снят, в марте 2035-го — 0X5 Halo, и никто не снят, в апреле 2036-го — 0X6, а 0X5 снят, в сентябре — 0X6 Essential, а 0X5 Essential снят', async () => {
   const { ON_SALE } = await import('../../js/data/products.js');
-  for (const id of ['0x0', '0x2e', '0x1e', '0x1', '0x1q', '0x1pro', 'pro', 'moth', '0x2q', '0x2', '0x4', '0x3e', '0x2pro', 'nova', 'butterfly', '0x5']) {
+  for (const id of ['0x0', '0x2e', '0x1e', '0x1', '0x1q', '0x1pro', 'pro', 'moth', '0x2q', '0x2', '0x4', '0x3e', '0x2pro', 'nova', 'butterfly', '0x5', '0x5e']) {
     assert.equal(PRODUCTS[id].discontinued, true, id);
     assert.equal(PRODUCTS[id].tag, 'Снят с продажи', id);
     assert.ok(!PRODUCTS[id].returned, id);
   }
-  assert.deepEqual(ON_SALE, ['0x5e', '0x4q', 'moth2', '0x6', '0x5pro', '0x5butterfly', '0x5halo']);
+  assert.deepEqual(ON_SALE, ['0x6e', '0x4q', 'moth2', '0x6', '0x5pro', '0x5butterfly', '0x5halo']);
 });
 
 test('у снятых моделей есть преемник в продаже', () => {
   assert.deepEqual(
     Object.values(PRODUCTS).filter((p) => p.discontinued).map((p) => [p.id, p.successor]),
-    [['0x1e', '0x5e'], ['0x2e', '0x5e'], ['0x3e', '0x5e'], ['0x0', '0x5e'], ['0x2', '0x6'], ['moth', 'moth2'], ['0x2q', '0x4q'], ['0x2pro', '0x5pro'], ['nova', '0x5pro'], ['0x4', '0x6'], ['0x5', '0x6'], ['butterfly', '0x5butterfly'], ['0x1', '0x6'], ['0x1q', '0x4q'], ['0x1pro', '0x5pro'], ['pro', '0x5pro']],
+    [['0x1e', '0x6e'], ['0x2e', '0x6e'], ['0x3e', '0x6e'], ['0x5e', '0x6e'], ['0x0', '0x6e'], ['0x2', '0x6'], ['moth', 'moth2'], ['0x2q', '0x4q'], ['0x2pro', '0x5pro'], ['nova', '0x5pro'], ['0x4', '0x6'], ['0x5', '0x6'], ['butterfly', '0x5butterfly'], ['0x1', '0x6'], ['0x1q', '0x4q'], ['0x1pro', '0x5pro'], ['pro', '0x5pro']],
   );
   for (const p of Object.values(PRODUCTS)) if (p.successor) assert.ok(!PRODUCTS[p.successor].discontinued);
 });
 
-test('лестница цен: модели в продаже идут по возрастанию, 0X3 Essential заканчивался дешевле 0X2, 0X5 Essential дешевле 0X4Q', async () => {
+test('лестница цен: модели в продаже идут по возрастанию, 0X3 Essential заканчивался дешевле 0X2, 0X5 и 0X6 Essential дешевле 0X4Q', async () => {
   const { ON_SALE } = await import('../../js/data/products.js');
   const from = ON_SALE.map((id) => PRODUCTS[id].configs[0].usd);
   assert.deepEqual(from, [...from].sort((a, b) => a - b));
   assert.ok(PRODUCTS['0x3e'].configs.at(-1).usd < PRODUCTS['0x2'].configs[0].usd);
   assert.ok(PRODUCTS['0x5e'].configs.at(-1).usd < PRODUCTS['0x4q'].configs[0].usd);
+  assert.ok(PRODUCTS['0x6e'].configs.at(-1).usd < PRODUCTS['0x4q'].configs[0].usd);
 });
 
 test('цены и цвета 0X2: память 11, 17, 21', () => {
@@ -139,7 +140,7 @@ test('0X2 Pro: 17, 21, 29 ГБ от $889, четыре цвета, первый 
   assert.equal(PRODUCTS['0x2pro'].defaultColor, 'sky');
   // дешевле предшественника
   assert.ok(PRODUCTS['0x2pro'].configs[0].usd < PRODUCTS['0x1pro'].configs[0].usd);
-  assert.deepEqual(Object.values(PRODUCTS).filter((p) => p.eu).map((p) => p.id), ['0x3e', '0x5e', 'moth', 'moth2', '0x2pro', 'nova', '0x4q', '0x4', '0x5', '0x6', '0x5pro', 'butterfly', '0x5butterfly', '0x5halo', '0x6texas']);
+  assert.deepEqual(Object.values(PRODUCTS).filter((p) => p.eu).map((p) => p.id), ['0x3e', '0x5e', '0x6e', 'moth', 'moth2', '0x2pro', 'nova', '0x4q', '0x4', '0x5', '0x6', '0x5pro', 'butterfly', '0x5butterfly', '0x5halo', '0x6texas']);
 });
 
 test('цены и цвета 0X1 Pro', () => {
@@ -249,18 +250,18 @@ test('0X Nova: был от $999 / €1149, один цвет «Сверхнов�
   }
 });
 
-test('метка «Новинка» — только у 0X6', () => {
-  assert.deepEqual(Object.values(PRODUCTS).filter((p) => p.tag === 'Новинка').map((p) => p.id), ['0x6']);
+test('метка «Новинка» — только у 0X6 Essential', () => {
+  assert.deepEqual(Object.values(PRODUCTS).filter((p) => p.tag === 'Новинка').map((p) => p.id), ['0x6e']);
 });
 
-test('0X3 Essential: реверанс 0X0 — четыре kill switch и фонарь на 5000 м, Cesium 1, пять цветов без красного, был от $399 / €469; снят весной 2033-го, преемник — 0X5 Essential', async () => {
+test('0X3 Essential: реверанс 0X0 — четыре kill switch и фонарь на 5000 м, Cesium 1, пять цветов без красного, был от $399 / €469; снят весной 2033-го; линейку теперь продолжает 0X6 Essential', async () => {
   const { COMPARE, COMPARE_MODELS, SHORT_NAMES } = await import('../../js/data/products.js');
   const p = PRODUCTS['0x3e'];
   assert.deepEqual(p.configs.map((c) => [c.id, c.usd, c.eur]), [['8/128', 399, 469], ['8/256', 449, 519], ['12/256', 499, 579]]);
   assert.deepEqual(p.colors, { radium: 'Радиевый', mustard: 'Горчичный', rocky: 'Скалистый', iberian: 'Иберийский', penguin: 'Пингвиний' });
   assert.ok(!Object.values(p.colors).some((c) => /красн/i.test(c)), 'легендарного красного больше нет');
   assert.ok(p.eu && p.cn);
-  assert.ok(p.discontinued && p.successor === '0x5e' && p.tag === 'Снят с продажи');
+  assert.ok(p.discontinued && p.successor === '0x6e' && p.tag === 'Снят с продажи');
   assert.equal(SHORT_NAMES['0x3e'], '0X3 Essential');
   const i = 2 + COMPARE_MODELS.indexOf('0x3e');
   const get = (label) => COMPARE.find((r) => r[1] === label)[i];
@@ -403,25 +404,24 @@ test('0X5: два сердца — OY Vitals на двух GP30 Duo, FIG Four, T
   for (const r of COMPARE) assert.ok(r[i] && r[i].length, `пусто: ${r[1]}`);
 });
 
-test('0X5 Essential: из одного куска — цельный алюминий, «Резонанс» 6,78 МГц сквозь металл, Cesium 5 и Palladium 5, две камеры, от $509', async () => {
+test('0X5 Essential: из одного куска — цельный алюминий, «Резонанс» 6,78 МГц сквозь металл, Cesium 5 и Palladium 5, две камеры, был от $509; снят в сентябре 2036-го, преемник — 0X6 Essential', async () => {
   const { COMPARE, COMPARE_MODELS, SHORT_NAMES, ON_SALE } = await import('../../js/data/products.js');
   const p = PRODUCTS['0x5e'];
-  // «Новинка» перешла к 0X5 Pro
-  assert.equal(p.tag, undefined);
-  assert.ok(!p.discontinued && p.eu && !p.cn);
+  assert.equal(p.tag, 'Снят с продажи');
+  assert.ok(p.discontinued && p.successor === '0x6e' && p.eu && !p.cn);
   assert.deepEqual(p.configs.map((c) => [c.id, c.usd, c.eur]), [['8/128', 509, 599], ['8/256', 559, 649], ['12/256', 609, 709]]);
   assert.equal(0x1FD, 509);
   assert.deepEqual(p.colors, { blank: 'Заготовка', anod: 'Анод', chips: 'Стружка', signal: 'Сигнальный', lacquer: 'Чёрный лак' });
   assert.equal(p.defaultColor, 'blank');
   assert.deepEqual(Object.keys(p.swatches), Object.keys(p.colors));
   assert.equal(SHORT_NAMES['0x5e'], '0X5 Essential');
-  // самый доступный OY в продаже; по цене — между снятыми 0X1 ($499) и 0X2 ($579)
-  assert.equal(ON_SALE[0], '0x5e');
+  // по цене — между снятым 0X1 ($499) и преемником 0X6 Essential
+  assert.ok(!ON_SALE.includes('0x5e'));
   assert.equal(COMPARE_MODELS[COMPARE_MODELS.indexOf('0x5e') - 1], '0x1');
-  assert.equal(COMPARE_MODELS[COMPARE_MODELS.indexOf('0x5e') + 1], '0x2');
+  assert.equal(COMPARE_MODELS[COMPARE_MODELS.indexOf('0x5e') + 1], '0x6e');
   const i = 2 + COMPARE_MODELS.indexOf('0x5e');
   const get = (label) => COMPARE.find((r) => r[1] === label)[i];
-  assert.equal(COMPARE[0][i], 'от $509');
+  assert.equal(COMPARE[0][i], 'Снят с продажи (был от $509)');
   assert.match(get('Процессор'), /^Cesium 5/);
   assert.match(get('Чип безопасности'), /^Palladium 5.*«Пломба»/);
   assert.match(get('Беспроводная зарядка'), /6,78 МГц.*сквозь цельный алюминий/);
@@ -549,10 +549,11 @@ test('0X6 Texas: первые очки OY — не телефон, в прода
   assert.ok(!Object.values(PRODUCTS).some((x) => x.successor === '0x6texas'));
 });
 
-test('0X6: под настроение — спинка «Хамелеон» на 12 тонов, одно сердце Fyr GP35, Tesseract 6, фронтальная 50 МП с автофокусом, 5000 мАч; «Новинка» от $799, 0X5 снят ради него', async () => {
+test('0X6: под настроение — спинка «Хамелеон» на 12 тонов, одно сердце Fyr GP35, Tesseract 6, фронтальная 50 МП с автофокусом, 5000 мАч; от $799, 0X5 снят ради него', async () => {
   const { COMPARE, COMPARE_MODELS, SHORT_NAMES, ON_SALE } = await import('../../js/data/products.js');
   const p = PRODUCTS['0x6'];
-  assert.equal(p.tag, 'Новинка');
+  // «Новинка» перешла к 0X6 Essential
+  assert.equal(p.tag, undefined);
   assert.equal(p.href, '/0x6/');
   assert.ok(!p.discontinued && p.eu && !p.cn && !p.successor);
   assert.deepEqual(p.configs.map((c) => [c.id, c.usd, c.eur]), [['12/256', 799, 899], ['16/512', 899, 999], ['16/1024', 1049, 1149]]);
@@ -584,5 +585,39 @@ test('0X6: под настроение — спинка «Хамелеон» н�
   assert.equal(get('Форма'), 'Моноблок');
   assert.equal(get('Цвета'), 'Лайм, Жвачка, Лазурь, Асфальт, Мел');
   assert.match(get('Выход'), /^Апрель 2036/);
+  for (const r of COMPARE) assert.ok(r[i] && r[i].length, `пусто: ${r[1]}`);
+});
+
+test('0X6 Essential: тот же кусок — корпус 0X5 Essential, камеры вертикально и «Объём», Cesium 6 и Palladium 6, «Резонанс» 25 Вт, цвета побежалости; «Новинка» от $549, 0X5 Essential снят ради него', async () => {
+  const { COMPARE, COMPARE_MODELS, SHORT_NAMES, ON_SALE } = await import('../../js/data/products.js');
+  const p = PRODUCTS['0x6e'];
+  assert.equal(p.tag, 'Новинка');
+  assert.equal(p.href, '/0x6e/');
+  assert.ok(!p.discontinued && p.eu && !p.cn && !p.successor);
+  assert.deepEqual(p.configs.map((c) => [c.id, c.usd, c.eur]), [['8/256', 549, 649], ['12/256', 599, 699], ['12/512', 639, 749]]);
+  assert.deepEqual([0x225, 0x257, 0x27F], [549, 599, 639]);
+  assert.deepEqual(p.colors, { blue: 'Синь', straw: 'Солома', bronze: 'Бронза', purple: 'Пурпур', scale: 'Окалина' });
+  assert.equal(p.defaultColor, 'blue');
+  assert.deepEqual(Object.keys(p.swatches), Object.keys(p.colors));
+  assert.equal(SHORT_NAMES['0x6e'], '0X6 Essential');
+  // самый доступный OY в продаже, сразу за 0X5 Essential в сравнении
+  assert.equal(ON_SALE[0], '0x6e');
+  assert.equal(COMPARE_MODELS[COMPARE_MODELS.indexOf('0x6e') - 1], '0x5e');
+  assert.deepEqual(Object.values(PRODUCTS).filter((x) => x.successor === '0x6e').map((x) => x.id), ['0x1e', '0x2e', '0x3e', '0x5e', '0x0']);
+  const i = 2 + COMPARE_MODELS.indexOf('0x6e');
+  const i5 = 2 + COMPARE_MODELS.indexOf('0x5e');
+  const get = (label, k = i) => COMPARE.find((r) => r[1] === label)[k];
+  assert.equal(COMPARE[0][i], 'от $549');
+  assert.match(COMPARE[1][i], /^от €649 · в продаже/);
+  assert.match(get('Процессор'), /^Cesium 6.*2 нм/);
+  assert.match(get('Чип безопасности'), /^Palladium 6.*«Пломба»/);
+  assert.match(get('Телевик'), /вертикально.*«Объём»/);
+  assert.match(get('Беспроводная зарядка'), /6,78 МГц, 25 Вт.*сквозь цельный алюминий/);
+  assert.match(get('Аккумулятор'), /^5300 мАч/);
+  assert.match(get('Система'), /CamelOS 4 Horizon/);
+  assert.match(get('Выход'), /^Сентябрь 2036/);
+  // корпус тот же: материалы, форма, разъёмы и фонарь совпадают с 0X5 Essential
+  for (const label of ['Материалы', 'Форма', '3,5 мм · USB-C', 'Сигнальный фонарь']) assert.equal(get(label), get(label, i5), label);
+  assert.equal(get('Цвета'), Object.values(p.colors).join(', '));
   for (const r of COMPARE) assert.ok(r[i] && r[i].length, `пусто: ${r[1]}`);
 });

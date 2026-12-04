@@ -763,7 +763,7 @@ const COLOR_NOTES = {
   signal: '«Сигнальный». Красный OY со времён 0X0, теперь в металле.',
   lacquer: '«Чёрный лак». Полировка и пять слоёв лака — единственный глянцевый цвет. Мелкие царапины будут, честно.',
 };
-const colorGrps = [$('[data-colors]'), $('[data-colors-buy]')];
+const colorGrps = [$('[data-colors]'), $('[data-colors-buy]')].filter(Boolean);
 const colorNote = $('[data-color-note]');
 const buyColor = $('[data-buy-color]');
 function applyColor(v, { instant = false, twirl = true } = {}) {
@@ -774,7 +774,7 @@ function applyColor(v, { instant = false, twirl = true } = {}) {
   root.dataset.color = v;
   store.set('oy-e5-color', v);
   colorNote.textContent = COLOR_NOTES[v];
-  buyColor.textContent = E5_COLORS[v].label;
+  if (buyColor) buyColor.textContent = E5_COLORS[v].label;
   stage?.setBodyColor(v, instant);
   if (!mill.raf) mill.raf = requestAnimationFrame(millLoop);
   if (changed && twirl && !instant && !reducedMode) gsap.fromTo(demo, { twirl: 0 }, { twirl: 1, duration: 1.1, ease: 'power3.inOut', onComplete: () => { demo.twirl = 0; } });
@@ -829,10 +829,12 @@ function paintTotal(animate = true) {
   const o = { v: from };
   gsap.to(o, { v: total, duration: 0.6, ease: 'power2.out', onUpdate: () => { totalOut.textContent = CUR[cur].f(Math.round(o.v)); } });
 }
-initRadioGroup(curGrp, (v) => { syncRadio(curGrp, v); cur = v; paintTotal(); });
-initRadioGroup(memGrp, (v) => { syncRadio(memGrp, v); paintTotal(); });
-paintTotal(false);
-$('[data-buy]').addEventListener('click', () => toast('Купить здесь нельзя: это концепт. Но брусок был настоящий — у нас в голове.'));
+// 0X5 Essential снят с продажи осенью 2036-го: калькулятора нет, на его месте — карточка 0X6 Essential
+if (curGrp && memGrp) {
+  initRadioGroup(curGrp, (v) => { syncRadio(curGrp, v); cur = v; paintTotal(); });
+  initRadioGroup(memGrp, (v) => { syncRadio(memGrp, v); paintTotal(); });
+  paintTotal(false);
+}
 
 /* ---------- Хореография ---------- */
 
