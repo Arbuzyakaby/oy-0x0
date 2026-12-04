@@ -528,19 +528,16 @@ function buildFallback(geo) {
   const uv = scr.attributes.uv;
   for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i), 1 - uv.getY(i));
   add(scr, 'Screen', 0, 0, HD + 0.02, 'Screen');
-  const capW = 2 * 11.2 + 2 * 9.3, capH = 18.6;
+  // у Plus капсула почти во всю ширину, как у 0X5 Butterfly: основная, сверхширокая и перископ в ряд
+  const capW = geo.tele ? W - 12.8 : 2 * 11.2 + 2 * 9.3, capH = 18.6;
   const cx = W / 2 - 6.4 - capW / 2, cz = HH - 6.4 - capH / 2;
-  // у Plus остров вытянут вниз: под основной камерой — перископ
-  const tz = cz - 15.2, islH = geo.tele ? capH / 2 + 15.2 + 6.2 + 2.3 : capH;
-  add(slab(capW, islH, capH / 2, 1.3, 0.5, 16), 'Island', cx, cz + capH / 2 - islH / 2, -HD - 0.65, 'Island');
-  for (const dx of [-11.2, 11.2]) {
-    add(cylZ(7, 0.4), 'LensChrome', cx + dx, cz, -HD - 1.4);
-    add(cylZ(5.2, 0.5), 'Lens', cx + dx, cz, -HD - 1.5);
-  }
-  // «Монокль» у Plus — в том же острове, под основной камерой
-  if (geo.tele) {
-    add(cylZ(6.2, 0.4), 'LensChrome', cx + 11.2, tz, -HD - 1.4);
-    add(cylZ(4.4, 0.5), 'Lens', cx + 11.2, tz, -HD - 1.5);
+  add(slab(capW, capH, capH / 2, 1.3, 0.5, 16), 'Island', cx, cz, -HD - 0.65, 'Island');
+  // +X — левый край со спины; основная — у самого края
+  const main = W / 2 - 6.4 - 9.3;
+  const lenses = geo.tele ? [main, main - 22.4, main - 39.4] : [cx + 11.2, cx - 11.2];
+  for (const x of lenses) {
+    add(cylZ(7, 0.4), 'LensChrome', x, cz, -HD - 1.4);
+    add(cylZ(5.2, 0.5), 'Lens', x, cz, -HD - 1.5);
   }
   add(boxG(0.6, 5.4, 1.8), 'Switch', -W / 2 - 0.25, HH - (geo.tele ? 40 : 38), 0, 'Switch');
   add(boxG(9, 0.4, 2), 'TorchGlow', 0, HH + 0.1, 0, 'Torch');

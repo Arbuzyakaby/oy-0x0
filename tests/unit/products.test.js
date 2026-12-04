@@ -60,7 +60,7 @@ test('сравнение: цены совпадают с конфигураци�
   for (const r of COMPARE) assert.ok(r.length >= 2 + n && r.slice(0, 2 + n).every((x) => typeof x === 'string' && x.length));
 });
 
-test('в продаже семь моделей OY: весной 2031-го сняты 0X0, 0X2 Essential и вся линейка 0X1, зимой вышел 0X Butterfly, весной 2032-го — 0X4Q, а 0X2Q снят, осенью — 0X4, а 0X2 снят, весной 2033-го — 0X5 и 0X5 Essential, а 0X4 и 0X3 Essential сняты, в марте 2034-го — 0X5 Pro, а 0X2 Pro и Nova сняты, в августе — 0X5 Butterfly, а 0X Butterfly снят, в марте 2035-го — 0X5 Halo, и никто не снят, в апреле 2036-го — 0X6, а 0X5 снят, в сентябре — 0X6 Essential, а 0X5 Essential снят, в декабре — 0X6 Plus, и никто не снят', async () => {
+test('в продаже семь моделей OY: весной 2031-го сняты 0X0, 0X2 Essential и вся линейка 0X1, зимой вышел 0X Butterfly, весной 2032-го — 0X4Q, а 0X2Q снят, осенью — 0X4, а 0X2 снят, весной 2033-го — 0X5 и 0X5 Essential, а 0X4 и 0X3 Essential сняты, в марте 2034-го — 0X5 Pro, а 0X2 Pro и Nova сняты, в августе — 0X5 Butterfly, а 0X Butterfly снят, в марте 2035-го — 0X5 Halo, и никто не снят, в апреле 2036-го — 0X6, а 0X5 снят, в сентябре — 0X6 Essential, а 0X5 Essential снят, в октябре — 0X6 Plus, и никто не снят', async () => {
   const { ON_SALE } = await import('../../js/data/products.js');
   for (const id of ['0x0', '0x2e', '0x1e', '0x1', '0x1q', '0x1pro', 'pro', 'moth', '0x2q', '0x2', '0x4', '0x3e', '0x2pro', 'nova', 'butterfly', '0x5', '0x5e']) {
     assert.equal(PRODUCTS[id].discontinued, true, id);
@@ -652,7 +652,7 @@ test('0X6 Plus: тот же 0X6, только экран 7″ и периско�
   assert.equal(get('Всего'), '4: три сзади, одна спереди');
   assert.equal(get('Аккумулятор'), '5600 мАч, Si-C');
   assert.equal(get('Цвета'), 'Лазурь, Асфальт, Мел');
-  assert.match(get('Выход'), /^Декабрь 2036/);
+  assert.match(get('Выход'), /^Октябрь 2036/);
   // остальное — как у 0X6
   for (const label of ['Чип безопасности', 'Процессор', 'Аппаратное отключение', 'Фронтальные', 'Система', 'Обновления · гарантия']) assert.equal(get(label), COMPARE.find((r) => r[1] === label)[i6], label);
   for (const r of COMPARE) assert.ok(r[i] && r[i].length, `пусто: ${r[1]}`);

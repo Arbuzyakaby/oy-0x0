@@ -8,16 +8,16 @@ OY 0X6 Plus — процедурная модель для промо-сайта
 Строит модель с нуля и экспортирует models/oy0x6plus.glb.
 
 OY 0X6 Plus — та же шестёрка, только больше: экран 7″, 163,8 × 77,4 × 7,4 мм,
-198 г и третья камера — перископ 5× «Монокль». Все три камеры в одном
-острове: капсула ○X○ сверху, как у 0X6, а под основной — перископ, остров
-вытянут вниз прямоугольником со скруглёнными углами. Всё остальное как у 0X6
-(blender/build_oy0x6.py). Рамка из
+198 г и третья камера — перископ 5× «Монокль». Капсула камер горизонтальная
+и почти во всю ширину, как «Визор» у 0X5 Butterfly: основная, гравировка «X»,
+сверхширокая, перископ и на конце — вспышка с микрофоном. Знак OY на спинке
+меньше, чем у 0X6. Всё остальное как у 0X6 (blender/build_oy0x6.py). Рамка из
 анодированного алюминия в цвет модели (Лазурь, Асфальт, Мел),
 плоское стекло спереди, сзади — матовое стекло со слоем «Хамелеон»: материал
 Body, цвет которого сайт меняет на лету. Островок камер — горизонтальная
 «капсула» из того же анодированного алюминия, что и рамка: два одинаковых
 объектива и гравировка «X» между ними — ○X○, лицо первого 0X0, буквально.
-Вспышка и микрофон — в том же острове, под сверхширокой. Справа — громкость и питание (отпечаток
+Вспышка и микрофон — на правом конце капсулы. Справа — громкость и питание (отпечаток
 под экраном, в кнопке его нет), слева — «Рубильник» на три положения (нода
 Switch, ходит по высоте: glTF Y). Сигнальный фонарь — окно на верхней грани.
 Снизу — USB-C, динамик и лоток nano-SIM. Знак OY (○×○) в нижней трети спинки
@@ -58,26 +58,24 @@ ISL_TOP = BACK + ISL_H
 LENS_R = 7.0              # оба объектива одного размера
 LENS_DX = 11.2            # от центра капсулы до центра объектива
 PAD = 2.3
-CAP_W = 2 * LENS_DX + 2 * (LENS_R + PAD)
 CAP_H = 2 * (LENS_R + PAD)
 EDGE = 6.4                # от края корпуса до капсулы
+CAP_W = W - 2 * EDGE      # почти во всю ширину, как «Визор» 0X5 Butterfly
 
 # центр капсулы со спины: слева сверху
 CAP_BX = -HW + EDGE + CAP_W / 2
 CAP_Z = HH - EDGE - CAP_H / 2
 
-# «Монокль» — перископ 5× под основной камерой, в том же острове
-TELE_R = 6.2
-TELE_BX = CAP_BX - LENS_DX
-TELE_Z = CAP_Z - (LENS_R + 2.0 + TELE_R)
-# остров на три камеры: верх — как капсула 0X6, низ — по перископу
-ISL_T = CAP_Z + CAP_H / 2
-ISL_B = TELE_Z - TELE_R - PAD
-ISL_HGT = ISL_T - ISL_B
-ISL_Z = (ISL_T + ISL_B) / 2
+# слева направо (со спины): основная, «X», сверхширокая, перископ, вспышка
+CAP_L = -HW + EDGE
+MAIN_BX = CAP_L + PAD + LENS_R
+WIDE_BX = MAIN_BX + 2 * LENS_DX
+TELE_R = LENS_R
+TELE_BX = WIDE_BX + 17.0
+FLASH_BX = TELE_BX + TELE_R + 3.8
 
 MARK_Z = -41.0
-MARK_K = 0.42
+MARK_K = 0.28              # знак OY меньше, чем у 0X6 (0,42)
 
 VOL_Z, POWER_Z = HH - 38.0, HH - 63.0
 SWITCH_Z = HH - 40.0
@@ -188,13 +186,13 @@ for (a, c) in (((28, 6.5), (36, 17.5)), ((36, 6.5), (28, 17.5))):
 b.build(parent=root)
 
 # ----------------------------------------------------------------------------
-# Остров на три камеры: ○X○ сверху, перископ под основной
+# Капсула на три камеры, горизонтальная, как у 0X5 Butterfly
 # ----------------------------------------------------------------------------
 
-cx, cz = back_pt(CAP_BX, ISL_Z)
+cx, cz = back_pt(CAP_BX, CAP_Z)
 b = Builder("Island", ["Island", "LensChrome", "LensBezel", "Dark", "Lens", "LensCoat", "LensInner", "Engrave"])
 # плато со скруглённой кромкой: от спинки вверх на 1,3 мм
-b.prism(rrect(CAP_W, ISL_HGT, CAP_H / 2, seg=24, cx=cx, cy=cz), "Y", BACK - 0.05, ISL_TOP, "Island", bevel_end=0.55, seg=5)
+b.prism(rrect(CAP_W, CAP_H, CAP_H / 2, seg=24, cx=cx, cy=cz), "Y", BACK - 0.05, ISL_TOP, "Island", bevel_end=0.55, seg=5)
 
 
 def lens(b, bx, z, r, base=ISL_TOP):
@@ -210,22 +208,23 @@ def lens(b, bx, z, r, base=ISL_TOP):
     b.dome(rg * 0.24, 0.05, x, zz, g + 0.13, "LensInner", seg=64, rings=4)
 
 
-lens(b, CAP_BX - LENS_DX, CAP_Z, LENS_R)       # основная 200 Мп — слева
-lens(b, CAP_BX + LENS_DX, CAP_Z, LENS_R)       # сверхширокая с макро — справа
-lens(b, TELE_BX, TELE_Z, TELE_R)               # перископ 5× «Монокль» — под основной
+lens(b, MAIN_BX, CAP_Z, LENS_R)                # основная 200 Мп — слева
+lens(b, WIDE_BX, CAP_Z, LENS_R)                # сверхширокая с макро
+lens(b, TELE_BX, CAP_Z, TELE_R)                # перископ 5× «Монокль»
 
 # гравировка «X» между объективами
 xr = 2.0
-for (a, c) in (((CAP_BX - xr, CAP_Z - xr), (CAP_BX + xr, CAP_Z + xr)), ((CAP_BX - xr, CAP_Z + xr), (CAP_BX + xr, CAP_Z - xr))):
+XB = (MAIN_BX + WIDE_BX) / 2
+for (a, c) in (((XB - xr, CAP_Z - xr), (XB + xr, CAP_Z + xr)), ((XB - xr, CAP_Z + xr), (XB + xr, CAP_Z - xr))):
     seg(b, back_pt(*a), back_pt(*c), 0.32, ISL_TOP - 0.06, ISL_TOP + 0.015, "Engrave")
 b.build(parent=root, sharp_angle=60.0, uv_plane=(-HW, HW, -HH, HH))
 
-# вспышка и микрофон — в острове, под сверхширокой
+# вспышка и микрофон — на правом конце капсулы
 b = Builder("FlashMic", ["LensChrome", "Flash", "Dark"])
-fx, fz = back_pt(CAP_BX + LENS_DX - 1.6, TELE_Z)
+fx, fz = back_pt(FLASH_BX, CAP_Z + 2.6)
 b.tube(2.0, 2.4, "Y", fx, fz, ISL_TOP - 0.1, ISL_TOP + 0.08, "LensChrome", seg=64)
 b.prism(circle(2.0, 64, fx, fz), "Y", ISL_TOP - 0.1, ISL_TOP + 0.05, "Flash")
-mx, mz = back_pt(CAP_BX + LENS_DX + 4.2, TELE_Z)
+mx, mz = back_pt(FLASH_BX, CAP_Z - 3.4)
 b.prism(circle(0.42, 24, mx, mz), "Y", ISL_TOP - 0.1, ISL_TOP + 0.01, "Dark")
 b.build(parent=root)
 

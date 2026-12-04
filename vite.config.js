@@ -17,7 +17,7 @@ import { partials } from './tools/partials.mjs';
 
 const ROOT = fileURLToPath(new URL('.', import.meta.url));
 // папки, где лежат не страницы сайта
-const NOT_SITE = new Set(['node_modules', 'dist', 'public', 'docs', 'preview', 'tests', 'tools', 'blender', 'models', 'css', 'js']);
+const NOT_SITE = new Set(['node_modules', 'dist', 'public', 'docs', 'preview', 'tests', 'tools', 'blender', 'models', 'css', 'js', 'promo']);
 
 function findPages(dir = ROOT) {
   return readdirSync(dir).flatMap((n) => {

@@ -830,13 +830,13 @@ test('страница /0x6plus/: та же страница-хамелеон, �
   assert.ok(read('index.html').includes('data-model="0x6plus"'), '0X6 Plus нет на витрине');
 });
 
-test('страница /0x6plus/specs/: все разделы, одна h1, оглавление сходится, цены из данных, 7″ и перископ в общем острове', () => {
+test('страница /0x6plus/specs/: все разделы, одна h1, оглавление сходится, цены из данных, 7″ и перископ в горизонтальной капсуле', () => {
   const html = read('0x6plus/specs/index.html');
   assert.equal((html.match(/<h1\b/g) || []).length, 1);
   const ids = new Set([...html.matchAll(/ id="([^"]+)"/g)].map((m) => m[1]));
   for (const [, href] of html.matchAll(/href="#([^"]+)"/g)) assert.ok(ids.has(href), `нет #${href}`);
   for (const c of PRODUCTS['0x6plus'].configs) assert.ok(html.includes(`$${c.usd} · €${c.eur}`), c.id);
-  for (const re of [/0x3B5/, /163,8&nbsp;мм/, /77,4&nbsp;мм/, /198&nbsp;г/, /7,0″/, /Перископ «Монокль»/, /5600&nbsp;мАч/, /Лазурь, Асфальт, Мел/, /Остров камер/]) assert.match(html, re);
+  for (const re of [/0x3B5/, /163,8&nbsp;мм/, /77,4&nbsp;мм/, /198&nbsp;г/, /7,0″/, /Перископ «Монокль»/, /5600&nbsp;мАч/, /Лазурь, Асфальт, Мел/, /Капсула камер/, /0X5 Butterfly/, /октября 2036/]) assert.match(html, re);
   assert.ok(!/Лайм|Жвачка|островок/.test(html), 'у Plus нет «Лайма», «Жвачки» и отдельного островка');
 });
 
