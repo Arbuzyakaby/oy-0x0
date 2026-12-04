@@ -88,15 +88,15 @@ main .h2 { font-family: var(--sans); font-weight: 650; letter-spacing: -.035em; 
 .tile--h1 { --tile-bg: #F4EDE2; --tile-fg: #1E1A16; --tile-accent: #1F4FD8; --tile-accent-ink: #fff; --tile-glow: rgba(31, 79, 216, .14); }
 .tile--pro { --tile-bg: #E3E0D7; --tile-fg: #16171A; --tile-accent: #1E4650; --tile-accent-ink: #fff; --tile-glow: rgba(30, 70, 80, .18); }
 .tile--bfly { --tile-bg: #140A18; --tile-accent: #D24C8F; --tile-accent-ink: #fff; --tile-glow: rgba(210, 76, 143, .3); }
-.tile--x5 { --tile-bg: #04080A; --tile-fg: #E6F1EC; --tile-accent: #6CFF9E; --tile-accent-ink: #04140A; --tile-glow: rgba(108, 255, 158, .18); }
-.tile--x5 { background: linear-gradient(rgba(108, 255, 158, .05) 1px, transparent 1px) 0 0 / 100% 28px, linear-gradient(90deg, rgba(108, 255, 158, .05) 1px, transparent 1px) 0 0 / 28px 100%, #04080A; }
+.tile--x6 { --tile-bg: #F3F5E9; --tile-fg: #121316; --tile-accent: #121316; --tile-accent-ink: #fff; --tile-glow: rgba(198, 242, 58, .35); }
+.tile--x6 { background: radial-gradient(60% 55% at 50% 78%, rgba(198, 242, 58, .55), transparent 70%), radial-gradient(40% 40% at 85% 20%, rgba(242, 141, 178, .35), transparent 70%), radial-gradient(40% 40% at 12% 30%, rgba(140, 203, 245, .35), transparent 70%), #F3F5E9; }
 .tile--e5 { --tile-bg: #E9EBEC; --tile-fg: #14171A; --tile-accent: #1F4FD8; --tile-accent-ink: #fff; --tile-glow: rgba(31, 79, 216, .14); }
 .tile--q4 { --tile-bg: #EEE7DC; --tile-fg: #1E1B18; --tile-accent: #9A4A2E; --tile-accent-ink: #fff; --tile-glow: rgba(210, 105, 63, .2); }
 .tile--moth { --tile-bg: #1C130C; --tile-accent: #F29A3A; --tile-accent-ink: #1C0F02; --tile-glow: rgba(242, 154, 58, .26); }
 .tile--osmium { --tile-bg: #14110E; --tile-accent: #FFB547; --tile-accent-ink: #2A1A06; --tile-glow: rgba(255, 181, 71, .22); }
 .tile--kbook { --tile-bg: #FBF7F0; --tile-fg: #2A211A; --tile-accent: #2F6BFF; --tile-accent-ink: #fff; --tile-glow: rgba(47, 107, 255, .12); }
 /* на светлых плитках тонкая кнопка читается текстом цвета акцента */
-.tile:is(.tile--h1, .tile--pro, .tile--e5, .tile--q4, .tile--kbook) { --tile-accent-text: var(--tile-accent); }
+.tile:is(.tile--h1, .tile--x6, .tile--pro, .tile--e5, .tile--q4, .tile--kbook) { --tile-accent-text: var(--tile-accent); }
 
 /* ---------- Появление ---------- */
 
