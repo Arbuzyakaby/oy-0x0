@@ -427,7 +427,7 @@ html body .site-header:has(.gnav__item--menu:is(:hover, :focus-within)), html.gn
   .gnav__list { display: block; padding: 8px var(--gutter) 48px; }
   .gnav__item { border-bottom: 1px solid var(--line); }
   .gnav__top { padding: 16px 0; font-size: 26px; font-weight: 650; letter-spacing: -.02em; opacity: 1; }
-  .gnav__fly { position: static; clip-path: none; visibility: visible; background: none; border: 0; }
+  .gnav__fly { position: static; clip-path: none; visibility: inherit; background: none; border: 0; }
   .gnav__fly-in { opacity: 1; translate: none; padding: 0 0 20px; grid-template-columns: 1fr; gap: 20px; }
   .gnav__col--wide ul { grid-template-columns: 1fr; }
   .gnav__big span { font-size: 19px; }
