@@ -851,7 +851,7 @@ const COLOR_NOTES = {
   mourning: '«Траурница». Шоколадная спинка и кремовая рамка — как светлая кайма на тёмных крыльях.',
   pearl: '«Перламутровка». Перламутровое стекло с переливом и медная рамка — изнанка крыла и его лицо.',
 };
-const colorGrps = [$('[data-colors]'), $('[data-colors-buy]')];
+const colorGrps = [$('[data-colors]'), $('[data-colors-buy]')].filter(Boolean);
 const colorNote = $('[data-color-note]');
 const buyColor = $('[data-buy-color]');
 function applyColor(v, { instant = false, twirl = true } = {}) {
@@ -862,7 +862,7 @@ function applyColor(v, { instant = false, twirl = true } = {}) {
   root.dataset.color = v;
   store.set('oy-x5b-color', v);
   colorNote.textContent = COLOR_NOTES[v];
-  buyColor.textContent = B5_COLORS[v].label;
+  if (buyColor) buyColor.textContent = B5_COLORS[v].label;
   stage?.setBodyColor(v, instant);
   if (!save.skins.includes(v)) { save.skins.push(v); persist(); }
   if (save.skins.length >= 5) unlock('skin');
@@ -900,10 +900,13 @@ function paintTotal(animate = true) {
   const o = { v: from };
   gsap.to(o, { v: total, duration: 0.6, ease: 'power2.out', onUpdate: () => { totalOut.textContent = CUR[cur].f(Math.round(o.v)); } });
 }
-initRadioGroup(curGrp, (v) => { syncRadio(curGrp, v); cur = v; paintTotal(); });
-initRadioGroup(memGrp, (v) => { syncRadio(memGrp, v); paintTotal(); });
-paintTotal(false);
-$('[data-buy]').addEventListener('click', () => toast('Сохраниться здесь нельзя: это концепт. Прогресс тайн и достижений браузер помнит.'));
+// 0X5 Butterfly снят с продажи в декабре 2036-го: калькулятора нет, на его месте — карточка 0X6 Ultra
+if (curGrp && memGrp) {
+  initRadioGroup(curGrp, (v) => { syncRadio(curGrp, v); cur = v; paintTotal(); });
+  initRadioGroup(memGrp, (v) => { syncRadio(memGrp, v); paintTotal(); });
+  paintTotal(false);
+  $('[data-buy]')?.addEventListener('click', () => toast('Сохраниться здесь нельзя: это концепт. Прогресс тайн и достижений браузер помнит.'));
+}
 
 /* ---------- Титры ---------- */
 

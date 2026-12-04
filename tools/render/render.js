@@ -8,6 +8,7 @@ import { createOYMoth2 } from '../../js/models/oymoth.js';
 import { createOY0X5 } from '../../js/models/oy0x5.js';
 import { createOY0X5Pro } from '../../js/models/oy0x5pro.js';
 import { createOY0X5Butterfly } from '../../js/models/oy0x5butterfly.js';
+import { createOY0X6Ultra } from '../../js/models/oy0x6ultra.js';
 import { createOY0X5Halo } from '../../js/models/oy0x5halo.js';
 import { createOY0X6Texas } from '../../js/models/oy0x6texas.js';
 import { createOY0X6, createOY0X6Plus } from '../../js/models/oy0x6.js';
@@ -27,6 +28,7 @@ const SHOTS = {
   '0x6plus': [createOY0X6Plus, 'azure', phone(163.8, -PI + 0.5)],
   '0x5pro': [createOY0X5Pro, 'iris', phone(164.2, -PI + 0.55, { ext: 1 })],
   '0x5butterfly': [createOY0X5Butterfly, 'peacock', phone(128, -PI + 0.5, { fold: 1 })],
+  '0x6ultra': [createOY0X6Ultra, 'ultramarine', phone(130, -PI + 0.5, { fold: 1 })],
   '0x5halo': [createOY0X5Halo, 'noon', phone(152, -0.5, { fold: 1 })],
   // очки — широкие: снимаем в кадре 900 × 500, дужки раскрыты, стёкла чуть тонированы
   '0x6texas': [createOY0X6Texas, 'dune', { x: 0, y: 0, fx: 0, fy: 0, fz: -0.42, rx: 0.16, ry: -0.55, rz: 0.03, dist: 4.2, float: 0, vis: 1, spin: 0, fold: 0, shade: 0.4 }],

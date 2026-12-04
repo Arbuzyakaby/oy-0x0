@@ -14,17 +14,18 @@
 // img — картинка для выбора; tone — цвет лица модели: им подсвечивается полка
 export const DEVICES = {
   '0x6': { name: 'OY 0X6', short: '0X6', group: 'oy', href: '/0x6/', img: '/img/home/0x6-1x.webp', tone: '#B7E04A', line: 'Спинка меняет цвет. Чехол её не прячет, шнурок — в тон.' },
-  '0x6e': { name: 'OY 0X6 Essential', short: '0X6 Essential', group: 'oy', href: '/0x6e/', img: '/img/accessories/dev-0x6e.webp', tone: '#3459B5', tag: 'Новинка', line: 'Цельный алюминий, «Резонанс» сквозь металл и 3,5 мм. Всё, что к ним просится.' },
+  '0x6e': { name: 'OY 0X6 Essential', short: '0X6 Essential', group: 'oy', href: '/0x6e/', img: '/img/accessories/dev-0x6e.webp', tone: '#3459B5', line: 'Цельный алюминий, «Резонанс» сквозь металл и 3,5 мм. Всё, что к ним просится.' },
   '0x4q': { name: 'OY 0X4Q', short: '0X4Q', group: 'oy', href: '/0x4q/', img: '/img/home/0x4q-1x.webp', tone: '#9A4A2E', line: 'Шесть «Планок» на одной спинке. Снимаются за секунду, в цвет рамки.' },
-  moth2: { name: 'OY 0X Moth 2', short: '0X Moth 2', group: 'oy', href: '/moth2/', img: '/img/home/moth2-1x.webp', tone: '#F28C28', line: 'Двенадцать цветов раскладушки — двенадцать цветов «Кокона».' },
-  '0x5pro': { name: 'OY 0X5 Pro', short: '0X5 Pro', group: 'oy', href: '/0x5pro/', img: '/img/home/0x5pro-1x.webp', tone: '#2E6B78', line: 'Шайба выезжает, E Ink светит сквозь окно, а 0Pen 2 бывает запасным.' },
-  '0x5butterfly': { name: 'OY 0X5 Butterfly', short: '0X5 Butterfly', group: 'oy', href: '/0x5butterfly/', img: '/img/home/0x5butterfly-1x.webp', tone: '#8A2A5A', line: 'Книжка, которая запускает .exe. Ей нужны крылья — и мы их сделали.' },
+  '0x6ultra': { name: 'OY 0X6 Ultra', short: '0X6 Ultra', group: 'oy', href: '/0x6ultra/', img: '/img/home/0x6ultra-1x.webp', tone: '#2A44B8', tag: 'Новинка', line: 'Книжка, которая встаёт на стол: шайба XMagnum, станция на ночь и USB4 до монитора.' },
   '0x5halo': { name: 'OY 0X5 Halo', short: '0X5 Halo', group: 'oy', href: '/0x5halo/', img: '/img/home/0x5halo-1x.webp', tone: '#C9A66B', line: 'Чехла у Halo нет и не будет: экран со всех сторон. Зато есть где его поставить.' },
   '0x6texas': { name: 'OY 0X6 Texas', short: '0X6 Texas', group: 'glasses', href: '/0x6texas/', img: '/img/home/0x6texas-1x.webp', tone: '#C29F70', line: 'Очки, которые видят только вас. Шнурок, ночное место и тишина в кармане.' },
   h1: { name: 'Fyr H1', short: 'H1', group: 'fyr', href: '/fyr/h1/', img: '/img/home/h1-1x.webp', tone: '#3E7FA8', line: 'Спинка из замороженного стекла — и чехол, который выглядит так же.' },
   osmium: { name: 'Fyr Osmium X0', short: 'Osmium X0', group: 'fyr', href: '/fyr/', img: '/img/home/osmium-1x.webp', tone: '#2F6BFF', line: 'Фторэластомер, титан и шайба без прошивки.' },
   kbook: { name: 'Fyr KBook 1', short: 'KBook 1', group: 'fyr', href: '/fyr/kbook/', img: '/img/home/kbook-1x.webp', tone: '#7C8594', line: 'Войлок готландских овец и блок, который заряжает всё сразу.' },
 
+  '0x5butterfly': { name: 'OY 0X5 Butterfly', short: '0X5 Butterfly', group: 'old', href: '/0x5butterfly/' },
+  '0x5pro': { name: 'OY 0X5 Pro', short: '0X5 Pro', group: 'old', href: '/0x5pro/' },
+  moth2: { name: 'OY 0X Moth 2', short: '0X Moth 2', group: 'old', href: '/moth2/' },
   '0x5e': { name: 'OY 0X5 Essential', short: '0X5 Essential', group: 'old', href: '/0x5e/' },
   '0x5': { name: 'OY 0X5', short: '0X5', group: 'old', href: '/0x5/' },
   '0x4': { name: 'OY 0X4', short: '0X4', group: 'old', href: '/0x4/' },
@@ -55,11 +56,11 @@ export const KINDS = ['Чехлы', 'Защита', 'Модули', 'Перо', 
 // Устройства в продаже — столбцы таблицы «Что к чему»
 export const CURRENT = Object.keys(DEVICES).filter((id) => DEVICES[id].group !== 'old');
 
-const NOW_PHONES = ['0x6', '0x6e', '0x4q', 'moth2', '0x5pro', '0x5butterfly', '0x5halo', 'h1'];
+const NOW_PHONES = ['0x6', '0x6e', '0x4q', '0x6ultra', '0x5halo', 'h1'];
 const OLD_PHONES = Object.keys(DEVICES).filter((id) => DEVICES[id].group === 'old');
 const PHONES = [...NOW_PHONES, ...OLD_PHONES];
 // XMagnum: магниты на спинке — по таблице сравнения
-const XMAGNUM = ['0x6', '0x4q', 'moth2', '0x5pro', '0x5butterfly', '0x5halo', '0x5', '0x4', 'butterfly', '0x2pro', '0x2', '0x2q', '0x1pro', '0x1q', 'moth'];
+const XMAGNUM = ['0x6', '0x4q', '0x6ultra', 'moth2', '0x5pro', '0x5butterfly', '0x5halo', '0x5', '0x4', 'butterfly', '0x2pro', '0x2', '0x2q', '0x1pro', '0x1q', 'moth'];
 // 3,5 мм
 const JACK = ['0x6e', '0x5halo', '0x5e', '0x2pro', '0x1pro', '0x2', '0x3e', '0x2e', '0x1', '0x1e', '0x0', 'pro'];
 // USB-C: у 0X2Q и 0X1Q разъёмов нет
@@ -345,7 +346,7 @@ export const ACCESSORIES = [
     kind: 'Зарядка',
     brand: 'fyr',
     scope: 'all',
-    fits: ['0x6', '0x4q', 'moth2', '0x5pro', '0x5butterfly', '0x5halo', 'osmium', '0x6texas', '0x5', '0x4'],
+    fits: ['0x6', '0x4q', '0x6ultra', 'moth2', '0x5pro', '0x5butterfly', '0x5halo', 'osmium', '0x6texas', '0x5', '0x4'],
     usd: 149,
     eur: 165,
     tag: 'Новинка',

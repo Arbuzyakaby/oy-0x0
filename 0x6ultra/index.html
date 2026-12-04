@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="ru" data-x6u data-color="ultramarine">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>OY 0X6 Ultra — один за троих</title>
+  <meta name="description" content="OY 0X6 Ultra — третья книжка OY и один телефон вместо трёх: Moth 2, 0X5 Pro и 0X5 Butterfly. Складной экран 8,1″, петля «Имаго 2», шайба «Тубус 2» 3–20×, E Ink на спинке, 0Pen 3. Внутри — Fyr GP40 UltraD, первый x86-64 у OY, вместе с AMD: режим «Стол» и .exe без эмуляции. Графика FIG SixNV. От $1799. Концепт.">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#F6F3EC">
+  <link rel="canonical" href="https://oy0x.online/0x6ultra/">
+
+  <!-- Превью ссылки в мессенджерах и соцсетях -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="OY">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:url" content="https://oy0x.online/0x6ultra/">
+  <meta property="og:title" content="OY 0X6 Ultra — один за троих">
+  <meta property="og:description" content="Книжка 8,1″, шайба «Тубус 2», E Ink и 0Pen 3, а внутри — x86-64 вместе с AMD: подключили к монитору — и это компьютер. Вместо Moth 2, 0X5 Pro и 0X5 Butterfly. От $1799. Концепт.">
+  <meta property="og:image" content="https://oy0x.online/og-0x6ultra.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="OY 0X6 Ultra цвета «Ультрамарин»: сложенная книжка на развороте светлой бумаги, на внешнем экране — титул, рядом заголовок «Один за троих.» и цена от $1799">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; worker-src 'self' blob:; form-action 'none'; base-uri 'none'; object-src 'none';">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23F6F3EC'/%3E%3Cpath d='M32 10v44' stroke='%232A44B8' stroke-width='3'/%3E%3Cpath d='M30 14H12v36h18M34 14h18v36H34' fill='none' stroke='%231B1D24' stroke-width='3.5' stroke-linejoin='round'/%3E%3C/svg%3E">
+
+  <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/fonts.css">
+  <link rel="stylesheet" href="/css/core.css">
+  <link rel="stylesheet" href="/css/0x6ultra.css">
+  <link rel="stylesheet" href="/css/fyr.css">
+
+  <script>document.documentElement.classList.add('js');try{var c=localStorage.getItem('oy-x6u-color');if(/^(ultramarine|orange|iris|peacock|graphite)$/.test(c))document.documentElement.dataset.color=c}catch(e){}</script>
+  <script>try{if(sessionStorage.getItem('fyr')==='1'){var r=document.documentElement;r.dataset.brand='fyr';r.classList.add('fyr-pending')}}catch(e){}</script>
+  <script type="module" src="/js/fyr/hijack.js"></script>
+  <script type="module" src="/js/pages/0x6ultra.js"></script>
+</head>
+<body>
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7.5 3v5.5c0 4.4-3.2 8.2-7.5 9.5-4.3-1.3-7.5-5.1-7.5-9.5V6z"/></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+      <symbol id="i-exe" viewBox="0 0 40 48"><path d="M6 2h20l10 10v32a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z"/><path d="M26 2v10h10"/></symbol>
+    </defs>
+  </svg>
+
+  <a class="skip-link" href="#main">Перейти к содержанию</a>
+
+  <!-- Лоадер: книжка раскрывается -->
+  <div class="loader u-loader" id="loader" role="status" aria-live="polite">
+    <span class="u-loader__book" aria-hidden="true"><i></i><i></i></span>
+    <span class="loader__label mono">Раскрываем…</span>
+  </div>
+
+  <!-- Бумага, корешок посередине разворота, колонтитулы и номера страниц -->
+  <div class="u-paper" aria-hidden="true"></div>
+  <div class="u-gutter" aria-hidden="true"><i></i></div>
+  <p class="u-runhead mono" aria-hidden="true"><span>OY 0X6 Ultra</span><span data-runhead>Обложка</span></p>
+  <p class="u-folio mono" aria-hidden="true"><span data-folio-l>2</span><span data-folio-r>3</span></p>
+  <canvas class="stage" id="stage" aria-hidden="true"></canvas>
+  <div class="u-dusk" data-dusk aria-hidden="true"></div>
+
+  <header class="site-header u-header" id="top">
+    <!--#gnav-->
+    <a class="btn btn--accent btn--sm u-header__buy" href="#buy">от $1799</a>
+  </header>
+
+  <!-- Ляссе: шёлковая закладка свисает с корешка — длина показывает, сколько прочитано; открывает оглавление -->
+  <button type="button" class="u-ribbon" data-toc-open aria-controls="toc" aria-expanded="false"><span class="u-ribbon__silk" data-ribbon></span><span class="u-ribbon__label">Оглавление</span></button>
+
+  <div class="u-toc" id="toc" role="dialog" aria-modal="true" aria-labelledby="toc-title" hidden data-toc>
+    <div class="u-toc__sheet">
+      <p class="u-toc__eyebrow mono">OY 0X6 Ultra</p>
+      <h2 class="u-toc__title" id="toc-title">Оглавление</h2>
+      <ol class="u-toc__list" role="list" data-toc-list>
+        <li><a href="#hero" data-to="hero"><span>Обложка</span><i></i><b data-page-of="hero">1</b></a></li>
+        <li><a href="#dedication" data-to="dedication"><span>Посвящение</span><i></i><b data-page-of="dedication">3</b></a></li>
+        <li><a href="#spread" data-to="spread"><span>Разворот</span><i></i><b data-page-of="spread">5</b></a></li>
+        <li><a href="#desk" data-to="desk"><span>Стол</span><i></i><b data-page-of="desk">9</b></a></li>
+        <li><a href="#chip" data-to="chip"><span>План кристалла</span><i></i><b data-page-of="chip">11</b></a></li>
+        <li><a href="#mirage" data-to="mirage"><span>Мираж&nbsp;4</span><i></i><b data-page-of="mirage">13</b></a></li>
+        <li><a href="#whirl" data-to="whirl"><span>Вихрь</span><i></i><b data-page-of="whirl">15</b></a></li>
+        <li><a href="#tube" data-to="tube"><span>Тубус&nbsp;2</span><i></i><b data-page-of="tube">17</b></a></li>
+        <li><a href="#pen" data-to="pen"><span>Перо</span><i></i><b data-page-of="pen">19</b></a></li>
+        <li><a href="#privacy" data-to="privacy"><span>Тайна переписки</span><i></i><b data-page-of="privacy">21</b></a></li>
+        <li><a href="#power" data-to="power"><span>Запас хода</span><i></i><b data-page-of="power">23</b></a></li>
+        <li><a href="#colors" data-to="colors"><span>Пять красок</span><i></i><b data-page-of="colors">25</b></a></li>
+        <li><a href="#buy" data-to="buy"><span>Выходные данные</span><i></i><b data-page-of="buy">27</b></a></li>
+      </ol>
+      <button type="button" class="u-toc__close" data-toc-close>Закрыть</button>
+    </div>
+  </div>
+
+  <main id="main">
+    <!-- 1. ОБЛОЖКА -->
+    <section class="u u--hero" id="hero" data-title="Обложка" aria-labelledby="hero-title">
+      <div class="u-spread u-hero">
+        <div class="u-page u-page--l">
+          <p class="u-eyebrow mono">OY 0X6 Ultra · декабрь 2036</p>
+          <h1 class="u-hero__title" id="hero-title"><span class="u-hero__line" data-split>Один</span> <span class="u-hero__line u-hero__line--it" data-split>за&nbsp;троих.</span></h1>
+        </div>
+        <div class="u-page u-page--r">
+          <p class="u-lead">Раньше нужно было выбирать: раскладушку Moth&nbsp;2, 0X5&nbsp;Pro с&nbsp;шайбой и&nbsp;пером или книжку 0X5&nbsp;Butterfly. Теперь это один телефон. Он складывается, как книга, снимает с&nbsp;двадцатикратным зумом, пишет пером на&nbsp;бумаге E&nbsp;Ink, а&nbsp;на&nbsp;столе становится компьютером.</p>
+          <div class="u-hero__buy">
+            <p class="u-price"><span>от</span> <b>$1799</b> <span class="mono">· €1999 · 20&nbsp;490&nbsp;kr · C$2429</span></p>
+            <a class="btn btn--accent" href="#buy">Купить</a>
+            <a class="btn btn--ghost" href="/0x6ultra/specs/">Характеристики</a>
+          </div>
+        </div>
+      </div>
+      <a class="u-scroll mono" href="#dedication"><span>Листайте&nbsp;— книжка раскроется</span><i aria-hidden="true"></i></a>
+    </section>
+
+    <!-- 2. ПОСВЯЩЕНИЕ: трое, из которых он сложен -->
+    <section class="u u--dedication" id="dedication" data-title="Посвящение" aria-labelledby="dedication-title">
+      <div class="u-spread u-spread--text-l">
+        <div class="u-page u-page--l u-dedic">
+          <p class="u-smallcaps" id="dedication-title">Посвящается</p>
+          <ul class="u-dedic__names" role="list" data-dedic>
+            <li><button type="button" data-from="moth2" aria-pressed="false"><b>Moth&nbsp;2,</b><span>раскладушке, которую любила Европа</span></button></li>
+            <li><button type="button" data-from="pro" aria-pressed="false"><b>0X5&nbsp;Pro,</b><span>который смотрел в&nbsp;оба</span></button></li>
+            <li><button type="button" data-from="butterfly" aria-pressed="false"><b>и&nbsp;0X5&nbsp;Butterfly,</b><span>первой книжке, которой поверили</span></button></li>
+          </ul>
+          <p class="u-margin" aria-live="polite" data-dedic-note>Нажмите на&nbsp;имя&nbsp;— телефон покажет, что ему досталось. Сейчас на&nbsp;E&nbsp;Ink спинки&nbsp;— это же посвящение.</p>
+        </div>
+        <div class="u-page u-page--r" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <!-- 3. РАЗВОРОТ: книжка раскрывается по прокрутке, потом держит любой угол -->
+    <section class="u u--spread" id="spread" data-title="Разворот" aria-labelledby="spread-title">
+      <div class="u-pin">
+        <div class="u-spread u-unfold" data-unfold>
+          <div class="u-page u-page--l">
+            <p class="u-chap mono"><b>I</b><span>Разворот</span></p>
+            <h2 class="u-h2" id="spread-title" data-split>8,1″ без&nbsp;складки.</h2>
+            <p class="u-lead">Половинки по&nbsp;4,4&nbsp;мм, петля «Имаго&nbsp;2»&nbsp;— гладкий бочонок без единой риски, как у&nbsp;0X5&nbsp;Butterfly. Складка внутреннего экрана&nbsp;— 0,02&nbsp;мм: её видно, только если искать под лампой.</p>
+          </div>
+          <div class="u-page u-page--r">
+            <dl class="u-nums">
+              <div><dt>4,4&nbsp;мм</dt><dd>раскрыт</dd></div>
+              <div><dt>9,6&nbsp;мм</dt><dd>сложен</dd></div>
+              <div><dt>0,02&nbsp;мм</dt><dd>складка</dd></div>
+              <div><dt>238&nbsp;г</dt><dd>с&nbsp;пером</dd></div>
+            </dl>
+            <div class="u-angle">
+              <label class="u-k mono" for="angle">«Имаго&nbsp;2» держит любой угол: <b data-angle-out>180°</b></label>
+              <input type="range" id="angle" min="20" max="180" step="1" value="180" data-angle>
+              <p class="u-small" data-angle-note>Раскрыт полностью: 8,1″ и&nbsp;две страницы рядом.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. СТОЛ: x86-64 и монитор -->
+    <section class="u u--desk" id="desk" data-title="Стол" aria-labelledby="desk-title">
+      <div class="u-spread u-spread--text-l">
+        <div class="u-page u-page--l">
+          <p class="u-chap mono"><b>II</b><span>D&nbsp;— значит Desktop</span></p>
+          <h2 class="u-h2" id="desk-title" data-split>В&nbsp;руке&nbsp;— телефон. На&nbsp;столе&nbsp;— компьютер.</h2>
+          <p class="u-lead">Внутри&nbsp;— Fyr GP40 UltraD, первый процессор x86-64 у&nbsp;OY. Его сделали вместе с&nbsp;AMD. Подключите кабель USB4&nbsp;v2 к&nbsp;монитору: на&nbsp;нём откроется «Стол», полноценный рабочий стол на&nbsp;два экрана до&nbsp;8K, а&nbsp;телефон станет тачпадом.</p>
+          <div class="u-seg" role="radiogroup" aria-label="Где телефон" data-dock>
+            <button type="button" role="radio" data-value="hand" aria-checked="true">В&nbsp;руке</button>
+            <button type="button" role="radio" data-value="desk" aria-checked="false" tabindex="-1">На&nbsp;столе</button>
+          </div>
+          <table class="u-ledger" data-ledger>
+            <caption class="sr-only">Как меняется GP40 UltraD на столе</caption>
+            <tbody>
+              <tr><th scope="row">Ядра</th><td data-l="cores">8 экономичных</td></tr>
+              <tr><th scope="row">Частота</th><td data-l="ghz">до&nbsp;3,2&nbsp;ГГц</td></tr>
+              <tr><th scope="row">Мощность</th><td data-l="w">до&nbsp;9&nbsp;Вт</td></tr>
+              <tr><th scope="row">«Вихрь»</th><td data-l="fan">стоит, 0&nbsp;дБ</td></tr>
+              <tr><th scope="row">Экраны</th><td data-l="screens">8,1″ и&nbsp;6,4″</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="u-page u-page--r">
+          <!-- Монитор — тонкой линией, как на чертеже; на столе в нём загорается «Стол» -->
+          <figure class="u-monitor" data-monitor aria-hidden="true">
+            <div class="u-monitor__screen">
+              <div class="u-monitor__bar"><b>Стол</b><span>CamelOS&nbsp;4 Horizon · x86-64</span></div>
+              <div class="u-monitor__win u-monitor__win--a"><i>Смета_2036.xlsx</i></div>
+              <div class="u-monitor__win u-monitor__win--b"><i>План дома.dwg</i></div>
+              <div class="u-monitor__dock"><i></i><i></i><i></i><i></i><i></i></div>
+            </div>
+            <div class="u-monitor__neck"></div><div class="u-monitor__foot"></div>
+            <svg class="u-monitor__cable" viewBox="0 0 200 120" preserveAspectRatio="none"><path d="M100 0 C 100 60, 30 50, 20 120" /></svg>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. ПЛАН КРИСТАЛЛА: GP40 UltraD как чертёж этажа -->
+    <section class="u u--chip" id="chip" data-title="План кристалла" aria-labelledby="chip-title">
+      <div class="u-wrap u-chip">
+        <header class="u-chip__head">
+          <p class="u-chap mono"><b>III</b><span>Fyr × AMD</span></p>
+          <h2 class="u-h2" id="chip-title" data-split>Сорок лет программ&nbsp;— в&nbsp;кармане.</h2>
+          <p class="u-lead">x86-64&nbsp;— набор команд, на&nbsp;котором написаны программы для компьютеров последних десятилетий. Fyr и&nbsp;AMD сделали под него кристалл, который помещается в&nbsp;половинку толщиной 4,4&nbsp;мм. Нажмите на&nbsp;комнату плана.</p>
+        </header>
+        <div class="u-plan">
+          <svg class="u-plan__svg" viewBox="0 0 640 420" role="img" aria-labelledby="plan-t">
+            <title id="plan-t">План кристалла Fyr GP40 UltraD</title>
+            <rect class="u-plan__wall" x="10" y="10" width="620" height="400" />
+            <g class="u-plan__room" data-room="p" tabindex="0" role="button" aria-label="8 производительных ядер"><rect x="20" y="20" width="250" height="170" /><text x="145" y="98">8 П-ядер</text><text class="u-plan__dim" x="145" y="120">до 5,6 ГГц</text></g>
+            <g class="u-plan__room" data-room="e" tabindex="0" role="button" aria-label="16 экономичных ядер"><rect x="20" y="200" width="250" height="110" /><text x="145" y="252">16 Э-ядер</text><text class="u-plan__dim" x="145" y="274">до 3,2 ГГц</text></g>
+            <g class="u-plan__room" data-room="cache" tabindex="0" role="button" aria-label="Кэш 64 МБ"><rect x="280" y="20" width="90" height="290" /><text x="325" y="160" transform="rotate(-90 325 160)">Кэш 64 МБ</text></g>
+            <g class="u-plan__room" data-room="gpu" tabindex="0" role="button" aria-label="Графика FIG SixNV"><rect x="380" y="20" width="240" height="210" /><text x="500" y="118">FIG SixNV</text><text class="u-plan__dim" x="500" y="140">вместе с NVIDIA</text></g>
+            <g class="u-plan__room" data-room="npu" tabindex="0" role="button" aria-label="Нейроядро"><rect x="380" y="240" width="115" height="70" /><text x="437" y="280">Нейро</text></g>
+            <g class="u-plan__room" data-room="io" tabindex="0" role="button" aria-label="USB4 v2 и мониторы"><rect x="505" y="240" width="115" height="70" /><text x="562" y="280">USB4 v2</text></g>
+            <g class="u-plan__room" data-room="mem" tabindex="0" role="button" aria-label="Контроллер памяти LPDDR6"><rect x="20" y="320" width="600" height="80" /><text x="320" y="365">Память LPDDR6 · 4 канала</text></g>
+            <path class="u-plan__door" d="M270 120 a 20 20 0 0 1 20 20 M380 150 a 20 20 0 0 0 -20 20 M145 310 a 18 18 0 0 1 18 10" />
+            <text class="u-plan__scale" x="20" y="418">0 ─── 2 мм · масштаб 50:1</text>
+          </svg>
+          <div class="u-plan__note">
+            <p class="u-k mono" data-room-k>Fyr GP40 UltraD</p>
+            <p class="u-plan__text" aria-live="polite" data-room-note>1&nbsp;нм, 24 ядра x86-64. Модема внутри нет: в&nbsp;x86-процессоры его не&nbsp;встраивают, поэтому Fyr FM4 Ultra стоит рядом отдельным чипом.</p>
+            <dl class="u-plan__facts">
+              <div><dt>Ядра</dt><dd>8 + 16</dd></div>
+              <div><dt>Техпроцесс</dt><dd>1&nbsp;нм</dd></div>
+              <div><dt>Набор команд</dt><dd>x86-64</dd></div>
+              <div><dt>Графика</dt><dd>FIG SixNV</dd></div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. МИРАЖ 4: .exe нативно -->
+    <section class="u u--mirage" id="mirage" data-title="Мираж 4" aria-labelledby="mirage-title">
+      <div class="u-spread u-spread--text-l">
+        <div class="u-page u-page--l">
+          <p class="u-chap mono"><b>IV</b><span>«Мираж&nbsp;4»</span></p>
+          <h2 class="u-h2" id="mirage-title" data-split>.exe больше не&nbsp;мираж.</h2>
+          <p class="u-lead">«Мираж&nbsp;3» у&nbsp;0X5&nbsp;Butterfly переводил программы .exe на&nbsp;другой язык процессора и&nbsp;честно тратил на&nbsp;это время. GP40 UltraD говорит на&nbsp;x86 сам, поэтому «Мираж&nbsp;4» просто открывает файл. Каждая программа живёт в&nbsp;своей комнате: «Карантин .exe» в&nbsp;Love Gen&nbsp;6 не&nbsp;пускает её к&nbsp;вашим данным, пока вы не&nbsp;разрешите.</p>
+          <ul class="u-files" role="list" data-files>
+            <li><button type="button" data-exe="smeta" aria-pressed="false"><svg aria-hidden="true"><use href="#i-exe"/></svg><b>Смета_2009.exe</b><span>бухгалтерия, которую не&nbsp;обновляли с&nbsp;2009-го</span></button></li>
+            <li><button type="button" data-exe="cad" aria-pressed="false"><svg aria-hidden="true"><use href="#i-exe"/></svg><b>Чертёжник&nbsp;7.exe</b><span>чертежи для стройки</span></button></li>
+            <li><button type="button" data-exe="photo" aria-pressed="false"><svg aria-hidden="true"><use href="#i-exe"/></svg><b>Фотолаб&nbsp;12.exe</b><span>проявка RAW с&nbsp;«Тубуса»</span></button></li>
+            <li><button type="button" data-exe="type" aria-pressed="false"><svg aria-hidden="true"><use href="#i-exe"/></svg><b>Типограф&nbsp;3.exe</b><span>вёрстка книги&nbsp;— вроде этой</span></button></li>
+          </ul>
+          <div class="u-race" data-race>
+            <p class="u-k mono" data-race-k>Выберите файл — засечём запуск</p>
+            <div class="u-race__row"><span>«Мираж&nbsp;3», перевод кода</span><i><b data-race3></b></i><em data-race3-t>—</em></div>
+            <div class="u-race__row u-race__row--now"><span>«Мираж&nbsp;4», нативно</span><i><b data-race4></b></i><em data-race4-t>—</em></div>
+          </div>
+        </div>
+        <div class="u-page u-page--r" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <!-- 7. ВИХРЬ: вентилятор, который молчит в руке -->
+    <section class="u u--whirl" id="whirl" data-title="Вихрь" aria-labelledby="whirl-title">
+      <div class="u-spread u-spread--text-r">
+        <div class="u-page u-page--l" aria-hidden="true"></div>
+        <div class="u-page u-page--r">
+          <p class="u-chap mono"><b>V</b><span>«Вихрь»</span></p>
+          <h2 class="u-h2" id="whirl-title" data-split>Вентилятор, которого не&nbsp;слышно в&nbsp;руке.</h2>
+          <p class="u-lead">В&nbsp;руке GP40 UltraD охлаждает испарительная камера «Крылья&nbsp;2» на&nbsp;18&nbsp;400&nbsp;мм² через обе половины и&nbsp;петлю. Вентилятор «Вихрь» диаметром 14&nbsp;мм просыпается только на&nbsp;столе и&nbsp;на&nbsp;зарядке, когда все 24 ядра работают на&nbsp;монитор. Воздух входит снизу и&nbsp;выходит через решётку на&nbsp;верхней грани.</p>
+          <div class="u-whirl">
+            <svg class="u-whirl__fan" viewBox="0 0 120 120" aria-hidden="true" data-fan>
+              <circle cx="60" cy="60" r="56" class="u-whirl__ring" />
+              <g class="u-whirl__blades">
+                <path d="M60 60 C 62 36, 78 26, 92 30 C 80 38, 72 48, 60 60" /><path d="M60 60 C 84 62, 94 78, 90 92 C 82 80, 72 72, 60 60" /><path d="M60 60 C 58 84, 42 94, 28 90 C 40 82, 48 72, 60 60" /><path d="M60 60 C 36 58, 26 42, 30 28 C 38 40, 48 48, 60 60" />
+              </g>
+              <circle cx="60" cy="60" r="9" class="u-whirl__hub" />
+            </svg>
+            <div class="u-whirl__read">
+              <p class="u-whirl__db"><b data-fan-db>0</b> дБ</p>
+              <p class="u-small" data-fan-note>В&nbsp;руке. Тише комнаты.</p>
+              <div class="u-seg u-seg--sm" role="radiogroup" aria-label="Где телефон" data-dock>
+                <button type="button" role="radio" data-value="hand" aria-checked="true">В&nbsp;руке</button>
+                <button type="button" role="radio" data-value="desk" aria-checked="false" tabindex="-1">На&nbsp;столе</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. ТУБУС 2: гравюра, маяк на горизонте -->
+    <section class="u u--tube" id="tube" data-title="Тубус 2" aria-labelledby="tube-title">
+      <div class="u-spread u-spread--text-l">
+        <div class="u-page u-page--l">
+          <p class="u-chap mono"><b>VI</b><span>«Тубус&nbsp;2»</span></p>
+          <h2 class="u-h2" id="tube-title" data-split>Двадцать раз ближе. Оптикой.</h2>
+          <p class="u-lead">Шайба Ø40&nbsp;мм досталась от&nbsp;0X5&nbsp;Pro. Она выдвигается из&nbsp;спинки на&nbsp;18&nbsp;мм, и&nbsp;линзы внутри едут, как в&nbsp;подзорной трубе: зум от&nbsp;3× до&nbsp;20× плавный и&nbsp;оптический, без обрезки кадра. Основная камера&nbsp;— 200&nbsp;Мп на&nbsp;сенсоре 1″, цвет&nbsp;— вместе с&nbsp;Kodak.</p>
+          <figure class="u-view">
+            <canvas class="u-view__cv" width="960" height="600" data-view aria-label="Видоискатель: залив и маяк на горизонте"></canvas>
+            <figcaption class="u-view__cap mono"><span data-zoom-out>1×</span><span data-zoom-note>основная · 200&nbsp;Мп</span></figcaption>
+          </figure>
+          <label class="u-k mono" for="zoom">Зум</label>
+          <input type="range" id="zoom" min="0" max="100" step="0.5" value="0" data-zoom>
+          <p class="u-small" aria-live="polite" data-zoom-hint>Видите маяк на&nbsp;горизонте? Над его дверью есть табличка.</p>
+        </div>
+        <div class="u-page u-page--r" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <!-- 9. ПЕРО: 0Pen 3 и E Ink спинки -->
+    <section class="u u--pen" id="pen" data-title="Перо" aria-labelledby="pen-title">
+      <div class="u-spread u-spread--text-l">
+        <div class="u-page u-page--l">
+          <p class="u-chap mono"><b>VII</b><span>0Pen&nbsp;3</span></p>
+          <h2 class="u-h2" id="pen-title" data-split>Напишите на&nbsp;полях.</h2>
+          <p class="u-lead">0Pen&nbsp;3 толщиной 3,2&nbsp;мм живёт в&nbsp;нижней грани правой половины. Он пишет на&nbsp;обоих экранах и&nbsp;на&nbsp;E&nbsp;Ink спинки: записка остаётся там без энергии, хоть на&nbsp;неделю. Если повернуть перо в&nbsp;пальцах, «Тубус» приближает.</p>
+          <div class="u-note">
+            <canvas class="u-note__cv" width="900" height="560" data-note aria-label="Лист для записи: рисуйте мышью, пальцем или пером"></canvas>
+            <p class="u-note__hint mono" data-note-hint>Пишите здесь&nbsp;— мышью, пальцем или пером</p>
+          </div>
+          <div class="u-row">
+            <button type="button" class="btn btn--accent btn--sm" data-note-send>На&nbsp;спинку</button>
+            <button type="button" class="btn btn--ghost btn--sm" data-note-front>На&nbsp;экран</button>
+            <button type="button" class="btn btn--ghost btn--sm" data-note-clear>Стереть</button>
+          </div>
+        </div>
+        <div class="u-page u-page--r" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <!-- 10. ТАЙНА ПЕРЕПИСКИ: «Затмение», два глаза, Love Gen 6, «Рубильники» -->
+    <section class="u u--privacy" id="privacy" data-title="Тайна переписки" aria-labelledby="privacy-title">
+      <div class="u-spread u-spread--text-l">
+        <div class="u-page u-page--l">
+          <p class="u-chap mono"><b>VIII</b><span>Love Gen&nbsp;6</span></p>
+          <h2 class="u-h2" id="privacy-title" data-split>Тайна переписки соблюдается.</h2>
+          <p class="u-lead">Ключи, сетчатку и&nbsp;«Кошелёк» хранит Love Gen&nbsp;6: свой процессор RISC-V, 256&nbsp;ГБ и&nbsp;своя ячейка на&nbsp;1000&nbsp;мАч. Его сетка от&nbsp;вскрытия проходит через обе половины и&nbsp;петлю. Сканеров сетчатки два, снаружи и&nbsp;внутри: телефон узнаёт вас и&nbsp;сложенным, и&nbsp;раскрытым.</p>
+          <div class="u-ctrl">
+            <label class="u-k mono" for="tint">«Затмение» над шайбой: <b data-tint-out>прозрачно</b></label>
+            <input type="range" id="tint" min="0" max="100" step="1" value="0" data-tint>
+          </div>
+          <div class="u-switches">
+            <div class="u-switch">
+              <p class="u-k mono">Левый «Рубильник»</p>
+              <div class="u-seg u-seg--sm" role="radiogroup" aria-label="Левый Рубильник" data-rub2>
+                <button type="button" role="radio" data-value="0" aria-checked="true">Всё</button>
+                <button type="button" role="radio" data-value="1" aria-checked="false" tabindex="-1">«Эфир»</button>
+                <button type="button" role="radio" data-value="2" aria-checked="false" tabindex="-1">«Тишина»</button>
+              </div>
+            </div>
+            <div class="u-switch">
+              <p class="u-k mono">Правый «Рубильник»</p>
+              <div class="u-seg u-seg--sm" role="radiogroup" aria-label="Правый Рубильник" data-rub>
+                <button type="button" role="radio" data-value="0" aria-checked="true">Открыто</button>
+                <button type="button" role="radio" data-value="1" aria-checked="false" tabindex="-1">50&nbsp;%</button>
+                <button type="button" role="radio" data-value="2" aria-checked="false" tabindex="-1">Шторка</button>
+              </div>
+            </div>
+          </div>
+          <p class="u-small" aria-live="polite" data-rub-note>Оба «Рубильника» посередине: всё включено, камеры открыты.</p>
+        </div>
+        <div class="u-page u-page--r" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <!-- 11. ЗАПАС ХОДА: батарея и «Маяк» -->
+    <section class="u u--power" id="power" data-title="Запас хода" aria-labelledby="power-title">
+      <div class="u-spread u-spread--text-r">
+        <div class="u-page u-page--l" aria-hidden="true"></div>
+        <div class="u-page u-page--r">
+          <p class="u-chap mono"><b>IX</b><span>Запас хода</span></p>
+          <h2 class="u-h2" id="power-title" data-split>До&nbsp;вечера&nbsp;— и&nbsp;с&nbsp;фонарём.</h2>
+          <dl class="u-nums u-nums--3">
+            <div><dt>6400&nbsp;мАч</dt><dd>две ячейки Si-C, по&nbsp;одной в&nbsp;половинке</dd></div>
+            <div><dt>11&nbsp;мин</dt><dd>до&nbsp;50&nbsp;% от&nbsp;блока 120&nbsp;Вт из&nbsp;коробки</dd></div>
+            <div><dt>50&nbsp;Вт</dt><dd>XMagnum без проводов; обратная&nbsp;— 15&nbsp;Вт</dd></div>
+          </dl>
+          <p class="u-lead">В&nbsp;торце петли&nbsp;— «Маяк» на&nbsp;1000&nbsp;лм, белый и&nbsp;красный, его видно за&nbsp;5000&nbsp;м. Телефон OY без сигнального фонаря так и&nbsp;не&nbsp;вышел.</p>
+          <div class="u-seg" role="radiogroup" aria-label="Маяк" data-torch>
+            <button type="button" role="radio" data-value="off" aria-checked="true">Выкл.</button>
+            <button type="button" role="radio" data-value="white" aria-checked="false" tabindex="-1">Белый</button>
+            <button type="button" role="radio" data-value="red" aria-checked="false" tabindex="-1">Красный</button>
+            <button type="button" role="radio" data-value="sos" aria-checked="false" tabindex="-1">SOS</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 12. ПЯТЬ КРАСОК -->
+    <section class="u u--colors" id="colors" data-title="Пять красок" aria-labelledby="colors-title">
+      <div class="u-spread u-spread--text-l">
+        <div class="u-page u-page--l">
+          <p class="u-chap mono"><b>X</b><span>Цвета</span></p>
+          <h2 class="u-h2" id="colors-title" data-split>Пять красок. Три&nbsp;— на&nbsp;память.</h2>
+          <p class="u-lead" data-color-note>«Ультрамарин» значит «из-за моря»: эту синюю краску когда-то тёрли из&nbsp;лазурита и&nbsp;везли в&nbsp;Европу морем. Новый цвет и&nbsp;лицо модели.</p>
+          <div class="u-pigments" role="radiogroup" aria-label="Цвет" data-colors>
+            <button type="button" role="radio" data-value="ultramarine" aria-checked="true" style="--sw: #2A44B8"><i></i><b>Ультрамарин</b><span>новый</span></button>
+            <button type="button" role="radio" data-value="orange" aria-checked="false" tabindex="-1" style="--sw: #F28C28"><i></i><b>Мандариновый</b><span>от&nbsp;Moth&nbsp;2</span></button>
+            <button type="button" role="radio" data-value="iris" aria-checked="false" tabindex="-1" style="--sw: #1E4650"><i></i><b>Радужка</b><span>от&nbsp;0X5&nbsp;Pro</span></button>
+            <button type="button" role="radio" data-value="peacock" aria-checked="false" tabindex="-1" style="--sw: #4A1430"><i></i><b>Павлиний глаз</b><span>от&nbsp;0X5&nbsp;Butterfly</span></button>
+            <button type="button" role="radio" data-value="graphite" aria-checked="false" tabindex="-1" style="--sw: #3A3C40"><i></i><b>Графит</b><span>новый</span></button>
+          </div>
+        </div>
+        <div class="u-page u-page--r" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <!-- 13. ВЫХОДНЫЕ ДАННЫЕ — КУПИТЬ -->
+    <section class="u u--buy" id="buy" data-title="Выходные данные" aria-labelledby="buy-title">
+      <div class="u-spread u-buy">
+        <div class="u-page u-page--l u-imprint">
+          <p class="u-smallcaps">Выходные данные</p>
+          <h2 class="u-imprint__title" id="buy-title">OY 0X6 Ultra. Один за&nbsp;троих.</h2>
+          <p class="u-imprint__line">Стокгольм: Fyr; Саннивейл: AMD; Санта-Клара: NVIDIA; под Парижем: команда&nbsp;OY, 2036.&nbsp;— 8,1″; 4,4&nbsp;мм; 238&nbsp;г.&nbsp;— В&nbsp;книжном переплёте «Имаго&nbsp;2».</p>
+          <p class="u-imprint__line">Процессор GP40 UltraD спроектировали Fyr и&nbsp;AMD, графику FIG SixNV&nbsp;— Fyr и&nbsp;NVIDIA, петлю, шайбу и&nbsp;Love Gen&nbsp;6&nbsp;— команда OY. Декабрь 2036 года: Швеция, Евросоюз, США и&nbsp;Канада в&nbsp;один день. В&nbsp;Китае 0X6 Ultra нет: там телефоны OY продаёт XZF.</p>
+          <p class="u-imprint__line">С&nbsp;выходом 0X6 Ultra сняты с&nbsp;продажи <a class="u-link" href="/moth2/">Moth&nbsp;2</a>, <a class="u-link" href="/0x5pro/">0X5&nbsp;Pro</a> и&nbsp;<a class="u-link" href="/0x5butterfly/">0X5&nbsp;Butterfly</a>. Обновления и&nbsp;гарантия у&nbsp;них прежние. <a class="u-link" href="/0x5halo/">0X5&nbsp;Halo</a> остаётся: это другая линия.</p>
+          <ul class="u-box" role="list">
+            <li>Телефон, 0Pen&nbsp;3 в&nbsp;грани и&nbsp;кабель USB4&nbsp;v2</li>
+            <li>Блок 120&nbsp;Вт</li>
+            <li>Скрепка для nano-SIM</li>
+            <li>Ни&nbsp;одной подписки</li>
+          </ul>
+          <p class="u-imprint__isbn mono">OY-U6 · 0x6U · тираж не&nbsp;ограничен</p>
+        </div>
+        <div class="u-page u-page--r">
+          <div class="u-buy__panel">
+            <p class="u-k mono">Где</p>
+            <div class="u-seg u-seg--wide" role="radiogroup" aria-label="Страна" data-cur>
+              <button type="button" role="radio" data-value="usd" aria-checked="true">США</button>
+              <button type="button" role="radio" data-value="cad" aria-checked="false" tabindex="-1">Канада</button>
+              <button type="button" role="radio" data-value="eur" aria-checked="false" tabindex="-1">Евросоюз</button>
+              <button type="button" role="radio" data-value="sek" aria-checked="false" tabindex="-1">Швеция</button>
+            </div>
+            <p class="u-k mono">Память</p>
+            <div class="u-mem" role="radiogroup" aria-label="Память" data-mem>
+              <button type="button" role="radio" data-value="16/512" data-usd="1799" data-eur="1999" data-cad="2429" data-sek="20490" aria-checked="true"><b>512&nbsp;ГБ</b><span>16&nbsp;ГБ ОЗУ</span></button>
+              <button type="button" role="radio" data-value="24/1024" data-usd="1999" data-eur="2199" data-cad="2699" data-sek="22990" aria-checked="false" tabindex="-1"><b>1&nbsp;ТБ</b><span>24&nbsp;ГБ ОЗУ</span></button>
+              <button type="button" role="radio" data-value="32/2048" data-usd="2399" data-eur="2599" data-cad="3249" data-sek="27490" aria-checked="false" tabindex="-1"><b>2&nbsp;ТБ</b><span>32&nbsp;ГБ ОЗУ</span></button>
+            </div>
+            <p class="u-k mono">Краска: <span data-buy-color>Ультрамарин</span></p>
+            <div class="u-dots" role="radiogroup" aria-label="Цвет" data-colors-buy>
+              <button type="button" role="radio" data-value="ultramarine" aria-checked="true" aria-label="Ультрамарин" style="--sw: #2A44B8"><i></i></button>
+              <button type="button" role="radio" data-value="orange" aria-checked="false" tabindex="-1" aria-label="Мандариновый" style="--sw: #F28C28"><i></i></button>
+              <button type="button" role="radio" data-value="iris" aria-checked="false" tabindex="-1" aria-label="Радужка" style="--sw: #1E4650"><i></i></button>
+              <button type="button" role="radio" data-value="peacock" aria-checked="false" tabindex="-1" aria-label="Павлиний глаз" style="--sw: #4A1430"><i></i></button>
+              <button type="button" role="radio" data-value="graphite" aria-checked="false" tabindex="-1" aria-label="Графит" style="--sw: #3A3C40"><i></i></button>
+            </div>
+            <p class="u-total"><span class="mono" data-total-k>Итого · США</span><b data-total>$1799</b></p>
+            <p class="u-small mono u-total__hex" data-total-hex>Fyr пишет: 0x707 $</p>
+            <button type="button" class="btn btn--accent btn--wide" data-buy>Купить</button>
+            <p class="u-small u-small--center">Купить здесь нельзя: это концепт. Зато дочитали до&nbsp;выходных данных&nbsp;— это редкость.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- КОРОТКО -->
+    <section class="u u--specs" id="specs" data-title="Коротко" aria-labelledby="specs-title">
+      <div class="u-wrap">
+        <h2 class="u-h2" id="specs-title" data-split>OY 0X6 Ultra. Коротко.</h2>
+        <dl class="u-specs">
+          <div><dt>Корпус</dt><dd>Книжка: 4,4&nbsp;мм раскрыт, 9,6&nbsp;мм сложен (11,8&nbsp;мм по&nbsp;шайбе), 238&nbsp;г; титан и&nbsp;матовое стекло, IP68 и&nbsp;IP69</dd></div>
+          <div><dt>Экраны</dt><dd>8,1″ складной LTPO AMOLED, 2752 × 2368, складка 0,02&nbsp;мм; внешний 6,4″; оба 1–165&nbsp;Гц, до&nbsp;5500&nbsp;нит; E&nbsp;Ink 3,1″ на&nbsp;спинке</dd></div>
+          <div><dt>Процессор</dt><dd>Fyr GP40 UltraD вместе с&nbsp;AMD: x86-64, 1&nbsp;нм, 24 ядра до&nbsp;5,6&nbsp;ГГц; графика FIG SixNV вместе с&nbsp;NVIDIA; «Вихрь» на&nbsp;столе</dd></div>
+          <div><dt>Камеры</dt><dd>200&nbsp;Мп 1″, сверхширокая 50&nbsp;Мп, «Тубус&nbsp;2» 50&nbsp;Мп 3–20×; две фронтальные 50&nbsp;Мп под CPix&nbsp;3; «Затмение»</dd></div>
+          <div><dt>Безопасность</dt><dd>Love Gen&nbsp;6, два сканера сетчатки, отпечаток в&nbsp;кнопке, два «Рубильника», «Карантин .exe»</dd></div>
+          <div><dt>Питание</dt><dd>6400&nbsp;мАч, 120&nbsp;Вт, XMagnum 50&nbsp;Вт, обратная 15&nbsp;Вт</dd></div>
+          <div><dt>Память</dt><dd>16/512, 24/1024, 32/2048&nbsp;ГБ, LPDDR6 и&nbsp;UFS&nbsp;5.1</dd></div>
+          <div><dt>Система</dt><dd>CamelOS&nbsp;4 Horizon: «Стол», «Мираж&nbsp;4», Nomad; 8 лет обновлений, 26 месяцев гарантии</dd></div>
+        </dl>
+        <a class="btn btn--accent u-specs__all" href="/0x6ultra/specs/">Все характеристики</a>
+      </div>
+    </section>
+
+    <section class="footnotes" aria-label="Примечания">
+      <div class="container">
+        <ol class="footnotes__list">
+          <li id="fn-1">AMD, NVIDIA и&nbsp;Kodak&nbsp;— товарные знаки своих владельцев. Совместная работа Fyr с&nbsp;AMD и&nbsp;NVIDIA, процессор GP40 UltraD и&nbsp;графика FIG SixNV вымышлены, как и&nbsp;сам телефон. Программы «Смета_2009», «Чертёжник&nbsp;7», «Фотолаб&nbsp;12» и&nbsp;«Типограф&nbsp;3»&nbsp;— тоже.</li>
+          <li id="fn-2">Время запуска программ&nbsp;— замеры на&nbsp;CamelOS&nbsp;4 Horizon с&nbsp;прогретым накопителем; у&nbsp;вас будет иначе. «Вихрь» работает только от&nbsp;сети, в&nbsp;режиме «Стол»; громкость&nbsp;— на&nbsp;расстоянии 30&nbsp;см.</li>
+          <li id="fn-3">Маяк на&nbsp;гравюре «Тубуса» и&nbsp;год на&nbsp;его табличке придуманы для этой страницы.</li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer__inner">
+      <!--#sitemap-->
+      <p class="transit-plate"><b>Переходный период</b> <span>Марка OY у&nbsp;Fyr; 0X6 Ultra сделали вместе Fyr в&nbsp;Стокгольме, AMD, NVIDIA и&nbsp;команда OY в&nbsp;амбаре под Парижем. Обновления, гарантию и&nbsp;поддержку телефонов OY ведёт Fyr. В&nbsp;Китае телефоны OY продаёт XZF (Huawei). Данные из&nbsp;0X&nbsp;Cloud выгрузите: облако осталось у&nbsp;XNA.</span> <a href="/fyr/chronicle/">Хроника →</a></p>
+      <div class="footer__brand">
+        <svg class="brand__mark" viewBox="0 0 64 24" aria-hidden="true"><circle cx="10" cy="12" r="8.2"/><path d="M28 6.5l8 11M36 6.5l-8 11"/><circle cx="54" cy="12" r="8.2"/></svg>
+        <span>OY · один за&nbsp;троих</span>
+      </div>
+      <p class="footer__privacy"><button type="button" class="fyr-shield" data-fyr-shield aria-label="Щит"><svg aria-hidden="true"><use href="#i-shield"/></svg></button> Этот сайт не использует cookies и трекеры. Проверьте сами.</p>
+      <p class="footer__small mono">OY 0X6 Ultra · декабрь 2036 · Швеция, Евросоюз, США, Канада · <a href="/0x6ultra/specs/">Характеристики</a> · <a href="/moth2/">Moth&nbsp;2</a> · <a href="/0x5pro/">0X5 Pro</a> · <a href="/0x5butterfly/">0X5 Butterfly</a></p>
+      <p class="footer__concept">Концепт. OY&nbsp;0X6&nbsp;Ultra, Fyr GP40 UltraD, FIG SixNV, Love Gen&nbsp;6, «Мираж&nbsp;4», «Вихрь», Fyr, CamelOS и&nbsp;компания OY вымышлены: это демонстрационный сайт, телефон не&nbsp;продаётся. Записка, которую вы напишете пером, никуда не&nbsp;уходит: она живёт в&nbsp;этой вкладке. Исходный код&nbsp;— на&nbsp;<a href="https://github.com/Arbuzyakaby/oy-0x0" rel="noopener">GitHub</a>.</p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

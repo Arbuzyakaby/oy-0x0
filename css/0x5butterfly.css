@@ -430,6 +430,11 @@ button.b-slot__btn:hover, button.b-slot__btn:focus-visible { border-color: var(-
 .b-total { display: flex; justify-content: space-between; align-items: baseline; margin: 10px 0 0; padding-top: 14px; border-top: 1px solid var(--b-line-2); }
 .b-total span { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--b-muted); }
 .b-total b { font-size: 34px; letter-spacing: -.03em; }
+.disc-plate { display: inline-flex; align-items: center; gap: 8px; width: fit-content; margin: 0 0 16px; padding: 6px 12px; border: 1px solid var(--b-line-2); background: var(--b-panel); font-size: 12px; letter-spacing: .04em; color: var(--b-fg); }
+.disc-plate::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: #FF4F64; }
+.disc-plate a { color: var(--accent-text); text-decoration: underline; text-underline-offset: 3px; }
+.b-buy__head .disc-plate, .b-sp__head .disc-plate { margin: 18px 0 0; }
+.b-buy__panel--disc .b-total { margin-top: 0; padding-top: 0; border-top: 0; }
 
 /* ---------- Характеристики персонажа ---------- */
 

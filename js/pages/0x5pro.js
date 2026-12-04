@@ -722,7 +722,7 @@ const COLOR_NOTES = {
   retina: '«Сетчатка». Коралловый, как глазное дно на снимке сканера. Титан с розовым золотом.',
   amber: '«Янтарь». Жжёный оранжевый и бронзовый титан — цвет лампы в маяке Fyr.',
 };
-const colorGrps = [$('[data-colors]'), $('[data-colors-buy]')];
+const colorGrps = [$('[data-colors]'), $('[data-colors-buy]')].filter(Boolean);
 const colorNote = $('[data-color-note]');
 const buyColor = $('[data-buy-color]');
 function applyColor(v, { instant = false, twirl = true } = {}) {
@@ -734,7 +734,7 @@ function applyColor(v, { instant = false, twirl = true } = {}) {
   root.style.setProperty('--ink-paper', PRO_COLORS[v].paper);
   store.set('oy-x5p-color', v);
   colorNote.textContent = COLOR_NOTES[v];
-  buyColor.textContent = PRO_COLORS[v].label;
+  if (buyColor) buyColor.textContent = PRO_COLORS[v].label;
   stage?.setBodyColor(v, instant);
   paintPad();
   if (changed && twirl && !instant && !reducedMode) gsap.fromTo(demo, { twirl: 0 }, { twirl: 1, duration: 1.1, ease: 'power3.inOut', onComplete: () => { demo.twirl = 0; } });
@@ -772,10 +772,13 @@ function paintTotal(animate = true) {
   const o = { v: from };
   gsap.to(o, { v: total, duration: 0.6, ease: 'power2.out', onUpdate: () => { totalOut.textContent = CUR[cur].f(Math.round(o.v)); } });
 }
-initRadioGroup(curGrp, (v) => { syncRadio(curGrp, v); cur = v; paintTotal(); });
-initRadioGroup(memGrp, (v) => { syncRadio(memGrp, v); paintTotal(); });
-paintTotal(false);
-$('[data-buy]').addEventListener('click', () => toast('Купить здесь нельзя: это концепт. Зато зрение у вас — единица.'));
+// 0X5 Pro снят с продажи в декабре 2036-го: калькулятора нет, на его месте — карточка 0X6 Ultra
+if (curGrp && memGrp) {
+  initRadioGroup(curGrp, (v) => { syncRadio(curGrp, v); cur = v; paintTotal(); });
+  initRadioGroup(memGrp, (v) => { syncRadio(memGrp, v); paintTotal(); });
+  paintTotal(false);
+  $('[data-buy]')?.addEventListener('click', () => toast('Купить здесь нельзя: это концепт. Зато зрение у вас — единица.'));
+}
 
 /* ---------- Хореография ---------- */
 
