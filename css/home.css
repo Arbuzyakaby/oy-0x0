@@ -59,7 +59,7 @@ main .h2 { font-family: var(--sans); font-weight: 650; letter-spacing: -.035em; 
   background: var(--tile-bg); color: var(--tile-fg); text-align: center;
 }
 .tile--hero { min-height: 692px; padding-top: 60px; }
-.tile__text { display: grid; justify-items: center; gap: 6px; max-width: 34ch; }
+.tile__text { position: relative; z-index: 1; display: grid; justify-items: center; gap: 6px; max-width: 34ch; }
 .tile__eyebrow { font-size: 15px; font-weight: 600; letter-spacing: 0; color: var(--tile-accent-text, var(--tile-accent)); }
 .tile__name { font-size: clamp(32px, 3.4vw, 48px); font-weight: 650; line-height: 1.08; letter-spacing: -.03em; }
 .tile--hero .tile__name { font-size: clamp(40px, 4.4vw, 56px); }
