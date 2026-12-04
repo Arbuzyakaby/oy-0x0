@@ -8,6 +8,8 @@
    расстояние, автофокус против фикс-фокуса, вечер с подсветкой экраном;
    «Клип» — склейки под бит; FIG Five в трёх играх; обратная зарядка очков
    Texas; день на одном заряде; «Рубильник» и фонарь; пять рамок; цена.
+   Тот же скрипт ведёт /0x6plus/ (<html data-model="0x6plus">): модель 7″
+   с перископом, три рамки и глава «5×» — зум от 0,5× до 10×.
    ========================================================================= */
 
 import { gsap } from 'gsap';
@@ -15,7 +17,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
 import { createStage } from '../core/stage.js';
 import { createKeys } from '../core/keys.js';
-import { createOY0X6, X6_COLORS, TONES, TONE_ORDER, drawSelfie, luma } from '../models/oy0x6.js';
+import { createOY0X6, createOY0X6Plus, X6_COLORS, TONES, TONE_ORDER, drawSelfie, drawTele, luma } from '../models/oy0x6.js';
 import { $, $$, clamp01, createToast, syncRadio, initRadioGroup, store } from '../core/ui.js';
 import { createSmoothScroll } from '../core/scroll.js';
 
@@ -30,13 +32,17 @@ const PI = Math.PI;
 const num = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
 const hhmm = (h) => `${String(Math.floor(h) % 24).padStart(2, '0')}:${String(Math.round((h % 1) * 60) % 60).padStart(2, '0')}`;
 const reduceMQ = window.matchMedia('(prefers-reduced-motion: reduce)');
+// 0X6 Plus: та же страница, своя модель, свои рамки и глава «5×»
+const PLUS = root.dataset.model === '0x6plus';
+const DEF_COLOR = PLUS ? 'azure' : 'lime';
+const COLOR_KEY = PLUS ? 'oy-x6plus-color' : 'oy-x6-color';
 
 /* ---------- 3D ---------- */
 
 const canvas = $('#stage');
 let stage = null;
 try {
-  stage = createStage(canvas, createOY0X6, { forceFallback: params.has('fallback') });
+  stage = createStage(canvas, PLUS ? createOY0X6Plus : createOY0X6, { forceFallback: params.has('fallback') });
 } catch (err) {
   console.warn('[OY] WebGL недоступен, 3D отключено.', err);
   canvas.style.display = 'none';
@@ -45,8 +51,9 @@ try {
 /* ---------- Состояние ---------- */
 
 const demo = {
-  color: 'lime', colorIdx: 0, turns: 0,
-  tone: TONES.acid.hex, toneLabel: 'Кислота', toneId: 'acid', locked: false,
+  color: DEF_COLOR, colorIdx: 0, turns: 0,
+  tone: TONES[X6_COLORS[DEF_COLOR].tone].hex, toneLabel: TONES[X6_COLORS[DEF_COLOR].tone].label, toneId: X6_COLORS[DEF_COLOR].tone, locked: false,
+  zoom: 1, zoomCur: 1,
   sw: 0, torch: 'off',
   focus: 0, af: true, night: false, blur: 0, flash: 0,
   rec: false, clips: [], shot: 0, beat: 0,
@@ -57,10 +64,10 @@ let reducedMode = false;
 
 /* ---------- Главы и кольцо настроения ---------- */
 
-const CHAPTERS = ['hero', 'chameleon', 'selfie', 'clip', 'chip', 'texas', 'day', 'safe', 'colors', 'buy', 'specs'];
+const CHAPTERS = ['hero', 'chameleon', ...(PLUS ? ['tele'] : []), 'selfie', 'clip', 'chip', 'texas', 'day', 'safe', 'colors', 'buy', 'specs'];
 const PINNED = { colors: '+=220%' };
 // тон главы; null — тон рамки (на первом экране спинка перебирает все сама)
-const MOOD = { hero: null, chameleon: 'lilac', selfie: 'peach', clip: 'melon', chip: 'sea', texas: 'sand', day: 'mint', safe: 'graphite', colors: null, buy: null, specs: null };
+const MOOD = { hero: null, chameleon: 'lilac', tele: 'lemonade', selfie: 'peach', clip: 'melon', chip: 'sea', texas: 'sand', day: 'mint', safe: 'graphite', colors: null, buy: null, specs: null };
 const RING_OF = { specs: 'buy' };
 const sections = Object.fromEntries(CHAPTERS.map((id) => [id, document.getElementById(id)]));
 const ringLinks = $$('[data-to]');
@@ -130,6 +137,7 @@ function updateScreen(force = false) {
   const extra = { sw: demo.sw, pct: 78, toneLabel: demo.toneLabel, toneId: demo.toneId };
   if (performance.now() < demo.callUntil) { mode = 'call'; Object.assign(extra, { caller: demo.call.name, callColor: demo.call.hex }); }
   else if (current === 'chameleon') mode = 'tones';
+  else if (current === 'tele') { mode = 'tele'; extra.zoom = demo.zoom; }
   else if (current === 'selfie') { mode = 'selfie'; Object.assign(extra, { focus: demo.focus, blur: demo.blur, night: demo.night, flash: demo.night ? 0.8 : 0 }); }
   else if (current === 'clip') { mode = 'clip'; Object.assign(extra, { clips: [...demo.clips], rec: demo.rec, shot: demo.shot }); }
   else if (current === 'chip') { mode = 'game'; extra.fps = FPS[demo.game].x6; }
@@ -165,6 +173,15 @@ function makePoses(mobile) {
     colors: { x: 0.3, rx: 0.1, ry: PI - 0.4, rz: 0.04, dist: 5 },
     hidden: { rx: 0.3, ry: PI - 0.8, dist: 16, float: 0, vis: 0 },
   };
+  // у Plus после «Хамелеона» вставлена глава «5×» — дальше телефон идёт по другую сторону текста
+  if (PLUS) {
+    P.tele = { x: -0.36, rx: 0.05, ry: 0.3, rz: -0.03, dist: 5.6 };
+    for (const k of ['selfie', 'clip', 'chip', 'texas', 'day', 'safe']) {
+      const p = P[k];
+      P[k] = { ...p, x: -p.x, ...(k === 'safe' ? {} : { ry: -p.ry, rz: -(p.rz ?? 0) }) };
+    }
+    P.torch = { ...P.torch, x: -P.torch.x };
+  }
   for (const k in P) P[k] = { ...BASE, ...P[k] };
   if (!mobile) return P;
   for (const k in P) {
@@ -321,6 +338,54 @@ $('[data-shot]').addEventListener('click', () => {
   if (!reducedMode) gsap.fromTo(flashEl, { opacity: 0.85, background: demo.night ? demo.tone : '#FFFFFF' }, { opacity: 0, duration: 0.5, ease: 'power2.out' });
   toast(demo.af || demo.focus > 0 ? 'Снято: 50 Мп, глаза резкие. Можно выкладывать.' : 'Снято. Лицо мягкое: без автофокуса на 30 см не попасть.');
 });
+
+/* ---------- 0X6 Plus: «5×» — от сверхширокой до перископа ---------- */
+
+const teleCv = $('[data-tele-cv]');
+const teleG = teleCv?.getContext('2d');
+const teleNote = $('[data-tele-note]');
+const zoomGrp = $('[data-zoom]');
+let teleVisible = false;
+let teleRaf = 0;
+const ZOOM_NOTE = {
+  0.5: '0,5× — сверхширокая 50 Мп: вся улица в кадре.',
+  1: '1× — основная 200 Мп. Башня с часами где-то там, за крышами.',
+  2: '2× — кроп из центра 200 Мп, без потерь: 50 Мп честного кадра.',
+  5: '5× — перископ 50 Мп. Видно, который час, и голубя на карнизе.',
+  10: '10× — перископ и кроп из центра: мягче, но время всё ещё читается.',
+};
+function sizeTele() {
+  if (!teleCv) return;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const w = teleCv.clientWidth || 210;
+  teleCv.width = Math.round(w * dpr);
+  teleCv.height = Math.round(w * 16 / 9 * dpr);
+}
+sizeTele();
+function teleLoop() {
+  teleRaf = 0;
+  if (!teleCv || !teleVisible || document.hidden) return;
+  // зум едет по логарифму: 1→5 выглядит как плавный наезд, а не прыжок
+  const a = Math.log(demo.zoomCur), b = Math.log(demo.zoom);
+  demo.zoomCur = reducedMode ? demo.zoom : Math.exp(a + (b - a) * 0.12);
+  if (Math.abs(b - Math.log(demo.zoomCur)) < 0.002) demo.zoomCur = demo.zoom;
+  drawTele(teleG, teleCv.width, teleCv.height, { t: performance.now() / 1000, zoom: demo.zoomCur, tone: demo.tone });
+  if (!reducedMode) teleRaf = requestAnimationFrame(teleLoop);
+}
+function kickTele() { if (!teleRaf && teleVisible) teleRaf = requestAnimationFrame(teleLoop); if (reducedMode) teleLoop(); }
+if (zoomGrp) {
+  initRadioGroup(zoomGrp, (v) => {
+    syncRadio(zoomGrp, v);
+    demo.zoom = Number(v);
+    teleNote.textContent = ZOOM_NOTE[v];
+    updateScreen();
+    kickTele();
+  });
+  $('[data-tele-shot]').addEventListener('click', () => {
+    if (!reducedMode) gsap.fromTo(flashEl, { opacity: 0.6, background: '#FFFFFF' }, { opacity: 0, duration: 0.4, ease: 'power2.out' });
+    toast(demo.zoom >= 5 ? `Снято на ${String(demo.zoom).replace('.', ',')}×: часы показывают ${hhmm(new Date().getHours() + new Date().getMinutes() / 60)}.` : 'Снято. Добавьте зума — до часов ещё далеко.');
+  });
+}
 
 /* ---------- 4. «Клип» ---------- */
 
@@ -549,7 +614,7 @@ function torchLevel(now) {
 
 /* ---------- 9. Цвета ---------- */
 
-const COLOR_ORDER = ['lime', 'gum', 'azure', 'asphalt', 'chalk'];
+const COLOR_ORDER = $$('[data-colors] [data-value]').map((b) => b.dataset.value);
 const COLOR_NOTES = {
   lime: '«Лайм». Рамка и капсула камер — анодированный алюминий; спинка начинает с «Кислоты».',
   gum: '«Жвачка». Розовый, как пузырь, который вот-вот лопнет. Спинка — «Персик».',
@@ -561,12 +626,12 @@ const colorGrps = [$('[data-colors]'), $('[data-colors-buy]')];
 const colorNote = $('[data-color-note]');
 const buyColor = $('[data-buy-color]');
 function applyColor(v, { instant = false, twirl = true } = {}) {
-  if (!X6_COLORS[v]) return;
+  if (!X6_COLORS[v] || !COLOR_ORDER.includes(v)) return;
   const changed = v !== demo.color;
   demo.color = v;
   colorGrps.forEach((g) => syncRadio(g, v));
   root.dataset.color = v;
-  store.set('oy-x6-color', v);
+  store.set(COLOR_KEY, v);
   colorNote.textContent = COLOR_NOTES[v];
   buyColor.textContent = X6_COLORS[v].label;
   stage?.setBodyColor(v, instant);
@@ -583,7 +648,7 @@ function setColors(p) {
   if (idx !== demo.colorIdx) { demo.colorIdx = idx; applyColor(COLOR_ORDER[idx]); }
 }
 const saved = root.dataset.color;
-if (saved && saved !== 'lime') { applyColor(saved, { instant: true }); demo.colorIdx = COLOR_ORDER.indexOf(saved); }
+if (saved && saved !== DEF_COLOR && COLOR_ORDER.includes(saved)) { applyColor(saved, { instant: true }); demo.colorIdx = COLOR_ORDER.indexOf(saved); }
 
 /* ---------- 10. Купить ---------- */
 
@@ -642,7 +707,7 @@ function addKeys(P) {
   };
   K('hero', -1, P.hero);
   K('hero', 0, P.hero);
-  const seq = ['chameleon', 'selfie', 'clip', 'chip', 'texas', 'day', 'safe'];
+  const seq = CHAPTERS.slice(1, CHAPTERS.indexOf('safe') + 1);
   let prev = P.hero;
   for (const id of seq) {
     if (P.mobile) {
@@ -700,7 +765,7 @@ function buildChoreography({ isMobile, reduce }) {
     $$('.m-tag').forEach((s) => {
       gsap.fromTo(s.children, { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.5, ease: 'back.out(2)', stagger: 0.06, scrollTrigger: { trigger: s, start: 'top 90%', toggleActions: 'play none none none' } });
     });
-    $$('.m-lead, .m-tones, .m-outfits, .m-calls, .m-selfie, .m-clip, .m-bench, .m-facts, .m-texas, .m-feats, .m-day, .m-switch, .m-specs div, .m-buy__panel').forEach((el) => {
+    $$('.m-lead, .m-tones, .m-outfits, .m-calls, .m-selfie, .m-tele, .m-clip, .m-bench, .m-facts, .m-texas, .m-feats, .m-day, .m-switch, .m-specs div, .m-buy__panel').forEach((el) => {
       if (el.closest('#hero')) return;
       gsap.fromTo(el, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.85, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 92%', toggleActions: 'play none none none' } });
     });
@@ -717,6 +782,7 @@ function bindOnEnter() {
   if (enterBound) return;
   enterBound = true;
   ScrollTrigger.create({ trigger: '[data-selfie-cv]', start: 'top bottom', end: 'bottom top', onToggle: (st) => { selfieVisible = st.isActive; kickSelfie(); } });
+  if (teleCv) ScrollTrigger.create({ trigger: teleCv, start: 'top bottom', end: 'bottom top', onToggle: (st) => { teleVisible = st.isActive; kickTele(); } });
 }
 
 /* ---------- Каждый тик: прокрутка → модель ---------- */
@@ -770,7 +836,7 @@ window.addEventListener('pointermove', (e) => {
   if (!stage || reducedMode || e.pointerType === 'touch') return;
   stage.setPointer((e.clientX / window.innerWidth) * 2 - 1, (e.clientY / window.innerHeight) * 2 - 1);
 }, { passive: true });
-window.addEventListener('resize', () => { stage?.resize(); sizeSelfie(); lastY = -1; });
+window.addEventListener('resize', () => { stage?.resize(); sizeSelfie(); sizeTele(); lastY = -1; });
 
 /* ---------- Запуск ---------- */
 
@@ -788,7 +854,7 @@ async function boot() {
   }, (ctx) => buildChoreography(ctx.conditions));
 
   selfieText();
-  if (reducedMode) selfieLoop();
+  if (reducedMode) { selfieLoop(); teleLoop(); }
 
   const loader = $('#loader');
   const hideLoader = () => { loader.classList.add('is-done'); loader.setAttribute('aria-hidden', 'true'); };

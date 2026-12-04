@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="ru" data-x6 data-model="0x6plus" data-color="azure">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>OY 0X6 Plus — больше настроения</title>
+  <meta name="description" content="OY 0X6 Plus — та же шестёрка, только больше: экран 7″ и третья камера, перископ 5×. Спинка «Хамелеон» на двенадцать тонов, Fyr GP35, фронтальная 50 Мп с автофокусом, 5600 мАч и 65 Вт, 7,4 мм и 198 г. Три цвета. От $949. Концепт.">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#F4F6EC">
+  <link rel="canonical" href="https://oy0x.online/0x6plus/">
+
+  <!-- Превью ссылки в мессенджерах и соцсетях -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="OY">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:url" content="https://oy0x.online/0x6plus/">
+  <meta property="og:title" content="OY 0X6 Plus — больше настроения">
+  <meta property="og:description" content="Шестёрка с экраном 7″ и перископом 5×. Спинка «Хамелеон» на двенадцать тонов, Fyr GP35, 5600 мАч. От $949. Концепт.">
+  <meta property="og:image" content="https://oy0x.online/og-0x6plus.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="OY 0X6 Plus цвета «Лазурь»: один остров на три камеры с перископом 5× и спинка, которая меняет цвет">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; worker-src 'self' blob:; form-action 'none'; base-uri 'none'; object-src 'none';">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23C6F23A'/%3E%3Ccircle cx='17' cy='32' r='9' fill='none' stroke='%23121316' stroke-width='4'/%3E%3Ccircle cx='47' cy='32' r='9' fill='none' stroke='%23121316' stroke-width='4'/%3E%3Cpath d='M28 26l8 12M36 26l-8 12' stroke='%23121316' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+
+  <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/fonts.css">
+  <link rel="stylesheet" href="/css/core.css">
+  <link rel="stylesheet" href="/css/0x6.css">
+  <link rel="stylesheet" href="/css/fyr.css">
+
+  <script>document.documentElement.classList.add('js');try{var c=localStorage.getItem('oy-x6plus-color');if(/^(azure|asphalt|chalk)$/.test(c))document.documentElement.dataset.color=c}catch(e){}</script>
+  <script>try{if(sessionStorage.getItem('fyr')==='1'){var r=document.documentElement;r.dataset.brand='fyr';r.classList.add('fyr-pending')}}catch(e){}</script>
+  <script type="module" src="/js/fyr/hijack.js"></script>
+  <script type="module" src="/js/pages/0x6.js"></script>
+</head>
+<body>
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7.5 3v5.5c0 4.4-3.2 8.2-7.5 9.5-4.3-1.3-7.5-5.1-7.5-9.5V6z"/></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+      <symbol id="i-tee" viewBox="0 0 48 48"><path d="M17 6l-11 6 4 9 5-2v23h18V19l5 2 4-9-11-6c-1 3-4 5-7 5s-6-2-7-5z"/></symbol>
+    </defs>
+  </svg>
+
+  <a class="skip-link" href="#main">Перейти к содержанию</a>
+
+  <!-- Лоадер: капля краски растекается в ○X○ -->
+  <div class="loader m-loader" id="loader" role="status" aria-live="polite">
+    <span class="m-loader__drops" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span class="loader__label mono">Подбираем настроение…</span>
+  </div>
+
+  <!-- Фон: мягкие пятна цвета «Хамелеона» — перетекают вместе со спинкой -->
+  <div class="m-bg" aria-hidden="true"><i class="m-bg__a"></i><i class="m-bg__b"></i><i class="m-bg__c"></i></div>
+  <canvas class="stage" id="stage" aria-hidden="true"></canvas>
+  <div class="m-night" data-dark aria-hidden="true"></div>
+  <div class="m-flash" data-flash aria-hidden="true"></div>
+
+  <header class="site-header m-header" id="top">
+    <!--#gnav-->
+    <a class="btn btn--accent btn--sm m-header__buy" href="#buy">от $949</a>
+  </header>
+
+  <!-- Кольцо настроения: главы, у каждой свой тон -->
+  <nav class="m-ring" aria-label="Главы страницы" data-ring>
+    <ol role="list">
+      <li><a href="#hero" data-to="hero"><i></i><span>Под настроение</span></a></li>
+      <li><a href="#chameleon" data-to="chameleon"><i></i><span>Хамелеон</span></a></li>
+      <li><a href="#tele" data-to="tele"><i></i><span>5×</span></a></li>
+      <li><a href="#selfie" data-to="selfie"><i></i><span>Селфи</span></a></li>
+      <li><a href="#clip" data-to="clip"><i></i><span>Клип</span></a></li>
+      <li><a href="#chip" data-to="chip"><i></i><span>GP35</span></a></li>
+      <li><a href="#texas" data-to="texas"><i></i><span>С Texas</span></a></li>
+      <li><a href="#day" data-to="day"><i></i><span>Один день</span></a></li>
+      <li><a href="#safe" data-to="safe"><i></i><span>Внутри</span></a></li>
+      <li><a href="#colors" data-to="colors"><i></i><span>Цвета</span></a></li>
+      <li><a href="#buy" data-to="buy"><i></i><span>Купить</span></a></li>
+    </ol>
+    <p class="m-ring__now mono" aria-live="polite"><span data-ring-tone>Небо</span><button type="button" data-unlock hidden>отпустить</button></p>
+  </nav>
+
+  <main id="main">
+    <!-- 1. ПОД НАСТРОЕНИЕ: спинка сама перебирает тона -->
+    <section class="m m--hero" id="hero" aria-labelledby="hero-title">
+      <div class="m-hero">
+        <p class="m-tag mono"><b>OY 0X6 Plus</b><span>7″ · 5×</span><span>декабрь 2036</span></p>
+        <h1 class="m-hero__title" id="hero-title"><span class="m-hero__big" data-split>Больше настроения.</span></h1>
+        <p class="m-hero__lead">Тот же <a class="m-link" href="/0x6/">0X6</a>, только больше. Экран 7″, третья камера&nbsp;— перископ 5×, и&nbsp;5600&nbsp;мАч в&nbsp;7,4&nbsp;мм. Спинка всё так&nbsp;же меняет цвет: двенадцать тонов, под одежду или под того, кто звонит.</p>
+        <div class="m-hero__buy">
+          <p class="m-price"><span>от</span> <b>$949</b> <span class="mono">· €1049 · 10&nbsp;490&nbsp;kr · C$1279</span></p>
+          <a class="btn btn--accent" href="#buy">Купить</a>
+          <a class="btn btn--ghost" href="/0x6plus/specs/">Характеристики</a>
+        </div>
+        <p class="m-hero__mood mono" aria-live="polite">Сейчас на&nbsp;спинке: <b data-hero-tone>Небо</b></p>
+      </div>
+      <a class="m-scroll mono" href="#chameleon"><span>Листайте&nbsp;— спинка подстроится</span><i aria-hidden="true"></i></a>
+    </section>
+
+    <!-- 2. ХАМЕЛЕОН: двенадцать тонов, «Под одежду», «Свой цвет» у контакта -->
+    <section class="m m--chameleon" id="chameleon" aria-labelledby="chameleon-title">
+      <div class="m-wrap m-split">
+        <div class="m-split__text">
+          <p class="m-tag mono"><b>02</b><span>«Хамелеон»</span><span>0,2&nbsp;мм</span></p>
+          <h2 class="m-h2" id="chameleon-title" data-split>Спинка, которая слушается.</h2>
+          <p class="m-lead">Под матовым стеклом лежит электрохромный слой толщиной 0,2&nbsp;мм. Подали напряжение&nbsp;— за&nbsp;полсекунды он стал другим цветом. Дальше цвет держится сам, без энергии: одна смена стоит около 0,01&nbsp;% заряда.</p>
+
+          <p class="m-k mono">Двенадцать тонов</p>
+          <div class="m-tones" role="radiogroup" aria-label="Тон спинки" data-tones>
+            <button type="button" role="radio" data-value="acid" aria-checked="false" tabindex="-1" aria-label="Кислота" style="--sw: #C6F23A"><i></i></button>
+            <button type="button" role="radio" data-value="lemonade" aria-checked="false" tabindex="-1" aria-label="Лимонад" style="--sw: #F4E66B"><i></i></button>
+            <button type="button" role="radio" data-value="peach" aria-checked="false" tabindex="-1" aria-label="Персик" style="--sw: #F6B48F"><i></i></button>
+            <button type="button" role="radio" data-value="melon" aria-checked="false" tabindex="-1" aria-label="Арбуз" style="--sw: #F0566E"><i></i></button>
+            <button type="button" role="radio" data-value="berry" aria-checked="false" tabindex="-1" aria-label="Ягода" style="--sw: #C2407E"><i></i></button>
+            <button type="button" role="radio" data-value="lilac" aria-checked="false" tabindex="-1" aria-label="Сирень" style="--sw: #B9A2F0"><i></i></button>
+            <button type="button" role="radio" data-value="sky" aria-checked="true" aria-label="Небо" style="--sw: #8CCBF5"><i></i></button>
+            <button type="button" role="radio" data-value="sea" aria-checked="false" tabindex="-1" aria-label="Море" style="--sw: #1F7FA6"><i></i></button>
+            <button type="button" role="radio" data-value="mint" aria-checked="false" tabindex="-1" aria-label="Мята" style="--sw: #A8E6C8"><i></i></button>
+            <button type="button" role="radio" data-value="sand" aria-checked="false" tabindex="-1" aria-label="Песок" style="--sw: #DCC59A"><i></i></button>
+            <button type="button" role="radio" data-value="milk" aria-checked="false" tabindex="-1" aria-label="Молоко" style="--sw: #F4F1EA"><i></i></button>
+            <button type="button" role="radio" data-value="graphite" aria-checked="false" tabindex="-1" aria-label="Графит" style="--sw: #3A3D44"><i></i></button>
+          </div>
+
+          <p class="m-k mono">«Под одежду»: камера смотрит на&nbsp;рукав</p>
+          <div class="m-outfits" role="radiogroup" aria-label="Что на вас" data-outfit>
+            <button type="button" role="radio" data-value="denim" data-hex="#4F6F9A" aria-checked="false" tabindex="0"><svg aria-hidden="true" style="--c: #4F6F9A"><use href="#i-tee"/></svg><span>Джинсовка</span></button>
+            <button type="button" role="radio" data-value="hoodie" data-hex="#F2A0C0" aria-checked="false" tabindex="-1"><svg aria-hidden="true" style="--c: #F2A0C0"><use href="#i-tee"/></svg><span>Розовое худи</span></button>
+            <button type="button" role="radio" data-value="raincoat" data-hex="#F2D33A" aria-checked="false" tabindex="-1"><svg aria-hidden="true" style="--c: #F2D33A"><use href="#i-tee"/></svg><span>Дождевик</span></button>
+            <button type="button" role="radio" data-value="leather" data-hex="#2A2A2E" aria-checked="false" tabindex="-1"><svg aria-hidden="true" style="--c: #2A2A2E"><use href="#i-tee"/></svg><span>Косуха</span></button>
+            <button type="button" role="radio" data-value="khaki" data-hex="#8A8A5C" aria-checked="false" tabindex="-1"><svg aria-hidden="true" style="--c: #8A8A5C"><use href="#i-tee"/></svg><span>Хаки</span></button>
+          </div>
+          <p class="m-small mono" aria-live="polite" data-outfit-note>Выберите, что на&nbsp;вас. Камера подберёт тон, а&nbsp;не&nbsp;скопирует его один в&nbsp;один.</p>
+
+          <p class="m-k mono">«Свой цвет»: кто звонит</p>
+          <div class="m-calls" data-calls>
+            <button type="button" data-call="Мама" data-hex="#F6B48F"><i style="--c: #F6B48F"></i>Мама</button>
+            <button type="button" data-call="Лёша" data-hex="#8CCBF5"><i style="--c: #8CCBF5"></i>Лёша</button>
+            <button type="button" data-call="Даша" data-hex="#C2407E"><i style="--c: #C2407E"></i>Даша</button>
+            <label class="m-custom"><input type="color" value="#8CCBF5" data-custom aria-label="Свой цвет спинки"><span>Свой</span></label>
+          </div>
+          <p class="m-small mono" aria-live="polite" data-call-note>Телефон лежит экраном вниз&nbsp;— и&nbsp;вы всё равно знаете, кто звонит.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 5×: перископ «Монокль» -->
+    <section class="m m--tele" id="tele" aria-labelledby="tele-title">
+      <div class="m-wrap m-split m-split--right">
+        <div class="m-split__text">
+          <p class="m-tag mono"><b>03</b><span>«Монокль»</span><span>50&nbsp;Мп · 5×</span></p>
+          <h2 class="m-h2" id="tele-title" data-split>Третий глаз. Дальнозоркий.</h2>
+          <p class="m-lead">У&nbsp;0X6 две камеры, у&nbsp;Plus&nbsp;— три. Остров ○X○ вытянулся вниз, и&nbsp;под основной камерой встал перископ 50&nbsp;Мп с&nbsp;оптическим 5× и&nbsp;стабилизатором. Концерт с&nbsp;балкона, табличка через улицу, кот на&nbsp;соседской крыше&nbsp;— без шагов вперёд.</p>
+          <div class="m-selfie m-tele">
+            <canvas class="m-selfie__cv" data-tele-cv role="img" aria-label="Видоискатель: крыши города и башня с часами вдалеке"></canvas>
+            <div class="m-selfie__side">
+              <div class="m-chips" role="radiogroup" aria-label="Зум" data-zoom>
+                <button type="button" role="radio" data-value="0.5" aria-checked="false" tabindex="-1">0,5×</button>
+                <button type="button" role="radio" data-value="1" aria-checked="true">1×</button>
+                <button type="button" role="radio" data-value="2" aria-checked="false" tabindex="-1">2×</button>
+                <button type="button" role="radio" data-value="5" aria-checked="false" tabindex="-1">5×</button>
+                <button type="button" role="radio" data-value="10" aria-checked="false" tabindex="-1">10×</button>
+              </div>
+              <button type="button" class="m-btn" data-tele-shot>Снять</button>
+              <p class="m-small mono" aria-live="polite" data-tele-note>1× — основная 200 Мп. Башня с часами где-то там, за крышами.</p>
+            </div>
+          </div>
+          <ul class="m-facts mono" role="list">
+            <li><b>5×</b> оптика · 120&nbsp;мм</li>
+            <li><b>10×</b> без заметных потерь</li>
+            <li><b>50</b> Мп, ƒ/2,8, OIS</li>
+            <li><b>3</b> камеры сзади</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. СЕЛФИ: 50 Мп с автофокусом -->
+    <section class="m m--selfie" id="selfie" aria-labelledby="selfie-title">
+      <div class="m-wrap m-split">
+        <div class="m-split__text">
+          <p class="m-tag mono"><b>04</b><span>Фронтальная</span><span>50&nbsp;Мп · AF</span></p>
+          <h2 class="m-h2" id="selfie-title" data-split>Фронталка, за&nbsp;которую не&nbsp;стыдно.</h2>
+          <p class="m-lead">50&nbsp;Мп и&nbsp;автофокус спереди. Резко на&nbsp;вытянутой руке, с&nbsp;палкой и&nbsp;когда в&nbsp;кадр влезает вся компания. Вечером экран подсвечивает лицо цветом спинки: выходит мягче белой вспышки.</p>
+          <div class="m-selfie">
+            <canvas class="m-selfie__cv" data-selfie-cv role="img" aria-label="Видоискатель фронтальной камеры: человек в худи на фоне города"></canvas>
+            <div class="m-selfie__side">
+              <div class="m-chips" role="radiogroup" aria-label="Расстояние" data-dist>
+                <button type="button" role="radio" data-value="0" aria-checked="true">Рука · 30&nbsp;см</button>
+                <button type="button" role="radio" data-value="1" aria-checked="false" tabindex="-1">Палка · 90&nbsp;см</button>
+                <button type="button" role="radio" data-value="2" aria-checked="false" tabindex="-1">Компания</button>
+              </div>
+              <div class="m-chips" role="radiogroup" aria-label="Фокус" data-af>
+                <button type="button" role="radio" data-value="af" aria-checked="true">Автофокус · 0X6 Plus</button>
+                <button type="button" role="radio" data-value="ff" aria-checked="false" tabindex="-1">Фикс-фокус</button>
+              </div>
+              <div class="m-chips" role="radiogroup" aria-label="Время" data-night>
+                <button type="button" role="radio" data-value="day" aria-checked="true">День</button>
+                <button type="button" role="radio" data-value="night" aria-checked="false" tabindex="-1">Вечер</button>
+              </div>
+              <button type="button" class="m-btn" data-shot>Снять</button>
+              <p class="m-small mono" aria-live="polite" data-selfie-note>Рука, 30&nbsp;см: фокус на&nbsp;глазах, город за&nbsp;спиной мягко размыт.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. КЛИП: монтаж под бит прямо при съёмке -->
+    <section class="m m--clip" id="clip" aria-labelledby="clip-title">
+      <div class="m-wrap m-split m-split--right">
+        <div class="m-split__text">
+          <p class="m-tag mono"><b>05</b><span>«Клип»</span><span>4K/60 · 9:16</span></p>
+          <h2 class="m-h2" id="clip-title" data-split>Снял&nbsp;— уже смонтировано.</h2>
+          <p class="m-lead">«Клип» снимает вертикально и&nbsp;режет под музыку, пока вы снимаете. Жмёте «Склейка» примерно в&nbsp;такт&nbsp;— CamelOS сама подвинет её на&nbsp;ближнюю долю. Ролик 4K/60 сразу лежит в&nbsp;галерее, монтажка не&nbsp;нужна.</p>
+          <div class="m-clip" data-clip>
+            <div class="m-clip__beat" aria-hidden="true" data-beat><i></i><i></i><i></i><i></i></div>
+            <div class="m-clip__track" aria-hidden="true" data-track></div>
+            <div class="m-actions">
+              <button type="button" class="m-btn" data-rec aria-pressed="false">● Запись</button>
+              <button type="button" class="m-btn m-btn--solid" data-cut disabled>Склейка</button>
+            </div>
+            <p class="m-small mono" aria-live="polite" data-clip-note>Нажмите «Запись», потом «Склейка» в&nbsp;такт точкам. Можно пробелом.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. GP35 -->
+    <section class="m m--chip" id="chip" aria-labelledby="chip-title">
+      <div class="m-wrap m-split">
+        <div class="m-split__text">
+          <p class="m-tag mono"><b>06</b><span>Fyr GP35</span><span>2&nbsp;нм · 16 ядер</span></p>
+          <h2 class="m-h2" id="chip-title" data-split>Одно сердце. Зато быстрое.</h2>
+          <p class="m-lead">Fyr GP35&nbsp;— базовый чип шестого поколения: 2&nbsp;нм, 16 ядер и&nbsp;графика FIG&nbsp;Five. Сердце одно, как у&nbsp;0X6, зато корпус больше: испарительная камера выросла, и&nbsp;GP35 дольше держит пиковую частоту. Ключи и&nbsp;оплату всё равно держит отдельный чип&nbsp;— Tesseract&nbsp;6.</p>
+          <div class="m-chips" role="radiogroup" aria-label="Игра" data-game>
+            <button type="button" role="radio" data-value="race" aria-checked="true">Неон-трасса</button>
+            <button type="button" role="radio" data-value="fort" aria-checked="false" tabindex="-1">Крепость</button>
+            <button type="button" role="radio" data-value="dunes" aria-checked="false" tabindex="-1">Дюны</button>
+          </div>
+          <div class="m-bench" data-bench>
+            <div class="m-bench__row is-me"><span>0X6 Plus · GP35</span><i><b data-fps-bar="x6"></b></i><span class="mono" data-fps="x6">120 к/с</span></div>
+            <div class="m-bench__row"><span>0X5 · GP30 Duo</span><i><b data-fps-bar="x5"></b></i><span class="mono" data-fps="x5">102 к/с</span></div>
+            <div class="m-bench__row"><span>0X5 Essential</span><i><b data-fps-bar="e5"></b></i><span class="mono" data-fps="e5">71 к/с</span></div>
+          </div>
+          <ul class="m-facts mono" role="list">
+            <li><b>4 × 4,4</b> ГГц больших ядра</li>
+            <li><b>120</b> TOPS нейроядро</li>
+            <li><b>4&nbsp;210&nbsp;000</b> AnTuTu&nbsp;11</li>
+            <li><b>7400</b> мм² испарительная камера</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. С TEXAS: обратная зарядка и Panorama -->
+    <section class="m m--texas" id="texas" aria-labelledby="texas-title">
+      <div class="m-wrap m-split m-split--right">
+        <div class="m-split__text">
+          <p class="m-tag mono"><b>07</b><span>С&nbsp;0X6 Texas</span><span>10&nbsp;Вт</span></p>
+          <h2 class="m-h2" id="texas-title" data-split>Положите очки на&nbsp;спинку.</h2>
+          <p class="m-lead">0X6 Plus и&nbsp;очки <a class="m-link" href="/0x6texas/">0X6 Texas</a>&nbsp;— одно поколение. Дужка встаёт на&nbsp;магниты XMagnum прямо на&nbsp;спинке, и&nbsp;телефон заряжает очки на&nbsp;10&nbsp;Вт: с&nbsp;20 до&nbsp;80&nbsp;% за&nbsp;34 минуты. А&nbsp;в&nbsp;Panorama любое приложение с&nbsp;телефона открывается в&nbsp;очках отдельным окном.</p>
+          <div class="m-texas">
+            <button type="button" class="m-btn m-btn--solid" data-charge aria-pressed="false">Положить очки</button>
+            <p class="m-texas__out"><b data-charge-pct>20 %</b><span class="mono" data-charge-note>очки лежат в&nbsp;кармане</span></p>
+          </div>
+          <ul class="m-feats" role="list">
+            <li><b>Panorama</b><span>Окно приложения с&nbsp;0X6 Plus в&nbsp;очках: до&nbsp;восьми экранов, видите только вы.</span></li>
+            <li><b>Nomad</b><span>Один ассистент на&nbsp;оба устройства. Спросили в&nbsp;очках&nbsp;— ответ доступен и&nbsp;в&nbsp;телефоне.</span></li>
+            <li><b>Наушники</b><span>Те&nbsp;же 10&nbsp;Вт подойдут любым с&nbsp;Qi: кладите прямо на&nbsp;капсулу камер.</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. ОДИН ДЕНЬ -->
+    <section class="m m--day" id="day" aria-labelledby="day-title">
+      <div class="m-wrap m-split">
+        <div class="m-split__text">
+          <p class="m-tag mono"><b>08</b><span>Один день</span><span>5600&nbsp;мАч</span></p>
+          <h2 class="m-h2" id="day-title" data-split>Пары, зал, вечер&nbsp;— и&nbsp;ещё 31&nbsp;%.</h2>
+          <p class="m-lead">Экран больше&nbsp;— и&nbsp;батарея тоже: 5600&nbsp;мАч на&nbsp;кремний-углероде в&nbsp;7,4&nbsp;мм. День заканчивается с&nbsp;тем&nbsp;же запасом, что у&nbsp;0X6, а&nbsp;блок на&nbsp;65&nbsp;Вт заряжает от&nbsp;нуля до&nbsp;100 за&nbsp;42 минуты.</p>
+          <figure class="m-day">
+            <svg viewBox="0 0 600 200" role="img" aria-label="Заряд за день: с 8 утра до полуночи — со 100 до 31 %" data-day-svg>
+              <g class="m-day__grid" data-day-grid></g>
+              <path class="m-day__area" data-day-area d=""/>
+              <path class="m-day__line" data-day-line d=""/>
+              <line class="m-day__cursor" data-day-cursor x1="0" x2="0" y1="10" y2="180"/>
+            </svg>
+            <figcaption class="m-day__now"><b data-day-pct>100 %</b><span class="mono" data-day-what>08:00 · подъём</span></figcaption>
+          </figure>
+          <label class="m-range mono"><span>Время: <b data-hour-out>08:00</b></span><input type="range" min="8" max="24" step="0.25" value="8" data-hour aria-label="Время дня"></label>
+          <ul class="m-facts mono" role="list">
+            <li><b>42</b> мин до&nbsp;100&nbsp;% · 65&nbsp;Вт</li>
+            <li><b>15</b> мин&nbsp;— плюс 44&nbsp;%</li>
+            <li><b>25</b> Вт XMagnum</li>
+            <li><b>198</b> г</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. ВНУТРИ: Tesseract 6, «Рубильник», фонарь -->
+    <section class="m m--safe" id="safe" aria-labelledby="safe-title">
+      <div class="m-wrap m-split m-split--right">
+        <div class="m-split__text">
+          <p class="m-tag mono"><b>09</b><span>Внутри</span><span>Tesseract&nbsp;6</span></p>
+          <h2 class="m-h2" id="safe-title" data-split>Яркий снаружи. Строгий внутри.</h2>
+          <p class="m-lead">Цветная спинка ничего не&nbsp;отменяет: за&nbsp;что выбирают OY, то&nbsp;и&nbsp;осталось. Tesseract&nbsp;6 хранит ключи и&nbsp;платёжные данные, «Рубильник» на&nbsp;левой грани обесточивает радио рукой, а&nbsp;загрузчик открывает и&nbsp;закрывает владелец.</p>
+          <p class="m-k mono">«Рубильник»</p>
+          <div class="m-switch" role="radiogroup" aria-label="Положение рубильника" data-sw>
+            <button type="button" role="radio" data-value="1" aria-checked="false" tabindex="-1"><b>«Эфир»</b><span>без связи и&nbsp;геолокации</span></button>
+            <button type="button" role="radio" data-value="0" aria-checked="true"><b>Середина</b><span>всё включено</span></button>
+            <button type="button" role="radio" data-value="-1" aria-checked="false" tabindex="-1"><b>«Тишина»</b><span>ещё камеры и&nbsp;микрофоны</span></button>
+          </div>
+          <p class="m-k mono">Сигнальный фонарь · до&nbsp;4500&nbsp;м</p>
+          <div class="m-chips" role="radiogroup" aria-label="Режим фонаря" data-torch>
+            <button type="button" role="radio" data-value="off" aria-checked="true">Выкл</button>
+            <button type="button" role="radio" data-value="white" aria-checked="false" tabindex="-1">Белый</button>
+            <button type="button" role="radio" data-value="red" aria-checked="false" tabindex="-1">Красный</button>
+            <button type="button" role="radio" data-value="sos" aria-checked="false" tabindex="-1">SOS</button>
+          </div>
+          <p class="m-small mono" aria-live="polite" data-safe-note>Переключите «Рубильник»: язычок на&nbsp;модели тоже сдвинется.</p>
+          <ul class="m-feats m-feats--grid" role="list">
+            <li><b>Tesseract&nbsp;6</b><span>Свой RISC-V, 128&nbsp;ГБ для секретов и&nbsp;своя ячейка на&nbsp;600&nbsp;мАч.</span></li>
+            <li><b>«Подпись 2 из&nbsp;3»</b><span>Обновление ставится, только если его подписали двое из&nbsp;трёх: OY и&nbsp;два ключа Fyr.</span></li>
+            <li><b>Шифратор&nbsp;4</b><span>Звонки и&nbsp;видео сквозным шифром между любыми OY и&nbsp;Fyr.</span></li>
+            <li><b>Отпечаток</b><span>Ультразвуковой, под экраном; рисунок хранится только в&nbsp;Tesseract&nbsp;6. «Тревожный палец» открывает «Двойника».</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. ЦВЕТА -->
+    <section class="m m--colors" id="colors" aria-labelledby="colors-title">
+      <div class="m-pin">
+        <div class="m-colors">
+          <p class="m-tag mono"><b>10</b><span>Цвета</span><span>3 рамки · 12 тонов</span></p>
+          <h2 class="m-h2" id="colors-title" data-split>Три рамки. Остальное&nbsp;— под настроение.</h2>
+          <p class="m-lead" data-color-note>«Лазурь». Ярко-голубая рамка и&nbsp;«Небо» на&nbsp;спинке. Летом&nbsp;— самый популярный.</p>
+          <div class="m-swatches" role="radiogroup" aria-label="Цвет" data-colors>
+            <button type="button" role="radio" data-value="azure" aria-checked="true" style="--sw: #3FA9F5"><i></i><span>Лазурь</span></button>
+            <button type="button" role="radio" data-value="asphalt" aria-checked="false" tabindex="-1" style="--sw: #2B2D31"><i></i><span>Асфальт</span></button>
+            <button type="button" role="radio" data-value="chalk" aria-checked="false" tabindex="-1" style="--sw: #ECEBE6"><i></i><span>Мел</span></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. КУПИТЬ -->
+    <section class="m m--buy" id="buy" aria-labelledby="buy-title">
+      <div class="m-wrap m-buy">
+        <div class="m-buy__head">
+          <p class="m-tag mono"><b>11</b><span>Купить</span><span>декабрь 2036</span></p>
+          <h2 class="m-h2" id="buy-title" data-split>Экран побольше. Настроение то&nbsp;же.</h2>
+          <p class="m-lead">Процессор GP35 и&nbsp;модем FM4 сделала Fyr в&nbsp;Стокгольме, «Хамелеон» и&nbsp;Tesseract&nbsp;6&nbsp;— команда OY в&nbsp;амбаре под Парижем. Декабрь 2036 года: Швеция, Евросоюз, США и&nbsp;Канада в&nbsp;один день. В&nbsp;Китае 0X6 Plus нет: там телефоны OY продаёт XZF.</p>
+          <p class="m-small">Plus ничего не&nbsp;сменяет: <a class="m-link" href="/0x6/">0X6</a> остаётся в&nbsp;продаже, в&nbsp;пяти цветах и&nbsp;от&nbsp;$799. Plus&nbsp;— для тех, кому мало 6,3″ и&nbsp;двух камер.</p>
+          <ul class="m-box" role="list">
+            <li>Телефон и&nbsp;кабель USB-C</li>
+            <li>Блок 65&nbsp;Вт</li>
+            <li>Скрепка для nano-SIM</li>
+            <li>Ни&nbsp;одной подписки</li>
+          </ul>
+        </div>
+        <div class="m-buy__panel">
+          <p class="m-buy__k mono">Где</p>
+          <div class="m-tabs" role="radiogroup" aria-label="Страна" data-cur>
+            <button type="button" role="radio" data-value="usd" aria-checked="true">США</button>
+            <button type="button" role="radio" data-value="cad" aria-checked="false" tabindex="-1">Канада</button>
+            <button type="button" role="radio" data-value="eur" aria-checked="false" tabindex="-1">Евросоюз</button>
+            <button type="button" role="radio" data-value="sek" aria-checked="false" tabindex="-1">Швеция</button>
+          </div>
+          <p class="m-buy__k mono">Память</p>
+          <div class="m-mem" role="radiogroup" aria-label="Память" data-mem>
+            <button type="button" role="radio" data-value="12/256" data-usd="949" data-eur="1049" data-cad="1279" data-sek="10490" aria-checked="true"><b>256&nbsp;ГБ</b><span>12&nbsp;ГБ ОЗУ</span></button>
+            <button type="button" role="radio" data-value="16/512" data-usd="1049" data-eur="1149" data-cad="1419" data-sek="11490" aria-checked="false" tabindex="-1"><b>512&nbsp;ГБ</b><span>16&nbsp;ГБ ОЗУ</span></button>
+            <button type="button" role="radio" data-value="16/1024" data-usd="1199" data-eur="1299" data-cad="1619" data-sek="12990" aria-checked="false" tabindex="-1"><b>1&nbsp;ТБ</b><span>16&nbsp;ГБ ОЗУ</span></button>
+          </div>
+          <p class="m-buy__k mono">Рамка: <span data-buy-color>Лазурь</span></p>
+          <div class="m-swatches m-swatches--sm" role="radiogroup" aria-label="Цвет" data-colors-buy>
+            <button type="button" role="radio" data-value="azure" aria-checked="true" aria-label="Лазурь" style="--sw: #3FA9F5"><i></i></button>
+            <button type="button" role="radio" data-value="asphalt" aria-checked="false" tabindex="-1" aria-label="Асфальт" style="--sw: #2B2D31"><i></i></button>
+            <button type="button" role="radio" data-value="chalk" aria-checked="false" tabindex="-1" aria-label="Мел" style="--sw: #ECEBE6"><i></i></button>
+          </div>
+          <p class="m-total"><span class="mono" data-total-k>Итого · США</span><b data-total>$949</b></p>
+          <p class="m-small mono" data-total-hex>Fyr пишет: 0x3B5 $</p>
+          <button type="button" class="btn btn--accent btn--wide" data-buy>Купить</button>
+          <p class="m-small m-small--center">Купить здесь нельзя: это концепт. А&nbsp;вот настроение у&nbsp;вас уже есть.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- КОРОТКО -->
+    <section class="m m--specs" id="specs" aria-labelledby="specs-title">
+      <div class="m-wrap">
+        <header class="m-head">
+          <h2 class="m-h2" id="specs-title" data-split>OY 0X6 Plus. Коротко.</h2>
+        </header>
+        <dl class="m-specs">
+          <div><dt>Корпус</dt><dd>163,8 × 77,4 × 7,4&nbsp;мм (8,7&nbsp;мм по&nbsp;капсуле), 198&nbsp;г, алюминий и&nbsp;стекло, IP68</dd></div>
+          <div><dt>«Хамелеон»</dt><dd>Электрохромный слой под матовым стеклом спинки: 12 тонов, «Под одежду», «Свой цвет» у&nbsp;контакта</dd></div>
+          <div><dt>Экран</dt><dd>7,0″ LTPO AMOLED, плоский, 1360 × 2944, 1–144&nbsp;Гц, 0,5–5000&nbsp;нит</dd></div>
+          <div><dt>Процессор</dt><dd>Fyr GP35: 2&nbsp;нм, 16 ядер, графика FIG&nbsp;Five, нейроядро 120&nbsp;TOPS, модем FM4</dd></div>
+          <div><dt>Камеры</dt><dd>200&nbsp;Мп с&nbsp;2× из&nbsp;центра, 50&nbsp;Мп сверхширокая с&nbsp;макро от&nbsp;2&nbsp;см, 50&nbsp;Мп перископ 5× с&nbsp;OIS; фронтальная 50&nbsp;Мп с&nbsp;автофокусом; «Клип»</dd></div>
+          <div><dt>Безопасность</dt><dd>Tesseract&nbsp;6, «Рубильник» на&nbsp;три положения, ультразвуковой отпечаток под экраном</dd></div>
+          <div><dt>Питание</dt><dd>5600&nbsp;мАч, 65&nbsp;Вт, XMagnum 25&nbsp;Вт, обратная 10&nbsp;Вт</dd></div>
+          <div><dt>Память</dt><dd>12/256, 16/512, 16/1024&nbsp;ГБ, UFS&nbsp;5.0</dd></div>
+          <div><dt>Система</dt><dd>CamelOS&nbsp;4 Horizon с&nbsp;Nomad, 8 лет обновлений, 26 месяцев гарантии</dd></div>
+        </dl>
+        <a class="btn btn--accent m-specs__all" href="/0x6plus/specs/">Все характеристики</a>
+      </div>
+    </section>
+
+    <section class="footnotes" aria-label="Примечания">
+      <div class="container">
+        <ol class="footnotes__list">
+          <li id="fn-1">AnTuTu&nbsp;— товарный знак своего владельца. Результаты GP35 и&nbsp;FIG&nbsp;Five вымышлены, как и&nbsp;сам телефон; игры «Неон-трасса», «Крепость» и&nbsp;«Дюны»&nbsp;— тоже.</li>
+          <li id="fn-2">«Под одежду» подбирает тон, близкий к&nbsp;одежде в&nbsp;кадре: электрохромный слой показывает не&nbsp;любой цвет, а&nbsp;смесь своих трёх красителей. Ярко-неоновые цвета он передаёт спокойнее, чем они выглядят на&nbsp;ткани.</li>
+          <li id="fn-3">Время работы&nbsp;— замеры на&nbsp;CamelOS&nbsp;4 Horizon при яркости 200&nbsp;нит; ваш день будет другим. Обратная зарядка очков&nbsp;— для 0X6 Texas с&nbsp;аккумулятором 580&nbsp;мАч.</li>
+          <li id="fn-4">10× собирается из&nbsp;перископа 5× и&nbsp;кропа из&nbsp;центра его матрицы; дальше 10× Plus тоже снимает, до&nbsp;50×, но&nbsp;это уже цифровой зум.</li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer__inner">
+      <!--#sitemap-->
+      <p class="transit-plate"><b>Переходный период</b> <span>Марка OY у&nbsp;Fyr; 0X6 Plus сделали вместе Fyr в&nbsp;Стокгольме и&nbsp;команда OY в&nbsp;амбаре под Парижем. Обновления, гарантию и&nbsp;поддержку телефонов OY ведёт Fyr. В&nbsp;Китае телефоны OY продаёт XZF (Huawei). Данные из&nbsp;0X&nbsp;Cloud выгрузите: облако осталось у&nbsp;XNA.</span> <a href="/fyr/chronicle/">Хроника →</a></p>
+      <div class="footer__brand">
+        <svg class="brand__mark" viewBox="0 0 64 24" aria-hidden="true"><circle cx="10" cy="12" r="8.2"/><path d="M28 6.5l8 11M36 6.5l-8 11"/><circle cx="54" cy="12" r="8.2"/></svg>
+        <span>OY · больше настроения</span>
+      </div>
+      <p class="footer__privacy"><button type="button" class="fyr-shield" data-fyr-shield aria-label="Щит"><svg aria-hidden="true"><use href="#i-shield"/></svg></button> Этот сайт не использует cookies и трекеры. Проверьте сами.</p>
+      <p class="footer__small mono">OY 0X6 Plus · декабрь 2036 · Швеция, Евросоюз, США, Канада · <a href="/0x6plus/specs/">Характеристики</a> · <a href="/0x6/">0X6</a> · <a href="/0x6texas/">0X6 Texas</a></p>
+      <p class="footer__concept">Концепт. OY&nbsp;0X6 Plus, «Монокль», «Хамелеон», Fyr GP35, FIG&nbsp;Five, Tesseract&nbsp;6, Fyr, CamelOS и&nbsp;компания OY вымышлены: это демонстрационный сайт, телефон не&nbsp;продаётся. Камера страницы ни&nbsp;на&nbsp;кого не&nbsp;смотрит: «Под одежду» здесь&nbsp;— просто кнопки. Исходный код&nbsp;— на&nbsp;<a href="https://github.com/Arbuzyakaby/oy-0x0" rel="noopener">GitHub</a>.</p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

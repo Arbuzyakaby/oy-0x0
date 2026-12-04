@@ -10,7 +10,7 @@ import { createOY0X5Pro } from '../../js/models/oy0x5pro.js';
 import { createOY0X5Butterfly } from '../../js/models/oy0x5butterfly.js';
 import { createOY0X5Halo } from '../../js/models/oy0x5halo.js';
 import { createOY0X6Texas } from '../../js/models/oy0x6texas.js';
-import { createOY0X6 } from '../../js/models/oy0x6.js';
+import { createOY0X6, createOY0X6Plus } from '../../js/models/oy0x6.js';
 import { createFyrH1 } from '../../js/models/fyrh1.js';
 import { createFyrOsmium } from '../../js/models/fyrosmium.js';
 import { createFyrKBook } from '../../js/models/fyrkbook.js';
@@ -24,6 +24,7 @@ const SHOTS = {
   moth2: [createOYMoth2, 'orange', phone(166.7, -PI + 0.5)],
   '0x5': [createOY0X5, 'puls', phone(150.8, -PI + 0.5)],
   '0x6': [createOY0X6, 'lime', phone(150.6, -PI + 0.5)],
+  '0x6plus': [createOY0X6Plus, 'azure', phone(163.8, -PI + 0.5)],
   '0x5pro': [createOY0X5Pro, 'iris', phone(164.2, -PI + 0.55, { ext: 1 })],
   '0x5butterfly': [createOY0X5Butterfly, 'peacock', phone(128, -PI + 0.5, { fold: 1 })],
   '0x5halo': [createOY0X5Halo, 'noon', phone(152, -0.5, { fold: 1 })],

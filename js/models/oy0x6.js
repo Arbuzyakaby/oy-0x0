@@ -8,6 +8,8 @@
    canvas: экран блокировки с обоями в тон спинки, шторка «Хамелеона»,
    звонок, селфи-видоискатель, «Клип», игра на GP35, зарядка очков Texas,
    день на одном заряде, «Рубильник» и фонарь. Процедурная резервная модель.
+   OY 0X6 Plus — то же самое, только 7″ и с перископом 5× («Монокль»):
+   createOY0X6Plus, модель blender/build_oy0x6plus.py, экран «tele».
    ========================================================================= */
 
 import * as THREE from 'three';
@@ -39,13 +41,12 @@ export const TONES = {
 };
 export const TONE_ORDER = Object.keys(TONES);
 
-export const SCREEN_MODES = ['off', 'lock', 'tones', 'call', 'selfie', 'clip', 'game', 'texas', 'day', 'switch', 'torch'];
+export const SCREEN_MODES = ['off', 'lock', 'tones', 'call', 'selfie', 'tele', 'clip', 'game', 'texas', 'day', 'switch', 'torch'];
 export const TORCH_COLORS = { white: 0xFFFFFF, red: 0xFF2A2A };
 
-// Геометрия, мм — как в blender/build_oy0x6.py
-const W = 71.2, H = 150.6, D = 6.9, HH = H / 2, HD = D / 2;
-const TOP_Y = HH * MM;
-const SCR = { w: W - 3.0, h: H - 3.0 };
+// Геометрия, мм — как в blender/build_oy0x6.py и build_oy0x6plus.py
+const GEO_X6 = { name: 'OY0X6', url: '/models/oy0x6.glb', W: 71.2, H: 150.6, D: 6.9, color: 'lime', tele: false };
+const GEO_PLUS = { name: 'OY0X6Plus', url: '/models/oy0x6plus.glb', W: 77.4, H: 163.8, D: 7.4, color: 'azure', tele: true };
 const SWITCH_STEP = 0.0032;
 
 const clamp01 = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
@@ -127,6 +128,60 @@ export function drawSelfie(g, w, h, { t = 0, focus = 0, blur = 0, tone = '#C6F23
     g.globalCompositeOperation = 'source-over';
   }
   g.restore();
+}
+
+/* ---------- Телевик: крыши и башня с часами через перископ 5× ---------- */
+
+// zoom — 0,5…10; оптически резко до 5×, дальше — цифра из центра 200 Мп и мягче
+export function drawTele(g, w, h, { t = 0, zoom = 1, tone = '#8CCBF5' } = {}) {
+  g.save();
+  const sky = g.createLinearGradient(0, 0, 0, h);
+  sky.addColorStop(0, '#7FB6E8'); sky.addColorStop(0.6, '#CFE3F2'); sky.addColorStop(1, '#F3E3C8');
+  g.fillStyle = sky;
+  g.fillRect(0, 0, w, h);
+  const soft = zoom > 5 ? (zoom - 5) / 5 : 0;
+  // сцена 1× рисуется в масштабе zoom вокруг циферблата
+  const fx = w * 0.62, fy = h * 0.4;
+  g.translate(w / 2, h / 2);
+  g.scale(zoom, zoom);
+  g.translate(-fx, -fy);
+  if (soft > 0.02) g.filter = `blur(${(soft * 1.4 / zoom * w / 600).toFixed(2)}px)`;
+  // дальние крыши
+  for (let i = 0; i < 14; i++) {
+    const bw = w * 0.11, bx = w * (i * 0.085 - 0.1), bh = h * (0.08 + ((i * 41) % 7) * 0.02);
+    g.fillStyle = '#9AA9BC';
+    g.fillRect(bx, h * 0.62 - bh, bw, bh + h);
+  }
+  // башня с часами
+  const tw = w * 0.07, tx = fx - tw / 2;
+  g.fillStyle = '#C9B48E';
+  g.fillRect(tx, fy - h * 0.02, tw, h);
+  g.beginPath(); g.moveTo(tx - tw * 0.1, fy - h * 0.02); g.lineTo(fx, fy - h * 0.12); g.lineTo(tx + tw * 1.1, fy - h * 0.02); g.fillStyle = '#5E6E5A'; g.fill();
+  g.beginPath(); g.arc(fx, fy + h * 0.035, tw * 0.34, 0, Math.PI * 2); g.fillStyle = '#F6F1E4'; g.fill();
+  g.strokeStyle = '#222'; g.lineWidth = tw * 0.03; g.stroke();
+  const d = new Date();
+  for (const [a, l] of [[(d.getHours() % 12 + d.getMinutes() / 60) / 12, 0.18], [d.getMinutes() / 60, 0.27]]) {
+    const ang = a * Math.PI * 2 - Math.PI / 2;
+    g.beginPath(); g.moveTo(fx, fy + h * 0.035); g.lineTo(fx + Math.cos(ang) * tw * l, fy + h * 0.035 + Math.sin(ang) * tw * l); g.stroke();
+  }
+  // голубь на карнизе, в тон спинки — шарф
+  const bx = fx + tw * 0.32 + Math.sin(t * 0.7) * tw * 0.04, by = fy - h * 0.022;
+  g.fillStyle = '#6F7785'; g.beginPath(); g.ellipse(bx, by - tw * 0.06, tw * 0.09, tw * 0.06, 0, 0, Math.PI * 2); g.fill();
+  g.beginPath(); g.arc(bx + tw * 0.08, by - tw * 0.12, tw * 0.035, 0, Math.PI * 2); g.fill();
+  g.fillStyle = tone; g.fillRect(bx + tw * 0.05, by - tw * 0.1, tw * 0.05, tw * 0.02);
+  // ближние дома
+  for (let i = 0; i < 6; i++) {
+    const bw = w * 0.24, bx2 = w * (i * 0.2 - 0.15), bh = h * (0.18 + ((i * 29) % 5) * 0.03);
+    g.fillStyle = i % 2 ? '#4E5A6E' : '#5B6779';
+    g.fillRect(bx2, h * 0.82 - bh, bw, bh + h);
+    for (let r = 0; r < 5; r++) for (let c = 0; c < 4; c++) {
+      g.fillStyle = 'rgba(255,240,210,.35)';
+      g.fillRect(bx2 + bw * (0.1 + c * 0.22), h * 0.82 - bh + h * (0.03 + r * 0.05), bw * 0.1, h * 0.022);
+    }
+  }
+  g.filter = 'none';
+  g.restore();
+  if (soft > 0.02) { g.fillStyle = `rgba(255,255,255,${(soft * 0.08).toFixed(3)})`; g.fillRect(0, 0, w, h); }
 }
 
 /* ---------- Экран телефона ---------- */
@@ -280,6 +335,27 @@ export function drawScreen(canvas, mode, st = {}) {
     return;
   }
 
+  if (mode === 'tele') {
+    const z = st.zoom ?? 1;
+    drawTele(g, w, h, { t, zoom: z, tone });
+    statusBar();
+    const lens = z < 1 ? 'сверхширокая' : z < 5 ? '200 Мп' : z === 5 ? 'перископ 5×' : 'перископ + цифра';
+    g.font = mono(24, 600); g.fillStyle = '#fff';
+    g.fillText(lens, w / 2, h * 0.08);
+    const steps = [0.5, 1, 2, 5, 10];
+    const y = h * 0.8, gap = (w - 120) / steps.length;
+    steps.forEach((s, i) => {
+      const x = 60 + gap * (i + 0.5), on = s === z;
+      g.beginPath(); g.arc(x, y, on ? 44 : 34, 0, Math.PI * 2);
+      g.fillStyle = on ? 'rgba(0,0,0,.6)' : 'rgba(0,0,0,.35)'; g.fill();
+      g.fillStyle = on ? ui : '#fff'; g.font = mono(on ? 26 : 22, 700);
+      g.fillText(`${String(s).replace('.', ',')}×`, x, y + 1);
+    });
+    g.beginPath(); g.arc(w / 2, h * 0.91, 56, 0, Math.PI * 2); g.lineWidth = 8; g.strokeStyle = '#fff'; g.stroke();
+    g.beginPath(); g.arc(w / 2, h * 0.91, 44, 0, Math.PI * 2); g.fillStyle = '#fff'; g.fill();
+    return;
+  }
+
   if (mode === 'clip') {
     dark();
     title('Клип', st.rec ? '● запись · монтаж на ходу' : 'вертикаль · 4K/60', 0.12);
@@ -420,7 +496,9 @@ export function drawScreen(canvas, mode, st = {}) {
 
 /* ---------- Резервная процедурная модель ---------- */
 
-function buildFallback() {
+function buildFallback(geo) {
+  const { W, H } = geo, HH = H / 2, HD = geo.D / 2;
+  const SCR = { w: W - 3.0, h: H - 3.0 };
   const std = (name, color, o = {}) => new THREE.MeshPhysicalMaterial({ name, color, roughness: 0.45, ...o });
   const mats = {
     Body: std('Body', 0xC6F23A, { roughness: 0.62 }),
@@ -434,7 +512,7 @@ function buildFallback() {
     TorchGlow: std('TorchGlow', 0xEDEDED, { emissive: 0xFFFFFF, emissiveIntensity: 0.4 }),
   };
   const root = new THREE.Group();
-  root.name = 'OY0X6';
+  root.name = geo.name;
   const add = (geo, mat, x = 0, y = 0, z = 0, name) => {
     const m = new THREE.Mesh(geo, mats[mat]);
     m.position.set(x * MM, y * MM, z * MM);
@@ -452,19 +530,33 @@ function buildFallback() {
   add(scr, 'Screen', 0, 0, HD + 0.02, 'Screen');
   const capW = 2 * 11.2 + 2 * 9.3, capH = 18.6;
   const cx = W / 2 - 6.4 - capW / 2, cz = HH - 6.4 - capH / 2;
-  add(slab(capW, capH, capH / 2, 1.3, 0.5, 16), 'Island', cx, cz, -HD - 0.65, 'Island');
+  // у Plus остров вытянут вниз: под основной камерой — перископ
+  const tz = cz - 15.2, islH = geo.tele ? capH / 2 + 15.2 + 6.2 + 2.3 : capH;
+  add(slab(capW, islH, capH / 2, 1.3, 0.5, 16), 'Island', cx, cz + capH / 2 - islH / 2, -HD - 0.65, 'Island');
   for (const dx of [-11.2, 11.2]) {
     add(cylZ(7, 0.4), 'LensChrome', cx + dx, cz, -HD - 1.4);
     add(cylZ(5.2, 0.5), 'Lens', cx + dx, cz, -HD - 1.5);
   }
-  add(boxG(0.6, 5.4, 1.8), 'Switch', -W / 2 - 0.25, HH - 38, 0, 'Switch');
+  // «Монокль» у Plus — в том же острове, под основной камерой
+  if (geo.tele) {
+    add(cylZ(6.2, 0.4), 'LensChrome', cx + 11.2, tz, -HD - 1.4);
+    add(cylZ(4.4, 0.5), 'Lens', cx + 11.2, tz, -HD - 1.5);
+  }
+  add(boxG(0.6, 5.4, 1.8), 'Switch', -W / 2 - 0.25, HH - (geo.tele ? 40 : 38), 0, 'Switch');
   add(boxG(9, 0.4, 2), 'TorchGlow', 0, HH + 0.1, 0, 'Torch');
   return root;
 }
 
 /* ---------- Описание модели для сцены ---------- */
 
-export function createOY0X6({ phone, scale, isRunning }) {
+export const createOY0X6 = (ctx) => makeOY0X6(GEO_X6, ctx);
+export const createOY0X6Plus = (ctx) => makeOY0X6(GEO_PLUS, ctx);
+
+function makeOY0X6(geo, { phone, scale, isRunning }) {
+  const TOP_Y = (geo.H / 2) * MM;
+  const SCR = { w: geo.W - 3.0, h: geo.H - 3.0 };
+  const C0 = X6_COLORS[geo.color];
+  const T0 = TONES[C0.tone].hex;
   const { beam, glow, beamMat } = makeBeam();
   beam.position.set(0, TOP_Y * scale + 0.004, 0);
   glow.position.set(0, TOP_Y * scale + 0.01, 0);
@@ -486,13 +578,13 @@ export function createOY0X6({ phone, scale, isRunning }) {
   screenMat.polygonOffsetUnits = -8;
 
   // «Хамелеон» — матовое стекло: цвет живёт в слое под ним, поэтому без металла и с лёгким лаком
-  const bodyMat = new THREE.MeshPhysicalMaterial({ name: 'Body', color: TONES.acid.hex, metalness: 0, roughness: 0.62, clearcoat: 0.18, clearcoatRoughness: 0.5, envMapIntensity: 0.55 });
-  const frameMat = new THREE.MeshStandardMaterial({ name: 'Frame', color: X6_COLORS.lime.frame, metalness: 0.75, roughness: 0.36, envMapIntensity: 1.1 });
-  const islandMat = new THREE.MeshStandardMaterial({ name: 'Island', color: X6_COLORS.lime.frame, metalness: 0.75, roughness: 0.28, envMapIntensity: 1.2 });
-  const logoMat = new THREE.MeshStandardMaterial({ name: 'Logo', color: X6_COLORS.lime.frame, metalness: 0.75, roughness: 0.2, envMapIntensity: 1.3 });
+  const bodyMat = new THREE.MeshPhysicalMaterial({ name: 'Body', color: T0, metalness: 0, roughness: 0.62, clearcoat: 0.18, clearcoatRoughness: 0.5, envMapIntensity: 0.55 });
+  const frameMat = new THREE.MeshStandardMaterial({ name: 'Frame', color: C0.frame, metalness: 0.75, roughness: 0.36, envMapIntensity: 1.1 });
+  const islandMat = new THREE.MeshStandardMaterial({ name: 'Island', color: C0.frame, metalness: 0.75, roughness: 0.28, envMapIntensity: 1.2 });
+  const logoMat = new THREE.MeshStandardMaterial({ name: 'Logo', color: C0.frame, metalness: 0.75, roughness: 0.2, envMapIntensity: 1.3 });
 
-  let color = 'lime';
-  const tgt = { frame: new THREE.Color(X6_COLORS.lime.frame), back: new THREE.Color(TONES.acid.hex) };
+  let color = geo.color;
+  const tgt = { frame: new THREE.Color(C0.frame), back: new THREE.Color(T0) };
   const cur = { frame: tgt.frame.clone(), back: tgt.back.clone() };
   // вспышка спинки: цвет звонящего поверх, пульсом
   const flash = { color: new THREE.Color(), until: 0, start: 0 };
@@ -585,16 +677,16 @@ export function createOY0X6({ phone, scale, isRunning }) {
 
     screenMat.emissiveIntensity = clamp01(st.screen) * 1.02;
     const moving = backWas !== cur.back.getHex();
-    const fast = moving || ['selfie', 'clip', 'game', 'call', 'texas', 'lock', 'tones'].includes(screen.mode);
+    const fast = moving || ['selfie', 'tele', 'clip', 'game', 'call', 'texas', 'lock', 'tones'].includes(screen.mode);
     if (st.screen > 0.02 && now - lastDraw > (fast ? (reduced ? 1000 : 50) : 250)) redraw(now);
   }
 
   return {
-    url: '/models/oy0x6.glb',
+    url: geo.url,
     state: { sw: 0, torch: 0, screen: 1 },
     parts,
     setup,
-    buildFallback,
+    buildFallback: () => buildFallback(geo),
     update,
     snap() { stepColors(1, 1); },
     api: {
