@@ -9,7 +9,7 @@
 //   <nav class="footer__map">…</nav>                      →  карта сайта
 //
 // Модели, цены и «снято с продажи» берутся из js/data/products.js.
-import { PRODUCTS, ON_SALE, COMPARE, COMPARE_MODELS } from '../js/data/products.js';
+import { PRODUCTS, ON_SALE, GLASSES, COMPARE, COMPARE_MODELS } from '../js/data/products.js';
 
 const SHORT = (id) => PRODUCTS[id].name.replace(/^OY /, '');
 const FROM = (id) => `от $${PRODUCTS[id].configs[0].usd}`;
@@ -22,8 +22,9 @@ const TAG = {
   '0x5pro': 'Смотрит в оба',
   '0x5butterfly': 'Книжка. Новая игра+',
   '0x5halo': 'Экран со всех сторон',
+  '0x6texas': 'Умные очки',
 };
-const NEWEST = '0x5halo';
+const NEWEST = '0x6texas';
 // снятые — от новых к старым, как в старой карте сайта
 const OLD = ['butterfly', '0x2pro', 'nova', '0x4', '0x3e', '0x2q', 'moth', '0x2', '0x2e', '0x1pro', '0x1q', '0x1', '0x1e', '0x0', 'pro'];
 
@@ -33,7 +34,7 @@ const FYR = [
   { href: '/fyr/kbook/', name: 'KBook 1', tag: 'Ноутбук' },
 ];
 
-export const NAV = { FYR, ON_SALE, OLD, TAG, NEWEST };
+export const NAV = { FYR, ON_SALE, GLASSES, OLD, TAG, NEWEST };
 
 const BRAND = `<a class="brand" href="/" aria-label="Fyr и телефоны OY — на главную">
       <svg class="brand__fyr" viewBox="0 0 46 30" aria-hidden="true"><path class="brand__fyr-beam" d="M23 6L42 0.5V11.5Z"/><path d="M8 24V10a4 4 0 0 1 4-4h3M4 13h9M19 12v6a4 4 0 0 0 8 0M27 12v12a4 4 0 0 1-7.4 2.2M34 24v-8a4 4 0 0 1 4-4h3"/><circle class="brand__fyr-lamp" cx="23" cy="6" r="1.8"/></svg><span class="brand__sep" aria-hidden="true">/</span><svg class="brand__mark" viewBox="0 0 64 24" aria-hidden="true"><circle cx="10" cy="12" r="8.2"/><path d="M28 6.5l8 11M36 6.5l-8 11"/><circle cx="54" cy="12" r="8.2"/></svg>
@@ -48,6 +49,7 @@ function gnav(page) {
   const old = (id) => `<li><a href="${PRODUCTS[id].href}"${cur(PRODUCTS[id].href, page)}>${SHORT(id)}</a></li>`;
   const inPhones = [...ON_SALE, ...OLD].some((id) => PRODUCTS[id].href === page);
   const inFyr = FYR.some((d) => d.href === page) || page === '/fyr/chronicle/';
+  const inGlasses = GLASSES.some((id) => page.startsWith(PRODUCTS[id].href));
   const top = (href, label) => `<li class="gnav__item"><a class="gnav__top" href="${href}"${cur(href, page)}>${label}</a></li>`;
   return `${BRAND}
     <nav class="gnav" id="gnav" aria-label="Разделы сайта">
@@ -67,6 +69,13 @@ function gnav(page) {
             <div class="gnav__col"><p class="gnav__h">Сняты с продажи</p><ul class="gnav__old">${OLD.map(old).join('')}</ul></div>
           </div></div>
         </li>
+        <li class="gnav__item gnav__item--menu${inGlasses ? ' is-here' : ''}">
+          <a class="gnav__top" href="${PRODUCTS[GLASSES[0]].href}">Очки</a>
+          <div class="gnav__fly"><div class="gnav__fly-in">
+            <div class="gnav__col gnav__col--main"><p class="gnav__h">Очки OY</p><ul>${GLASSES.map(phone).join('')}</ul></div>
+            <div class="gnav__col"><p class="gnav__h">Подробнее</p><ul>${GLASSES.map((id) => `<li><a href="${PRODUCTS[id].href}specs/"${cur(`${PRODUCTS[id].href}specs/`, page)}>Характеристики ${SHORT(id)}</a></li>`).join('')}<li><a href="/os/">CamelOS</a></li></ul></div>
+          </div></div>
+        </li>
         ${top('/os/', 'CamelOS')}
         ${top('/accessories/', 'Аксессуары')}
         ${top('/compare/', 'Сравнить')}
@@ -80,6 +89,7 @@ function sitemap(page) {
   return `<nav class="footer__map" aria-label="Карта сайта">
         <div><p class="footer__map-h">Fyr</p><ul>${FYR.map((d) => li(d.href, d.name)).join('')}${li('/fyr/chronicle/', 'Хроника: как OY стала Fyr')}</ul></div>
         <div><p class="footer__map-h">Телефоны OY</p><ul>${ON_SALE.map((id) => li(PRODUCTS[id].href, SHORT(id))).join('')}</ul></div>
+        <div><p class="footer__map-h">Очки OY</p><ul>${GLASSES.map((id) => li(PRODUCTS[id].href, SHORT(id)) + li(`${PRODUCTS[id].href}specs/`, `${SHORT(id)}: характеристики`)).join('')}</ul></div>
         <div><p class="footer__map-h">Выбрать</p><ul>${li('/#phones', 'Все телефоны')}${li('/compare/', 'Сравнить модели')}${li('/accessories/', 'Аксессуары')}${li('/os/', 'CamelOS 2.0')}</ul></div>
         <div><p class="footer__map-h">Сняты с продажи</p><ul class="footer__map-old">${OLD.map((id) => li(PRODUCTS[id].href, SHORT(id))).join('')}</ul></div>
       </nav>`;

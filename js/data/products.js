@@ -331,7 +331,6 @@ export const PRODUCTS = {
     id: '0x5halo',
     name: 'OY 0X5 Halo',
     href: '/0x5halo/',
-    tag: 'Новинка',
     // «Со всех сторон»: март 2035, новая линия над 0X5 Butterfly — ничего не заменяет. Складывается наружу: экран «Ореол» —
     // одна лента по лицу, корешку и граням, сзади раскрытого — «Изнанка» (её участок на петле сматывается в рулон).
     // Металл только снизу: полированный титан с USB-C, 3,5 мм и «Рубильником». Fyr GP35 Ultra (впервые) и FIG FourNV,
@@ -346,6 +345,26 @@ export const PRODUCTS = {
       { id: '16/512', usd: 3999, eur: 4399 },
       { id: '24/1024', usd: 4299, eur: 4699 },
       { id: '32/2048', usd: 4799, eur: 5199 },
+    ],
+  },
+  '0x6texas': {
+    id: '0x6texas',
+    name: 'OY 0X6 Texas',
+    href: '/0x6texas/',
+    tag: 'Новинка',
+    // «Видит только вас»: март 2036, первые очки OY и первое устройство шестого поколения. Не телефон — поэтому нет
+    // в сравнении и в ON_SALE (это список телефонов), а в меню и карте сайта у очков свой раздел (GLASSES).
+    // Fyr GP35 Vita (летал в космос на Vita-1 в 2034-м), Panorama до восьми экранов, FluidLens, ShadeGlass, RetinaKey,
+    // Liquid Silicon, HonestLight, Kill Switch, SignalBeam, солнечные дужки, CamelOS 4 Horizon и ассистент Nomad
+    kind: 'glasses',
+    eu: true,
+    // цвет — ацетат оправы; лицо модели — «Бархан»
+    swatches: { dune: '#C29F70', canyon: '#8A3A22', sage: '#7C8A6C', cotton: '#E8E2D4', midnight: '#1B1C20' },
+    colors: { dune: 'Бархан', canyon: 'Каньон', sage: 'Шалфей', cotton: 'Хлопок', midnight: 'Полночь' },
+    defaultColor: 'dune',
+    configs: [
+      { id: '12/256', usd: 1499, eur: 1699 },
+      { id: '16/512', usd: 1699, eur: 1899 },
     ],
   },
   '0x1': {
@@ -447,6 +466,9 @@ export const SHORT_NAMES = { '0x5e': '0X5 Essential', '0x3e': '0X3 Essential', '
 
 // Модели OY в продаже — для витрины, шапки и мини-сравнения
 export const ON_SALE = COMPARE_MODELS.filter((id) => !PRODUCTS[id].discontinued);
+
+// Очки OY — свой раздел в меню и карте сайта; в сравнении телефонов их нет
+export const GLASSES = ['0x6texas'];
 
 // Сравнение моделей: [раздел, параметр, 0X1 Essential, 0X2 Essential, 0X3 Essential, 0X0, 0X1, 0X5 Essential, 0X2, 0X4Q, 0X Moth, 0X1Q, 0X Moth 2, 0X4, 0X2Q, 0X5, 0X2 Pro, 0X1 Pro, 0X Nova, 0X5 Pro, 0X Butterfly, 0X5 Butterfly, 0X0 Pro, key].
 // key — строки мини-сравнения на витрине.

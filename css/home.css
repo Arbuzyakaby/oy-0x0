@@ -74,6 +74,7 @@ main .h2 { font-family: var(--sans); font-weight: 650; letter-spacing: -.035em; 
 .tile--hero .tile__img { height: clamp(340px, 34vw, 470px); }
 .tile:hover .tile__img { scale: 1.025; }
 .tile--kbook .tile__img { height: auto; width: min(92%, 520px); translate: 0 -8%; }
+.tile--texas .tile__img { height: auto; width: min(90%, 760px); translate: 0 -30%; }
 .tile--osmium .tile__img { translate: 0 10%; }
 
 /* свет под устройством — свой у каждой плитки */
@@ -82,6 +83,7 @@ main .h2 { font-family: var(--sans); font-weight: 650; letter-spacing: -.035em; 
   background: radial-gradient(closest-side, var(--tile-glow, transparent), transparent); pointer-events: none;
 }
 
+.tile--texas { --tile-bg: #0E0B08; --tile-accent: #E0A646; --tile-accent-ink: #1A1006; --tile-glow: rgba(224, 166, 70, .26); }
 .tile--halo { --tile-bg: #000; --tile-accent: #E2B866; --tile-accent-ink: #1A1206; --tile-glow: rgba(226, 184, 102, .28); }
 .tile--h1 { --tile-bg: #F4EDE2; --tile-fg: #1E1A16; --tile-accent: #1F4FD8; --tile-accent-ink: #fff; --tile-glow: rgba(31, 79, 216, .14); }
 .tile--pro { --tile-bg: #E3E0D7; --tile-fg: #16171A; --tile-accent: #1E4650; --tile-accent-ink: #fff; --tile-glow: rgba(30, 70, 80, .18); }

@@ -303,7 +303,7 @@ test('CamelOS 2.0: одна система Fyr без аккаунта и обл
   // все смартфоны OY, которые когда-либо выходили, и оба устройства Fyr — в списке обновления
   const all = html.slice(html.indexOf('devices__all'), html.indexOf('</ul>', html.indexOf('devices__all')));
   const phones = Object.values(PRODUCTS);
-  assert.equal(phones.length, 22);
+  assert.equal(phones.length, 23); // 22 телефона OY и очки 0X6 Texas
   for (const p of phones) assert.ok(all.includes(`href="${p.href}"`), `${p.id}: нет в списке CamelOS 2.0`);
   for (const href of ['/fyr/', '/fyr/kbook/']) assert.ok(all.includes(`href="${href}"`), href);
   // в шапке всех страниц раздел называется CamelOS
@@ -330,7 +330,7 @@ test('хроника /fyr/chronicle/: восемь глав по порядку,
 test('главная — плитки как у Apple: Halo, H1, телефоны, Osmium X0 и KBook 1 над модельным рядом, одна h1, ссылка на хронику, 0X2 Pro — №1 только в хронике', () => {
   const html = read('index.html');
   assert.equal((html.match(/<h1\b/g) || []).length, 1);
-  for (const t of ['halo', 'h1', 'pro', 'bfly', 'x5', 'e5', 'q4', 'moth', 'osmium', 'kbook']) {
+  for (const t of ['texas', 'halo', 'h1', 'pro', 'bfly', 'x5', 'e5', 'q4', 'moth', 'osmium', 'kbook']) {
     const at = html.indexOf(`class="tile tile--${t}`) >= 0 ? html.indexOf(`class="tile tile--${t}`) : html.indexOf(`tile--${t}"`);
     assert.ok(at > 0 && at < html.indexOf('id="phones"'), `нет плитки ${t} над модельным рядом`);
   }
@@ -719,4 +719,46 @@ test('стили: страницы подключают только /css/*.css,
     const m = readFileSync(join(ROOT, 'css', f), 'utf8').match(bad);
     assert.equal(m, null, `css/${f}: «${m?.[1]}» стоит раньше «-webkit-${m?.[1]}»`);
   }
+});
+
+test('страница /0x6texas/: сквозь очки — оправа по краю окна, одиннадцать глав, одна h1, якоря и точки глав сходятся, цвета и память из данных', () => {
+  const html = read('0x6texas/index.html');
+  const chapters = [...html.matchAll(/<section class="tx tx--[^"]*" id="([^"]+)"/g)].map((m) => m[1]);
+  assert.deepEqual(chapters, ['hero', 'lens', 'retina', 'panorama', 'space', 'liquid', 'sun', 'honest', 'colors', 'buy', 'specs']);
+  const ids = new Set([...html.matchAll(/ id="([^"]+)"/g)].map((m) => m[1]));
+  for (const [, href] of html.matchAll(/href="#([^"]+)"/g)) assert.ok(ids.has(href), `нет #${href}`);
+  assert.equal((html.match(/<h1\b/g) || []).length, 1);
+  assert.deepEqual([...html.matchAll(/data-to="([^"]+)"/g)].map((m) => m[1]), chapters.slice(0, -1));
+  for (const c of Object.keys(PRODUCTS['0x6texas'].colors)) assert.ok(html.includes(`data-value="${c}"`), c);
+  for (const c of PRODUCTS['0x6texas'].configs) assert.ok(html.includes(`data-value="${c.id}" data-usd="${c.usd}" data-eur="${c.eur}"`), c.id);
+  for (const re of [/GP35 Vita/, /Vita-1/, /TripleCheck/, /FluidLens/, /FlowTrace/, /RetinaKey/, /Panorama/, /HonestLight/, /ShadeGlass/, /SignalBeam/, /Nomad/, /CamelOS&nbsp;4/]) assert.match(html, re);
+  // без «погонщиков»: ассистент очков — Nomad
+  assert.doesNotMatch(html, /Погонщик/);
+  for (const re of [/data-view-svg/, /data-diopter/, /data-retina-cv/, /data-room/, /data-space-cv/, /data-hinge/, /data-hour/, /data-beam/, /data-switch/, /data-colors-buy/]) assert.match(html, re);
+  assert.ok(html.includes('href="/0x6texas/specs/"'));
+  assert.ok(existsSync(join(ROOT, 'models', 'oy0x6texas.glb')));
+  assert.ok(existsSync(join(ROOT, 'og-0x6texas.jpg')));
+  assert.ok(existsSync(join(ROOT, 'img', 'home', '0x6texas.webp')) && existsSync(join(ROOT, 'img', 'home', '0x6texas-1x.webp')));
+  assert.ok(read('os/index.html').includes('href="/0x6texas/"'), '0X6 Texas нет в списке CamelOS');
+});
+
+test('страница /0x6texas/specs/: все разделы, одна h1, оглавление сходится, цены из данных, «Погонщик» только на старых системах', () => {
+  const html = read('0x6texas/specs/index.html');
+  assert.equal((html.match(/<h1\b/g) || []).length, 1);
+  const rows = [...html.matchAll(/<section class="tx-sp__row" id="([^"]+)"/g)].map((m) => m[1]);
+  for (const id of ['capacity', 'size', 'water', 'display', 'panorama', 'fluidlens', 'retinakey', 'guest', 'camera', 'switch', 'chip', 'vita1', 'triplecheck', 'liquid', 'beam', 'power', 'os', 'nomad', 'box']) assert.ok(rows.includes(id), id);
+  const ids = new Set([...html.matchAll(/ id="([^"]+)"/g)].map((m) => m[1]));
+  for (const [, href] of html.matchAll(/href="#([^"]+)"/g)) assert.ok(ids.has(href), `нет #${href}`);
+  for (const c of PRODUCTS['0x6texas'].configs) assert.ok(html.includes(`$${c.usd} · €${c.eur}`), c.id);
+  // первый GP35 летал в космос, а 0X5 Halo — первый GP35 в телефоне
+  assert.ok(html.includes('href="/0x5halo/"'));
+  assert.match(read('0x5halo/specs/index.html'), /href="\/0x6texas\/specs\/#vita1"/);
+});
+
+test('меню: у очков свой раздел «Очки» и колонка в карте сайта', () => {
+  const html = read('index.html');
+  const nav = html.match(/<nav class="gnav"[\s\S]*?<\/nav>/)[0];
+  assert.match(nav, /<a class="gnav__top" href="\/0x6texas\/"[^>]*>Очки</);
+  assert.ok(html.includes('href="/0x6texas/specs/"'), 'нет характеристик очков в карте сайта');
+  assert.ok(nav.indexOf('>Очки<') > nav.indexOf('>Телефоны<'));
 });

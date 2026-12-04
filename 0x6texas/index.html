@@ -1,0 +1,479 @@
+<!doctype html>
+<html lang="ru" data-texas data-color="dune">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>OY 0X6 Texas — видит только вас</title>
+  <meta name="description" content="OY 0X6 Texas — умные очки OY. Экран, который видите только вы, до восьми виртуальных дисплеев Panorama, сканер сетчатки RetinaKey, жидкие линзы FluidLens, процессор Fyr GP35 Vita, который летал в космос, солнечные панели на дужках и камера, которая не умеет снимать тайком. От $1499. Концепт.">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#0E0B08">
+  <link rel="canonical" href="https://oy0x.online/0x6texas/">
+
+  <!-- Превью ссылки в мессенджерах и соцсетях -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="OY">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:url" content="https://oy0x.online/0x6texas/">
+  <meta property="og:title" content="OY 0X6 Texas — видит только вас">
+  <meta property="og:description" content="Умные очки OY: восемь экранов, которые видите только вы, сетчатка вместо пароля, жидкие линзы и процессор, который летал в космос. От $1499. Концепт.">
+  <meta property="og:image" content="https://oy0x.online/og-0x6texas.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="OY 0X6 Texas: очки цвета «Бархан» с титановым «X» на мостике и двумя круглыми огнями на углах оправы">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; worker-src 'self' blob:; form-action 'none'; base-uri 'none'; object-src 'none';">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230E0B08'/%3E%3Ccircle cx='14' cy='32' r='6' fill='none' stroke='%23E0A646' stroke-width='4'/%3E%3Cpath d='M26 24l12 16M38 24L26 40' stroke='%23F4EDE2' stroke-width='4' stroke-linecap='round'/%3E%3Ccircle cx='50' cy='32' r='6' fill='none' stroke='%23E0A646' stroke-width='4'/%3E%3C/svg%3E">
+
+  <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/fonts.css">
+  <link rel="stylesheet" href="/css/core.css">
+  <link rel="stylesheet" href="/css/0x6texas.css">
+  <link rel="stylesheet" href="/css/fyr.css">
+
+  <script>document.documentElement.classList.add('js');try{var c=localStorage.getItem('oy-x6t-color');if(/^(dune|canyon|sage|cotton|midnight)$/.test(c))document.documentElement.dataset.color=c}catch(e){}</script>
+  <script>try{if(sessionStorage.getItem('fyr')==='1'){var r=document.documentElement;r.dataset.brand='fyr';r.classList.add('fyr-pending')}}catch(e){}</script>
+  <script type="module" src="/js/fyr/hijack.js"></script>
+  <script type="module" src="/js/pages/0x6texas.js"></script>
+</head>
+<body>
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7.5 3v5.5c0 4.4-3.2 8.2-7.5 9.5-4.3-1.3-7.5-5.1-7.5-9.5V6z"/></symbol>
+    </defs>
+  </svg>
+
+  <a class="skip-link" href="#main">Перейти к содержанию</a>
+
+  <!-- Загрузка: стёкла светлеют, как ShadeGlass утром -->
+  <div class="loader tx-loader" id="loader" role="status" aria-live="polite">
+    <svg class="tx-loader__mark" viewBox="0 0 120 40" aria-hidden="true"><circle cx="14" cy="20" r="9"/><path d="M48 9l24 22M72 9L48 31"/><circle cx="106" cy="20" r="9"/></svg>
+    <span class="loader__label mono">Стёкла светлеют…</span>
+  </div>
+
+  <!-- Окно браузера — вид сквозь Texas: края двух линз, «X» мостика, тонировка ShadeGlass и строка CamelOS 4 Horizon -->
+  <div class="tx-view" aria-hidden="true">
+    <svg class="tx-view__svg" data-view-svg>
+      <defs>
+        <mask id="tx-lens-mask" maskUnits="userSpaceOnUse">
+          <rect data-view-rect fill="#fff" width="100%" height="100%"/>
+          <path data-view-holes fill="#000" d="M0 0"/>
+        </mask>
+      </defs>
+      <rect class="tx-view__shade" width="100%" height="100%" mask="url(#tx-lens-mask)"/>
+      <path class="tx-view__rims" data-view-rims d="M0 0"/>
+      <path class="tx-view__x" data-view-x d="M0 0"/>
+    </svg>
+    <div class="tx-tint" data-tint></div>
+  </div>
+  <!-- Задники глав за моделью: космос над Землёй и небо Остина -->
+  <div class="tx-back" aria-hidden="true">
+    <canvas class="tx-back__space" data-space-cv></canvas>
+    <div class="tx-back__sky" data-sky-bg></div>
+  </div>
+  <canvas class="stage" id="stage" aria-hidden="true"></canvas>
+
+  <header class="site-header tx-header" id="top">
+    <!--#gnav-->
+    <a class="btn btn--accent btn--sm tx-header__buy" href="#buy">от $1499</a>
+  </header>
+
+  <!-- Строка CamelOS 4 Horizon: глава, время, солнце, заряд; внизу — Nomad -->
+  <div class="tx-hud mono" aria-hidden="true">
+    <span class="tx-hud__l"><b>Horizon</b> <span data-hud-chapter>Лицо OY</span></span>
+    <span class="tx-hud__r"><span data-hud-time>--:--</span> · <span data-hud-sun>☀ —</span> · <span data-hud-bat>82 %</span></span>
+  </div>
+  <p class="tx-nomad mono" aria-live="polite" data-nomad><b>Nomad</b> <span data-nomad-text>Прокручивайте — очки раскроются.</span></p>
+
+  <!-- Главы — точки на «X» мостика сбоку -->
+  <nav class="tx-chapters" aria-label="Главы страницы" data-chapters>
+    <a href="#hero" data-to="hero"><i></i><span>Лицо OY</span></a>
+    <a href="#lens" data-to="lens"><i></i><span>FluidLens</span></a>
+    <a href="#retina" data-to="retina"><i></i><span>RetinaKey</span></a>
+    <a href="#panorama" data-to="panorama"><i></i><span>Panorama</span></a>
+    <a href="#space" data-to="space"><i></i><span>GP35 Vita</span></a>
+    <a href="#liquid" data-to="liquid"><i></i><span>Liquid Silicon</span></a>
+    <a href="#sun" data-to="sun"><i></i><span>Солнце</span></a>
+    <a href="#honest" data-to="honest"><i></i><span>HonestLight</span></a>
+    <a href="#colors" data-to="colors"><i></i><span>Цвета</span></a>
+    <a href="#buy" data-to="buy"><i></i><span>Купить</span></a>
+  </nav>
+
+  <main id="main">
+    <!-- 00 · ЛИЦО OY -->
+    <section class="tx tx--hero" id="hero" aria-labelledby="hero-title">
+      <div class="tx-hero">
+        <p class="tx-tag mono" aria-hidden="true"><b>00</b><span>Лицо OY</span><span>март 2036</span></p>
+        <h1 class="tx-hero__title" id="hero-title">
+          <span class="tx-hero__model">OY 0X6 Texas</span>
+          <span class="tx-hero__big">Видит только <em>вас.</em></span>
+        </h1>
+        <p class="tx-lead">Первые очки OY. Восемь экранов, которые видите только вы. Сетчатка вместо пароля. Линзы, которые сами узнают ваши диоптрии. И&nbsp;камера, которая не&nbsp;умеет снимать тайком.</p>
+        <p class="tx-small">Два круглых огня на&nbsp;углах оправы и&nbsp;титановый «X» между ними&nbsp;— «○X○», лицо OY с&nbsp;первого 0X0. Теперь оно поперёк вашего.</p>
+        <div class="tx-hero__buy">
+          <p class="tx-price"><span>от</span> <b>$1499</b> <span class="mono">· €1699 · 16&nbsp;990&nbsp;kr · C$1999</span></p>
+          <a class="btn btn--accent" href="#buy">Купить</a>
+          <a class="btn btn--ghost" href="/0x6texas/specs/">Характеристики</a>
+        </div>
+      </div>
+      <ul class="tx-hero__facts mono" role="list">
+        <li><b>52&nbsp;г</b> вместе с&nbsp;двумя аккумуляторами</li>
+        <li><b>8</b> экранов Panorama</li>
+        <li><b>412</b> дней процессора в&nbsp;космосе</li>
+      </ul>
+    </section>
+
+    <!-- 01 · FLUIDLENS: страница размыта, пока вы не подстроите линзы -->
+    <section class="tx tx--lens" id="lens" aria-labelledby="lens-title">
+      <div class="tx-grid">
+        <div class="tx-text">
+          <p class="tx-tag mono" aria-hidden="true"><b>01</b><span>Liquid Silicon</span><span>FluidLens</span></p>
+          <h2 class="tx-h2" id="lens-title">Диоптрии&nbsp;— это <em>жидкость.</em></h2>
+          <p class="tx-lead">В&nbsp;каждой линзе Texas&nbsp;— капля жидкости под электродами. Напряжение меняет её&nbsp;форму, форма&nbsp;— фокус. От&nbsp;−10 до&nbsp;+6 диоптрий и&nbsp;астигматизм до&nbsp;3&nbsp;D. Рецептурные вставки не&nbsp;нужны, и&nbsp;к&nbsp;окулисту идти не&nbsp;обязательно.</p>
+          <p class="tx-small">Сканеры RetinaKey видят не&nbsp;только рисунок сетчатки, но&nbsp;и&nbsp;то, как на&nbsp;ней собирается свет. По&nbsp;этому отражению FluidLens за&nbsp;0,4&nbsp;с находит ваши диоптрии. Когда вы читаете, фокус переходит туда, куда смотрит глаз.</p>
+        </div>
+        <div class="tx-gap" aria-hidden="true"></div>
+        <div class="tx-demo">
+          <figure class="tx-eye" data-eye>
+            <svg class="tx-eye__view" viewBox="0 0 400 260" role="img" aria-label="Шоссе в Техасе: столовая гора, солнце и указатель «AUSTIN 12»; чётко видно, только когда диоптрии совпали" data-eye-view>
+              <defs>
+                <linearGradient id="tx-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4B56A"/><stop offset=".7" stop-color="#F9D9A4"/></linearGradient>
+                <linearGradient id="tx-ground" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C98B4E"/><stop offset="1" stop-color="#7A4A26"/></linearGradient>
+              </defs>
+              <rect width="400" height="260" fill="url(#tx-sky)"/>
+              <circle cx="300" cy="92" r="30" fill="#FFF3D6"/>
+              <path d="M0 160 L60 150 L80 118 L170 116 L188 150 L260 154 L290 138 L330 140 L346 156 L400 158 L400 260 L0 260Z" fill="#9A5532"/>
+              <rect y="168" width="400" height="92" fill="url(#tx-ground)"/>
+              <path d="M170 260 L196 168 L204 168 L230 260Z" fill="#3B2A1E"/>
+              <path d="M199 180v10M199 200v14M198 226v20" stroke="#F4E3B6" stroke-width="3"/>
+              <rect x="268" y="150" width="4" height="46" fill="#4A3A2C"/>
+              <rect x="236" y="126" width="72" height="30" rx="4" fill="#2F6B3E"/>
+              <text x="272" y="146" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700" fill="#fff">AUSTIN 12</text>
+              <g font-family="JetBrains Mono, monospace" font-weight="800" fill="#2A1A0E" text-anchor="middle">
+                <text x="74" y="56" font-size="30">О Y</text>
+                <text x="74" y="84" font-size="20">0 X 6</text>
+                <text x="74" y="102" font-size="12">Т Е Х А С</text>
+              </g>
+            </svg>
+            <figcaption class="tx-eye__cap mono"><span>Резкость</span><b data-eye-sharp>—</b></figcaption>
+          </figure>
+          <label class="tx-k mono" for="tx-diopter">Линзы: <b data-diopter-out>0,00&nbsp;D</b></label>
+          <input class="tx-range" id="tx-diopter" type="range" min="-10" max="6" step="0.25" value="0" data-diopter>
+          <div class="tx-row">
+            <button type="button" class="btn btn--accent btn--sm" data-diopter-auto>Пусть FluidLens подстроится</button>
+            <button type="button" class="btn btn--ghost btn--sm" data-diopter-new>Другие глаза</button>
+          </div>
+          <p class="tx-out" aria-live="polite" data-diopter-msg>Двигайте ползунок, пока картинка не&nbsp;станет резкой.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 · RETINAKEY -->
+    <section class="tx tx--retina" id="retina" aria-labelledby="retina-title">
+      <div class="tx-grid">
+        <div class="tx-text">
+          <p class="tx-tag mono" aria-hidden="true"><b>02</b><span>RetinaKey</span><span>ИК 940&nbsp;нм</span></p>
+          <h2 class="tx-h2" id="retina-title">Надели&nbsp;— открыто. Сняли&nbsp;— <em>заперто.</em></h2>
+          <p class="tx-lead">Изнутри под каждой линзой&nbsp;— сканеры сетчатки. Рисунок сосудов на&nbsp;дне глаза не&nbsp;меняется всю жизнь, и&nbsp;его не&nbsp;снять с&nbsp;фотографии. Texas узнаёт вас за&nbsp;0,3&nbsp;с, по&nbsp;двум глазам сразу: ошибиться он&nbsp;может один раз на&nbsp;100&nbsp;миллионов.</p>
+          <p class="tx-small">Датчик надевания в&nbsp;носоупорах: сняли очки&nbsp;— они заперлись. Рисунок сетчатки хранится только в&nbsp;Love Gen&nbsp;6 Micro и&nbsp;никуда не&nbsp;уходит. Эти&nbsp;же сенсоры следят за&nbsp;взглядом: интерфейсом управляют глаза.</p>
+        </div>
+        <div class="tx-gap" aria-hidden="true"></div>
+        <div class="tx-demo">
+          <canvas class="tx-retina" data-retina-cv role="img" aria-label="Сетчатка: сосуды расходятся от диска зрительного нерва, по ним идёт кольцо сканирования"></canvas>
+          <div class="tx-chips" role="radiogroup" aria-label="Кто надевает очки" data-retina>
+            <button type="button" role="radio" data-value="owner" aria-checked="true">Надеваете вы</button>
+            <button type="button" role="radio" data-value="guest" aria-checked="false" tabindex="-1">Чужой человек</button>
+            <button type="button" role="radio" data-value="panic" aria-checked="false" tabindex="-1">Вы, прищурившись</button>
+            <button type="button" role="radio" data-value="off" aria-checked="false" tabindex="-1">Снять</button>
+          </div>
+          <p class="tx-out" aria-live="polite" data-retina-out></p>
+          <ol class="tx-log mono" data-retina-log aria-label="Журнал Love Gen 6 Micro"></ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 · PANORAMA: несколько дисплеев -->
+    <section class="tx tx--panorama" id="panorama" aria-labelledby="panorama-title">
+      <div class="tx-wrap">
+        <div class="tx-text tx-text--wide">
+          <p class="tx-tag mono" aria-hidden="true"><b>03</b><span>CamelOS&nbsp;4 Horizon</span><span>Panorama</span></p>
+          <h2 class="tx-h2" id="panorama-title">Восемь экранов. <em>Ни&nbsp;одного</em> монитора.</h2>
+          <p class="tx-lead">Panorama ставит до&nbsp;восьми виртуальных экранов по&nbsp;4K, от&nbsp;30″ до&nbsp;200″. Экран можно повесить над столом, на&nbsp;стену или на&nbsp;потолок над кроватью, и&nbsp;он останется там, куда бы вы ни&nbsp;повернулись. А&nbsp;можно оставить его перед глазами, и&nbsp;он будет ходить за&nbsp;вами.</p>
+        </div>
+        <div class="tx-room" data-room>
+          <div class="tx-room__scene" data-room-scene aria-hidden="true">
+            <div class="tx-room__wall"></div>
+            <div class="tx-room__window"><i></i></div>
+            <div class="tx-room__desk"></div>
+          </div>
+          <div class="tx-room__wins" data-wins role="list" aria-label="Экраны Panorama"></div>
+          <div class="tx-room__cinema" data-cinema aria-hidden="true"><div class="tx-film"><i></i><b>300″</b></div></div>
+          <p class="tx-room__hint mono" data-room-hint>Ведите мышью по&nbsp;комнате&nbsp;— это поворот головы. Закреплённые экраны остаются на&nbsp;месте, остальные идут за&nbsp;вами. Экраны можно таскать за&nbsp;заголовок.</p>
+        </div>
+        <div class="tx-room__bar">
+          <button type="button" class="btn btn--accent btn--sm" data-win-add>+ Экран</button>
+          <span class="tx-k mono" data-win-count>3 из 8</span>
+          <button type="button" class="btn btn--ghost btn--sm" data-karavan>Karavan: KBook +3</button>
+          <button type="button" class="btn btn--ghost btn--sm" data-cinema-btn aria-pressed="false">Cinema</button>
+          <div class="tx-chips tx-chips--quiet" role="radiogroup" aria-label="Место" data-place>
+            <button type="button" role="radio" data-value="home" aria-checked="true">Дом</button>
+            <button type="button" role="radio" data-value="office" aria-checked="false" tabindex="-1">Офис</button>
+            <button type="button" role="radio" data-value="train" aria-checked="false" tabindex="-1">Поезд</button>
+          </div>
+          <label class="tx-head mono"><span>Поворот головы</span><input class="tx-range" type="range" min="-1" max="1" step="0.01" value="0" data-head></label>
+        </div>
+        <p class="tx-small tx-small--wide">Расстановку очки запоминают для каждого места сами и&nbsp;хранят только у&nbsp;себя. Через Karavan, без серверов, KBook получает ещё три монитора, Fyr H1 и&nbsp;любой OY выводят приложение отдельным окном, а&nbsp;Osmium X0 показывает уведомления в&nbsp;углу. Снаружи стекло остаётся прозрачным: свет экранов наружу не&nbsp;выходит, утечка меньше 1&nbsp;%.</p>
+      </div>
+    </section>
+
+    <!-- 04 · GP35 VITA: процессор, который летал в космос (закреплено) -->
+    <section class="tx tx--space" id="space" aria-labelledby="space-title">
+      <div class="tx-pin">
+        <div class="tx-grid">
+          <div class="tx-text">
+            <p class="tx-tag mono" aria-hidden="true"><b>04</b><span>Fyr GP35 Vita</span><span>2034 · Vita-1</span></p>
+            <h2 class="tx-h2" id="space-title">Он&nbsp;уже был <em>в&nbsp;космосе.</em></h2>
+            <p class="tx-lead">В&nbsp;2034 году Fyr никому не&nbsp;сказала про GP35. Первый кристалл молча улетел из&nbsp;Кируны на&nbsp;собственном спутнике Fyr, Vita-1. 412 дней радиации, холод до&nbsp;−60&nbsp;°C, жара до&nbsp;+90&nbsp;°C и&nbsp;ни&nbsp;одного сбоя. Только потом Fyr показала GP35 миру. Первым телефоном с&nbsp;ним стал Halo.</p>
+            <p class="tx-small">GP35 Vita: TSMC A10 (1&nbsp;нм), 12 ядер&nbsp;— 2&nbsp;×&nbsp;4,2 + 4&nbsp;×&nbsp;3,0 + 6&nbsp;×&nbsp;1,8&nbsp;ГГц, нейроядро 160&nbsp;TOPS, графика FIG&nbsp;Four&nbsp;Lite. Около 1,2&nbsp;Вт. Vita значит «жизнь»: он&nbsp;создан, чтобы долго жить на&nbsp;маленькой батарее.</p>
+          </div>
+          <div class="tx-gap" aria-hidden="true"></div>
+          <div class="tx-demo">
+            <dl class="tx-meter mono">
+              <div><dt>На&nbsp;орбите</dt><dd data-space-days>0 дней</dd></div>
+              <div><dt>Частиц поймано</dt><dd data-space-hits>0</dd></div>
+              <div><dt>Сбоев</dt><dd>0</dd></div>
+            </dl>
+            <div class="tx-triple" data-triple>
+              <p class="tx-k mono">TripleCheck: проверку сетчатки считают три ядра</p>
+              <div class="tx-triple__cores">
+                <div class="tx-core" data-core="0"><span class="mono">ядро 1</span><b>✓</b></div>
+                <div class="tx-core" data-core="1"><span class="mono">ядро 2</span><b>✓</b></div>
+                <div class="tx-core" data-core="2"><span class="mono">ядро 3</span><b>✓</b></div>
+              </div>
+              <button type="button" class="btn btn--ghost btn--sm" data-ray>Пустить космическую частицу</button>
+              <p class="tx-out" aria-live="polite" data-triple-out>Три ответа совпали&nbsp;— открыто.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 · LIQUID SILICON: жидкий металл через петлю (закреплено) -->
+    <section class="tx tx--liquid" id="liquid" aria-labelledby="liquid-title">
+      <div class="tx-pin">
+        <div class="tx-grid">
+          <div class="tx-text">
+            <p class="tx-tag mono" aria-hidden="true"><b>05</b><span>Liquid Silicon</span><span>жидкое железо</span></p>
+            <h2 class="tx-h2" id="liquid-title">На&nbsp;сгибе нечему <em>ломаться.</em></h2>
+            <p class="tx-lead">У&nbsp;умных очков первым ломается шлейф в&nbsp;петле. У&nbsp;Texas шлейфов нет. Через петли, мостик и&nbsp;дужки идут каналы с&nbsp;жидким металлом, сплавом галлия и&nbsp;индия. Проводник течёт, а&nbsp;не&nbsp;гнётся. Если канал надорвётся, металл сам стечётся обратно.</p>
+            <div class="tx-cards">
+              <article class="tx-card"><h3>FlowTrace</h3><p>Проводка без пайки на&nbsp;сгибах. Петли рассчитаны на&nbsp;2&nbsp;000&nbsp;000 открываний.</p></article>
+              <article class="tx-card"><h3>FluidLens</h3><p>Жидкие линзы от&nbsp;−10 до&nbsp;+6&nbsp;D. Вставки с&nbsp;диоптриями не&nbsp;нужны.</p></article>
+              <article class="tx-card"><h3>FlowCool</h3><p>Жидкий металл разводит тепло GP35 Vita по&nbsp;обеим дужкам. Висок не&nbsp;греется.</p></article>
+            </div>
+          </div>
+          <div class="tx-gap" aria-hidden="true"></div>
+          <div class="tx-demo">
+            <svg class="tx-hinge" viewBox="0 0 360 240" role="img" aria-label="Сечение петли: по каналу течёт капля жидкого металла" data-hinge>
+              <defs>
+                <radialGradient id="tx-metal" cx=".35" cy=".35" r=".7"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".45" stop-color="#C9D0D8"/><stop offset="1" stop-color="#6E7680"/></radialGradient>
+              </defs>
+              <path class="tx-hinge__body" d="M20 70 H170 A40 40 0 0 1 170 150 H20 Z"/>
+              <g data-hinge-arm><path class="tx-hinge__body" d="M170 92 H340 V128 H170 Z"/></g>
+              <circle class="tx-hinge__pin" cx="170" cy="110" r="14"/>
+              <path class="tx-hinge__ch" data-ch d="M30 110 H140 C160 110 160 110 170 110 H330"/>
+              <path class="tx-hinge__flow" data-flow d="M30 110 H140 C160 110 160 110 170 110 H330"/>
+              <path class="tx-hinge__tear" data-tear d="M246 98 l8 10 l-6 6 l8 10" />
+              <circle class="tx-hinge__drop" r="7" fill="url(#tx-metal)" data-drop cx="30" cy="110"/>
+            </svg>
+            <dl class="tx-meter mono">
+              <div><dt>Петля</dt><dd data-hinge-angle>0°</dd></div>
+              <div><dt>Открываний</dt><dd data-hinge-count>1&nbsp;204</dd></div>
+              <div><dt>Канал</dt><dd data-hinge-state>цел</dd></div>
+            </dl>
+            <button type="button" class="btn btn--ghost btn--sm" data-tear-btn>Надорвать канал</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 · СОЛНЦЕ: свет повторяет настоящее солнце в Остине -->
+    <section class="tx tx--sun" id="sun" aria-labelledby="sun-title">
+      <div class="tx-grid">
+        <div class="tx-text">
+          <p class="tx-tag mono" aria-hidden="true"><b>06</b><span>ShadeGlass</span><span>Остин, сейчас</span></p>
+          <h2 class="tx-h2" id="sun-title">Солнце Техаса. <em>Прямо сейчас.</em></h2>
+          <p class="tx-lead">Эта глава освещена настоящим солнцем Остина: страница сама считает, где оно сейчас над горизонтом. Днём стёкла ShadeGlass темнеют, чтобы экраны было видно в&nbsp;полдень, а&nbsp;солнечные полосы на&nbsp;дужках заряжают аккумулятор. Ночью стёкла светлеют, и&nbsp;пригодится SignalBeam.</p>
+          <p class="tx-small">Честно про солнце: час прямого солнца даёт около 40 минут работы. В&nbsp;помещении от&nbsp;панелей почти ничего. Это не&nbsp;вечный двигатель, а&nbsp;запас на&nbsp;длинный день на&nbsp;улице. Смешанный день&nbsp;— 8&nbsp;часов, Panorama без перерыва&nbsp;— 3,5.</p>
+        </div>
+        <div class="tx-gap" aria-hidden="true"></div>
+        <div class="tx-demo">
+          <svg class="tx-arc" viewBox="0 0 320 150" role="img" aria-label="Путь солнца над горизонтом Остина" data-arc>
+            <path class="tx-arc__path" d="M10 130 Q160 -60 310 130"/>
+            <line class="tx-arc__hz" x1="0" y1="130" x2="320" y2="130"/>
+            <circle class="tx-arc__sun" r="10" cx="160" cy="35" data-arc-sun/>
+          </svg>
+          <dl class="tx-meter mono">
+            <div><dt>Остин</dt><dd data-sun-time>—</dd></div>
+            <div><dt>Солнце над горизонтом</dt><dd data-sun-elev>—</dd></div>
+            <div><dt>ShadeGlass</dt><dd data-sun-tint>—</dd></div>
+            <div><dt>Панели дают</dt><dd data-sun-power>—</dd></div>
+          </dl>
+          <label class="tx-k mono" for="tx-hour">Время в&nbsp;Остине</label>
+          <input class="tx-range" id="tx-hour" type="range" min="0" max="23.75" step="0.25" value="12" data-hour>
+          <button type="button" class="btn btn--ghost btn--sm" data-hour-now>Сейчас</button>
+          <div class="tx-beam" data-beam-box>
+            <p class="tx-k mono">SignalBeam&nbsp;— налобный фонарь на&nbsp;петлях, 300&nbsp;лм, до&nbsp;200&nbsp;м</p>
+            <div class="tx-chips" role="radiogroup" aria-label="SignalBeam" data-beam>
+              <button type="button" role="radio" data-value="off" aria-checked="true">Выкл</button>
+              <button type="button" role="radio" data-value="white" aria-checked="false" tabindex="-1">Белый</button>
+              <button type="button" role="radio" data-value="red" aria-checked="false" tabindex="-1">Красный</button>
+              <button type="button" role="radio" data-value="sos" aria-checked="false" tabindex="-1">SOS</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07 · HONESTLIGHT И KILL SWITCH -->
+    <section class="tx tx--honest" id="honest" aria-labelledby="honest-title">
+      <div class="tx-grid">
+        <div class="tx-text">
+          <p class="tx-tag mono" aria-hidden="true"><b>07</b><span>HonestLight</span><span>Kill Switch</span></p>
+          <h2 class="tx-h2" id="honest-title">Горит&nbsp;— значит <em>снимает.</em></h2>
+          <p class="tx-lead">Камера 50&nbsp;Мп спрятана в&nbsp;перекрестье «X». Два красных огонька на&nbsp;его плечах стоят в&nbsp;одной цепи с&nbsp;её&nbsp;питанием. Огоньки не&nbsp;горят&nbsp;— значит, у&nbsp;камеры нет тока, и&nbsp;снимать она физически не&nbsp;может. Программой это не&nbsp;обойти: здесь нечего обходить.</p>
+          <p class="tx-small">Камеру закрывает электрохромная шторка. Распознавания лиц в&nbsp;CamelOS&nbsp;4 нет, даже для разработчиков. «Ваше лицо&nbsp;— не&nbsp;пароль», сказала OY в&nbsp;2027 году. Texas добавляет: чужие лица&nbsp;— не&nbsp;данные.</p>
+          <pre class="tx-code mono" aria-label="Попытка вызвать распознавание лиц"><span class="c">// CamelOS 4 Horizon SDK</span>
+camelos.vision.faces(frame)
+<span class="e">TypeError: такой функции нет. И не будет.</span></pre>
+        </div>
+        <div class="tx-gap" aria-hidden="true"></div>
+        <div class="tx-demo">
+          <p class="tx-k mono">Kill Switch на&nbsp;левой дужке</p>
+          <div class="tx-switch" role="radiogroup" aria-label="Kill Switch" data-switch>
+            <button type="button" role="radio" data-value="-1" aria-checked="false" tabindex="-1"><b>Air</b><span>без сети</span></button>
+            <button type="button" role="radio" data-value="0" aria-checked="true"><b>On</b><span>всё включено</span></button>
+            <button type="button" role="radio" data-value="1" aria-checked="false" tabindex="-1"><b>Silent</b><span>камера, микрофоны и&nbsp;сканеры обесточены</span></button>
+          </div>
+          <div class="tx-finder" data-finder>
+            <div class="tx-finder__scene" aria-hidden="true"><i></i></div>
+            <p class="tx-finder__rec mono" data-rec-label>не&nbsp;снимает</p>
+          </div>
+          <div class="tx-row">
+            <button type="button" class="btn btn--accent btn--sm" data-rec aria-pressed="false">Снимать</button>
+            <button type="button" class="btn btn--ghost btn--sm" data-shutter aria-pressed="false">Шторка</button>
+          </div>
+          <ul class="tx-power mono" data-power aria-label="Что получает питание"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 08 · ЦВЕТА (закреплено: цвет меняется по прокрутке) -->
+    <section class="tx tx--colors" id="colors" aria-labelledby="colors-title">
+      <div class="tx-pin">
+        <div class="tx-grid">
+          <div class="tx-text">
+            <p class="tx-tag mono" aria-hidden="true"><b>08</b><span>Ацетат из&nbsp;хлопка</span><span>пять цветов</span></p>
+            <h2 class="tx-h2" id="colors-title">Пять цветов <em>Техаса.</em></h2>
+            <p class="tx-lead" data-color-text>Бархан&nbsp;— цвет дюны в&nbsp;полдень. Лицо модели.</p>
+            <div class="tx-swatches" role="radiogroup" aria-label="Цвет оправы" data-colors>
+              <button type="button" role="radio" data-value="dune" aria-checked="true" aria-label="Бархан" style="--sw: #C29F70"><i></i></button>
+              <button type="button" role="radio" data-value="canyon" aria-checked="false" tabindex="-1" aria-label="Каньон" style="--sw: #8A3A22"><i></i></button>
+              <button type="button" role="radio" data-value="sage" aria-checked="false" tabindex="-1" aria-label="Шалфей" style="--sw: #7C8A6C"><i></i></button>
+              <button type="button" role="radio" data-value="cotton" aria-checked="false" tabindex="-1" aria-label="Хлопок" style="--sw: #E8E2D4"><i></i></button>
+              <button type="button" role="radio" data-value="midnight" aria-checked="false" tabindex="-1" aria-label="Полночь" style="--sw: #1B1C20"><i></i></button>
+            </div>
+            <p class="tx-small">Оправа из&nbsp;ацетата, а&nbsp;его делают из&nbsp;хлопка. Внутри титановый сердечник, «X» на&nbsp;мостике тоже титановый. Два размера оправы, S и&nbsp;M. Футляр из&nbsp;шведской ели с&nbsp;аккумулятором на&nbsp;3000&nbsp;мАч заряжает очки четыре раза.</p>
+          </div>
+          <div class="tx-gap" aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 09 · КУПИТЬ -->
+    <section class="tx tx--buy" id="buy" aria-labelledby="buy-title">
+      <div class="tx-wrap tx-buy">
+        <div class="tx-buy__intro">
+          <p class="tx-tag mono" aria-hidden="true"><b>09</b><span>Купить</span><span>весна 2036</span></p>
+          <h2 class="tx-h2" id="buy-title">OY 0X6 Texas</h2>
+          <p class="tx-lead">Жидкие линзы с&nbsp;любыми диоптриями&nbsp;— уже в&nbsp;цене. Швеция, Евросоюз, США и&nbsp;Канада.</p>
+        </div>
+        <div class="tx-buy__panel">
+          <p class="tx-k mono">Где</p>
+          <div class="tx-chips" role="radiogroup" aria-label="Регион" data-cur>
+            <button type="button" role="radio" data-value="usd" aria-checked="true">США</button>
+            <button type="button" role="radio" data-value="cad" aria-checked="false" tabindex="-1">Канада</button>
+            <button type="button" role="radio" data-value="eur" aria-checked="false" tabindex="-1">Евросоюз</button>
+            <button type="button" role="radio" data-value="sek" aria-checked="false" tabindex="-1">Швеция</button>
+          </div>
+          <p class="tx-k mono">Память</p>
+          <div class="tx-mem" role="radiogroup" aria-label="Память" data-mem>
+            <button type="button" role="radio" data-value="12/256" data-usd="1499" data-eur="1699" data-cad="1999" data-sek="16990" aria-checked="true"><b>256&nbsp;ГБ</b><span>12&nbsp;ГБ ОЗУ</span></button>
+            <button type="button" role="radio" data-value="16/512" data-usd="1699" data-eur="1899" data-cad="2249" data-sek="18990" aria-checked="false" tabindex="-1"><b>512&nbsp;ГБ</b><span>16&nbsp;ГБ ОЗУ</span></button>
+          </div>
+          <p class="tx-k mono">Размер оправы</p>
+          <div class="tx-chips" role="radiogroup" aria-label="Размер оправы" data-size>
+            <button type="button" role="radio" data-value="s" aria-checked="false" tabindex="-1">S · линза 48&nbsp;мм</button>
+            <button type="button" role="radio" data-value="m" aria-checked="true">M · линза 50&nbsp;мм</button>
+          </div>
+          <p class="tx-k mono">Цвет: <span data-buy-color>Бархан</span></p>
+          <div class="tx-swatches tx-swatches--sm" role="radiogroup" aria-label="Цвет" data-colors-buy>
+            <button type="button" role="radio" data-value="dune" aria-checked="true" aria-label="Бархан" style="--sw: #C29F70"><i></i></button>
+            <button type="button" role="radio" data-value="canyon" aria-checked="false" tabindex="-1" aria-label="Каньон" style="--sw: #8A3A22"><i></i></button>
+            <button type="button" role="radio" data-value="sage" aria-checked="false" tabindex="-1" aria-label="Шалфей" style="--sw: #7C8A6C"><i></i></button>
+            <button type="button" role="radio" data-value="cotton" aria-checked="false" tabindex="-1" aria-label="Хлопок" style="--sw: #E8E2D4"><i></i></button>
+            <button type="button" role="radio" data-value="midnight" aria-checked="false" tabindex="-1" aria-label="Полночь" style="--sw: #1B1C20"><i></i></button>
+          </div>
+          <p class="tx-total"><span class="mono" data-total-k>Итого · США</span><b data-total>$1499</b></p>
+          <p class="tx-small mono" data-total-hex>Fyr пишет: 0x5DB $</p>
+          <button type="button" class="btn btn--accent btn--wide" data-buy>Купить</button>
+          <p class="tx-small tx-small--center">Купить здесь нельзя: это концепт. Зато вы&nbsp;посмотрели на&nbsp;мир сквозь&nbsp;него.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- КОРОТКО -->
+    <section class="tx tx--specs" id="specs" aria-labelledby="specs-title">
+      <div class="tx-wrap">
+        <h2 class="tx-h2" id="specs-title">OY 0X6 Texas. Коротко.</h2>
+        <dl class="tx-specs">
+          <div><dt>Оправа</dt><dd>Ацетат из&nbsp;хлопка, титановый сердечник и&nbsp;мостик «X». Ширина 142&nbsp;мм, линза 50&nbsp;мм, мостик 20&nbsp;мм, дужки 145&nbsp;мм. 52&nbsp;г. Размеры S и&nbsp;M. IP54</dd></div>
+          <div><dt>Экран</dt><dd>Два microLED-проектора и&nbsp;волноводы: 1920&nbsp;×&nbsp;1200 на&nbsp;глаз, 46°, 120&nbsp;Гц, до&nbsp;8000&nbsp;нит. Panorama&nbsp;— до&nbsp;8 виртуальных экранов</dd></div>
+          <div><dt>Процессор</dt><dd>Fyr GP35 Vita: 1&nbsp;нм, 12 ядер до&nbsp;4,2&nbsp;ГГц, 160&nbsp;TOPS, FIG&nbsp;Four&nbsp;Lite, TripleCheck. Летал в&nbsp;космос в&nbsp;2034 году</dd></div>
+          <div><dt>Линзы</dt><dd>FluidLens: от&nbsp;−10 до&nbsp;+6&nbsp;D, астигматизм до&nbsp;3&nbsp;D. ShadeGlass: от&nbsp;90 до&nbsp;3&nbsp;% света</dd></div>
+          <div><dt>Безопасность</dt><dd>RetinaKey, Guest Eye, Panic Glance; Love Gen&nbsp;6 Micro; Kill Switch: Air · On · Silent</dd></div>
+          <div><dt>Камера</dt><dd>50&nbsp;Мп в&nbsp;мостике «X», 4K/60; HonestLight и&nbsp;электрохромная шторка. Распознавания лиц нет</dd></div>
+          <div><dt>Питание</dt><dd>580&nbsp;мАч в&nbsp;концах дужек, солнечные панели, 20&nbsp;Вт; футляр из&nbsp;ели на&nbsp;3000&nbsp;мАч. Смешанный день&nbsp;— 8&nbsp;ч</dd></div>
+          <div><dt>Связь и&nbsp;система</dt><dd>Fyr FM4 Mini, 5G и&nbsp;eSIM: работает без телефона. Wi-Fi&nbsp;7, Bluetooth&nbsp;6, UWB. CamelOS&nbsp;4 Horizon, ассистент Nomad; 8 лет обновлений</dd></div>
+        </dl>
+        <a class="btn btn--accent tx-specs__all" href="/0x6texas/specs/">Все характеристики</a>
+      </div>
+    </section>
+
+    <section class="footnotes" aria-label="Примечания">
+      <div class="container">
+        <ol class="footnotes__list">
+          <li id="fn-1">Страница ничего не&nbsp;измеряет: «ваши диоптрии»&nbsp;— случайное число, сетчатка нарисована. Экраны Panorama живут только в&nbsp;этой вкладке.</li>
+          <li id="fn-2">Положение солнца над Остином считается в&nbsp;вашем браузере по&nbsp;астрономическим формулам. Местоположение страница не&nbsp;спрашивает и&nbsp;никуда не&nbsp;отправляет.</li>
+          <li id="fn-3">TSMC, Wi-Fi и&nbsp;Bluetooth&nbsp;— товарные знаки своих владельцев. Fyr GP35 Vita, спутник Vita-1 и&nbsp;результаты вымышлены, как и&nbsp;сами очки.</li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer__inner">
+      <!--#sitemap-->
+      <p class="transit-plate"><b>Переходный период</b> <span>Марка OY у&nbsp;Fyr; 0X6 Texas сделали вместе Fyr в&nbsp;Стокгольме и&nbsp;команда OY в&nbsp;амбаре под Парижем. Обновления, гарантию и&nbsp;поддержку устройств OY ведёт Fyr. В&nbsp;Китае устройства OY продаёт XZF (Huawei). Данные из&nbsp;0X&nbsp;Cloud выгрузите: облако осталось у&nbsp;XNA.</span> <a href="/fyr/chronicle/">Хроника →</a></p>
+      <div class="footer__brand">
+        <svg class="brand__mark" viewBox="0 0 64 24" aria-hidden="true"><circle cx="10" cy="12" r="8.2"/><path d="M28 6.5l8 11M36 6.5l-8 11"/><circle cx="54" cy="12" r="8.2"/></svg>
+        <span>OY · видит только вас</span>
+      </div>
+      <p class="footer__privacy"><button type="button" class="fyr-shield" data-fyr-shield aria-label="Щит"><svg aria-hidden="true"><use href="#i-shield"/></svg></button> Этот сайт не использует cookies и трекеры. Проверьте сами.</p>
+      <p class="footer__small mono">OY 0X6 Texas · март 2036 · Швеция, Евросоюз, США, Канада · Деплой №&nbsp;108 · 0x6C · <a href="/0x6texas/specs/">Характеристики</a> · <a href="/0x5halo/">0X5 Halo</a></p>
+      <p class="footer__concept">Концепт. OY&nbsp;0X6 Texas, Fyr GP35 Vita, FIG&nbsp;Four&nbsp;Lite, Love Gen&nbsp;6 Micro, CamelOS, Fyr и&nbsp;компания OY вымышлены: это демонстрационный сайт, очки не&nbsp;продаются. Исходный код&nbsp;— на&nbsp;<a href="https://github.com/Arbuzyakaby/oy-0x0" rel="noopener">GitHub</a>.</p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>
