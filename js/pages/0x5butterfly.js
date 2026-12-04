@@ -52,7 +52,7 @@ try {
   canvas.style.display = 'none';
 }
 
-const demo = { color: 'peacock', twirl: 0, nd: 0, rub: 0, rub2: 0, torch: 'off', eye: null, boss: 0 };
+const demo = { color: 'peacock', turns: 0, nd: 0, rub: 0, rub2: 0, torch: 'off', eye: null, boss: 0 };
 
 /* ---------- Сохранение: достижения и тайны ---------- */
 
@@ -868,7 +868,8 @@ function applyColor(v, { instant = false, twirl = true } = {}) {
   if (save.skins.length >= 5) unlock('skin');
   drawDoor('out');
   drawDoor('in');
-  if (changed && twirl && !instant && !reducedMode) gsap.fromTo(demo, { twirl: 0 }, { twirl: 1, duration: 1.1, ease: 'power3.inOut', onComplete: () => { demo.twirl = 0; } });
+  // обороты копятся: если сбросить угол в ноль, сцена догонит его и открутит телефон назад
+  if (changed && twirl && !instant && !reducedMode) gsap.to(demo, { turns: Math.floor(demo.turns) + 1, duration: 1.1, ease: 'power3.inOut', overwrite: true });
 }
 colorGrps.forEach((g) => initRadioGroup(g, (v) => applyColor(v)));
 const saved = root.dataset.color;
@@ -921,24 +922,25 @@ function addKeys(P) {
   K('imago', 0, P.imago0);
   K('imago', 0.05, P.imago0);
   K('imago', 0.85, P.imago1);
-  K('eyes', -0.5, P.imago1);
-  K('eyes', -0.2, leave(P.imago1));
+  K('eyes', -0.6, P.imago1);
+  K('eyes', -0.15, leave(P.imago1));
+  // уход и приход растянуты примерно на треть экрана каждый: телефон уезжает, а не пропадает
   K('eclipse', -0.4, enter(P.eclipse));
-  K('eclipse', -0.1, P.eclipse);
-  K('eclipse', P.mobile ? 0.1 : 0.4, P.eclipse);
-  K('ultra', P.mobile ? -0.7 : -0.5, leave(P.eclipse));
+  K('eclipse', -0.06, P.eclipse);
+  K('eclipse', P.mobile ? 0.1 : 0.2, P.eclipse);
+  K('ultra', P.mobile ? -0.7 : -0.44, leave(P.eclipse));
   K('boss', -0.4, enter(P.boss));
-  K('boss', -0.1, P.boss);
-  K('boss', P.mobile ? 0.1 : 0.4, P.boss);
-  K('inventory', -0.55, leave(P.boss));
-  K('inventory', -0.3, enter(P.inventory));
-  K('inventory', 0, P.inventory);
-  K('inventory', P.mobile ? 0.05 : 0.45, P.inventory);
-  K('skins', -0.55, leave(P.inventory));
+  K('boss', -0.06, P.boss);
+  K('boss', P.mobile ? 0.1 : 0.2, P.boss);
+  K('inventory', -0.44, leave(P.boss));
+  K('inventory', -0.4, enter(P.inventory));
+  K('inventory', -0.06, P.inventory);
+  K('inventory', P.mobile ? 0.05 : 0.2, P.inventory);
+  K('skins', -0.44, leave(P.inventory));
   K('skins', -0.4, enter(P.skins));
-  K('skins', -0.1, P.skins);
-  K('skins', P.mobile ? 0.15 : 0.45, P.skins);
-  K('buy', -0.5, leave(P.skins));
+  K('skins', -0.06, P.skins);
+  K('skins', P.mobile ? 0.15 : 0.2, P.skins);
+  K('buy', -0.44, leave(P.skins));
   K('buy', 0.5, leave(P.skins));
 }
 
@@ -1007,6 +1009,7 @@ function bindOnEnter() {
 let lastY = -1;
 let lastDetect = 0;
 let dark = 0;
+let shown = 1;          // прозрачность холста догоняет прокрутку так же, как сцена догоняет позу
 let lastT = performance.now();
 const darkEl = $('[data-dark]');
 const pointer = { x: 0, y: 0 };
@@ -1027,16 +1030,23 @@ function tick() {
     v.ry = (v.ry ?? 0) + pointer.x * 0.3;
     v.rx = (v.rx ?? 0) + pointer.y * 0.15;
   }
-  if (demo.twirl) v.spin = ease(demo.twirl) * 2 * PI;
+  v.spin = demo.turns * 2 * PI;
   v.tint = current === 'eclipse' || current === 'skins' ? demo.nd / 12 : 0;
   v.rtx = gfx.rtx ? 1 : 0;
   v.rub = demo.rub;
   v.rub2 = demo.rub2;
   v.torch = torch;
-  const visK = clamp01(v.vis ?? 1);
-  canvas.style.opacity = visK.toFixed(3);
-  stage.setActive(visK > 0.02 && !document.hidden);
+  // гаснет только к концу пути: сначала телефон видно уезжающим
+  const want = 1 - (1 - clamp01(v.vis ?? 1)) ** 2;
+  // быстрая прокрутка перенесла его сверху вниз — не тащить через весь экран, а показать заново
+  const jumped = Math.abs(v.y - stage.debug.cur.y) > 1.7;
+  if (jumped) shown = 0;
+  shown += (want - shown) * (reducedMode ? 1 : 1 - Math.exp(-dt * 5.5));
+  canvas.style.opacity = shown.toFixed(3);
+  // сначала поза, потом включение: проснувшись, сцена встаёт сразу на новое место
   stage.setTarget(v);
+  if (jumped) stage.snap();
+  stage.setActive((shown > 0.02 || want > 0.02) && !document.hidden);
 }
 gsap.ticker.add(tick);
 if (params.has('debug')) window.__x5b = { stage, Keys, ScrollTrigger, sts, demo, save, gfx, unlock, findSecret };

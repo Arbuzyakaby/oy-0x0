@@ -45,7 +45,7 @@ try {
 /* ---------- Состояние ---------- */
 
 const demo = {
-  color: 'lime', colorIdx: 0, twirl: 0,
+  color: 'lime', colorIdx: 0, turns: 0,
   tone: TONES.acid.hex, toneLabel: 'Кислота', toneId: 'acid', locked: false,
   sw: 0, torch: 'off',
   focus: 0, af: true, night: false, blur: 0, flash: 0,
@@ -306,8 +306,11 @@ function selfieLoop() {
   demo.blur = demo.af ? hunt * 0.6 : FF_BLUR[demo.focus];
   demo.flash = Math.max(demo.night ? 0.8 : 0, demo.flash * 0.92);
   drawSelfie(selfieG, selfieCv.width, selfieCv.height, { t: performance.now() / 1000, focus: demo.focus, blur: demo.blur, tone: demo.tone, night: demo.night, flash: demo.night ? 0.8 : 0 });
-  stage?.setScreen('selfie', { focus: demo.focus, blur: demo.blur, night: demo.night, flash: demo.night ? 0.8 : 0, sw: demo.sw });
-  lastScreenKey = '';
+  // экран телефона — только в своей главе, и звонок не перебивать
+  if (current === 'selfie' && performance.now() >= demo.callUntil) {
+    stage?.setScreen('selfie', { focus: demo.focus, blur: demo.blur, night: demo.night, flash: demo.night ? 0.8 : 0, sw: demo.sw });
+    lastScreenKey = '';
+  }
   if (!reducedMode) selfieRaf = requestAnimationFrame(selfieLoop);
 }
 function kickSelfie() { if (!selfieRaf && selfieVisible) selfieRaf = requestAnimationFrame(selfieLoop); if (reducedMode) selfieLoop(); }
@@ -571,7 +574,8 @@ function applyColor(v, { instant = false, twirl = true } = {}) {
   if (demo.locked) stage?.setBack(demo.tone, { instant: true });
   else if (!MOOD[current] || current === 'colors' || current === 'buy') toneById(X6_COLORS[v].tone);
   ringLinks.forEach((a) => { if (!MOOD[a.dataset.to]) a.style.setProperty('--c', `#${X6_COLORS[v].frame.toString(16).padStart(6, '0')}`); });
-  if (changed && twirl && !instant && !reducedMode) gsap.fromTo(demo, { twirl: 0 }, { twirl: 1, duration: 1.1, ease: 'power3.inOut', onComplete: () => { demo.twirl = 0; } });
+  // обороты копятся: если сбросить угол в ноль, сцена догонит его и открутит телефон назад
+  if (changed && twirl && !instant && !reducedMode) gsap.to(demo, { turns: Math.floor(demo.turns) + 1, duration: 1.1, ease: 'power3.inOut', overwrite: true });
 }
 colorGrps.forEach((g) => initRadioGroup(g, (v) => applyColor(v)));
 function setColors(p) {
@@ -623,17 +627,17 @@ function checkKeys() {
 }
 
 function addKeys(P) {
-  // Ключи главы — не раньше −0,4 экрана до её начала и не позже середины главы.
-  // Старая поза уплывает вверх (−0,55), новая приходит снизу уже развёрнутой (−0,4):
-  // телефон не крутится поверх текста.
+  // Старая поза мягко уезжает вверх (с 0,2 главы до −0,44 экрана перед следующей),
+  // новая приходит снизу уже развёрнутой (с −0,4 до −0,06): телефон не крутится
+  // поверх текста, а каждый из двух ходов растянут примерно на треть экрана.
   keyLog.length = 0;
   const K = (id, f, props) => { keyLog.push({ id, f }); Keys.add(sts[id], f, props); };
   const leave = (pose) => ({ ...pose, y: pose.y + 1.3, vis: 0, float: 0 });
   const enter = (pose) => ({ ...pose, y: pose.y - 1.3, vis: 0, float: 0 });
-  const show = (id, pose, prev, end = 0.35) => {
-    if (prev) K(id, -0.55, leave(prev));
+  const show = (id, pose, prev, end = 0.2) => {
+    if (prev) K(id, -0.44, leave(prev));
     K(id, -0.4, enter(pose));
-    K(id, -0.1, pose);
+    K(id, -0.06, pose);
     K(id, end, pose);
   };
   K('hero', -1, P.hero);
@@ -642,17 +646,17 @@ function addKeys(P) {
   let prev = P.hero;
   for (const id of seq) {
     if (P.mobile) {
-      K(id, -0.55, leave(prev));
+      K(id, -0.44, leave(prev));
       K(id, -0.4, enter(P[id]));
-      K(id, -0.1, P[id]);
+      K(id, -0.06, P[id]);
       K(id, 0.06, P[id]);
-      K(id, 0.24, leave(P[id]));
+      K(id, 0.38, leave(P[id]));
     } else show(id, P[id], prev);
     prev = P[id];
   }
-  K('colors', -0.55, leave(P.safe));
+  K('colors', -0.44, leave(P.safe));
   K('colors', -0.4, enter(P.colors));
-  K('colors', -0.1, P.colors);
+  K('colors', -0.06, P.colors);
   K('colors', 0.7, P.colors);
   K('buy', -0.4, leave(P.colors));
   K('buy', 0.3, leave(P.colors));
@@ -720,6 +724,7 @@ function bindOnEnter() {
 let lastY = -1;
 let lastDetect = 0;
 let dark = 0;
+let shown = 1;          // прозрачность холста догоняет прокрутку так же, как сцена догоняет позу
 let lastT = performance.now();
 function tick() {
   const now = performance.now();
@@ -743,13 +748,20 @@ function tick() {
 
   // фонарь включён — телефон поворачивается верхней гранью к вам
   if (current === 'safe' && demo.torch !== 'off' && posesNow && !posesNow.mobile) Object.assign(v, posesNow.torch);
-  if (demo.twirl) v.spin = demo.twirl * 2 * PI;
+  v.spin = demo.turns * 2 * PI;
   v.sw = current === 'safe' ? demo.sw : 0;
   v.torch = torch;
-  const vis = clamp01(v.vis ?? 1);
-  canvas.style.opacity = vis.toFixed(3);
-  stage.setActive(vis > 0.02 && !document.hidden);
+  // гаснет только к концу пути: сначала телефон видно уезжающим
+  const want = 1 - (1 - clamp01(v.vis ?? 1)) ** 2;
+  // быстрая прокрутка перенесла его сверху вниз — не тащить через весь экран, а показать заново
+  const jumped = Math.abs(v.y - stage.debug.cur.y) > 1.7;
+  if (jumped) shown = 0;
+  shown += (want - shown) * (reducedMode ? 1 : 1 - Math.exp(-dt * 5.5));
+  canvas.style.opacity = shown.toFixed(3);
+  // сначала поза, потом включение: проснувшись, сцена встаёт сразу на новое место
   stage.setTarget(v);
+  if (jumped) stage.snap();
+  stage.setActive((shown > 0.02 || want > 0.02) && !document.hidden);
 }
 gsap.ticker.add(tick);
 if (params.has('debug')) window.__x6 = { stage, Keys, ScrollTrigger, sts, demo, checkKeys };

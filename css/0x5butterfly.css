@@ -41,7 +41,7 @@
 :root[data-x5b] body { background: var(--b-bg); color: var(--b-fg); }
 :root[data-x5b] main { position: relative; z-index: 4; }
 :root[data-x5b] .site-footer { position: relative; z-index: 4; background: rgba(10, 8, 16, .88); }
-:root[data-x5b] .stage { z-index: 3; pointer-events: none; transition: opacity .35s linear; }
+:root[data-x5b] .stage { z-index: 3; pointer-events: none; transition: none; }
 :root[data-x5b] .site-header { z-index: 60; background: rgba(10, 8, 16, .78); border-bottom-color: var(--b-line); }
 :root[data-x5b] .site-header::after { background: var(--b-film); opacity: .55; }
 :root[data-x5b] .btn--accent { background: var(--accent); color: var(--accent-ink); box-shadow: 0 10px 34px -12px var(--glow); }
