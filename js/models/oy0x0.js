@@ -178,7 +178,7 @@ export function cylZ(r, depth, seg = 64) {
   return g;
 }
 
-function buildFallbackModel() {
+export function buildFallbackModel() {
   const mats = {
     Body: new THREE.MeshPhysicalMaterial({ name: 'Body', color: 0xB3202A, metalness: 0.72, roughness: 0.42 }),
     Frame: new THREE.MeshPhysicalMaterial({ name: 'Frame', color: 0xC8343E, metalness: 0.95, roughness: 0.2 }),

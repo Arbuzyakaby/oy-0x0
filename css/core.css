@@ -389,6 +389,7 @@ main, .site-footer { position: relative; z-index: 2; }
 .gnav__big:hover { text-decoration: none !important; }
 .gnav__big:hover span { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
 .gnav__new { margin-left: 6px; font: 600 11px var(--sans); font-style: normal; color: var(--lamp); vertical-align: 4px; letter-spacing: 0; }
+.gnav__new--soon { color: var(--muted); }
 .gnav__old { grid-template-columns: 1fr 1fr; column-gap: 18px; gap: 7px !important; }
 .gnav__old a { font-weight: 400; font-size: 12px; opacity: .7; }
 

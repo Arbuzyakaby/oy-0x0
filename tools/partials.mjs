@@ -15,6 +15,7 @@ const SHORT = (id) => PRODUCTS[id].name.replace(/^OY /, '');
 const FROM = (id) => `от $${PRODUCTS[id].configs[0].usd}`;
 // одной строкой, как в подписи под моделью на полке
 const TAG = {
+  '0x010': 'Десять лет OY, конец 2037',
   '0x6e': 'Тот же кусок, камеры стоя',
   '0x6q': 'Модули и E Ink на спинке',
   moth2: 'Раскладушка',
@@ -46,7 +47,7 @@ const BRAND = `<a class="brand" href="/" aria-label="Fyr и телефоны OY 
 const cur = (href, page) => (href === page ? ' aria-current="page"' : '');
 
 function gnav(page) {
-  const phone = (id) => `<li><a class="gnav__big" href="${PRODUCTS[id].href}"${cur(PRODUCTS[id].href, page)}><span>${SHORT(id)}${id === NEWEST ? ' <i class="gnav__new">Новинка</i>' : ''}</span><small>${TAG[id]} · ${FROM(id)}</small></a></li>`;
+  const phone = (id) => `<li><a class="gnav__big" href="${PRODUCTS[id].href}"${cur(PRODUCTS[id].href, page)}><span>${SHORT(id)}${id === NEWEST ? ' <i class="gnav__new">Новинка</i>' : PRODUCTS[id].soon ? ' <i class="gnav__new gnav__new--soon">Скоро</i>' : ''}</span><small>${TAG[id]} · ${FROM(id)}</small></a></li>`;
   const fyr = (d) => `<li><a class="gnav__big" href="${d.href}"${cur(d.href, page)}><span>${d.name}</span><small>${d.tag}</small></a></li>`;
   const old = (id) => `<li><a href="${PRODUCTS[id].href}"${cur(PRODUCTS[id].href, page)}>${SHORT(id)}</a></li>`;
   const inPhones = [...ON_SALE, ...OLD].some((id) => PRODUCTS[id].href === page);

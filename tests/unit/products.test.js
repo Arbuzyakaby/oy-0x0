@@ -67,7 +67,8 @@ test('в продаже шесть моделей OY: весной 2031-го с�
     assert.equal(PRODUCTS[id].tag, 'Снят с продажи', id);
     assert.ok(!PRODUCTS[id].returned, id);
   }
-  assert.deepEqual(ON_SALE, ['0x6e', '0x6q', '0x6', '0x6plus', '0x6ultra', '0x5halo']);
+  // 0X010 к десятилетию OY: в меню и на витрине с конца 2036-го, выйдет в конце 2037-го
+  assert.deepEqual(ON_SALE, ['0x010', '0x6e', '0x6q', '0x6', '0x6plus', '0x6ultra', '0x5halo']);
 });
 
 test('у снятых моделей есть преемник в продаже', () => {
@@ -607,7 +608,7 @@ test('0X6 Essential: тот же кусок — корпус 0X5 Essential, ка
   assert.deepEqual(Object.keys(p.swatches), Object.keys(p.colors));
   assert.equal(SHORT_NAMES['0x6e'], '0X6 Essential');
   // самый доступный OY в продаже, сразу за 0X5 Essential в сравнении
-  assert.equal(ON_SALE[0], '0x6e');
+  assert.equal(ON_SALE.filter((id) => !PRODUCTS[id].soon)[0], '0x6e');
   assert.equal(COMPARE_MODELS[COMPARE_MODELS.indexOf('0x6e') - 1], '0x5e');
   assert.deepEqual(Object.values(PRODUCTS).filter((x) => x.successor === '0x6e').map((x) => x.id), ['0x1e', '0x2e', '0x3e', '0x5e', '0x0']);
   const i = 2 + COMPARE_MODELS.indexOf('0x6e');
@@ -700,6 +701,41 @@ test('0X6 Ultra: один за троих — книжка с шайбой, E In
   assert.equal(get('Аккумулятор'), '6400 мАч: две ячейки по половинам, Si-C');
   assert.match(get('Толщина · вес'), /238 г$/);
   assert.match(get('Выход'), /^Декабрь 2036/);
+  assert.equal(get('Цвета'), Object.values(p.colors).join(', '));
+  for (const r of COMPARE) assert.ok(r[i] && r[i].length, `пусто: ${r[1]}`);
+});
+
+test('0X010: к десятилетию OY — снаружи 0X0 2027 года, внутри Fyr GP40 и Tesseract 7; «Скоро», конец 2037-го, те же цвета и цены, что у 0X0', async () => {
+  const { COMPARE, COMPARE_MODELS, SHORT_NAMES, ON_SALE } = await import('../../js/data/products.js');
+  const p = PRODUCTS['0x010'];
+  const z = PRODUCTS['0x0'];
+  assert.equal(p.href, '/0x010/');
+  assert.equal(p.tag, 'Скоро');
+  assert.ok(p.soon && !p.discontinued && !p.eu && !p.cn && !p.successor);
+  assert.deepEqual(p.colors, z.colors);
+  assert.equal(p.defaultColor, z.defaultColor);
+  assert.deepEqual(p.configs.map((c) => [c.id, c.usd, c.eur]), [['12/256', 449, 539], ['16/512', 489, 579], ['16/1024', 519, 609]]);
+  assert.deepEqual(p.configs.map((c) => [c.usd, c.eur]), z.configs.map((c) => [c.usd, c.eur]));
+  assert.equal(SHORT_NAMES['0x010'], '0X010');
+  assert.equal(ON_SALE[0], '0x010');
+  // в сравнении — сразу за 0X0
+  assert.equal(COMPARE_MODELS[COMPARE_MODELS.indexOf('0x010') - 1], '0x0');
+  const i = 2 + COMPARE_MODELS.indexOf('0x010');
+  const iz = 2 + COMPARE_MODELS.indexOf('0x0');
+  const get = (label, k = i) => COMPARE.find((r) => r[1] === label)[k];
+  assert.equal(COMPARE[0][i], 'от $449');
+  assert.equal(COMPARE[1][i], 'от €539 · скоро');
+  assert.match(get('Процессор'), /^Fyr GP40/);
+  assert.match(get('Чип безопасности'), /^Tesseract 7.*«Третья подпись»/);
+  assert.match(get('Аппаратное отключение'), /^3 kill switch/);
+  assert.match(get('Шторка камер'), /«2027 · 2037»/);
+  assert.match(get('Сигнальный фонарь'), /10 000 м.*SOS/);
+  assert.match(get('Аккумулятор'), /^8000 мАч/);
+  assert.match(get('Обновления · гарантия'), /^10 лет/);
+  assert.match(get('Выход'), /^Конец 2037 — к десятилетию OY/);
+  // корпус тот же, что у 0X0
+  assert.match(get('Толщина · вес'), /^9 мм · 203 г/);
+  assert.ok(get('Толщина · вес', iz).startsWith('9 мм · 203 г'));
   assert.equal(get('Цвета'), Object.values(p.colors).join(', '));
   for (const r of COMPARE) assert.ok(r[i] && r[i].length, `пусто: ${r[1]}`);
 });

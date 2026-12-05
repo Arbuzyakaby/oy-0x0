@@ -303,7 +303,7 @@ test('CamelOS 2.0: одна система Fyr без аккаунта и обл
   // все смартфоны OY, которые когда-либо выходили, и оба устройства Fyr — в списке обновления
   const all = html.slice(html.indexOf('devices__all'), html.indexOf('</ul>', html.indexOf('devices__all')));
   const phones = Object.values(PRODUCTS);
-  assert.equal(phones.length, 28); // 27 телефонов OY и очки 0X6 Texas
+  assert.equal(phones.length, 29); // 28 телефонов OY и очки 0X6 Texas
   for (const p of phones) assert.ok(all.includes(`href="${p.href}"`), `${p.id}: нет в списке CamelOS 2.0`);
   for (const href of ['/fyr/', '/fyr/kbook/']) assert.ok(all.includes(`href="${href}"`), href);
   // в шапке всех страниц раздел называется CamelOS
@@ -1003,4 +1003,42 @@ test('страница /0x6q/specs/: одна версия, все раздел�
   for (const c of PRODUCTS['0x6q'].configs) assert.ok(html.includes(`$${c.usd} · €${c.eur}`), c.id);
   for (const re of [/8,4&nbsp;мм/, /150,4&nbsp;мм/, /7600&nbsp;мАч/, /Fyr GP35/, /NC6/, /Tesseract&nbsp;6/, /«Табличка»/, /[Дд]екабрь 2036/]) assert.match(html, re);
   assert.ok(!html.includes('data-ver-switch'), 'версия одна — переключателя нет');
+});
+
+test('страница /0x010/: оммаж 0X0 к десятилетию OY — те же главы, что у 0X0, плюс «Десять лет» и «Тогда и сейчас»; одна h1, якоря сходятся, цены и цвета из данных', () => {
+  const html = read('0x010/index.html');
+  assert.ok(html.includes('src="/js/pages/0x010.js"') && html.includes('href="/css/0x010.css"'));
+  const chapters = [...html.matchAll(/<section class="section[^"]*" id="([^"]+)"/g)].map((m) => m[1]);
+  assert.deepEqual(chapters, ['hero', 'zero', 'decade', 'shutter', 'switches', 'then', 'nogoogle', 'tesseract', 'journal', 'signal', 'display', 'camera', 'battery', 'perf', 'inside', 'colors', 'story', 'honest', 'box', 'highlights', 'buy', 'final']);
+  const ids = new Set([...html.matchAll(/ id="([^"]+)"/g)].map((m) => m[1]));
+  for (const [, href] of html.matchAll(/href="#([^"]+)"/g)) assert.ok(ids.has(href), `нет #${href}`);
+  assert.equal((html.match(/<h1\b/g) || []).length, 1);
+  // десять лет — одиннадцать декабрей, с 2027-го по 2037-й, без пропусков
+  assert.deepEqual([...html.matchAll(/<p class="year__n mono">(\d{4})<\/p>/g)].map((m) => +m[1]), [2027, 2028, 2029, 2030, 2031, 2032, 2033, 2034, 2035, 2036, 2037]);
+  for (const c of Object.keys(PRODUCTS['0x010'].colors)) assert.ok(html.includes(`data-value="${c}"`), c);
+  for (const c of PRODUCTS['0x010'].configs) assert.ok(html.includes(`data-value="${c.id}" data-usd="${c.usd}" data-eur="${c.eur}"`), c.id);
+  // цена — как у 0X0 в 2027-м
+  assert.deepEqual(PRODUCTS['0x010'].configs.map((c) => c.usd), PRODUCTS['0x0'].configs.map((c) => c.usd));
+  for (const v of ['white', 'red', 'sos']) assert.ok(html.includes(`data-value="${v}"`), `фонарь ${v}`);
+  assert.ok(html.includes('data-year-switch') && html.includes('data-theme-switch'));
+  for (const re of [/Fyr GP40/, /Tesseract&nbsp;7/, /«Третья подпись»/, /8000&nbsp;мАч/, /10&nbsp;000&nbsp;м/, /2027&nbsp;· 2037/, /Конец 2037/]) assert.match(html, re);
+  assert.ok(html.includes('href="/0x010/specs/"') && html.includes('href="/0x0/"'));
+  assert.ok(existsSync(join(ROOT, 'models', 'oy0x010.glb')));
+  assert.ok(existsSync(join(ROOT, 'og-0x010.jpg')));
+  assert.ok(read('os/index.html').includes('href="/0x010/"'), '0X010 нет в списке CamelOS');
+  assert.ok(read('index.html').includes('data-model="0x010"') && read('index.html').includes('tile--x010'), '0X010 нет на главной');
+  assert.ok(read('0x0/index.html').includes('href="/0x010/"'), 'со страницы 0X0 нет пути к 0X010');
+  assert.ok(read('js/pages/compare.js').includes("'0x010': createOY0X010"), '0X010 нет в «Сравнении»');
+});
+
+test('страница /0x010/specs/: все разделы, одна h1, оглавление сходится, цены из данных, «Что изменилось» за десять лет', () => {
+  const html = read('0x010/specs/index.html');
+  assert.equal((html.match(/<h1\b/g) || []).length, 1);
+  const rows = [...html.matchAll(/<section class="z-sp__row" id="([^"]+)"/g)].map((m) => m[1]);
+  assert.deepEqual(rows, ['diff', 'capacity', 'size', 'display', 'chip', 'bench', 'security', 'switches', 'signal', 'camera', 'video', 'power', 'modem', 'cellular', 'keys', 'os', 'repair', 'box']);
+  const ids = new Set([...html.matchAll(/ id="([^"]+)"/g)].map((m) => m[1]));
+  for (const [, href] of html.matchAll(/href="#([^"]+)"/g)) assert.ok(ids.has(href), `нет #${href}`);
+  for (const c of PRODUCTS['0x010'].configs) assert.ok(html.includes(`$${c.usd} · €${c.eur}`), c.id);
+  assert.match(html, /0X0 · конец 2027<\/th><th>0X010 · конец 2037/);
+  assert.ok(html.includes('href="/0x010/#buy"'));
 });

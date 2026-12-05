@@ -12,6 +12,7 @@ import { createOY0X6Ultra } from '../../js/models/oy0x6ultra.js';
 import { createOY0X5Halo } from '../../js/models/oy0x5halo.js';
 import { createOY0X6Texas } from '../../js/models/oy0x6texas.js';
 import { createOY0X6, createOY0X6Plus } from '../../js/models/oy0x6.js';
+import { createOY0X010 } from '../../js/models/oy0x010.js';
 import { createFyrH1 } from '../../js/models/fyrh1.js';
 import { createFyrOsmium } from '../../js/models/fyrosmium.js';
 import { createFyrKBook } from '../../js/models/fyrkbook.js';
@@ -23,6 +24,7 @@ const SHOTS = {
   '0x6e': [createOY0X6E, 'blue', phone(156.4, -PI + 0.5, { seam: 1 })],
   '0x4q': [createOY0X4Q, 'tuile', phone(150.4, -PI + 0.5)],
   '0x6q': [createOY0X6Q, 'tuile', phone(150.4, -PI + 0.5)],
+  '0x010': [createOY0X010, 'red', phone(146, -PI + 0.5)],
   moth2: [createOYMoth2, 'orange', phone(166.7, -PI + 0.5)],
   '0x5': [createOY0X5, 'puls', phone(150.8, -PI + 0.5)],
   '0x6': [createOY0X6, 'lime', phone(150.6, -PI + 0.5)],

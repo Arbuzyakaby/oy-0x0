@@ -100,6 +100,14 @@ main .h2 { font-family: var(--sans); font-weight: 650; letter-spacing: -.035em; 
 .tile--x6u { background: linear-gradient(90deg, transparent 47%, rgba(60, 50, 35, .07) 49.8%, rgba(255, 255, 255, .6) 50.2%, transparent 53%), radial-gradient(60% 50% at 50% 80%, rgba(42, 68, 184, .14), transparent 70%), #F6F3EC; }
 .tile--x6u .tile__name, .tile--x6u .tile__sub { font-family: var(--serif); font-weight: 400; letter-spacing: -.02em; }
 .tile--x6u .tile__sub { font-style: italic; color: #2A44B8; }
+.tile--x010 { --tile-bg: #0A0A0B; --tile-accent: #E8434D; --tile-accent-ink: #fff; --tile-glow: rgba(232, 67, 77, .34); }
+/* «Десять лет»: тёмная плитка 0X0 с большой контурной «10» за телефоном */
+.tile--x010 { background: radial-gradient(55% 45% at 50% 82%, rgba(179, 32, 42, .4), transparent 70%), #0A0A0B; }
+.tile--x010::before {
+  content: '10'; position: absolute; z-index: -1; left: 50%; bottom: 4%; translate: -50% 0;
+  font-size: clamp(240px, 30vw, 420px); font-weight: 750; letter-spacing: -.08em; line-height: .8;
+  color: transparent; -webkit-text-stroke: 1.5px rgba(232, 67, 77, .28); pointer-events: none;
+}
 .tile--e6 { --tile-bg: #E9EBEC; --tile-fg: #14171A; --tile-accent: #2D50B0; --tile-accent-ink: #fff; --tile-glow: rgba(52, 89, 181, .2); }
 /* «Тот же кусок»: шлифованный алюминий с рисками и полоса побежалости снизу */
 .tile--e6 { background: linear-gradient(90deg, rgba(20, 23, 26, .035) 1px, transparent 1px) 0 0 / 6px 100%, linear-gradient(180deg, transparent 70%, rgba(216, 189, 114, .25) 82%, rgba(154, 106, 60, .2) 88%, rgba(107, 59, 114, .2) 94%, rgba(52, 89, 181, .28)), #E9EBEC; }
