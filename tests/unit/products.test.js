@@ -60,20 +60,20 @@ test('сравнение: цены совпадают с конфигураци�
   for (const r of COMPARE) assert.ok(r.length >= 2 + n && r.slice(0, 2 + n).every((x) => typeof x === 'string' && x.length));
 });
 
-test('в продаже шесть моделей OY: весной 2031-го сняты 0X0, 0X2 Essential и вся линейка 0X1, зимой вышел 0X Butterfly, весной 2032-го — 0X4Q, а 0X2Q снят, осенью — 0X4, а 0X2 снят, весной 2033-го — 0X5 и 0X5 Essential, а 0X4 и 0X3 Essential сняты, в марте 2034-го — 0X5 Pro, а 0X2 Pro и Nova сняты, в августе — 0X5 Butterfly, а 0X Butterfly снят, в марте 2035-го — 0X5 Halo, и никто не снят, в апреле 2036-го — 0X6, а 0X5 снят, в сентябре — 0X6 Essential, а 0X5 Essential снят, в октябре — 0X6 Plus, и никто не снят, в декабре — 0X6 Ultra, а Moth 2, 0X5 Pro и 0X5 Butterfly сняты', async () => {
+test('в продаже шесть моделей OY: весной 2031-го сняты 0X0, 0X2 Essential и вся линейка 0X1, зимой вышел 0X Butterfly, весной 2032-го — 0X4Q, а 0X2Q снят, осенью — 0X4, а 0X2 снят, весной 2033-го — 0X5 и 0X5 Essential, а 0X4 и 0X3 Essential сняты, в марте 2034-го — 0X5 Pro, а 0X2 Pro и Nova сняты, в августе — 0X5 Butterfly, а 0X Butterfly снят, в марте 2035-го — 0X5 Halo, и никто не снят, в апреле 2036-го — 0X6, а 0X5 снят, в сентябре — 0X6 Essential, а 0X5 Essential снят, в октябре — 0X6 Plus, и никто не снят, в декабре — 0X6 Ultra, а Moth 2, 0X5 Pro и 0X5 Butterfly сняты, и 0X6Q, а 0X4Q снят', async () => {
   const { ON_SALE } = await import('../../js/data/products.js');
-  for (const id of ['0x0', '0x2e', '0x1e', '0x1', '0x1q', '0x1pro', 'pro', 'moth', '0x2q', '0x2', '0x4', '0x3e', '0x2pro', 'nova', 'butterfly', '0x5', '0x5e', 'moth2', '0x5pro', '0x5butterfly']) {
+  for (const id of ['0x0', '0x2e', '0x1e', '0x1', '0x1q', '0x1pro', 'pro', 'moth', '0x2q', '0x2', '0x4', '0x3e', '0x2pro', 'nova', 'butterfly', '0x5', '0x5e', 'moth2', '0x5pro', '0x5butterfly', '0x4q']) {
     assert.equal(PRODUCTS[id].discontinued, true, id);
     assert.equal(PRODUCTS[id].tag, 'Снят с продажи', id);
     assert.ok(!PRODUCTS[id].returned, id);
   }
-  assert.deepEqual(ON_SALE, ['0x6e', '0x4q', '0x6', '0x6plus', '0x6ultra', '0x5halo']);
+  assert.deepEqual(ON_SALE, ['0x6e', '0x6q', '0x6', '0x6plus', '0x6ultra', '0x5halo']);
 });
 
 test('у снятых моделей есть преемник в продаже', () => {
   assert.deepEqual(
     Object.values(PRODUCTS).filter((p) => p.discontinued).map((p) => [p.id, p.successor]),
-    [['0x1e', '0x6e'], ['0x2e', '0x6e'], ['0x3e', '0x6e'], ['0x5e', '0x6e'], ['0x0', '0x6e'], ['0x2', '0x6'], ['moth', '0x6ultra'], ['moth2', '0x6ultra'], ['0x2q', '0x4q'], ['0x2pro', '0x6ultra'], ['nova', '0x6ultra'], ['0x4', '0x6'], ['0x5', '0x6'], ['0x5pro', '0x6ultra'], ['butterfly', '0x6ultra'], ['0x5butterfly', '0x6ultra'], ['0x1', '0x6'], ['0x1q', '0x4q'], ['0x1pro', '0x6ultra'], ['pro', '0x6ultra']],
+    [['0x1e', '0x6e'], ['0x2e', '0x6e'], ['0x3e', '0x6e'], ['0x5e', '0x6e'], ['0x0', '0x6e'], ['0x2', '0x6'], ['moth', '0x6ultra'], ['moth2', '0x6ultra'], ['0x2q', '0x6q'], ['0x2pro', '0x6ultra'], ['nova', '0x6ultra'], ['0x4q', '0x6q'], ['0x4', '0x6'], ['0x5', '0x6'], ['0x5pro', '0x6ultra'], ['butterfly', '0x6ultra'], ['0x5butterfly', '0x6ultra'], ['0x1', '0x6'], ['0x1q', '0x6q'], ['0x1pro', '0x6ultra'], ['pro', '0x6ultra']],
   );
   for (const p of Object.values(PRODUCTS)) if (p.successor) assert.ok(!PRODUCTS[p.successor].discontinued);
 });
@@ -140,7 +140,7 @@ test('0X2 Pro: 17, 21, 29 ГБ от $889, четыре цвета, первый 
   assert.equal(PRODUCTS['0x2pro'].defaultColor, 'sky');
   // дешевле предшественника
   assert.ok(PRODUCTS['0x2pro'].configs[0].usd < PRODUCTS['0x1pro'].configs[0].usd);
-  assert.deepEqual(Object.values(PRODUCTS).filter((p) => p.eu).map((p) => p.id), ['0x3e', '0x5e', '0x6e', 'moth', 'moth2', '0x2pro', 'nova', '0x4q', '0x4', '0x5', '0x6', '0x6plus', '0x5pro', 'butterfly', '0x5butterfly', '0x6ultra', '0x5halo', '0x6texas']);
+  assert.deepEqual(Object.values(PRODUCTS).filter((p) => p.eu).map((p) => p.id), ['0x3e', '0x5e', '0x6e', 'moth', 'moth2', '0x2pro', 'nova', '0x4q', '0x6q', '0x4', '0x5', '0x6', '0x6plus', '0x5pro', 'butterfly', '0x5butterfly', '0x6ultra', '0x5halo', '0x6texas']);
 });
 
 test('цены и цвета 0X1 Pro', () => {
@@ -219,7 +219,7 @@ test('сравнение: у Moth — Argon 1, MSC, раскладушка и в
   COMPARE_MODELS.forEach((id, k) => {
     if (id === 'moth' || id === 'moth2' || id === 'butterfly' || id === '0x5butterfly' || id === '0x6ultra' || id === '0x5halo') return;
     assert.equal(get('Форма')[2 + k], 'Моноблок', id);
-    if (id !== '0x5pro') assert.equal(get('Внешний экран')[2 + k], '—', id);
+    if (id !== '0x5pro' && id !== '0x6q') assert.equal(get('Внешний экран')[2 + k], '—', id);
   });
 });
 
@@ -256,8 +256,8 @@ test('0X Nova: был от $999 / €1149, один цвет «Сверхнов�
   }
 });
 
-test('метка «Новинка» — только у 0X6 Ultra', () => {
-  assert.deepEqual(Object.values(PRODUCTS).filter((p) => p.tag === 'Новинка').map((p) => p.id), ['0x6ultra']);
+test('метка «Новинка» — у 0X6Q и 0X6 Ultra, вышедших в декабре 2036-го', () => {
+  assert.deepEqual(Object.values(PRODUCTS).filter((p) => p.tag === 'Новинка').map((p) => p.id).sort(), ['0x6q', '0x6ultra']);
 });
 
 test('0X3 Essential: реверанс 0X0 — четыре kill switch и фонарь на 5000 м, Cesium 1, пять цветов без красного, был от $399 / €469; снят весной 2033-го; линейку теперь продолжает 0X6 Essential', async () => {

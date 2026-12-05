@@ -312,6 +312,13 @@ html.q-dark .q--torch .q-lead, html.q-dark .q--torch .q-small { color: rgba(255,
 .q-total span { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
 .q-total b { font-size: clamp(34px, 3vw, 46px); letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
 .q-buy__panel .btn--wide { margin-top: 22px; }
+/* 0X4Q снят с продажи: плашка и карточка преемника вместо калькулятора */
+.disc-plate { display: inline-flex; align-items: center; gap: 8px; width: fit-content; margin: 0 0 16px; padding: 6px 12px; border: 1.5px solid var(--fg); border-radius: 999px; background: var(--paper); font-size: 12px; letter-spacing: .04em; color: var(--fg); }
+.disc-plate::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: #C8322A; }
+.disc-plate a { color: var(--accent-text); text-decoration: underline; text-underline-offset: 3px; }
+.q-buy__head .disc-plate { margin: 18px 0 0; }
+.q-buy__panel--disc .q-total { margin-top: 0; padding-top: 0; border-top: 0; }
+.q-buy__panel--disc .q-small { margin-top: 12px; }
 
 /* 14. Характеристики коротко */
 .q-specs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 30px; margin: clamp(40px, 6vh, 70px) 0 0; }

@@ -7,6 +7,10 @@
    Планок» — модули меняются по прокрутке, «Шторка» закрывается; подпись
    обновления «2 из 3», кнопки «0» и «1», фонарь, двенадцать винтов, цвета.
    Прогресс — линия метро со станциями-главами.
+
+   Та же страница работает и для OY 0X6Q (<html data-model="0x6q">): своя
+   модель, свои подписи и глава «Табличка» — E Ink на спинке меняет картинки
+   по прокрутке; вместо «Двух версий» — «Было · стало», 0X4Q против 0X6Q.
    ========================================================================= */
 
 import { gsap } from 'gsap';
@@ -14,7 +18,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
 import { createStage } from '../core/stage.js';
 import { createKeys } from '../core/keys.js';
-import { createOY0X4Q, Q4_COLORS, MODULES } from '../models/oy0x4q.js';
+import { createOY0X4Q, createOY0X6Q, Q4_COLORS, MODULES, INK_MODES } from '../models/oy0x4q.js';
 import { $, $$, clamp01, createToast, syncRadio, initRadioGroup, store } from '../core/ui.js';
 import { createSmoothScroll } from '../core/scroll.js';
 
@@ -30,12 +34,35 @@ const PI = Math.PI;
 const fmt = (n, d = 1) => n.toFixed(d).replace('.', ',');
 const num = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
 
+/* ---------- Какой Q на странице ---------- */
+
+const IS6 = root.dataset.model === '0x6q';
+const M = IS6 ? {
+  create: createOY0X6Q, key: 'oy-q6-color', name: '0X6Q', tess: 'Tesseract 6', d: 8.4,
+  region: { eu: '0X6Q: Fyr GP35, 16 ядер, LPDDR6. Одна версия на все страны.', na: '0X4Q: Fyr GP20 Slim — так было весной 2032-го.' },
+  cur: {
+    usd: 'Одна версия на все страны: Fyr GP35 и NC6 с mmWave.',
+    cad: 'Та же версия, что в США и Европе: Snapdragon больше не нужен.',
+    eur: 'Fyr GP35 и LPDDR6, как в США и Канаде.',
+  },
+  buy: 'Купить здесь нельзя: это концепт. Но модули от 0X4Q уже подходят.',
+} : {
+  create: createOY0X4Q, key: 'oy-q4-color', name: '0X4Q', tess: 'Tesseract 5', d: 7.9,
+  region: { eu: 'OY-Q4E: Fyr GP20 Slim, LPDDR6. Модем Fyr на кристалле выключен.', na: 'OY-Q4A: Snapdragon 8 Gen 5, mmWave. Модем X80 на кристалле выключен.' },
+  cur: {
+    usd: 'Версия OY-Q4A: Snapdragon 8 Gen 5 и mmWave.',
+    cad: 'Версия OY-Q4A. Первый OY в Канаде — на родине основателей.',
+    eur: 'Версия OY-Q4E: Fyr GP20 Slim и LPDDR6.',
+  },
+  buy: 'Купить здесь нельзя: это концепт. Но амбар уже открыт.',
+};
+
 /* ---------- 3D ---------- */
 
 const canvas = $('#stage');
 let stage = null;
 try {
-  stage = createStage(canvas, createOY0X4Q, { forceFallback: params.has('fallback') });
+  stage = createStage(canvas, M.create, { forceFallback: params.has('fallback') });
 } catch (err) {
   console.warn('[OY] WebGL недоступен, 3D отключено.', err);
   canvas.style.display = 'none';
@@ -43,8 +70,9 @@ try {
 
 /* ---------- Главы и линия метро ---------- */
 
-const CHAPTERS = ['hero', 'brand', 'design', 'planka', 'modules', 'regions', 'nc4', 'tesseract', 'keys', 'torch', 'camelos', 'power', 'colors', 'buy', 'specs'];
-const PINNED = { design: '+=170%', planka: '+=360%', modules: '+=440%', power: '+=170%', colors: '+=280%' };
+// главы — по разметке: у 0X6Q есть «Табличка», а модем называется по-своему
+const CHAPTERS = $$('main > section.q[id]').map((s) => s.id);
+const PINNED = { design: '+=170%', ink: '+=380%', planka: '+=360%', modules: '+=440%', power: '+=170%', colors: '+=280%' };
 const sections = Object.fromEntries(CHAPTERS.map((id) => [id, document.getElementById(id)]));
 const stops = $$('[data-stop]');
 const STOP_OF = { specs: 'buy' };
@@ -80,7 +108,7 @@ function paintMetro(f) {
 const demo = {
   color: 'tuile', module: 'classic', bundle: 'classic', modIdx: 0, shutter: 0, pull: 0,
   key0: 0, key1: 0, torch: 'off', keys: [0, 0, 0], region: 'eu',
-  hop: 0, hopDir: 1, twirl: 0, planka: 0, colorIdx: 0,
+  hop: 0, hopDir: 1, twirl: 0, planka: 0, colorIdx: 0, ink: 'plaque', inkIdx: 0,
 };
 
 /* ---------- Экран телефона ---------- */
@@ -88,6 +116,7 @@ const demo = {
 let lastScreenKey = '';
 function updateScreen(force = false) {
   if (!stage) return;
+  updateInk();
   let mode = 'lock';
   const extra = { key0: demo.key0, key1: demo.key1, region: demo.region };
   if (current === 'modules') { mode = 'camera'; extra.module = demo.module; }
@@ -101,11 +130,24 @@ function updateScreen(force = false) {
   stage.setScreen(mode, extra);
 }
 
+// E Ink 0X6Q: в своей главе — то, что выбрано; в остальных — то, что к месту
+function updateInk() {
+  if (!IS6 || !stage) return;
+  let mode = 'plaque', extra = {};
+  if (current === 'ink') mode = demo.ink;
+  else if (current === 'modules') { mode = 'module'; extra = { module: demo.module, shutter: demo.shutter > 0.95 || (shutterManual ?? 0) > 0.95 ? 1 : 0 }; }
+  else if (current === 'keys') { mode = 'kill'; extra = { key0: demo.key0, key1: demo.key1 }; }
+  else if (current === 'torch' && demo.torch === 'sos') mode = 'sos';
+  else if (current === 'power') { mode = 'battery'; extra = { pct: 88 }; }
+  else if (current === 'tesseract' || current === 'camelos') mode = 'clock';
+  stage.setInk(mode, extra);
+}
+
 /* ---------- Позы ---------- */
 
 // x/y — доля половины видимой ширины/высоты; fx/fy/fz — точка модели (единицы сцены: мм × 0,01)
 const BASE = { x: 0, y: 0, fx: 0, fy: 0, fz: 0, rx: 0, ry: 0, rz: 0, dist: 5.4, float: 1, vis: 1, spin: 0, pull: 0, shutter: 0, key0: 0, key1: 0, torch: 0, screen: 1 };
-const BACK_Z = -0.042;      // поверхность спинки
+const BACK_Z = -M.d / 200 - 0.003;  // поверхность спинки
 const MOD_Y = 0.63;         // центр «Планки» по высоте
 function makePoses(mobile) {
   const P = {
@@ -121,9 +163,14 @@ function makePoses(mobile) {
     walk2: { x: -0.22, fy: 0.12, fz: BACK_Z, rx: 0.08, ry: PI + 0.5, rz: PI / 2, dist: 1.95, float: 0 },
     walk3: { x: -0.22, fy: MOD_Y, fz: BACK_Z, rx: 0.05, ry: PI + 0.3, rz: PI / 2, dist: 1.75, float: 0 },
     walk4: { x: -0.16, fy: MOD_Y - 0.05, fz: BACK_Z - 0.1, rx: 0.22, ry: PI + 0.42, rz: PI / 2 + 0.08, dist: 2.2, float: 0, pull: 1 },
+    // «Табличка»: спинка к вам, E Ink в фокусе
+    ink: { x: 0.26, y: -0.02, fy: 0.17, fz: BACK_Z, rx: 0.06, ry: PI - 0.2, rz: 0.03, dist: 3.1, float: 0.3 },
     modules: { x: 0.24, y: -0.04, fy: 0.42, rx: 0.3, ry: PI - 0.32, rz: 0.04, dist: 2.7, float: 0.3 },
     tesseract: { x: 0.3, rx: 0.06, ry: -0.3, rz: 0.02, dist: 4.8 },
-    keys: { x: -0.28, fy: 0.24, rx: 0.08, ry: PI / 2 - 0.42, rz: 0, dist: 2.8, float: 0.3 },
+    // у 0X6Q ребро с кнопками показываем вместе со спинкой: табличка видна и сзади
+    keys: IS6
+      ? { x: -0.28, fy: 0.12, rx: 0.08, ry: PI / 2 + 0.5, rz: 0, dist: 3.4, float: 0.3 }
+      : { x: -0.28, fy: 0.24, rx: 0.08, ry: PI / 2 - 0.42, rz: 0, dist: 2.8, float: 0.3 },
     torch: { x: 0.3, y: -0.06, fy: 0.62, rx: 1.0, ry: 0.42, rz: -0.06, dist: 2.4, float: 0.15 },
     camelos: { x: -0.3, rx: 0.05, ry: 0.32, rz: -0.03, dist: 4.9 },
     colors: { x: 0.28, rx: 0.1, ry: PI - 0.4, rz: 0.04, dist: 5 },
@@ -137,6 +184,7 @@ function makePoses(mobile) {
     if (k.startsWith('walk')) { P[k] = { ...p, x: 0, y: 0.1, dist: p.dist * 1.9 }; continue; }
     if (k === 'design0' || k === 'design1') { P[k] = { ...p, x: 0, y: 0.3, dist: p.dist * 2.2 }; continue; }
     if (k === 'modules') { P[k] = { ...p, x: 0, y: 0.5, dist: p.dist * 2.7 }; continue; }
+    if (k === 'ink') { P[k] = { ...p, x: 0, y: 0.45, dist: p.dist * 2.1 }; continue; }
     // крупные планы граней (кнопки, фонарь) на узком экране отодвигаем дальше
     P[k] = { ...p, x: 0, y: 0.5, dist: p.dist * (p.dist < 3 ? 2.7 : 1.9) };
   }
@@ -200,7 +248,7 @@ const gauge = $('[data-gauge]');
 const gaugeSub = $('[data-gauge-sub]');
 function setDesign(p) {
   const t = ease(span(p, 0.45, 0.75));
-  gauge.textContent = fmt(7.9 + 1.8 * t);
+  gauge.textContent = fmt(M.d + 1.8 * t);
   gaugeSub.textContent = t < 0.02 ? 'по корпусу' : t > 0.98 ? 'по ступеньке модуля' : 'ступенька…';
 }
 
@@ -224,7 +272,7 @@ function setPlanka(p) {
 
 const MODS = {
   classic: { n: '01 / 06 · в коробке', name: '«Классика 4»', text: 'Сверхширокая 12 Мп, основная 50 Мп с сенсором 1/1,3″ и перископ 3×. Первая сверхширокая в линейке Q.', price: '$109 · €119 · C$149' },
-  shutter: { n: '02 / 06 · впервые в Q', name: '«Шторка»', text: 'Те же три камеры под алюминиевой шторкой на полозьях. Закрыли — Tesseract 5 обесточил сенсоры, система только узнаёт.', price: '$129 · €149 · C$179' },
+  shutter: { n: IS6 ? '02 / 06 · от 0X4Q' : '02 / 06 · впервые в Q', name: '«Шторка»', text: `Те же три камеры под алюминиевой шторкой на полозьях. Закрыли — ${M.tess} обесточил сенсоры, система только узнаёт.`, price: '$129 · €149 · C$179' },
   night: { n: '03 / 06 · для темноты', name: '«Ночь»', text: 'Монохромная 50 Мп без ИК-фильтра и две ИК-подсветки. 940 нм не видно глазом: ищете человека ночью и не слепите его.', price: '$149 · €169 · C$209' },
   thermal: { n: '04 / 06 · для спасателей', name: '«Тепло 2»', text: 'Тепловизор 640 × 512 от −20 до +650 °C и обычная камера 50 Мп для режима «Контур». Германиевое окно выступает на 1,3 мм.', price: '$229 · €259 · C$319' },
   beam: { n: '05 / 06 · свет', name: '«Луч 2»', text: 'Камер нет. 5000 лм и луч до 10 км: белый, красный и ИК. Снятый с телефона светит сам ещё 15 минут.', price: '$79 · €89 · C$109' },
@@ -267,7 +315,7 @@ initRadioGroup(modsGrp, (v) => {
   if (v === 'shutter') {
     const o = { v: 0 };
     gsap.to(o, { v: 1, duration: reducedMode ? 0 : 0.9, delay: 0.6, ease: 'power2.inOut', onUpdate: () => { shutterManual = o.v; } });
-    toast('«Шторка» закрывается: Tesseract 5 обесточит сенсоры.');
+    toast(`«Шторка» закрывается: ${M.tess} обесточит сенсоры.`);
   }
 });
 
@@ -291,7 +339,7 @@ initRadioGroup(regionGrp, (v) => {
   demo.region = v;
   paintBench();
   updateScreen();
-  toast(v === 'eu' ? 'OY-Q4E: Fyr GP20 Slim, LPDDR6. Модем Fyr на кристалле выключен.' : 'OY-Q4A: Snapdragon 8 Gen 5, mmWave. Модем X80 на кристалле выключен.');
+  toast(M.region[v]);
 });
 paintBench();
 
@@ -301,6 +349,8 @@ const echoCanvas = $('[data-echo-map]');
 const echoMsg = $('[data-echo-msg]');
 const echo = { raf: 0, visible: false };
 const ECHO_MSGS = ['«Вижу фонарь. Иду к вам» · 9,6 км · без вышек', '«Связи нет. Эхо есть» · 7,2 км', '«Координаты отправлены» · SOS по «Эху 2»'];
+const ECHO_TAG = IS6 ? ['0X6Q · А', '0X4Q · Б'] : ['0X4Q · А', '0X4Q · Б'];
+if (IS6) ECHO_MSGS.splice(0, 3, '«Вижу фонарь. Иду к вам» · 14,2 км · без вышек', '«Модуль от 0X4Q встал» · 11,8 км', '«Координаты отправлены» · SOS по «Эху 3»');
 function drawEcho(now) {
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
   const w = Math.round(echoCanvas.clientWidth * dpr), h = Math.round(echoCanvas.clientHeight * dpr);
@@ -349,8 +399,8 @@ function drawEcho(now) {
   g.beginPath(); g.arc(a.x + (b.x - a.x) * f, a.y + (b.y - a.y) * f, 4 * dpr, 0, Math.PI * 2); g.fill();
   g.font = `600 ${11 * dpr}px "JetBrains Mono", monospace`;
   g.fillStyle = 'rgba(255,246,236,.6)';
-  g.fillText('0X4Q · А', a.x + 12 * dpr, a.y + 22 * dpr);
-  g.fillText('0X4Q · Б', b.x - 70 * dpr, b.y - 16 * dpr);
+  g.fillText(ECHO_TAG[0], a.x + 12 * dpr, a.y + 22 * dpr);
+  g.fillText(ECHO_TAG[1], b.x - 70 * dpr, b.y - 16 * dpr);
   g.fillText('вышек: 0', w * 0.06, h * 0.08);
   const msg = ECHO_MSGS[Math.floor(t / 4) % ECHO_MSGS.length];
   if (echoMsg.textContent !== msg) echoMsg.textContent = msg;
@@ -383,7 +433,7 @@ $$('[data-tkey]').forEach((b) => b.addEventListener('click', () => {
   const k = b.dataset.tkey;
   demo[k] = demo[k] ? 0 : 1;
   b.setAttribute('aria-pressed', String(!!demo[k]));
-  if (demo.key0 && demo.key1) toast('«0» и «1» утоплены: Tesseract 5 обесточил камеры, микрофоны, связь и геолокацию.');
+  if (demo.key0 && demo.key1) toast(`«0» и «1» утоплены: ${M.tess} обесточил камеры, микрофоны, связь и геолокацию.`);
   else toast(demo[k] ? `Кнопка «${k === 'key0' ? '0' : '1'}» утоплена: обесточено аппаратно.` : `Кнопка «${k === 'key0' ? '0' : '1'}» отпущена.`);
   updateScreen();
 }));
@@ -442,7 +492,7 @@ const COLOR_NOTES = {
   calcaire: '«Известняк». Тёплый камень, из которого построен Париж, и серебро.',
   ardoise: '«Сланец». Почти чёрный, как мокрые крыши после дождя, и графит.',
 };
-const colorGrps = [$('[data-colors]'), $('[data-colors-buy]')];
+const colorGrps = [$('[data-colors]'), $('[data-colors-buy]')].filter(Boolean);
 const colorNote = $('[data-color-note]');
 const buyColor = $('[data-buy-color]');
 function applyColor(v, { instant = false, twirl = true } = {}) {
@@ -451,9 +501,9 @@ function applyColor(v, { instant = false, twirl = true } = {}) {
   demo.color = v;
   colorGrps.forEach((g) => syncRadio(g, v));
   root.dataset.color = v;
-  store.set('oy-q4-color', v);
+  store.set(M.key, v);
   colorNote.textContent = COLOR_NOTES[v];
-  buyColor.textContent = Q4_COLORS[v].label;
+  if (buyColor) buyColor.textContent = Q4_COLORS[v].label;
   stage?.setBodyColor(v, instant);
   // новый цвет — пируэт
   if (changed && twirl && !instant && !reducedMode) gsap.fromTo(demo, { twirl: 0 }, { twirl: 1, duration: 1.1, ease: 'power3.inOut', onComplete: () => { demo.twirl = 0; } });
@@ -475,9 +525,9 @@ const totalOut = $('[data-total]');
 const totalK = $('[data-total-k]');
 const totalNote = $('[data-total-note]');
 const CUR = {
-  usd: { k: 'США', f: (n) => `$${n}`, note: 'Версия OY-Q4A: Snapdragon 8 Gen 5 и mmWave.' },
-  cad: { k: 'Канада', f: (n) => `C$${num(n)}`, note: 'Версия OY-Q4A. Первый OY в Канаде — на родине основателей.' },
-  eur: { k: 'Евросоюз', f: (n) => `€${n}`, note: 'Версия OY-Q4E: Fyr GP20 Slim и LPDDR6.' },
+  usd: { k: 'США', f: (n) => `$${n}`, note: M.cur.usd },
+  cad: { k: 'Канада', f: (n) => `C$${num(n)}`, note: M.cur.cad },
+  eur: { k: 'Евросоюз', f: (n) => `€${n}`, note: M.cur.eur },
 };
 let cur = 'usd';
 function paintTotal(animate = true) {
@@ -491,11 +541,46 @@ function paintTotal(animate = true) {
   const o = { v: from };
   gsap.to(o, { v: total, duration: 0.6, ease: 'power2.out', onUpdate: () => { totalOut.textContent = CUR[cur].f(Math.round(o.v)); } });
 }
-initRadioGroup(curGrp, (v) => { syncRadio(curGrp, v); cur = v; paintTotal(); });
-initRadioGroup(memGrp, (v) => { syncRadio(memGrp, v); paintTotal(); });
-initRadioGroup(bundleGrp, (v) => { syncRadio(bundleGrp, v); demo.bundle = v; paintTotal(); });
-paintTotal(false);
-$('[data-buy]').addEventListener('click', () => toast('Купить здесь нельзя: это концепт. Но амбар уже открыт.'));
+// 0X4Q снят с продажи в декабре 2036-го: калькулятора нет, на его месте — карточка 0X6Q
+if (curGrp && memGrp && bundleGrp) {
+  initRadioGroup(curGrp, (v) => { syncRadio(curGrp, v); cur = v; paintTotal(); });
+  initRadioGroup(memGrp, (v) => { syncRadio(memGrp, v); paintTotal(); });
+  initRadioGroup(bundleGrp, (v) => { syncRadio(bundleGrp, v); demo.bundle = v; paintTotal(); });
+  paintTotal(false);
+  $('[data-buy]')?.addEventListener('click', () => toast(M.buy));
+}
+
+/* ---------- 0X6Q: «Табличка» ---------- */
+
+const INK_TEXT = {
+  plaque: ['01 / 07 · по умолчанию', 'Табличка', 'Как на парижском доме: округ и улица. Свою улицу можно вписать в CamelOS — шрифт тот же.'],
+  clock: ['02 / 07 · на столе', 'Часы', 'Телефон лежит экраном вниз, а время видно. Картинка держится без энергии: E Ink тратит заряд только на смену.'],
+  note: ['03 / 07 · от руки', 'Записка', 'Пишете на экране — записка остаётся на спинке. Хоть на неделю: E Ink её не забудет и выключенным.'],
+  module: ['04 / 07 · сменные модули', 'Модуль', 'Что сейчас стоит на спинке и чей у него ключ. Закрыли «Шторку» — табличка так и скажет.'],
+  battery: ['05 / 07 · без экрана', 'Заряд', 'Сколько осталось, видно со спины. Даже если телефон сел: последняя картинка остаётся.'],
+  sos: ['06 / 07 · для спасателей', 'SOS', 'Медицинская карта для тех, кто найдёт вас первым: кровь, аллергии, кому звонить, координаты. Без пароля, только то, что вы вписали.'],
+  kill: ['07 / 07 · честно', '«0» и «1»', 'Утопили кнопку — табличка покажет и сзади: камеры и микрофоны обесточены. Тому, кто напротив, тоже спокойнее.'],
+};
+const inkGrp = $('[data-ink]');
+const inkOut = inkGrp ? { n: $('[data-ink-n]'), name: $('[data-ink-name]'), text: $('[data-ink-text]'), card: $('[data-ink-card]') } : null;
+function showInkMode(id) {
+  if (!inkGrp || !INK_TEXT[id] || id === demo.ink) return;
+  demo.ink = id;
+  syncRadio(inkGrp, id);
+  const [n, name, text] = INK_TEXT[id];
+  inkOut.n.textContent = n;
+  inkOut.name.textContent = name;
+  inkOut.text.textContent = text;
+  inkOut.card.classList.remove('is-swap');
+  void inkOut.card.offsetWidth;
+  inkOut.card.classList.add('is-swap');
+  updateInk();
+}
+function setInkChapter(p) {
+  const idx = Math.min(INK_MODES.length - 1, Math.floor(span(p, 0.04, 0.96) * INK_MODES.length));
+  if (idx !== demo.inkIdx) { demo.inkIdx = idx; showInkMode(INK_MODES[idx]); }
+}
+if (inkGrp) initRadioGroup(inkGrp, (v) => showInkMode(v));
 
 /* ---------- Хореография ---------- */
 
@@ -523,10 +608,14 @@ function addKeys(P) {
   K('planka', 0.74, P.walk3);
   K('planka', 0.9, P.walk4);
   K('planka', 1, P.walk4);
+  if (sts.ink) {
+    K('ink', -0.4, P.ink);
+    K('ink', 1, { ...P.ink, ry: P.ink.ry + 0.25 });
+  }
   K('modules', -0.4, P.modules);
   K('modules', 1, { ...P.modules, ry: P.modules.ry + 0.2 });
   hold('regions', P.hidden);
-  hold('nc4', P.hidden);
+  hold(IS6 ? 'nc6' : 'nc4', P.hidden);
   if (P.mobile) {
     // на телефоне текст глав на подложке уезжает под модель — она уходит раньше
     for (const id of ['tesseract', 'keys', 'torch', 'camelos']) { K(id, -0.4, P[id]); K(id, 0.06, P[id]); away(id, P[id], 0.24); }
@@ -548,7 +637,7 @@ function buildChoreography({ isMobile, reduce }) {
   reducedMode = reduce;
   stage?.setReduced(reduce);
   if (reduce) smooth.disable(); else smooth.enable();
-  const SETTERS = { design: setDesign, planka: setPlanka, modules: setModules, power: setPower, colors: setColors };
+  const SETTERS = { design: setDesign, ink: setInkChapter, planka: setPlanka, modules: setModules, power: setPower, colors: setColors };
 
   for (const id of CHAPTERS) {
     if (PINNED[id]) {
@@ -568,7 +657,7 @@ function buildChoreography({ isMobile, reduce }) {
   }
   if (reduce) { setDesign(1); setPlanka(1); setPower(1); }
 
-  // гигантское 0X4Q расходится: «0X» влево, «Q» вправо, «4» вверх
+  // гигантское 0X4Q (0X6Q) расходится: «0X» влево, «Q» вправо, цифра вверх
   ScrollTrigger.create({
     trigger: sections.hero, start: 'top top', end: 'bottom top',
     onUpdate: (st) => {
@@ -602,7 +691,7 @@ function buildChoreography({ isMobile, reduce }) {
     $$('[data-reveal], .q-lead, .q-feats li, .q-specs div, .q-buy__panel, .q-region button, .q-os li').forEach((el) => {
       gsap.fromTo(el, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.85, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 92%', toggleActions: 'play none none none' } });
     });
-    // штамп: 0X4Q бьёт поверх зачёркнутого 0X3Q
+    // штамп: 0X4Q бьёт поверх зачёркнутого 0X3Q (0X6Q — поверх 0X4Q)
     gsap.fromTo('.q-stamp__new', { '--stamp-s': 2.6, '--stamp-o': 0 }, { '--stamp-s': 1, '--stamp-o': 1, duration: 0.5, ease: 'power4.in', scrollTrigger: { trigger: '[data-stamp]', start: 'top 70%', toggleActions: 'play none none reverse' } });
   }
   bindOnEnter();
@@ -645,7 +734,7 @@ function tick() {
 
   // танец: на первом экране — во всю силу, в CamelOS и цветах — тише
   const heroAmp = 1 - clamp01(y / (window.innerHeight * 0.7));
-  const amp = reducedMode ? 0 : current === 'hero' || current === 'brand' ? heroAmp : current === 'camelos' ? 0.35 : current === 'colors' ? 0.7 : 0;
+  const amp = reducedMode ? 0 : current === 'hero' || current === 'brand' ? heroAmp : current === 'camelos' || current === 'ink' ? 0.35 : current === 'colors' ? 0.7 : 0;
   const d = dance(now / 1000, amp);
   if (d) { v.ry += d.ry; v.rz += d.rz; v.rx += d.rx; v.y += d.y; }
   // прыжок при смене модуля и пируэт при смене цвета
@@ -653,6 +742,8 @@ function tick() {
   if (demo.twirl) v.spin = ease(demo.twirl) * 2 * PI;
 
   v.shutter = current === 'modules' ? (shutterManual ?? demo.shutter) : 0;
+  // табличка 0X6Q узнаёт, что «Шторка» закрылась
+  if (IS6 && current === 'modules') updateInk();
   v.key0 = current === 'keys' ? demo.key0 : 0;
   v.key1 = current === 'keys' ? demo.key1 : 0;
   v.torch = torch;
@@ -662,7 +753,7 @@ function tick() {
   stage.setTarget(v);
 }
 gsap.ticker.add(tick);
-if (params.has('debug')) window.__q4 = { stage, Keys, ScrollTrigger, sts, demo };
+if (params.has('debug')) window.__q4 = { stage, Keys, ScrollTrigger, sts, demo, updateInk };
 
 window.addEventListener('pointermove', (e) => {
   if (!stage || reducedMode || e.pointerType === 'touch') return;

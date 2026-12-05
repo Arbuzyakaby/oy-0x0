@@ -15,7 +15,7 @@
 export const DEVICES = {
   '0x6': { name: 'OY 0X6', short: '0X6', group: 'oy', href: '/0x6/', img: '/img/home/0x6-1x.webp', tone: '#B7E04A', line: 'Спинка меняет цвет. Чехол её не прячет, шнурок — в тон.' },
   '0x6e': { name: 'OY 0X6 Essential', short: '0X6 Essential', group: 'oy', href: '/0x6e/', img: '/img/accessories/dev-0x6e.webp', tone: '#3459B5', line: 'Цельный алюминий, «Резонанс» сквозь металл и 3,5 мм. Всё, что к ним просится.' },
-  '0x4q': { name: 'OY 0X4Q', short: '0X4Q', group: 'oy', href: '/0x4q/', img: '/img/home/0x4q-1x.webp', tone: '#9A4A2E', line: 'Шесть «Планок» на одной спинке. Снимаются за секунду, в цвет рамки.' },
+  '0x6q': { name: 'OY 0X6Q', short: '0X6Q', group: 'oy', href: '/0x6q/', img: '/img/home/0x6q-1x.webp', tone: '#9A4A2E', tag: 'Новинка', line: 'Шесть «Планок» на одной спинке — те же, что у 0X4Q. Снимаются за секунду, в цвет рамки.' },
   '0x6ultra': { name: 'OY 0X6 Ultra', short: '0X6 Ultra', group: 'oy', href: '/0x6ultra/', img: '/img/home/0x6ultra-1x.webp', tone: '#2A44B8', tag: 'Новинка', line: 'Книжка, которая встаёт на стол: шайба XMagnum, станция на ночь и USB4 до монитора.' },
   '0x5halo': { name: 'OY 0X5 Halo', short: '0X5 Halo', group: 'oy', href: '/0x5halo/', img: '/img/home/0x5halo-1x.webp', tone: '#C9A66B', line: 'Чехла у Halo нет и не будет: экран со всех сторон. Зато есть где его поставить.' },
   '0x6texas': { name: 'OY 0X6 Texas', short: '0X6 Texas', group: 'glasses', href: '/0x6texas/', img: '/img/home/0x6texas-1x.webp', tone: '#C29F70', line: 'Очки, которые видят только вас. Шнурок, ночное место и тишина в кармане.' },
@@ -23,6 +23,7 @@ export const DEVICES = {
   osmium: { name: 'Fyr Osmium X0', short: 'Osmium X0', group: 'fyr', href: '/fyr/', img: '/img/home/osmium-1x.webp', tone: '#2F6BFF', line: 'Фторэластомер, титан и шайба без прошивки.' },
   kbook: { name: 'Fyr KBook 1', short: 'KBook 1', group: 'fyr', href: '/fyr/kbook/', img: '/img/home/kbook-1x.webp', tone: '#7C8594', line: 'Войлок готландских овец и блок, который заряжает всё сразу.' },
 
+  '0x4q': { name: 'OY 0X4Q', short: '0X4Q', group: 'old', href: '/0x4q/' },
   '0x5butterfly': { name: 'OY 0X5 Butterfly', short: '0X5 Butterfly', group: 'old', href: '/0x5butterfly/' },
   '0x5pro': { name: 'OY 0X5 Pro', short: '0X5 Pro', group: 'old', href: '/0x5pro/' },
   moth2: { name: 'OY 0X Moth 2', short: '0X Moth 2', group: 'old', href: '/moth2/' },
@@ -56,17 +57,17 @@ export const KINDS = ['Чехлы', 'Защита', 'Модули', 'Перо', 
 // Устройства в продаже — столбцы таблицы «Что к чему»
 export const CURRENT = Object.keys(DEVICES).filter((id) => DEVICES[id].group !== 'old');
 
-const NOW_PHONES = ['0x6', '0x6e', '0x4q', '0x6ultra', '0x5halo', 'h1'];
+const NOW_PHONES = ['0x6', '0x6e', '0x6q', '0x6ultra', '0x5halo', 'h1'];
 const OLD_PHONES = Object.keys(DEVICES).filter((id) => DEVICES[id].group === 'old');
 const PHONES = [...NOW_PHONES, ...OLD_PHONES];
 // XMagnum: магниты на спинке — по таблице сравнения
-const XMAGNUM = ['0x6', '0x4q', '0x6ultra', 'moth2', '0x5pro', '0x5butterfly', '0x5halo', '0x5', '0x4', 'butterfly', '0x2pro', '0x2', '0x2q', '0x1pro', '0x1q', 'moth'];
+const XMAGNUM = ['0x6', '0x6q', '0x4q', '0x6ultra', 'moth2', '0x5pro', '0x5butterfly', '0x5halo', '0x5', '0x4', 'butterfly', '0x2pro', '0x2', '0x2q', '0x1pro', '0x1q', 'moth'];
 // 3,5 мм
 const JACK = ['0x6e', '0x5halo', '0x5e', '0x2pro', '0x1pro', '0x2', '0x3e', '0x2e', '0x1', '0x1e', '0x0', 'pro'];
 // USB-C: у 0X2Q и 0X1Q разъёмов нет
 const USBC = [...PHONES.filter((id) => id !== '0x2q' && id !== '0x1q'), 'kbook'];
 
-// Цвета «Планки» 0X4Q — те же, что у рамки
+// Цвета «Планки» 0X4Q и 0X6Q — те же, что у рамки
 const Q4 = [['#9A4A2E', 'Черепица'], ['#55665A', 'Сена', 'seine'], ['#D3C8B2', 'Известняк', 'calcaire'], ['#24272B', 'Сланец', 'ardoise']];
 
 export const ACCESSORIES = [
@@ -144,13 +145,13 @@ export const ACCESSORIES = [
     specs: [['Динамики', '12 мм, 16–22 000 Гц'], ['Провод', '1,2 м, плоский у штекера'], ['Пульт', 'Три кнопки и микрофон'], ['Аккумулятор', 'Нет. И не нужен']],
   },
 
-  /* ================= OY 0X4Q: «Планки» ================= */
+  /* ================= OY 0X6Q и 0X4Q: «Планки» ================= */
   {
     id: 'module-classic4',
     name: 'Модуль «Классика 4»',
     kind: 'Модули',
     brand: 'oy',
-    fits: ['0x4q'],
+    fits: ['0x6q', '0x4q'],
     usd: 109,
     eur: 119,
     line: 'Сверхширокая, основная 1/1,3″ и перископ 3×. Лежит в коробке.',
@@ -163,20 +164,20 @@ export const ACCESSORIES = [
     name: 'Модуль «Шторка»',
     kind: 'Модули',
     brand: 'oy',
-    fits: ['0x4q'],
+    fits: ['0x6q', '0x4q'],
     usd: 129,
     eur: 149,
     line: 'Те же камеры под алюминиевой шторкой. Закрыта — сенсоры обесточены.',
-    text: 'Камеры «Классики&nbsp;4» под&nbsp;алюминиевой шторкой на&nbsp;полозьях. Закрыли&nbsp;— датчик положения сообщает Tesseract&nbsp;5, и&nbsp;сенсоры обесточиваются. Не&nbsp;программно: питания просто нет.',
+    text: 'Камеры «Классики&nbsp;4» под&nbsp;алюминиевой шторкой на&nbsp;полозьях. Закрыли&nbsp;— датчик положения сообщает Tesseract&nbsp;5 или&nbsp;6, и&nbsp;сенсоры обесточиваются. Не&nbsp;программно: питания просто нет.',
     colors: Q4,
-    specs: [['Камеры', 'Как у «Классики 4»'], ['Шторка', 'Алюминий, датчик положения → Tesseract 5'], ['Размер', '68 × 21 × 9,3 мм'], ['Вес', '34 г']],
+    specs: [['Камеры', 'Как у «Классики 4»'], ['Шторка', 'Алюминий, датчик положения → Tesseract 5 или 6'], ['Размер', '68 × 21 × 9,3 мм'], ['Вес', '34 г']],
   },
   {
     id: 'module-night',
     name: 'Модуль «Ночь»',
     kind: 'Модули',
     brand: 'oy',
-    fits: ['0x4q'],
+    fits: ['0x6q', '0x4q'],
     usd: 149,
     eur: 169,
     line: 'Монохромная 50 Мп без ИК-фильтра и подсветка до 200 м.',
@@ -189,7 +190,7 @@ export const ACCESSORIES = [
     name: 'Модуль «Тепло 2»',
     kind: 'Модули',
     brand: 'oy',
-    fits: ['0x4q'],
+    fits: ['0x6q', '0x4q'],
     usd: 229,
     eur: 259,
     line: 'Тепловизор 640 × 512 и камера 50 Мп. Режим «Контур».',
@@ -202,7 +203,7 @@ export const ACCESSORIES = [
     name: 'Модуль «Луч 2»',
     kind: 'Модули',
     brand: 'oy',
-    fits: ['0x4q'],
+    fits: ['0x6q', '0x4q'],
     usd: 79,
     eur: 89,
     line: 'Ни одной камеры. 5000 лм, луч до 10 км. Снятый светит сам.',
@@ -215,7 +216,7 @@ export const ACCESSORIES = [
     name: 'Заглушка «Планки»',
     kind: 'Модули',
     brand: 'oy',
-    fits: ['0x4q'],
+    fits: ['0x6q', '0x4q'],
     usd: 9,
     eur: 9,
     line: 'Полый алюминий и полированная «Q». Спинка ровная.',
@@ -346,7 +347,7 @@ export const ACCESSORIES = [
     kind: 'Зарядка',
     brand: 'fyr',
     scope: 'all',
-    fits: ['0x6', '0x4q', '0x6ultra', 'moth2', '0x5pro', '0x5butterfly', '0x5halo', 'osmium', '0x6texas', '0x5', '0x4'],
+    fits: ['0x6', '0x6q', '0x4q', '0x6ultra', 'moth2', '0x5pro', '0x5butterfly', '0x5halo', 'osmium', '0x6texas', '0x5', '0x4'],
     usd: 149,
     eur: 165,
     tag: 'Новинка',
@@ -457,7 +458,7 @@ export const ACCESSORIES = [
     eur: 65,
     tag: 'Новинка',
     line: 'Магниты на спинке. Каждому телефону — его предельная мощность.',
-    text: 'Встаёт на&nbsp;спинку сама и&nbsp;договаривается с&nbsp;телефоном: 0X5&nbsp;Pro, Butterfly и&nbsp;Halo берут свои 50&nbsp;Вт, 0X4Q&nbsp;— 50, Moth&nbsp;2&nbsp;— 40, 0X6&nbsp;— 25. Янтарное кольцо горит, пока идёт заряд, и&nbsp;гаснет, когда 100&nbsp;%. Подходит и&nbsp;старым OY с&nbsp;XMagnum.',
+    text: 'Встаёт на&nbsp;спинку сама и&nbsp;договаривается с&nbsp;телефоном: 0X5&nbsp;Pro, Butterfly и&nbsp;Halo берут свои 50&nbsp;Вт, 0X4Q и&nbsp;0X6Q&nbsp;— 50, Moth&nbsp;2&nbsp;— 40, 0X6&nbsp;— 25. Янтарное кольцо горит, пока идёт заряд, и&nbsp;гаснет, когда 100&nbsp;%. Подходит и&nbsp;старым OY с&nbsp;XMagnum.',
     specs: [['Мощность', 'до 50 Вт'], ['Кабель', '1,5 м, плетёный, USB-C'], ['Размер', 'Ø 60 × 7,4 мм']],
   },
   {
@@ -636,7 +637,7 @@ export const ACCESSORIES = [
     usd: 119,
     eur: 135,
     line: '50 Мп, перископ 3× и фронтальная 32 Мп.',
-    text: 'Модуль камер Q прошлых поколений: основная 50&nbsp;МП, перископ 3× и&nbsp;фронтальная 32&nbsp;МП. 0X4Q он&nbsp;не&nbsp;подходит: «Планка» другой формы.',
+    text: 'Модуль камер Q прошлых поколений: основная 50&nbsp;МП, перископ 3× и&nbsp;фронтальная 32&nbsp;МП. 0X4Q и&nbsp;0X6Q он&nbsp;не&nbsp;подходит: «Планка» другой формы.',
     specs: [['Камеры', '50 МП, перископ 3×, фронтальная 32 МП']],
   },
   {
