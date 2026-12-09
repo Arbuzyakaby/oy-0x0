@@ -154,20 +154,16 @@ test('открытого письма сотрудников OY больше н�
   for (const p of [...PAGES, '404.html']) assert.ok(!read(p).includes('/letter/'), `${p}: ссылка на /letter/`);
 });
 
-test('«Перехват» Fyr: загрузчик, стили и щит-кнопка — на каждой странице, загрузчик раньше скрипта страницы', () => {
+test('режима «Перехват» Fyr больше нет: ни скриптов, ни стилей, ни щит-кнопки на страницах', () => {
+  assert.ok(!existsSync(join(ROOT, 'css', 'fyr.css')), 'css/fyr.css остался');
+  assert.ok(!existsSync(join(ROOT, 'js', 'fyr')), 'папка js/fyr/ осталась');
   for (const p of [...PAGES, '404.html']) {
     const html = read(p);
-    assert.ok(html.includes('/css/fyr.css'), `${p}: нет fyr.css`);
-    const hijack = html.indexOf('/js/fyr/hijack.js');
-    assert.ok(hijack > 0, `${p}: нет hijack.js`);
-    const page = html.search(/<script type="module" src="\/js\/(pages|core)\//);
-    if (page > 0) assert.ok(hijack < page, `${p}: hijack.js после скрипта страницы`);
-    if (p.startsWith('fyr/')) continue;   // страницы Fyr «перехвачены» всегда
-    assert.ok(html.includes("sessionStorage.getItem('fyr')"), `${p}: нет проверки вкладки`);
-    assert.ok(/<button type="button" class="fyr-shield" data-fyr-shield aria-label="Щит">/.test(html), `${p}: нет щита`);
+    assert.ok(!html.includes('/css/fyr.css'), `${p}: остался fyr.css`);
+    assert.ok(!html.includes('/js/fyr/'), `${p}: остался скрипт js/fyr/`);
+    assert.ok(!html.includes("sessionStorage.getItem('fyr')"), `${p}: осталась проверка вкладки`);
+    assert.ok(!html.includes('data-fyr-shield'), `${p}: осталась кнопка щита`);
   }
-  // 404 без скриптов не обходится: CSP пускает свои
-  assert.ok(read('404.html').includes("script-src 'self' 'unsafe-inline'"));
 });
 
 test('страница /fyr/: открытая, одиннадцать глав «Год спустя», одна h1, якоря ведут к существующим id, в шапке каждой страницы OY', () => {
@@ -257,7 +253,7 @@ test('салюта больше нет: ни модуля, ни вызовов, 
   }
 });
 
-test('витрина: шесть телефонов OY в продаже под Fyr, блок «Хроника коротко» вместо «Перемен в OY»', () => {
+test('витрина: телефоны OY в продаже под Fyr, без устаревших плашек', () => {
   const html = read('index.html');
   assert.match(html, /<title>Fyr — Osmium X0, KBook 1 и телефоны OY<\/title>/);
   for (const id of ON_SALE) {
@@ -266,8 +262,11 @@ test('витрина: шесть телефонов OY в продаже под 
   }
   for (const p of Object.values(PRODUCTS).filter((x) => x.discontinued)) assert.ok(!html.includes(`data-model="${p.id}"`), `${p.id}: снят, а на витрине`);
   assert.ok(!html.includes('id="returned"'));
-  assert.ok(html.includes('id="shift"'));
-  for (const re of [/Xiaomi/, /XNA/, /XZF/, /Huawei/, /Манхэттенский залив/, /выгрузить свои данные/, /CamelOS&nbsp;2\.0/, /Спасибо, 0X0/]) assert.match(html, re);
+  assert.ok(!html.includes('id="shift"'));
+  assert.ok(!html.includes('id="nothing"'));
+  assert.ok(!html.includes('class="ribbon"'));
+  assert.ok(html.includes('id="os"'));
+  for (const re of [/CamelOS/, /Спасибо, 0X0/]) assert.match(html, re);
 });
 
 test('ни юаней, ни eXtream: ни на одной странице, ни в скриптах и стилях', () => {
@@ -278,14 +277,12 @@ test('ни юаней, ни eXtream: ни на одной странице, ни
   assert.ok(!existsSync(join(ROOT, 'extream')), 'папка extream/ осталась');
   for (const f of ['og-extream.jpg', 'models/extreamy1.glb', 'css/extream.css', 'js/models/extreamy1.js', 'fonts/tektur-latin.woff2']) assert.ok(!existsSync(join(ROOT, f)), f);
   for (const f of [...PAGES, '404.html', ...walk('js'), ...walk('css')]) {
-    // словарь «Перехвата» по-прежнему умеет переводить любые цены в hex, юани тоже
-    const text = f === 'js/fyr/dict.js' ? '' : read(f);
+    const text = read(f);
     assert.ok(!/¥|data-cny|data-price-cny|в(&nbsp;| )юанях,/.test(text), `${f}: юани`);
     assert.ok(!/\/extream\/|site-nav__x|xbanner|Tektur/.test(text), `${f}: eXtream`);
   }
-  // о продаже eXtream сказано в хронике и на главной
+  // о продаже eXtream сказано в хронике
   assert.match(read('fyr/chronicle/index.html'), /eXtream, игровой суббренд OY, продан XZF/);
-  assert.match(read('index.html'), /eXtream продан XZF/);
 });
 
 test('CamelOS 2.0: одна система Fyr без аккаунта и облака; обновятся все смартфоны OY, часы и ноутбук, Butterfly, 0X4Q, 0X4, 0X5, 0X5 Essential и 0X5 Pro — из коробки', () => {
@@ -330,7 +327,7 @@ test('хроника /fyr/chronicle/: восемь глав по порядку,
 test('главная — плитки как у Apple: 0X6 Ultra, 0X6 Plus, Texas, H1, телефоны, Osmium X0 и KBook 1 над модельным рядом, одна h1, ссылка на хронику, 0X2 Pro — №1 только в хронике', () => {
   const html = read('index.html');
   assert.equal((html.match(/<h1\b/g) || []).length, 1);
-  for (const t of ['x6u', 'x6p', 'e6', 'texas', 'h1', 'halo', 'x6', 'q4', 'osmium', 'kbook']) {
+  for (const t of ['x010', 'x6u', 'x6p', 'e6', 'texas', 'h1', 'halo', 'x6', 'q4', 'osmium', 'kbook']) {
     const at = html.indexOf(`class="tile tile--${t}`) >= 0 ? html.indexOf(`class="tile tile--${t}`) : html.indexOf(`tile--${t}"`);
     assert.ok(at > 0 && at < html.indexOf('id="phones"'), `нет плитки ${t} над модельным рядом`);
   }
@@ -340,10 +337,10 @@ test('главная — плитки как у Apple: 0X6 Ultra, 0X6 Plus, Texa
     assert.ok(existsSync(join(ROOT, 'img', 'home', `${f}.webp`)) && existsSync(join(ROOT, 'img', 'home', `${f}-1x.webp`)), `нет картинки ${f}`);
   }
   assert.ok(html.includes('href="/fyr/chronicle/"'));
-  // история о №1 осталась в хронике на главной, а плашки «№1 в ЕС» у самого 0X2 Pro больше нет
-  assert.ok(html.includes('id="win"') && html.includes('0X2 Pro&nbsp;— №1'));
+  // история о №1 осталась на странице хроники, а старого баннера и плашки «№1 в ЕС» больше нет
+  assert.ok(!html.includes('id="win"'));
   assert.ok(!html.includes('№1 в ЕС'));
-  assert.match(html, /Обещали OY&nbsp;OS&nbsp;5\. Выпустили CamelOS&nbsp;2\.0\./);
+  assert.match(html, /Одна система\. Ничего лишнего\./);
   assert.ok(!read('0x2pro/index.html').includes('class="win-chip'));
 });
 
@@ -722,13 +719,12 @@ test('сборка: ни CDN, ни import map, ни ручных ?v= — вер�
   assert.ok(!/\.glb\?v=/.test(models), 'версия у GLB');
 });
 
-test('стили: страницы подключают только /css/*.css, порядок как в исходнике (fonts → core → …, fyr после core); префиксные пары — сначала -webkit-', () => {
+test('стили: страницы подключают только /css/*.css, порядок как в исходнике (fonts → core → …); префиксные пары — сначала -webkit-', () => {
   for (const p of PAGES) {
     const links = [...read(p).matchAll(/<link rel="stylesheet" href="([^"]+)">/g)].map((m) => m[1]);
     for (const href of links) assert.match(href, /^\/css\/[\w-]+\.css$/, `${p}: ${href}`);
     const at = (n) => links.indexOf(`/css/${n}.css`);
     if (at('fonts') >= 0 && at('core') >= 0) assert.ok(at('fonts') < at('core'), `${p}: fonts.css раньше core.css`);
-    if (at('core') >= 0 && at('fyr') >= 0) assert.ok(at('core') < at('fyr'), `${p}: fyr.css после core.css`);
   }
   // при сжатии из пары «свойство; -webkit-свойство» остаётся последнее — префиксное
   const bad = /(?<![-\w])([a-z-]+)\s*:[^;{}]+;\s*-webkit-\1\s*:/;

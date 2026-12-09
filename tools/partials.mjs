@@ -105,15 +105,72 @@ function sitemap(page) {
 const RULE = (eagerness) => ({ where: { and: [{ href_matches: '/*' }, { not: { href_matches: '/*\\?*' } }, { not: { selector_matches: '[target], [download]' } }] }, eagerness });
 const SPECULATION = `<script type="speculationrules">${JSON.stringify({ prefetch: [RULE('moderate')], prerender: [RULE('conservative')] })}</script>`;
 
-// «Главные различия» на главной: таблица из js/data/products.js собирается
-// здесь, а не в браузере — главной не нужно качать 70 КБ данных ради шести строк
+// «Главные различия» на главной: компактная таблица в стиле Apple —
+// жирный факт и короткая подпись под ним вместо длинных абзацев со /compare/.
+const MINI_CELLS = {
+  citadel: {
+    '0x010': ['Tesseract 7', '512 ГБ · «Третья подпись»'],
+    '0x6e': ['Palladium 6', '32 ГБ · «Пломба»'],
+    '0x6q': ['Tesseract 6', '256 ГБ · «Ключ модуля»'],
+    '0x6': ['Tesseract 6', '128 ГБ · «Карантин USB»'],
+    '0x6plus': ['Tesseract 6', '128 ГБ · «Карантин USB»'],
+    '0x6ultra': ['Love Gen 6', '256 ГБ · «Карантин .exe»'],
+    '0x5halo': ['Love Gen 5', '256 ГБ · «Хват» и «Окно»'],
+  },
+  keys: {
+    '0x010': ['3 kill switch', 'Камеры, связь, GPS'],
+    '0x6e': ['«Рубильник»', '«Эфир» и «Тишина»'],
+    '0x6q': ['Кнопки «0» и «1»', 'Индикация на E Ink'],
+    '0x6': ['«Рубильник»', '«Эфир» и «Тишина»'],
+    '0x6plus': ['«Рубильник»', '«Эфир» и «Тишина»'],
+    '0x6ultra': ['Два «Рубильника»', '«Тишина» и «Затмение»'],
+    '0x5halo': ['«Рубильник»', 'На титановой грани'],
+  },
+  cams: {
+    '0x010': ['3 камеры', 'Механическая шторка'],
+    '0x6e': ['3 камеры', 'Стерео для 0X6 Texas'],
+    '0x6q': ['4 камеры', '6 модулей «Планки»'],
+    '0x6': ['3 камеры', '200 Мп + 50 Мп'],
+    '0x6plus': ['4 камеры', 'Перископ 5× «Монокль»'],
+    '0x6ultra': ['5 камер', '«Тубус 2» до 20×'],
+    '0x5halo': ['3 под CPix 3', 'Видоискатель с любой стороны'],
+  },
+  battery: {
+    '0x010': ['8000 мАч', '130 Вт · Si-C'],
+    '0x6e': ['5300 мАч', '«Резонанс» 25 Вт'],
+    '0x6q': ['7600 мАч', 'Замена за 15 мин'],
+    '0x6': ['5000 мАч', '65 Вт · Si-C'],
+    '0x6plus': ['5600 мАч', '65 Вт · Si-C'],
+    '0x6ultra': ['6400 мАч', '120 Вт · две ячейки'],
+    '0x5halo': ['5600 мАч', 'Две ячейки · Si-C'],
+  },
+  protect: {
+    '0x010': ['IP68'],
+    '0x6e': ['IP68'],
+    '0x6q': ['IP68'],
+    '0x6': ['IP68'],
+    '0x6plus': ['IP68'],
+    '0x6ultra': ['IP68 / IP69', 'Даже с шайбой'],
+    '0x5halo': ['IP54', 'Halo Care в цене'],
+  },
+};
+
 function mini() {
   const labels = { price: 'Цена', citadel: 'Безопасность', keys: 'Отключение', cams: 'Камеры', battery: 'Аккумулятор', protect: 'Защита' };
   const N = COMPARE_MODELS.length;
   const cols = ON_SALE.map((id) => 2 + COMPARE_MODELS.indexOf(id));
-  const head = `<tr><th scope="col"><span class="sr-only">Параметр</span></th>${ON_SALE.map((id) => `<th scope="col">${SHORT(id)}</th>`).join('')}</tr>`;
+  const head = `<tr><th scope="col"><span class="sr-only">Параметр</span></th>${ON_SALE.map((id) => `<th scope="col"><a href="${PRODUCTS[id].href}">${SHORT(id)}</a></th>`).join('')}</tr>`;
+  const cell = (key, id, fallback) => {
+    if (key === 'price') return `<b class="cmp__price">${FROM(id)}</b>`;
+    const pair = MINI_CELLS[key]?.[id];
+    if (!pair) return fallback;
+    return pair[1] ? `<b>${pair[0]}</b><small>${pair[1]}</small>` : `<b>${pair[0]}</b>`;
+  };
   const rows = COMPARE.filter((r) => labels[r[2 + N]])
-    .map((r) => `<tr><th scope="row">${labels[r[2 + N]]}</th>${cols.map((c) => `<td>${r[c]}</td>`).join('')}</tr>`).join('');
+    .map((r) => {
+      const key = r[2 + N];
+      return `<tr><th scope="row">${labels[key]}</th>${ON_SALE.map((id, i) => `<td>${cell(key, id, r[cols[i]])}</td>`).join('')}</tr>`;
+    }).join('');
   return { head, rows };
 }
 

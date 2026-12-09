@@ -1,8 +1,8 @@
 /* =========================================================================
-   Главная — как apple.com: плитки с картинками вместо десяти живых 3D-моделей.
-   Ни three.js, ни GSAP, ни Lenis: картинки сняты той же 3D-сценой заранее
+   Главная — минималистичная витрина в духе apple.com: плитки с предрендеренными
+   кадрами, модельный ряд, таблица различий и тихий раздел о CamelOS.
+   Ни three.js, ни GSAP, ни Lenis: картинки сняты 3D-сценой заранее
    (tools/render.mjs), таблица различий собрана при сборке (tools/partials.mjs).
-   Здесь — только старые якоря, появление плиток и стрелки у рядов карточек.
    ========================================================================= */
 
 // Старые ссылки на секции страницы 0X0 (/#buy и т. п.) — туда, где они теперь живут
@@ -14,26 +14,29 @@ if (hashId && OLD_IDS.includes(hashId)) location.replace(`/0x0/${location.search
 const root = document.documentElement;
 const reduce = matchMedia('(prefers-reduced-motion: reduce)');
 
-/* ---------- Появление: плитка всплывает, когда до неё доходит прокрутка ---------- */
+/* ---------- Появление: плитки и секции мягко выходят при прокрутке ---------- */
 
 if ('IntersectionObserver' in window && !reduce.matches) {
   root.classList.add('reveal-on');
   const io = new IntersectionObserver((entries) => {
     for (const e of entries) if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
-  }, { rootMargin: '0px 0px -8% 0px' });
-  document.querySelectorAll('.tile, [data-reveal], .line__item').forEach((el) => io.observe(el));
+  }, { rootMargin: '0px 0px -6% 0px' });
+  // .line__row наблюдаем целиком, чтобы правые карточки карусели не застревали невидимыми
+  document.querySelectorAll('.tile, [data-reveal], .line__row').forEach((el) => io.observe(el));
 }
 
-/* ---------- Ряды карточек: стрелки, как у Apple ---------- */
+/* ---------- Модельный ряд: стрелки прокрутки, как у Apple ---------- */
 
-for (const row of document.querySelectorAll('[data-line], .shift__grid')) {
+for (const row of document.querySelectorAll('[data-line]')) {
   const nav = document.createElement('div');
   nav.className = 'paddles';
-  nav.innerHTML = '<button type="button" class="paddle paddle--prev" aria-label="Назад"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg></button>'
-    + '<button type="button" class="paddle paddle--next" aria-label="Дальше"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5L16 12l-6.5 6.5"/></svg></button>';
+  nav.setAttribute('role', 'group');
+  nav.setAttribute('aria-label', 'Прокрутка модельного ряда');
+  nav.innerHTML = '<button type="button" class="paddle paddle--prev" aria-label="Предыдущие модели"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg></button>'
+    + '<button type="button" class="paddle paddle--next" aria-label="Следующие модели"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5L16 12l-6.5 6.5"/></svg></button>';
   row.after(nav);
   const [prev, next] = nav.querySelectorAll('button');
-  const step = () => Math.max(row.clientWidth * 0.8, 280);
+  const step = () => Math.max(row.clientWidth * 0.72, 260);
   prev.addEventListener('click', () => row.scrollBy({ left: -step(), behavior: reduce.matches ? 'auto' : 'smooth' }));
   next.addEventListener('click', () => row.scrollBy({ left: step(), behavior: reduce.matches ? 'auto' : 'smooth' }));
   const sync = () => {

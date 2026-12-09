@@ -1,9 +1,9 @@
 /* =========================================================================
-   OY — сравнение моделей в духе apple.com/iphone/compare: три колонки,
-   в каждой выпадающий список, живая 3D-модель, цвета, цена и кнопки, ниже —
-   разделы с крупной цифрой и характеристиками. Модель выбирают в панели:
-   поиск, линейки от новых к старым, «Только в продаже»; на телефоне — лист снизу. Всё собирается из
-   js/data/products.js; выбор колонок запоминается в адресе (?models=…).
+   OY — сравнение моделей в духе apple.com/iphone/compare:
+   на компьютере — три колонки, на телефоне — две (и расчёт отличий/«лучше»
+   идёт строго по видимым колонкам). Живые 3D-модели, быстрые наборы,
+   поиск и фильтр «Только в продаже», липкая шапка с переключением моделей
+   и компактные читаемые строки без простыней текста.
    ========================================================================= */
 
 import { gsap } from 'gsap';
@@ -38,17 +38,16 @@ import { createOY0X010 } from '../models/oy0x010.js';
 import { createPro } from '../models/pro.js';
 import { $, $$, initRadioGroup, syncRadio, createToast } from '../core/ui.js';
 import { createSmoothScroll } from '../core/scroll.js';
-import { createSplitReveals } from '../core/text.js';
 
 gsap.registerPlugin(ScrollTrigger);
 const root = document.documentElement;
 root.classList.add('anim');
 const reduceMQ = window.matchMedia('(prefers-reduced-motion: reduce)');
+const sheetMQ = window.matchMedia('(max-width: 760px)');
 const smooth = createSmoothScroll({ gsap, ScrollTrigger, Lenis, reduceMQ });
 const params = new URLSearchParams(location.search);
 const PI = Math.PI;
 
-const N = COMPARE_MODELS.length;
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 
 /* ---------- 3D: модель в колонке ---------- */
@@ -57,22 +56,15 @@ const FACTORY = { '0x1e': createOY0X1E, '0x2e': createOY0X2E, '0x3e': createOY0X
 // Высота корпуса, мм: телефоны стоят на одной линии в одном масштабе, как на витрине
 const HEIGHT = { '0x1e': 152, '0x2e': 150, '0x3e': 150, '0x0': 146, '0x010': 146, '0x2': 161, '0x2q': 142.4, '0x4q': 150.4, '0x6q': 150.4, '0x4': 151.2, '0x5': 150.8, '0x6': 150.6, '0x6plus': 163.8, '0x6ultra': 130, '0x5e': 156.4, '0x6e': 156.4, '0x5pro': 164.2, '0x1': 161, '0x1q': 142.4, '0x2pro': 166, moth: 166.7, moth2: 166.7, nova: 164.8, butterfly: 120, '0x5butterfly': 128, '0x5halo': 152, '0x1pro': 163.5, pro: 150 };
 const TURN = { '0x1e': -PI + 0.5, '0x2e': -PI + 0.5, '0x3e': -PI + 0.5, '0x0': -PI + 0.5, '0x010': -PI + 0.5, '0x2': -PI + 0.32, '0x2q': -PI + 0.5, '0x4q': -PI + 0.45, '0x6q': -PI + 0.45, '0x4': -PI + 0.45, '0x5': -PI + 0.45, '0x6': -PI + 0.45, '0x6plus': -PI + 0.45, '0x6ultra': -PI + 0.45, '0x5e': -PI + 0.45, '0x6e': -PI + 0.45, '0x5pro': -PI + 0.5, '0x1': -PI + 0.32, '0x1q': -PI + 0.5, '0x2pro': -PI - 0.4, moth: -PI + 0.45, moth2: -PI + 0.45, nova: -PI + 0.42, butterfly: -PI + 0.45, '0x5butterfly': -PI + 0.45, '0x5halo': -0.5, '0x1pro': -PI - 0.45, pro: -PI - 0.5 };
-// книжки стоят сложенными, камерами к вам
 const pose = (id) => ({ x: 0, y: -0.9, fx: 0, fy: -HEIGHT[id] / 200, fz: 0, rx: 0.04, ry: TURN[id], rz: 0, dist: 4.3, float: 0.25, screen: 1, ...(id === 'butterfly' || id === '0x5butterfly' || id === '0x5halo' || id === '0x6ultra' ? { fold: 1 } : {}) });
 
 /* ---------- Иконки строк, как у Apple: у каждой модели своя ---------- */
 
-// Каждая иконка рисуется из значения ячейки: значок процессора с его именем,
-// экран в масштабе диагонали, блок камер с нужным числом объективов, батарея
-// с заливкой по ёмкости и т. д. Холст 56 в высоту; ширина растёт под текст,
-// чтобы надписи не сжимались. Красным — детали, по которым модели отличаются
 const num = (s) => Number(String(s).replace(',', '.').match(/[\d.]+/)?.[0] || 0);
 const svg = (inner, { cls = '', w = 56 } = {}) =>
   `<svg class="cx-ico${cls}" viewBox="0 0 ${w} 56" style="--w:${(w / 56).toFixed(3)}" aria-hidden="true">${inner}</svg>`;
 const text = (x, y, t, size, cls = '') => `<text class="cx-ico__t${cls}" x="${x}" y="${y}" font-size="${size}">${esc(t)}</text>`;
-// ширина надписи на глаз: Onest ≈ 0,6 кегля на знак, моно ≈ 0,62
 const textW = (t, size, k = 0.6) => t.length * size * k;
-// подпись-число справа внизу, красная
 const tag = (w, t) => text(w - 1, 53, t, 11, ' cx-ico__t--tag');
 
 function badge(top, bottom, { accent = false } = {}) {
@@ -88,11 +80,10 @@ const LENS = { 1: [[28, 28]], 2: [[28, 19], [28, 37]], 3: [[19, 19], [19, 37], [
 
 const ROW_ICON = {
   'Чип безопасности': (v) => {
-    // на значке — только имя и номер: «Tesseract 5 между двумя сердцами» → «Tesseract 5»
     if (v.startsWith('MSC')) return badge('MSC', /Argon 2/.test(v) ? 'в Argon 2' : 'в Argon 1');
-    const m = v.match(/^(Null Chip|Tesseract|Citadel|Palladium)(?:\s+([\d.]+X?(?:\s(?:Slim|Plus))?))?/);
+    const m = v.match(/^(Null Chip|Tesseract|Citadel|Palladium|Love Gen)(?:\s+([\d.]+X?(?:\s(?:Slim|Plus))?))?/);
     if (!m) return badge(v.split(/[\s:—,]/)[0], '');
-    return badge(m[2] ? `${m[1]} ${m[2]}` : m[1], '', { accent: /Plus/.test(m[2] || '') });
+    return badge(m[2] ? `${m[1]} ${m[2]}` : m[1], '', { accent: /Plus|7|Gen 6/.test(m[2] || m[1] || '') });
   },
   'Аппаратное отключение': (v) => {
     const n = num(v.match(/^\d+ kill/)?.[0] || 0);
@@ -117,33 +108,27 @@ const ROW_ICON = {
   'Wi-Fi': (v) => svg(`<path class="cx-ico__line" d="M8 22a28 28 0 0 1 40 0M15 29a18 18 0 0 1 26 0M22 36a9 9 0 0 1 12 0"/><circle class="cx-ico__dot" cx="28" cy="43" r="3"/>${tag(70, v.replace('Wi-Fi ', ''))}`, { w: 70 }),
   'Диагональ': (v) => {
     const d = num(v);
-    const h = Math.round(36 + (d - 5.9) * 12);
+    const h = Math.round(36 + (d - 5.9) * 10);
     const w = Math.round(h * 0.56);
     const x = 28 - w / 2, y = 28 - h / 2;
     const label = String(d).replace('.', ',');
-    // у складного — линия сгиба поперёк, диагональ стоит в верхней половине
-    if (/складной/.test(v)) {
+    if (/складной|раскрыт/.test(v)) {
       return svg(`<rect class="cx-ico__line" x="${x}" y="${y}" width="${w}" height="${h}" rx="5"/><path class="cx-ico__crease" d="M${x - 3} 28h${w + 6}"/>${text(28, y + h / 4 + 4, label, 10.5)}`);
     }
     return svg(`<rect class="cx-ico__line" x="${x}" y="${y}" width="${w}" height="${h}" rx="5"/>${text(28, 32, label, 11)}`);
   },
   'Внешний экран': (v) => (v === '—' ? null : svg('<rect class="cx-ico__line" x="12" y="9" width="32" height="38" rx="7"/><rect class="cx-ico__fill is-accent" x="16.5" y="13.5" width="23" height="29" rx="4"/><circle class="cx-ico__hole" cx="22" cy="19" r="3"/><circle class="cx-ico__hole" cx="30" cy="19" r="3"/>')),
   'Всего': (v) => {
-    const rear = WORDS[v.match(/(одна|две|три|четыре|пять) сзади/)?.[1]] || 1;
+    const rear = WORDS[v.match(/(одна|две|три|четыре|пять) сзади/)?.[1]] || Math.min(5, Math.max(1, num(v)));
     const r = rear > 4 ? 5.2 : rear > 2 ? 6.4 : 7.4;
     const lenses = LENS[rear].map(([cx, cy], i) => `<circle class="cx-ico__line" cx="${cx}" cy="${cy}" r="${r}"/>${i === 0 ? `<circle class="cx-ico__dot" cx="${cx}" cy="${cy}" r="2.4"/>` : ''}`).join('');
     return svg(`<rect class="cx-ico__line" x="6" y="6" width="44" height="44" rx="12"/>${lenses}`);
   },
   'Процессор': (v) => {
     if (v.startsWith('Argon 1 Nova')) return badge('Argon 1 Nova', 'OY · под камеру', { accent: true });
-    // свои процессоры OY: Argon 1, Argon 2 Semi, Cesium 1 — имя до тире
     if (/^(Argon|Beryllium|Cesium)/.test(v)) return badge(v.split(' — ')[0].trim(), 'OY · свой', { accent: true });
-    // первый процессор Fyr для телефонов: имя без марки, марка — подписью
-    // 0X4Q: две версии — процессор Fyr в Европе, Snapdragon в Северной Америке
     if (v.includes('GP20 Slim')) return badge('GP20 Slim', 'Fyr · или Snapdragon', { accent: true });
-    // 0X5: OY Vitals — два процессора Fyr GP30 Duo, «Мир» и «Дом»
     if (v.includes('GP30 Duo')) return badge('GP30 Duo', 'Fyr · два сердца', { accent: true });
-    // 0X5 Pro: один кристалл, утончённый до 25 мкм, — гнётся
     if (v.includes('GP30 Pro')) return badge('GP30 Pro', 'Fyr · гибкий', { accent: true });
     if (v.startsWith('Fyr ')) return badge(v.split(' — ')[0].replace('Fyr ', '').trim(), 'Fyr · свой', { accent: true });
     if (v.includes('Extreme')) return badge('8 Elite Extreme', 'Snapdragon · Gen 6', { accent: true });
@@ -157,13 +142,15 @@ const ROW_ICON = {
   },
   'Зарядка': (v) => svg(`<path class="cx-ico__line" d="M32 4L14 30h12l-3 22 20-29H31z"/>${tag(72, `${num(v)} Вт`)}`, { w: 72 }),
   'Вентиляторы': (v) => (v === '—' ? null : svg(`${[17, 39].map((cx) => `<circle class="cx-ico__line" cx="${cx}" cy="28" r="10"/><circle class="cx-ico__dot" cx="${cx}" cy="28" r="2.6"/>`).join('')}${tag(64, '2')}`, { w: 64 })),
-  // OY 0Pen: перо наискосок, кнопка-затвор красным
   'Стилус': (v) => (v === '—' ? null : svg('<path class="cx-ico__line" d="M14 46l4-11 22-22a4.2 4.2 0 0 1 6 6L24 41z"/><path class="cx-ico__line" d="M18 35l6 6"/><rect class="cx-ico__fill is-accent" x="30" y="22" width="7" height="3.4" rx="1.4" transform="rotate(-45 33.5 23.7)"/>')),
   'Курки': (v) => (v === '—' ? null : svg('<rect class="cx-ico__line" x="6" y="18" width="44" height="22" rx="4"/><rect class="cx-ico__fill is-accent" x="9" y="12" width="12" height="5" rx="1.5"/><rect class="cx-ico__fill is-accent" x="35" y="12" width="12" height="5" rx="1.5"/>')),
-  'Защита': (v) => svg(`<path class="cx-ico__line" d="M28 3s18 17 18 29a18 18 0 0 1-36 0C10 20 28 3 28 3z"/>${text(28, 38, v, v.length > 4 ? 9.5 : 11, ' cx-ico__t--big')}`),
+  'Защита': (v) => {
+    const code = v.match(/IP\d+(?:\s*и\s*IP\d+)?/)?.[0] || v.split(/\s—\s/)[0];
+    return svg(`<path class="cx-ico__line" d="M28 3s18 17 18 29a18 18 0 0 1-36 0C10 20 28 3 28 3z"/>${text(28, 38, code.replace(' и ', '/'), code.length > 5 ? 8.5 : 11, ' cx-ico__t--big')}`);
+  },
   'Толщина · вес': (v) => {
     const mm = num(v);
-    const w = mm * 2.6;
+    const w = Math.min(24, Math.max(8, mm * 2.5));
     const folded = /сложен/.test(v);
     return svg(folded
       ? `<rect class="cx-ico__line" x="${28 - w - 1.5}" y="6" width="${w}" height="44" rx="${Math.min(w / 2, 6)}"/><rect class="cx-ico__line" x="29.5" y="6" width="${w}" height="44" rx="${Math.min(w / 2, 6)}"/><path class="cx-ico__crease" d="M28 4v48"/>`
@@ -172,27 +159,37 @@ const ROW_ICON = {
   'Обновления · гарантия': (v) => svg(`<path class="cx-ico__line" d="M9 28a19 19 0 0 1 33-12.8M47 28a19 19 0 0 1-33 12.8M43 6v9.5h-9.5M13 50v-9.5h9.5"/>${text(28, 33, String(num(v)), 15, ' cx-ico__t--big cx-ico__t--red')}`),
 };
 
-// Строка «значение» → заголовок до двоеточия или тире и подробности
+// Делим длинную характеристику на короткий жирный факт и пояснение (свёртка при > 72 символов на любых экранах)
 function valueHtml(v) {
   if (v === '—') return '<span class="cx-none" aria-label="нет">—</span>';
-  const m = v.match(/^(.{2,40}?)(?::\s|\s—\s(?=\D))(.+)$/); // «8/128 — 8/256» — это диапазон, не делим
-  if (!m) return `<b>${esc(v)}</b>`;
-  const long = m[2].length > 70;
-  return `<b>${esc(m[1])}</b><span${long ? ' class="is-long"' : ''}>${esc(m[2])}</span>${long ? '<button type="button" class="cx-unfold" aria-expanded="false">подробнее</button>' : ''}`;
+  const m = v.match(/^(.{2,56}?)(?::\s|\s—\s(?=\D)|;\s)(.+)$/);
+  if (m) {
+    const long = m[2].length > 72;
+    return `<b>${esc(m[1])}</b><span${long ? ' class="is-long"' : ''}>${esc(m[2])}</span>${long ? '<button type="button" class="cx-unfold" aria-expanded="false">Подробнее</button>' : ''}`;
+  }
+  if (v.length > 72) {
+    const cut = v.indexOf(', ', 20);
+    if (cut > 0 && cut < 52) {
+      const rest = v.slice(cut + 2);
+      const long = rest.length > 72;
+      return `<b>${esc(v.slice(0, cut))}</b><span${long ? ' class="is-long"' : ''}>${esc(rest)}</span>${long ? '<button type="button" class="cx-unfold" aria-expanded="false">Подробнее</button>' : ''}`;
+    }
+    return `<span class="is-long">${esc(v)}</span><button type="button" class="cx-unfold" aria-expanded="false">Подробнее</button>`;
+  }
+  return `<b>${esc(v)}</b>`;
 }
 
 const SECTIONS = [...new Set(COMPARE.map((r) => r[0]))].filter((s) => s !== 'Цена');
 
 /* ---------- «Лучше»: где у чисел есть понятное «больше — лучше» ---------- */
 
-// Число из нужного места строки; null — сравнивать нечего
 const pick = (re) => (v) => { const m = String(v).match(re); return m ? num(m[1]) : null; };
 const BEST = {
   'Аккумулятор': { get: pick(/(\d+)\s*мАч/), more: true },
   'Зарядка': { get: pick(/(\d+)\s*Вт/), more: true },
   'Яркость': { get: pick(/([\d,]+)\s*нит/), more: true },
   'Частота': { get: pick(/(\d+)\s*Гц/), more: true },
-  'Толщина · вес': { get: pick(/(\d+)\s*г(?![а-я])/), more: false, label: 'легче' },
+  'Толщина · вес': { get: pick(/(\d+)\s*г(?![а-я])/), more: false, label: 'Легче' },
   'Обновления · гарантия': { get: pick(/(\d+)\s*лет/), more: true },
 };
 function bestOf(label, vs) {
@@ -207,23 +204,16 @@ function bestOf(label, vs) {
 }
 const plural = (n, one, few, many) => (n % 10 === 1 && n % 100 !== 11 ? one : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? few : many);
 
-/* ---------- Готовые наборы ---------- */
+/* ---------- Готовые наборы (лаконичная подборка самых нужных) ---------- */
 
 const PRESETS = [
-  ['Последние', ['0x6q', '0x6ultra', '0x6plus']],
-  ['0X4Q или 0X6Q', ['0x4q', '0x6q', '0x6']],
-  ['Один за троих', ['0x6ultra', '0x5pro', '0x5butterfly']],
-  ['0X6 или Plus', ['0x6', '0x6plus', '0x5pro']],
-  ['Essential: 0X5E и 0X6E', ['0x3e', '0x5e', '0x6e']],
-  ['Базовые: 0X4, 0X5, 0X6', ['0x4', '0x5', '0x6']],
-  ['Флагманы', ['0x6ultra', '0x5halo', '0x5pro']],
-  ['Halo: со всех сторон', ['0x5halo', '0x5butterfly', '0x5pro']],
-  ['Butterfly: новая игра+', ['butterfly', '0x5butterfly', 'moth2']],
-  ['Pro: тогда и сейчас', ['pro', '0x2pro', '0x5pro']],
+  ['Актуальные 0X6', ['0x6ultra', '0x6', '0x6q']],
+  ['0X6 или Plus', ['0x6', '0x6plus', '0x6e']],
+  ['Десять лет: 0X0 и 0X010', ['0x010', '0x0', '0x6']],
+  ['Флагманы', ['0x6ultra', '0x5halo', '0x6plus']],
   ['Складные', ['0x6ultra', '0x5halo', 'moth2']],
-  ['Недорогие', ['0x6e', '0x6q', '0x6']],
-  ['Десять лет: 0X0 и 0X010', ['0x0', '0x010', '0x6']],
-  ['Тогда и сейчас', ['0x0', '0x2pro', '0x5pro']],
+  ['Недорогие', ['0x010', '0x6e', '0x6q']],
+  ['Модульные Q', ['0x6q', '0x4q', '0x2q']],
 ].filter(([, ids]) => ids.every((id) => PRODUCTS[id]));
 
 /* ---------- Колонки ---------- */
@@ -236,10 +226,9 @@ const stages = [];
 
 /* ---------- Выбор модели: кнопка и панель с поиском, модели по линейкам ---------- */
 
-// Линейки — от новых к старым; модель, которую забыли вписать, попадёт в «Другие»
 const LINES = [
-  ['Essential', ['0x6e', '0x5e', '0x3e', '0x2e', '0x1e'], 'e эссеншл ессеншл недорогой'],
   ['Базовые', ['0x010', '0x6plus', '0x6', '0x5', '0x4', '0x2', '0x1', '0x0'], 'базовый обычный plus плюс большой десять юбилей 2037'],
+  ['Essential', ['0x6e', '0x5e', '0x3e', '0x2e', '0x1e'], 'e эссеншл ессеншл недорогой'],
   ['Q · модульные', ['0x6q', '0x4q', '0x2q', '0x1q'], 'q кью модуль модульный'],
   ['Складные', ['0x6ultra', '0x5halo', '0x5butterfly', 'moth2', 'butterfly', 'moth'], 'складной складные книжка раскладушка fold'],
   ['Pro', ['0x5pro', '0x2pro', 'nova', '0x1pro', 'pro'], 'про флагман'],
@@ -251,7 +240,6 @@ const LINES = [
 }
 const LINE_OF = Object.fromEntries(LINES.flatMap(([name, ids]) => ids.map((id) => [id, name])));
 const FOLD = new Set(['moth', 'moth2', 'butterfly', '0x5butterfly', '0x5halo', '0x6ultra']);
-// поиск понимает и кириллическую «х» в «0Х6», и «складные», и «про»
 const norm = (s) => String(s).toLowerCase().replace(/х/g, 'x').replace(/ё/g, 'е').replace(/\s+/g, ' ').trim();
 const priceLine = (p) => (p.discontinued ? `снят · был от $${p.configs[0].usd}` : `от $${p.configs[0].usd.toLocaleString('en-US')}`);
 const swatchOf = (id) => PRODUCTS[id].swatches[colorOf[id] || PRODUCTS[id].defaultColor];
@@ -259,6 +247,7 @@ const forms = (n) => `${n} ${plural(n, 'модель', 'модели', 'моде
 
 const ICON_SEARCH = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></svg>';
 const ICON_CLOSE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+const ICON_CHEV = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg>';
 
 function optHtml(i, id) {
   const p = PRODUCTS[id];
@@ -266,24 +255,24 @@ function optHtml(i, id) {
   return `<div class="cx-opt${p.discontinued ? ' is-off' : ''}" role="option" id="cx-o-${i}-${id}" data-id="${id}" data-q="${esc(key)}" aria-selected="false">
     <i class="cx-mini${FOLD.has(id) ? ' cx-mini--fold' : ''}" aria-hidden="true"></i>
     <span class="cx-opt__name">${esc(SHORT_NAMES[id])}${p.tag === 'Новинка' ? ' <em class="cx-opt__new">новинка</em>' : ''}</span>
-    <span class="cx-opt__meta mono">${esc(priceLine(p))}</span>
-    <span class="cx-opt__where mono" data-where></span>
+    <span class="cx-opt__meta">${esc(priceLine(p))}</span>
+    <span class="cx-opt__where" data-where></span>
   </div>`;
 }
 
 function menuHtml(i) {
   return `<div class="cx-menu__head">
-      <p class="cx-menu__title">Колонка ${i + 1}<span class="mono">${forms(COMPARE_MODELS.length)} · ${ON_SALE.length} в продаже</span></p>
+      <p class="cx-menu__title">Колонка ${i + 1}<span>${forms(COMPARE_MODELS.length)} · ${ON_SALE.length} в продаже</span></p>
       <button type="button" class="cx-menu__close" data-menu-close aria-label="Закрыть">${ICON_CLOSE}</button>
     </div>
     <div class="cx-menu__search">${ICON_SEARCH}<input type="text" inputmode="search" enterkeyhint="done" autocomplete="off" spellcheck="false" placeholder="Найти: 0X6, Pro, складные…" aria-label="Найти модель" role="combobox" aria-expanded="true" aria-autocomplete="list" aria-controls="cx-list-${i}" data-menu-q></div>
     <div class="cx-menu__opts">
       <button type="button" class="cx-menu__chip" aria-pressed="false" data-menu-sale>Только в продаже</button>
-      <span class="cx-menu__count mono" aria-live="polite" data-menu-count></span>
+      <span class="cx-menu__count" aria-live="polite" data-menu-count></span>
     </div>
     <div class="cx-menu__list" role="listbox" id="cx-list-${i}" aria-label="Модели OY" data-lenis-prevent data-menu-list>
       ${LINES.map(([name, ids], g) => `<div class="cx-menu__group" role="group" aria-labelledby="cx-g-${i}-${g}" data-group>
-        <p class="cx-menu__g mono" id="cx-g-${i}-${g}">${esc(name)}</p>
+        <p class="cx-menu__g" id="cx-g-${i}-${g}">${esc(name)}</p>
         ${ids.map((id) => optHtml(i, id)).join('')}
       </div>`).join('')}
       <p class="cx-menu__empty" data-menu-empty hidden>Такой модели нет. Попробуйте «0X6», «Pro» или&nbsp;«складные».</p>
@@ -315,7 +304,6 @@ function mountStage(i) {
   stages[i] = stage;
 }
 
-// выбранный цвет — посередине ленты (на телефоне цвета листаются)
 function centerSwatch(sw) {
   const on = $('[aria-checked="true"]', sw);
   if (!on || sw.scrollWidth <= sw.clientWidth) return;
@@ -328,7 +316,6 @@ function renderCol(i) {
   const p = PRODUCTS[id];
   const color = colorOf[id] || p.defaultColor;
   $('[data-pick-name]', col).textContent = SHORT_NAMES[id];
-  // линейка прячется на узком экране: там важнее статус, чем «Essential» ещё раз
   $('[data-pick-sub]', col).innerHTML = `<span class="cx-pick__line">${esc(LINE_OF[id])} · </span>${p.discontinued ? 'снят<span class="cx-pick__line"> с продажи</span>' : p.tag === 'Новинка' ? 'новинка' : p.soon ? 'скоро' : 'в продаже'}`;
   const m = $('[data-pick-mini]', col);
   m.classList.toggle('cx-mini--fold', FOLD.has(id));
@@ -339,16 +326,17 @@ function renderCol(i) {
     `<button type="button" role="radio" class="cx-swatch" data-value="${c}" aria-checked="${c === color}" style="--c:${hex}"><span class="sr-only">${esc(p.colors[c])}</span></button>`).join('');
   $('[data-cname]', col).textContent = p.colors[color];
   centerSwatch(sw);
-  const tag = $('[data-tag]', col);
-  tag.textContent = p.tag || '';
-  tag.classList.toggle('is-off', !!p.discontinued);
+  const tagEl = $('[data-tag]', col);
+  tagEl.textContent = p.tag || '';
+  tagEl.classList.toggle('is-off', !!p.discontinued);
   const c0 = p.configs[0];
-  $('[data-price]', col).textContent = p.discontinued ? `Был от $${c0.usd}` : `От $${c0.usd.toLocaleString('en-US')}`;
+  $('[data-price]', col).textContent = p.discontinued ? `Был от $${c0.usd.toLocaleString('en-US')}` : `От $${c0.usd.toLocaleString('en-US')}`;
   const next = p.successor && PRODUCTS[p.successor];
-  $('[data-eur]', col).textContent = next ? `Преемник — ${SHORT_NAMES[next.id]}` : (`€${c0.eur} · ${p.eu ? 'в Европе — уже в продаже' : 'Европа — скоро'}`);
+  $('[data-eur]', col).textContent = next ? `Преемник — ${SHORT_NAMES[next.id]}` : `€${c0.eur.toLocaleString('en-US')}`;
   const buy = $('[data-buy]', col);
-  buy.textContent = next ? `Смотреть ${SHORT_NAMES[next.id]}` : 'Купить';
+  buy.textContent = next ? `Смотреть ${SHORT_NAMES[next.id]}` : p.soon ? 'Цены' : 'Купить';
   buy.href = next ? next.href : `${p.href}#buy`;
+  buy.setAttribute('aria-label', next ? `Смотреть преемника ${SHORT_NAMES[next.id]}` : `${buy.textContent} ${p.name}`);
   const more = $('[data-more]', col);
   more.href = p.href;
   more.setAttribute('aria-label', `Подробнее об ${p.name}`);
@@ -358,8 +346,10 @@ function renderCol(i) {
 
 const body = $('[data-body]');
 const names = $('[data-sticky-names]');
+const sticky = $('[data-sticky]');
 
 function renderBody() {
+  const shown = sheetMQ.matches ? 2 : 3;
   const idx = picks.map((id) => 2 + COMPARE_MODELS.indexOf(id));
   let html = '';
   for (const sec of SECTIONS) {
@@ -368,29 +358,37 @@ function renderBody() {
     let diffs = 0;
     for (const r of rows) {
       const vs = idx.map((k) => r[k]);
-      const same = vs.every((v) => v === vs[0]);
+      const activeVs = vs.slice(0, shown);
+      const same = activeVs.every((v) => v === activeVs[0]);
       if (!same) diffs++;
       const icon = ROW_ICON[r[1]];
-      const best = bestOf(r[1], vs);
-      const bestLabel = BEST[r[1]]?.label || 'лучше';
-      // иконка — строка открывает новую группу, как у Apple
-      rowsHtml += `<div class="cx-row${icon ? ' cx-row--icon' : ''}${same ? ' is-same' : ''}">${vs.map((v, k) => {
+      const best = bestOf(r[1], activeVs);
+      const bestLabel = BEST[r[1]]?.label || 'Лучше';
+      const cellsHtml = vs.map((v, k) => {
         const ico = icon ? (icon(v) || svg('<circle class="cx-ico__line is-dash" cx="28" cy="28" r="16"/>', { cls: ' is-none' })) : '';
-        const b = best[k] ? `<span class="cx-best">${bestLabel}</span>` : '';
-        return `<div class="cx-cell${best[k] ? ' is-best' : ''}">${ico}<span class="cx-cell__k">${esc(r[1])}</span><span class="cx-cell__v">${valueHtml(v)}</span>${b}</div>`;
-      }).join('')}</div>`;
+        const isBest = k < shown && best[k];
+        const b = isBest ? `<span class="cx-best">${bestLabel}</span>` : '';
+        return `<div class="cx-cell${isBest ? ' is-best' : ''}">${ico}<span class="cx-cell__v">${valueHtml(v)}</span>${b}</div>`;
+      }).join('');
+      rowsHtml += `<div class="cx-row${icon ? ' cx-row--icon' : ''}${same ? ' is-same' : ''}">
+        <p class="cx-row__k">${esc(r[1])}</p>
+        <div class="cx-row__cells">${cellsHtml}</div>
+      </div>`;
     }
-    const count = diffs ? `${diffs} ${plural(diffs, 'отличие', 'отличия', 'отличий')}` : 'всё одинаково';
+    const count = diffs ? `${diffs} ${plural(diffs, 'отличие', 'отличия', 'отличий')}` : 'Всё одинаково';
     html += `<section class="cx-sec${diffs ? '' : ' is-same'}" id="cx-sec-${SECTIONS.indexOf(sec)}" aria-label="${esc(sec)}">
-      <h2 class="cx-sec__title">${esc(sec)} <span class="cx-sec__count mono">${count}</span></h2>
+      <div class="cx-sec__head">
+        <h2 class="cx-sec__title">${esc(sec)}</h2>
+        <span class="cx-sec__count">${count}</span>
+      </div>
       ${rowsHtml}
     </section>`;
   }
   body.innerHTML = html;
-  names.innerHTML = picks.map((id) => {
+  names.innerHTML = picks.map((id, i) => {
     const p = PRODUCTS[id];
     const dot = p.swatches[colorOf[id] || p.defaultColor];
-    return `<span class="cx-sticky__name"><i style="--c:${dot}"></i><b>${esc(SHORT_NAMES[id])}</b><em class="mono">${p.discontinued ? 'снят' : `от $${p.configs[0].usd}`}</em></span>`;
+    return `<button type="button" class="cx-sticky__name" data-sticky-pick="${i}" aria-label="Сменить модель ${i + 1}: ${esc(SHORT_NAMES[id])}"><i style="--c:${dot}" aria-hidden="true"></i><b>${esc(SHORT_NAMES[id])}</b><em>${p.discontinued ? 'снят' : `от $${p.configs[0].usd.toLocaleString('en-US')}`}</em>${ICON_CHEV}</button>`;
   }).join('');
   renderNav();
   syncPresets();
@@ -401,13 +399,13 @@ function renderBody() {
 /* ---------- Меню разделов: в панели под колонками и в липкой полосе ---------- */
 
 const navs = [$('[data-secnav]'), $('[data-sticky-nav]')].filter(Boolean);
-// раздел, который сейчас на экране, подсвечен
 const spy = new IntersectionObserver((entries) => {
   entries.forEach((e) => {
     if (!e.isIntersecting) return;
     navs.forEach((nav) => $$('a', nav).forEach((a) => a.classList.toggle('is-on', a.getAttribute('href') === `#${e.target.id}`)));
   });
-}, { rootMargin: '-35% 0px -60% 0px' });
+}, { rootMargin: '-32% 0px -60% 0px' });
+
 function renderNav() {
   const secs = $$('.cx-sec', body);
   navs.forEach((nav, n) => {
@@ -416,25 +414,48 @@ function renderNav() {
   spy.disconnect();
   secs.forEach((el) => spy.observe(el));
 }
+
 navs.forEach((nav) => nav.addEventListener('click', (e) => {
   const a = e.target.closest('a');
   if (!a) return;
-  // свой отступ под липкую полосу: общий обработчик якорей здесь не нужен
   e.preventDefault();
   e.stopPropagation();
   const el = document.getElementById(a.getAttribute('href').slice(1));
   if (!el) return;
-  const top = el.getBoundingClientRect().top + window.scrollY - 150;
+  const headerH = $('.site-header')?.offsetHeight || 52;
+  const stickyH = sticky?.offsetHeight || 96;
+  const top = el.getBoundingClientRect().top + window.scrollY - (headerH + stickyH + 16);
   if (smooth.lenis) smooth.lenis.scrollTo(top);
   else window.scrollTo({ top, behavior: reduceMQ.matches ? 'auto' : 'smooth' });
 }));
 
+// Клик по модели в липкой полосе — на телефоне сразу открывает лист выбора, на десктопе прокручивает к пикеру и открывает его
+names.addEventListener('click', (e) => {
+  const btn = e.target.closest('[data-sticky-pick]');
+  if (!btn) return;
+  const i = Number(btn.dataset.stickyPick);
+  if (sheetMQ.matches) {
+    openMenu(i);
+    return;
+  }
+  const top = Math.max(0, cols[i].getBoundingClientRect().top + window.scrollY - 76);
+  if (smooth.lenis) smooth.lenis.scrollTo(top, { onComplete: () => openMenu(i) });
+  else {
+    window.scrollTo({ top, behavior: reduceMQ.matches ? 'auto' : 'smooth' });
+    setTimeout(() => openMenu(i), reduceMQ.matches ? 0 : 280);
+  }
+});
+
 /* ---------- Наборы ---------- */
 
 const presetsEl = $('[data-presets]');
-presetsEl.innerHTML = PRESETS.map(([name, ids], k) => `<button type="button" class="cx-preset" data-preset="${k}" aria-pressed="false"><b>${esc(name)}</b> <span class="mono">${ids.map((id) => esc(SHORT_NAMES[id])).join(' · ')}</span></button>`).join('');
+presetsEl.innerHTML = PRESETS.map(([name, ids], k) => `<button type="button" class="cx-preset" data-preset="${k}" aria-pressed="false"><b>${esc(name)}</b> <span>${ids.map((id) => esc(SHORT_NAMES[id])).join(' · ')}</span></button>`).join('');
 function syncPresets() {
-  $$('[data-preset]', presetsEl).forEach((b) => b.setAttribute('aria-pressed', String(PRESETS[b.dataset.preset][1].join() === picks.join())));
+  const shown = sheetMQ.matches ? 2 : 3;
+  $$('[data-preset]', presetsEl).forEach((b) => {
+    const presetIds = PRESETS[b.dataset.preset][1].slice(0, shown).join();
+    b.setAttribute('aria-pressed', String(presetIds === picks.slice(0, shown).join()));
+  });
 }
 presetsEl.addEventListener('click', (e) => {
   const b = e.target.closest('[data-preset]');
@@ -452,9 +473,10 @@ presetsEl.addEventListener('click', (e) => {
 
 const toast = createToast($('#toast'), gsap);
 $('[data-share]').addEventListener('click', async () => {
+  const msg = sheetMQ.matches ? 'Ссылка скопирована: откроются эти же модели.' : 'Ссылка скопирована: откроются те же три модели.';
   try {
     await navigator.clipboard.writeText(location.href);
-    toast('Ссылка скопирована: по ней откроются те же три модели.');
+    toast(msg);
   } catch {
     toast(`Скопируйте адрес: ${location.href}`);
   }
@@ -463,13 +485,11 @@ $('[data-share]').addEventListener('click', async () => {
 /* ---------- Панель выбора: открыть, найти, выбрать ---------- */
 
 const scrim = $('[data-scrim]');
-const sheetMQ = window.matchMedia('(max-width: 760px)');
 let openIdx = -1;
 
 function choose(i, next) {
   if (picks[i] === next) return;
   const j = picks.indexOf(next);
-  // Модель уже стоит в другой колонке — меняем их местами, как у Apple
   if (j !== -1 && j !== i) {
     picks[j] = picks[i];
     renderCol(j);
@@ -488,7 +508,6 @@ function setActiveOpt(menu, opt) {
   if (!opt) { q.setAttribute('aria-activedescendant', ''); return; }
   opt.classList.add('is-active');
   q.setAttribute('aria-activedescendant', opt.id);
-  // прокрутка только внутри списка, страница стоит на месте
   const list = $('[data-menu-list]', menu);
   const top = opt.offsetTop;
   if (top < list.scrollTop + 34) list.scrollTop = Math.max(0, top - 34);
@@ -506,7 +525,7 @@ function filterMenu(menu) {
   });
   $$('[data-group]', menu).forEach((g) => { g.hidden = !$$('.cx-opt', g).some((o) => !o.hidden); });
   $('[data-menu-empty]', menu).hidden = shown > 0;
-  $('[data-menu-count]', menu).textContent = words.length || saleOnly ? `найдено: ${shown}` : forms(shown);
+  $('[data-menu-count]', menu).textContent = words.length || saleOnly ? `Найдено: ${shown}` : forms(shown);
   const active = $('.cx-opt.is-active', menu);
   if (!active || active.hidden) setActiveOpt(menu, visibleOpts(menu)[0] || null);
 }
@@ -517,14 +536,13 @@ function openMenu(i) {
   openIdx = i;
   const col = cols[i];
   const menu = $('[data-menu]', col);
-  // на телефоне колонок две: третья не видна, и её модель для выбора — просто модель
   const shown = sheetMQ.matches ? 2 : 3;
   $$('.cx-opt', menu).forEach((o) => {
     const k = picks.indexOf(o.dataset.id);
     const at = k < shown ? k : -1;
     o.setAttribute('aria-selected', String(at === i));
     o.classList.toggle('is-other', at !== -1 && at !== i);
-    $('[data-where]', o).textContent = at === i ? 'выбрана' : at !== -1 ? `в колонке ${at + 1} · поменяются` : '';
+    $('[data-where]', o).textContent = at === i ? 'Выбрана' : at !== -1 ? `В колонке ${at + 1} · поменяются` : '';
     $('.cx-mini', o).style.setProperty('--c', swatchOf(o.dataset.id));
   });
   $('[data-menu-q]', menu).value = '';
@@ -535,7 +553,6 @@ function openMenu(i) {
   scrim.classList.add('is-on');
   if (sheetMQ.matches) smooth.lenis?.stop();
   setActiveOpt(menu, document.getElementById(`cx-o-${i}-${picks[i]}`));
-  // на телефоне не открываем клавиатуру сразу: сначала виден весь список
   requestAnimationFrame(() => (sheetMQ.matches ? menu : $('[data-menu-q]', menu)).focus({ preventScroll: true }));
 }
 
@@ -554,9 +571,12 @@ function closeMenu(returnFocus = true) {
 
 scrim.addEventListener('click', () => closeMenu());
 document.addEventListener('pointerdown', (e) => {
-  if (openIdx >= 0 && !$('[data-picker]', cols[openIdx]).contains(e.target)) closeMenu(false);
+  if (openIdx >= 0 && !$('[data-picker]', cols[openIdx]).contains(e.target) && !e.target.closest('[data-sticky-pick]')) closeMenu(false);
 });
-sheetMQ.addEventListener('change', () => closeMenu(false));
+sheetMQ.addEventListener('change', () => {
+  closeMenu(false);
+  renderBody();
+});
 
 cols.forEach((col, i) => {
   const btn = $('[data-pick-btn]', col);
@@ -606,11 +626,9 @@ cols.forEach((col, i) => {
       choose(i, id);
     }
   });
-  // фокус ушёл из панели клавишей Tab — закрываем
   $('[data-picker]', col).addEventListener('focusout', (e) => {
     if (openIdx === i && e.relatedTarget && !$('[data-picker]', col).contains(e.relatedTarget)) closeMenu(false);
   });
-  // Цвет: один обработчик на колонку, модель берётся текущая
   const sw = $('[data-swatches]', col);
   initRadioGroup(sw, (c) => {
     const id = picks[i];
@@ -635,18 +653,25 @@ document.addEventListener('visibilitychange', setActive);
 cols.forEach((_, i) => mountStage(i));
 renderBody();
 
-// Короткие названия прилипают сверху, когда колонки ушли за экран
-const sticky = $('[data-sticky]');
-new IntersectionObserver(([e]) => sticky.classList.toggle('is-on', !e.isIntersecting && e.boundingClientRect.top < 0)).observe($('.cx-buy'));
+// Липкая полоса появляется, когда колонки выбора уходят за верхний край
+const syncSticky = () => {
+  const rect = colsEl.getBoundingClientRect();
+  const on = rect.bottom < (parseInt(getComputedStyle(root).getPropertyValue('--header-h'), 10) || 52) + 8;
+  sticky.classList.toggle('is-on', on);
+  sticky.setAttribute('aria-hidden', String(!on));
+};
+window.addEventListener('scroll', syncSticky, { passive: true });
+window.addEventListener('resize', syncSticky, { passive: true });
+syncSticky();
 
-// «подробнее» раскрывает свёрнутое описание в ячейке
+// «Подробнее» раскрывает свёрнутое описание в ячейке
 body.addEventListener('click', (e) => {
   const btn = e.target.closest('.cx-unfold');
   if (!btn) return;
   const cell = btn.closest('.cx-cell');
   const open = cell.classList.toggle('is-open');
   btn.setAttribute('aria-expanded', String(open));
-  btn.textContent = open ? 'свернуть' : 'подробнее';
+  btn.textContent = open ? 'Свернуть' : 'Подробнее';
   ScrollTrigger.refresh();
 });
 
@@ -659,18 +684,11 @@ $('[data-diff]').addEventListener('change', (e) => {
   ScrollTrigger.refresh();
 });
 
-/* ---------- Появления ---------- */
+/* ---------- Спокойный скролл и уважение reduced-motion ---------- */
 
-const splits = createSplitReveals($$('[data-split]'), { gsap });
 gsap.matchMedia().add({ reduce: '(prefers-reduced-motion: reduce)', motion: '(prefers-reduced-motion: no-preference)' }, ({ conditions: { reduce } }) => {
   if (reduce) smooth.disable(); else smooth.enable();
   root.classList.toggle('reduced', reduce);
   stages.forEach((s) => s?.setReduced(reduce));
-  splits.buildAll(reduce);
-  $$('[data-reveal]').forEach((el) => {
-    gsap.fromTo(el, { opacity: 0, y: reduce ? 0 : 24 }, { opacity: 1, y: 0, duration: reduce ? 0.4 : 0.9, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 94%' } });
-  });
-  if (!reduce) gsap.from('.cx-col', { y: 40, opacity: 0, duration: 1.1, ease: 'expo.out', stagger: 0.08, delay: 0.15, clearProps: 'transform,opacity' }); // без transform: лист выбора на телефоне — position: fixed
-  return () => splits.unsplitAll();
 });
 window.addEventListener('load', () => ScrollTrigger.refresh());

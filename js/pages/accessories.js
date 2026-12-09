@@ -11,8 +11,8 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
 import { ACCESSORIES, CURRENT, DEVICES, GROUPS, KINDS, imageOf } from '../data/accessories.js';
-import { hexPrice } from '../fyr/dict.js';
 import { $, $$, createToast, initRadioGroup, store, syncRadio } from '../core/ui.js';
+const hexPrice = (n) => `0x${Math.round(n).toString(16).toUpperCase()}`;
 import { createSmoothScroll } from '../core/scroll.js';
 import { createSplitReveals } from '../core/text.js';
 

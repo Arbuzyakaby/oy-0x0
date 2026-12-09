@@ -1,8 +1,5 @@
-// Fyr: «Перехват» на страницах OY и скрытая страница /fyr/ про Fyr Osmium X0.
-// Проверки: «x0» у подвала перехватывает сайт (фразы, hex-цены, логотип fyr, синяя палитра),
-// на телефоне — пять касаний щита; режим переживает переход на другую страницу;
-// «Вернуть OY» откатывает всё; в тексте страниц OY не превращается в Fyr.
-// На /fyr/ — главы на десктопе и телефоне, «Сейф» открывается кодом 146, превью ссылки.
+// Fyr: страница /fyr/ про Fyr Osmium X0.
+// Проверки: главы на десктопе и телефоне, «Сейф» открывается кодом 146, превью ссылки.
 // Запуск: Playwright MCP → browser_run_code_unsafe { filename: "tests/e2e/shots-fyr.js" }
 async (page) => {
   const errs = [];
@@ -15,94 +12,6 @@ async (page) => {
     await page.screenshot({ path });
     shots.push(path);
   };
-  // «x0» у подвала; если перехват не начался (подвал ещё не замечен) — ещё раз
-  const typeX0 = async (label) => {
-    for (let i = 0; i < 2; i++) {
-      await page.keyboard.press('x');
-      await page.keyboard.press('0');
-      try { await page.waitForSelector('.fyr-glitch, .fyr-return', { timeout: 1500, state: 'attached' }); return true; } catch { await toFooter(); }
-    }
-    checks[`fail_${label}`] = true;
-    return false;
-  };
-  const back = async () => {
-    try { await page.waitForSelector('.fyr-return', { timeout: 6000 }); await page.click('.fyr-return'); await page.waitForTimeout(1300); } catch { checks.noBack = (checks.noBack || 0) + 1; }
-  };
-  const toFooter = async () => {
-    await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
-    await page.waitForTimeout(1200);
-    await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
-    await page.waitForTimeout(600);
-  };
-
-  /* ---------- Перехват на страницах OY ---------- */
-
-  await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto(`${HOST}/`);
-  await page.evaluate(() => { try { sessionStorage.clear(); } catch {} });
-  await page.goto(`${HOST}/`, { waitUntil: 'load' });
-  await page.waitForTimeout(2500);
-  await toFooter();
-  await typeX0('home');
-  await shot('.playwright-mcp/fyr-hijack-mid.png', 300);
-  await page.waitForTimeout(2600);
-  await shot('.playwright-mcp/fyr-hijack-footer.png', 200);
-  checks.home = await page.evaluate(() => ({
-    brand: document.documentElement.dataset.brand,
-    title: document.title,
-    footer: document.querySelector('.footer__brand span')?.textContent,
-    privacy: document.querySelector('.footer__privacy')?.textContent.trim(),
-    sig: !!document.querySelector('.fyr-sig'),
-    back: !!document.querySelector('.fyr-return'),
-    session: sessionStorage.getItem('fyr'),
-  }));
-  await page.evaluate(() => window.scrollTo(0, 0));
-  await shot('.playwright-mcp/fyr-hijack-home.png', 1500);
-  checks.homeHero = await page.evaluate(() => ({
-    h1: document.querySelector('#home-title').textContent.trim(),
-    price: document.querySelector('.lineup__price, .lineup [class*="price"]')?.textContent.trim(),
-  }));
-
-  // режим держится на другой странице; OY в тексте Nova остаётся OY
-  await page.goto(`${HOST}/nova/`, { waitUntil: 'load' });
-  await page.waitForTimeout(3500);
-  await shot('.playwright-mcp/fyr-hijack-nova.png', 200);
-  checks.nova = await page.evaluate(() => ({
-    brand: document.documentElement.dataset.brand,
-    big: document.querySelector('.nv-hero__big')?.textContent.trim(),
-    fyrInMain: (document.querySelector('main').textContent.match(/\bFyr\b/g) || []).length,
-    buy: [...document.querySelectorAll('a.btn')].some((a) => a.textContent.trim() === 'Не торопитесь'),
-  }));
-
-  // «Вернуть OY»
-  await back();
-  checks.reverted = await page.evaluate(() => ({
-    brand: document.documentElement.dataset.brand || null,
-    big: document.querySelector('.nv-hero__big')?.textContent.trim(),
-    session: sessionStorage.getItem('fyr'),
-  }));
-
-  // 404: тот же триггер
-  await page.goto(`${HOST}/404.html`, { waitUntil: 'load' });
-  await page.waitForTimeout(600);
-  await typeX0('404');
-  await page.waitForTimeout(3000);
-  await shot('.playwright-mcp/fyr-hijack-404.png', 200);
-  checks.page404 = await page.evaluate(() => document.querySelector('h1').textContent.trim());
-  await back();
-
-
-  // телефон: пять касаний щита
-  await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto(`${HOST}/0x2/`, { waitUntil: 'load' });
-  await page.waitForTimeout(2500);
-  await toFooter();
-  for (let i = 0; i < 5; i++) { await page.click('[data-fyr-shield]'); await page.waitForTimeout(120); }
-  await page.waitForTimeout(3000);
-  await shot('.playwright-mcp/fyr-hijack-m.png', 200);
-  checks.taps = await page.evaluate(() => document.documentElement.dataset.brand);
-  checks.mNoHScroll = await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth);
-  await back();
 
   /* ---------- /fyr/ ---------- */
 
