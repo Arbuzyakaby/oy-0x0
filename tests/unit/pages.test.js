@@ -881,17 +881,17 @@ test('страница /0x6e/: тот же кусок — тринадцать �
   assert.ok(read('os/index.html').includes('href="/0x6e/"'), '0X6 Essential нет в списке CamelOS');
 });
 
-test('страница /0x7e/: просто телефон — минималистичная галерея из шести сцен, четыре спокойных цвета и спецверсия «Макет», от $319', () => {
+test('страница /0x7e/: просто телефон — минималистичная галерея из восьми сцен, четыре спокойных цвета и спецверсия «Макет», от $319', () => {
   const html = read('0x7e/index.html');
   const scenes = [...html.matchAll(/<section class="m-s m-s--[^"]*" id="([^"]+)"/g)].map((m) => m[1]);
-  assert.deepEqual(scenes, ['hero', 'form', 'edges', 'eyes', 'studio', 'buy']);
+  assert.deepEqual(scenes, ['hero', 'form', 'screen', 'edges', 'eyes', 'power', 'studio', 'buy']);
   const ids = new Set([...html.matchAll(/ id="([^"]+)"/g)].map((m) => m[1]));
   for (const [, href] of html.matchAll(/href="#([^"]+)"/g)) assert.ok(ids.has(href), `нет #${href}`);
   assert.equal((html.match(/<h1\b/g) || []).length, 1);
   assert.match(html, /<html lang="ru" data-e7 data-color="chalk">/);
   for (const c of Object.keys(PRODUCTS['0x7e'].colors)) assert.ok(html.includes(`data-value="${c}"`), c);
   for (const c of PRODUCTS['0x7e'].configs) assert.ok(html.includes(`data-value="${c.id}" data-usd="${c.usd}" data-eur="${c.eur}"`), c.id);
-  for (const re of [/Просто телефон\./, /весна 2038/, /\$319/, /0x13F/, /Макет/, /data-orbit/, /data-sw/, /data-torch/, /3,5&nbsp;мм/, /href="\/0x7e\/specs\/"/, /href="\/0x6e\/"/]) assert.match(html, re);
+  for (const re of [/Просто[\s\S]*телефон\./, /весна 2038/, /\$319/, /0x13F/, /Макет/, /data-screen-demo/, /data-cam-line="main"/, /data-cam-line="tele"/, /Qi2\.2/, /data-orbit/, /data-sw/, /data-torch/, /3,5&nbsp;мм/, /href="\/0x7e\/specs\/"/, /href="\/0x6e\/"/]) assert.match(html, re);
   assert.ok(existsSync(join(ROOT, 'models', 'oy0x7e.glb')));
   assert.ok(existsSync(join(ROOT, 'og-0x7e.jpg')));
   assert.ok(existsSync(join(ROOT, 'img', 'home', '0x7e.webp')) && existsSync(join(ROOT, 'img', 'home', '0x7e-1x.webp')));

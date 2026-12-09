@@ -1,8 +1,9 @@
 /* =========================================================================
    OY 0X7 Essential — «Просто телефон.» (весна 2038).
-   Минималистичная галерея одного предмета: 6 сцен, акцент на 3D-телефоне,
-   живой «Рубильник», фонарь с мягким затемнением, свободное вращение 360°
-   в студии и компактный выбор версии от $319.
+   Минималистичная галерея одного предмета: 8 сцен, акцент на 3D-телефоне,
+   хореография первого входа, плоский экран CamelOS 4, живой «Рубильник»,
+   фонарь с мягким затемнением, макро-зум камер с анимированными выносками,
+   свободное вращение 360° в студии и компактный выбор версии от $319.
    ========================================================================= */
 
 import { gsap } from 'gsap';
@@ -24,6 +25,7 @@ const lerp = (a, b, t) => a + (b - a) * t;
 const ease = (t) => { const c = clamp01(t); return c * c * (3 - 2 * c); };
 const num = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
 const reduceMQ = window.matchMedia('(prefers-reduced-motion: reduce)');
+const bootTime = performance.now();
 
 /* ---------- 3D ---------- */
 
@@ -40,12 +42,19 @@ try {
 
 const demo = {
   color: 'chalk',
-  edge: 'switch',   // switch | torch | jack
+  screenView: 'lock', // lock | setup
+  edge: 'switch',     // switch | torch | jack
   sw: 0,
-  torch: 'off',     // off | white | red | sos
+  torch: 'off',       // off | white | red | sos
   orbitY: 0,
   orbitX: 0,
   dragging: false,
+};
+
+const introState = {
+  p: 0,      // 0 = стартовая поза intro, 1 = штатная поза hero
+  alpha: 0,  // плавное проявление 3D-телефона при первом входе
+  active: true,
 };
 
 const COLOR_NOTES = {
@@ -69,7 +78,7 @@ const TORCH_META = {
   sos: { label: 'SOS', note: 'SOS азбукой Морзе. Срабатывает и\u00A0сам по\u00A0«Мёртвой руке».' },
 };
 
-const CHAPTERS = ['hero', 'form', 'edges', 'eyes', 'studio', 'buy'];
+const CHAPTERS = ['hero', 'form', 'screen', 'edges', 'eyes', 'power', 'studio', 'buy'];
 const sections = Object.fromEntries(CHAPTERS.map((id) => [id, document.getElementById(id)]));
 const railLinks = $$('.m-rail a');
 let current = 'hero';
@@ -82,7 +91,9 @@ function updateScreen(force = false) {
   if (!stage) return;
   let mode = 'lock';
   const extra = { sw: demo.sw };
-  if (current === 'edges' && demo.edge === 'switch') {
+  if (current === 'screen') {
+    mode = demo.screenView;
+  } else if (current === 'edges' && demo.edge === 'switch') {
     mode = 'switch';
   } else if (current === 'edges' && demo.edge === 'torch') {
     mode = 'torch';
@@ -100,32 +111,45 @@ function updateScreen(force = false) {
 
 const BASE = { x: 0, y: 0, fx: 0, fy: 0, fz: 0, rx: 0, ry: 0, rz: 0, s: 1, dist: 5.0, float: 1, vis: 1, spin: 0, sw: 0, torch: 0, screen: 1 };
 const SW_Y = 0.489;
+// Центр пилюли камер в координатах модели (мм * 0.01):
+const PILL_FX = 0.246;
+const PILL_FY = 0.579;
+const PILL_FZ = -0.046;
 
 function makePoses(mobile, shortH) {
   const P = {
+    // 0. Входная стартовая поза (до разворота в hero)
+    intro: { x: 0.42, y: -0.18, rx: 0.22, ry: PI + 0.78, rz: -0.09, dist: 6.8, float: 0 },
     // 1. Вход: крупный скульптурный ракурс спинкой 3/4, видна чистая спинка, пилюля и красный рубильник
     hero: { x: 0.28, y: 0.02, rx: 0.05, ry: PI - 0.44, rz: 0.04, dist: 5.1, float: 1 },
     // 2. Силуэт: строгое ребро 7,4 мм крупным планом
     form: { x: 0.30, y: 0.0, rx: 0.04, ry: PI / 2 - 0.16, rz: -0.02, dist: 3.9, float: 0.55 },
-    // 3. Грани: 3 точных крупных плана
+    // 3. Экран: спокойный анфас с лёгким разворотом, плоское стекло и живой CamelOS 4
+    screen: { x: 0.28, y: 0.01, rx: 0.03, ry: -0.22, rz: -0.015, dist: shortH ? 4.9 : 4.55, float: 0.55 },
+    // 4. Грани: 3 точных крупных плана
     edgeSwitch: { x: 0.26, y: 0.0, fy: SW_Y - 0.08, rx: 0.05, ry: PI / 2 - 0.38, rz: 0.0, dist: 3.1, float: 0.25 },
     edgeTorch: { x: 0.30, y: -0.04, fy: 0.58, rx: 0.86, ry: -0.36, rz: 0.04, dist: 4.1, float: 0.15 },
     edgeJack: { x: 0.28, y: 0.06, fy: -0.58, rx: -0.96, ry: 0.24, rz: -0.03, dist: 3.4, float: 0.2 },
-    // 4. Спинка и два глаза: крупно и ровно, показываем чистоту композита и низкую пилюлю
-    eyes: { x: 0.29, y: 0.02, fy: 0.14, rx: 0.06, ry: PI - 0.14, rz: 0.02, dist: 4.5, float: 0.55 },
-    // 5. Студия 360°: телефон строго по центру, в чистом воздухе между заголовком и цветами
+    // 5. Камеры: МАКРО-ЗУМ прямо на пилюлю и два объектива (справа, выноски слева)
+    eyes: { x: 0.24, y: 0.02, fx: PILL_FX, fy: PILL_FY, fz: PILL_FZ, rx: 0.03, ry: PI - 0.07, rz: 0.0, dist: shortH ? 2.25 : 2.08, float: 0.12 },
+    // 6. Питание и Qi2.2: парящий наклонный ракурс спинкой — ни шва, ни привязки к плите
+    power: { x: 0.28, y: 0.01, rx: -0.44, ry: PI + 0.42, rz: -0.18, dist: 4.95, float: 0.9 },
+    // 7. Студия 360°: телефон строго по центру, в чистом воздухе между заголовком и цветами
     studio: { x: 0.0, y: 0.08, rx: 0.05, ry: PI - 0.38, rz: 0.0, dist: shortH ? 7.8 : 6.9, float: 0.35 },
-    // 6. Покупка: спокойный ракурс спереди-3/4 (красный «Рубильник» слева; на «Макете» — жёлтая кнопка справа)
+    // 8. Покупка: спокойный ракурс спереди-3/4 (красный «Рубильник» слева; на «Макете» — жёлтая кнопка справа)
     buy: { x: 0.30, y: 0.02, rx: 0.05, ry: 0.36, rz: 0.02, dist: shortH ? 5.6 : 5.2, float: 0.65 },
   };
 
   if (mobile) {
+    Object.assign(P.intro, { x: 0, y: 0.32, dist: 8.4 });
     Object.assign(P.hero, { x: 0, y: 0.45, dist: 7.4 });
     Object.assign(P.form, { x: 0, y: 0.44, dist: 6.4 });
+    Object.assign(P.screen, { x: 0, y: 0.36, dist: 7.8 });
     Object.assign(P.edgeSwitch, { x: 0, y: 0.44, fy: SW_Y - 0.06, dist: 5.8 });
     Object.assign(P.edgeTorch, { x: 0, y: 0.38, fy: 0.56, dist: 6.2 });
     Object.assign(P.edgeJack, { x: 0, y: 0.45, fy: -0.56, dist: 5.6 });
-    Object.assign(P.eyes, { x: 0, y: 0.45, fy: 0.12, dist: 6.9 });
+    Object.assign(P.eyes, { x: 0.02, y: 0.56, fx: 0.16, fy: PILL_FY - 0.01, fz: PILL_FZ, rx: 0.03, ry: PI - 0.08, dist: 3.35 });
+    Object.assign(P.power, { x: 0, y: 0.44, dist: 7.4 });
     Object.assign(P.studio, { x: 0, y: 0.15, dist: 8.8 });
     Object.assign(P.buy, { x: 0, y: 0.56, dist: 8.6 });
   }
@@ -136,6 +160,8 @@ let poses = makePoses(window.innerWidth <= 900, window.innerHeight <= 780);
 let centers = [];
 let studioTop = 0;
 let studioH = 1;
+let eyesTop = 0;
+let eyesH = 1;
 let footerTop = 0;
 const footerEl = $('.site-footer');
 
@@ -147,9 +173,12 @@ function measureLayout() {
   });
   studioTop = sections.studio.offsetTop;
   studioH = sections.studio.offsetHeight || h;
+  eyesTop = sections.eyes.offsetTop;
+  eyesH = sections.eyes.offsetHeight || h;
   footerTop = footerEl ? footerEl.offsetTop : Infinity;
 }
 measureLayout();
+
 function blend(a, b, t) {
   const k = ease(t);
   const out = {};
@@ -201,7 +230,7 @@ function computePose(now) {
   const h = window.innerHeight || 1;
   const ePose = edgePose();
   const buyPose = demo.color === 'proto' ? { ...poses.buy, ry: -0.36, rz: -0.02 } : poses.buy;
-  const poseList = [poses.hero, poses.form, ePose, poses.eyes, poses.studio, buyPose];
+  const poseList = [poses.hero, poses.form, poses.screen, ePose, poses.eyes, poses.power, poses.studio, buyPose];
 
   let pose;
   if (y <= centers[0]) {
@@ -219,6 +248,13 @@ function computePose(now) {
     }
   }
 
+  // Плавное вхождение 3D-модели при первой загрузке (уступает скроллу, если пользователь сразу крутит)
+  if (introState.active && introState.p < 0.999) {
+    const scrollYield = clamp01(1 - y / (h * 0.32));
+    const mix = (1 - introState.p) * scrollYield;
+    if (mix > 0.001) pose = blend(pose, poses.intro, mix);
+  }
+
   // В студии применяем свободное 360° вращение (нормализуем угол, чтобы при уходе не раскручивалось назад)
   const stProgress = clamp01((y + h - studioTop) / (h + studioH));
   const stIn = 1 - Math.abs(stProgress - 0.5) * 2;
@@ -233,16 +269,134 @@ function computePose(now) {
   pose.torch = torchLevel(now);
 
   // Мягко прячем 3D-сцену и ставим WebGL на паузу, когда дошли до подвала
-  if (footerEl) {
-    const fade = clamp01(((footerTop - y) - h * 0.35) / (h * 0.55));
-    canvas.style.opacity = String(fade);
-    const vis = fade > 0.01;
-    if (vis !== stageVisible) {
-      stageVisible = vis;
-      stage?.setActive(vis && !document.hidden);
-    }
+  const footerFade = footerEl ? clamp01(((footerTop - y) - h * 0.35) / (h * 0.55)) : 1;
+  const finalAlpha = footerFade * introState.alpha;
+  canvas.style.opacity = String(finalAlpha);
+  const vis = footerFade > 0.01;
+  if (vis !== stageVisible) {
+    stageVisible = vis;
+    stage?.setActive(vis && !document.hidden);
   }
   return pose;
+}
+
+/* ---------- Анимированные выноски к 3D-объективам (#eyes) ---------- */
+
+const camSvg = $('#cam-lines');
+const camAnchors = {
+  main: $('[data-cam-anchor="main"]'),
+  tele: $('[data-cam-anchor="tele"]'),
+};
+const camGroups = {
+  main: $('[data-cam-line="main"]'),
+  tele: $('[data-cam-line="tele"]'),
+};
+
+function makeLeaderPath(x0, y0, x1, y1, elbowX) {
+  const dy = y1 - y0;
+  if (Math.abs(dy) < 6) {
+    return `M ${x0.toFixed(1)} ${y0.toFixed(1)} L ${x1.toFixed(1)} ${y1.toFixed(1)}`;
+  }
+  const r = Math.min(12, Math.abs(dy) * 0.45, Math.max(2, Math.abs(elbowX - x0) * 0.4), Math.max(2, Math.abs(x1 - elbowX) * 0.4));
+  const s = dy > 0 ? 1 : -1;
+  const ex = Math.min(x1 - r - 4, Math.max(x0 + r + 4, elbowX));
+  return [
+    `M ${x0.toFixed(1)} ${y0.toFixed(1)}`,
+    `L ${(ex - r).toFixed(1)} ${y0.toFixed(1)}`,
+    `Q ${ex.toFixed(1)} ${y0.toFixed(1)} ${ex.toFixed(1)} ${(y0 + s * r).toFixed(1)}`,
+    `L ${ex.toFixed(1)} ${(y1 - s * r).toFixed(1)}`,
+    `Q ${ex.toFixed(1)} ${y1.toFixed(1)} ${(ex + r).toFixed(1)} ${y1.toFixed(1)}`,
+    `L ${x1.toFixed(1)} ${y1.toFixed(1)}`,
+  ].join(' ');
+}
+
+let camDrawCur = 0;
+function updateCameraCallouts() {
+  const eyesEl = sections.eyes;
+  if (!eyesEl) return;
+
+  const h = window.innerHeight || 1;
+  const y = window.scrollY;
+  // Насколько близко центр #eyes к центру экрана: 0 — далеко, 1 — в фокусе
+  const eyesCenter = eyesTop + eyesH * 0.5 - h * 0.5;
+  const distNorm = Math.abs(y - eyesCenter) / (h * 0.58);
+  const focus = clamp01(1 - distNorm);
+
+  const active = focus > 0.32;
+  eyesEl.classList.toggle('is-active', active);
+
+  if (!camSvg || !stage) return;
+  const mobile = window.innerWidth <= 900;
+  if (mobile || focus < 0.04) {
+    camSvg.style.opacity = '0';
+    camDrawCur = reducedMode ? 0 : camDrawCur * 0.82;
+    return;
+  }
+
+  // Плавная прорисовка линий по мере приближения к объективам
+  const drawTarget = clamp01((focus - 0.22) / 0.48);
+  camDrawCur = reducedMode ? drawTarget : camDrawCur + (drawTarget - camDrawCur) * 0.14;
+  const opacity = ease(clamp01(focus / 0.38));
+  camSvg.style.opacity = String(opacity);
+
+  const parts = stage.debug?.parts;
+  const pairs = [
+    { key: 'main', obj: parts?.lensMain, elbowOffset: 54 },
+    { key: 'tele', obj: parts?.lensTele, elbowOffset: 76 },
+  ];
+
+  const lensMainP = parts?.lensMain ? stage.project(parts.lensMain) : null;
+  const lensTeleP = parts?.lensTele ? stage.project(parts.lensTele) : null;
+  // Оцениваем экранный радиус объектива по расстоянию между центрами двух линз (база 13,5 мм, R = 4,95 мм)
+  const lensGapPx = (lensMainP && lensTeleP) ? Math.hypot(lensMainP.x - lensTeleP.x, lensMainP.y - lensTeleP.y) : 140;
+  const rimOffsetPx = Math.max(18, Math.min(72, lensGapPx * (4.95 / 13.5)));
+
+  for (const { key, obj, elbowOffset } of pairs) {
+    const grp = camGroups[key];
+    const anchor = camAnchors[key];
+    if (!grp || !anchor || !obj) continue;
+
+    const pt = key === 'main' ? lensMainP : lensTeleP;
+    if (!pt || pt.z > 1) {
+      grp.style.opacity = '0';
+      continue;
+    }
+
+    const rect = anchor.getBoundingClientRect();
+    const x0 = rect.right + 14;
+    const y0 = rect.bottom - 1;
+    // Целимся точно в левый край точёной оправы объектива
+    const x1 = pt.x - rimOffsetPx;
+    const y1 = pt.y;
+
+    if (x1 - x0 < 36) {
+      grp.style.opacity = '0';
+      continue;
+    }
+    grp.style.opacity = '1';
+
+    const d = makeLeaderPath(x0, y0, x1, y1, x1 - elbowOffset);
+    const halo = grp.querySelector('.m-cam-line__halo');
+    const path = grp.querySelector('.m-cam-line__path');
+    const ring = grp.querySelector('.m-cam-line__ring');
+    const dot = grp.querySelector('.m-cam-line__dot');
+
+    halo.setAttribute('d', d);
+    path.setAttribute('d', d);
+    const len = path.getTotalLength() || 1;
+    const p = key === 'tele' ? clamp01((camDrawCur - 0.12) / 0.88) : camDrawCur;
+    const dashOff = len * (1 - ease(p));
+    halo.style.strokeDasharray = `${len}`;
+    halo.style.strokeDashoffset = `${dashOff}`;
+    path.style.strokeDasharray = `${len}`;
+    path.style.strokeDashoffset = `${dashOff}`;
+
+    ring.setAttribute('cx', x1.toFixed(1));
+    ring.setAttribute('cy', y1.toFixed(1));
+    dot.setAttribute('cx', x1.toFixed(1));
+    dot.setAttribute('cy', y1.toFixed(1));
+    grp.classList.toggle('is-locked', p > 0.84);
+  }
 }
 
 /* ---------- Цвета (4 спокойных + «Макет») ---------- */
@@ -264,6 +418,17 @@ function setColor(id, { save = true, instant = false } = {}) {
 }
 
 for (const g of colorGroups) initRadioGroup(g, (id) => setColor(id));
+
+/* ---------- Секция «Экран»: переключение блокировки и первого запуска ---------- */
+
+const screenDemoGrp = $('[data-screen-demo]');
+if (screenDemoGrp) {
+  initRadioGroup(screenDemoGrp, (val) => {
+    demo.screenView = val === 'setup' ? 'setup' : 'lock';
+    syncRadio(screenDemoGrp, demo.screenView);
+    updateScreen(true);
+  });
+}
 
 /* ---------- Секция «Грани»: переключение ракурсов, «Рубильник» и фонарь ---------- */
 
@@ -403,15 +568,22 @@ if ('IntersectionObserver' in window && !reduceMQ.matches) {
   reveals.forEach((el) => el.classList.add('is-in'));
 }
 
-/* ---------- Цикл обновления и запуск ---------- */
+/* ---------- Цикл обновления и хореография первого запуска ---------- */
 
 const smooth = createSmoothScroll({ gsap, ScrollTrigger, Lenis, reduceMQ });
 
 function applyReduced() {
   reducedMode = reduceMQ.matches;
   stage?.setReduced(reducedMode);
-  if (reducedMode) smooth.disable();
-  else smooth.enable();
+  if (reducedMode) {
+    smooth.disable();
+    introState.p = 1;
+    introState.alpha = 1;
+    introState.active = false;
+    root.classList.add('is-entered');
+  } else {
+    smooth.enable();
+  }
 }
 applyReduced();
 reduceMQ.addEventListener?.('change', applyReduced);
@@ -433,26 +605,70 @@ function tick(now) {
   tickId = requestAnimationFrame(tick);
   detectChapter();
   if (stage) stage.setTarget(computePose(now));
+  updateCameraCallouts();
 }
 
 const loader = $('#loader');
 function hideLoader() {
   if (!loader) return;
   loader.classList.add('is-done');
-  setTimeout(() => { loader.hidden = true; }, 500);
+  setTimeout(() => { loader.hidden = true; }, 620);
+}
+
+function runEntrance() {
+  measureLayout();
+  const atTop = window.scrollY < 80;
+  const playIntro = !reducedMode && atTop;
+
+  if (!playIntro) {
+    introState.p = 1;
+    introState.alpha = 1;
+    introState.active = false;
+    if (stage) {
+      stage.setTarget(computePose(performance.now()));
+      stage.snap();
+    }
+    hideLoader();
+    root.classList.add('is-entered');
+    if (!tickId) tickId = requestAnimationFrame(tick);
+    return;
+  }
+
+  // Ставим 3D-телефон на стартовую точку входа под занавесом лоадера
+  introState.p = 0;
+  introState.alpha = 0;
+  introState.active = true;
+  if (stage) {
+    stage.setTarget(computePose(performance.now()));
+    stage.snap();
+  }
+
+  // Минимальная выдержка, чтобы знак ○×○ успел аккуратно дорисоваться и не мелькнул за 1 кадр
+  const minHold = Math.max(0, 320 - (performance.now() - bootTime));
+  setTimeout(() => {
+    hideLoader();
+    requestAnimationFrame(() => {
+      root.classList.add('is-entered');
+      if (!tickId) tickId = requestAnimationFrame(tick);
+      gsap.to(introState, {
+        alpha: 1,
+        duration: 0.75,
+        ease: 'power2.out',
+      });
+      gsap.to(introState, {
+        p: 1,
+        duration: 1.65,
+        ease: 'power3.out',
+        onComplete: () => { introState.active = false; },
+      });
+    });
+  }, minHold);
 }
 
 if (stage) {
-  stage.ready.then(() => {
-    measureLayout();
-    stage.setTarget(computePose(performance.now()));
-    stage.snap();
-    hideLoader();
-    if (!tickId) tickId = requestAnimationFrame(tick);
-  });
+  stage.ready.then(runEntrance);
 } else {
-  hideLoader();
-  tickId = requestAnimationFrame(tick);
+  runEntrance();
 }
 
 // Остановка цикла и WebGL при уходе со вкладки

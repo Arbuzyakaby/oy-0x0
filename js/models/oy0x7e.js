@@ -46,7 +46,7 @@ export const E7_COLORS = {
   },
 };
 
-export const SCREEN_MODES = ['off', 'lock', 'switch', 'torch'];
+export const SCREEN_MODES = ['off', 'lock', 'setup', 'switch', 'torch'];
 export const TORCH_COLORS = { white: 0xFFFFFF, red: 0xFF2A2A };
 
 // Геометрия, мм — синхронизирована с blender/build_oy0x7e.py
@@ -126,6 +126,59 @@ export function drawScreen(canvas, mode, st = {}) {
       g.fillStyle = c.darkWall ? 'rgba(245,245,242,.48)' : 'rgba(24,24,26,.45)';
       g.fillText('0X7 Essential', w / 2, h * 0.88);
     }
+    return;
+  }
+
+  if (mode === 'setup') {
+    const dark = !!c.darkWall;
+    g.fillStyle = dark ? '#111316' : '#F6F4EE';
+    g.fillRect(0, 0, w, h);
+    statusBar(dark);
+
+    const fg = dark ? '#F4F3EE' : '#18181A';
+    const muted = dark ? 'rgba(244,243,238,.56)' : 'rgba(24,24,26,.54)';
+    const cardBg = dark ? 'rgba(255,255,255,.06)' : 'rgba(24,24,26,.045)';
+
+    g.font = mono(20, 500);
+    g.fillStyle = muted;
+    g.fillText('ПЕРВОЕ ВКЛЮЧЕНИЕ · ШАГ 1 ИЗ 1', w / 2, h * 0.16);
+
+    g.font = sans(58, 500);
+    g.fillStyle = fg;
+    g.fillText('Привет.', w / 2, h * 0.245);
+
+    const rows = [
+      ['Язык', 'Русский'],
+      ['Аккаунт', 'Не требуется'],
+      ['Телеметрия', 'Отсутствует'],
+      ['Экран', '1–144 Гц · плоский'],
+    ];
+    rows.forEach(([k, v], i) => {
+      const y0 = h * (0.35 + i * 0.095);
+      roundRect(g, 52, y0 - 36, w - 104, 72, 18);
+      g.fillStyle = cardBg;
+      g.fill();
+      g.textAlign = 'left';
+      g.font = mono(21, 500);
+      g.fillStyle = muted;
+      g.fillText(k, 80, y0);
+      g.textAlign = 'right';
+      g.font = sans(24, 600);
+      g.fillStyle = fg;
+      g.fillText(v, w - 80, y0);
+    });
+
+    g.textAlign = 'center';
+    roundRect(g, 88, h * 0.785, w - 176, 82, 41);
+    g.fillStyle = dark ? '#F4F3EE' : '#18181A';
+    g.fill();
+    g.font = sans(28, 600);
+    g.fillStyle = dark ? '#111316' : '#F6F4EE';
+    g.fillText('Начать работу', w / 2, h * 0.785 + 42);
+
+    g.font = mono(19, 500);
+    g.fillStyle = muted;
+    g.fillText('CamelOS 4 Horizon · 0 облачных обязательств', w / 2, h * 0.905);
     return;
   }
 
@@ -214,8 +267,13 @@ function buildFallback() {
     Logo: new THREE.MeshStandardMaterial({ name: 'Logo', color: c0.logo, roughness: 0.42, metalness: 0.25 }),
     Dark: new THREE.MeshStandardMaterial({ name: 'Dark', color: 0x0B0C0E, roughness: 0.6 }),
     Flash: new THREE.MeshStandardMaterial({ name: 'Flash', color: 0xF5EFE0, roughness: 0.25 }),
-    LensChrome: new THREE.MeshStandardMaterial({ name: 'LensChrome', color: 0xB2B4B8, roughness: 0.18, metalness: 1 }),
-    Lens: new THREE.MeshPhysicalMaterial({ name: 'Lens', color: 0x020306, roughness: 0.04, clearcoat: 1 }),
+    LensChrome: new THREE.MeshStandardMaterial({ name: 'LensChrome', color: 0xD2D6DC, roughness: 0.14, metalness: 0.98 }),
+    LensBezel: new THREE.MeshStandardMaterial({ name: 'LensBezel', color: 0x1E2128, roughness: 0.36, metalness: 0.45 }),
+    LensRing: new THREE.MeshStandardMaterial({ name: 'LensRing', color: 0x767E8D, roughness: 0.22, metalness: 0.94 }),
+    Lens: new THREE.MeshPhysicalMaterial({ name: 'Lens', color: 0x05070B, roughness: 0.03, clearcoat: 1 }),
+    LensCoat: new THREE.MeshPhysicalMaterial({ name: 'LensCoat', color: 0x223886, roughness: 0.06, metalness: 0.52, clearcoat: 1, iridescence: 0.85, iridescenceIOR: 1.55 }),
+    LensInner: new THREE.MeshPhysicalMaterial({ name: 'LensInner', color: 0x0C1A3D, roughness: 0.05, metalness: 0.68, clearcoat: 1 }),
+    LensCore: new THREE.MeshPhysicalMaterial({ name: 'LensCore', color: 0x355CA8, roughness: 0.04, metalness: 0.72, clearcoat: 1 }),
     Glass: new THREE.MeshPhysicalMaterial({ name: 'Glass', color: 0x040406, roughness: 0.05, clearcoat: 1 }),
     Screen: new THREE.MeshStandardMaterial({ name: 'Screen', color: 0x000000 }),
     TorchGlow: new THREE.MeshStandardMaterial({ name: 'TorchGlow', color: 0xEDEDED, emissive: 0xFFFFFF, emissiveIntensity: 0.3 }),
@@ -259,9 +317,19 @@ function buildFallback() {
 
   const px = W / 2 - 6.4 - 6.3, pz = HH - 6.4 - 13.6;
   add(slab(12.6, 27.2, 6.3, 0.9, 0.3, 12), 'Island', px, pz, -HD - 0.45, 'Island');
-  for (const dz of [-6.75, 6.75]) {
-    add(cylZ(4.85, 0.3), 'LensChrome', px, pz + dz, -HD - 0.96);
-    add(cylZ(3.5, 0.35), 'Lens', px, pz + dz, -HD - 1.02);
+  for (const [dz, lname] of [[6.75, 'LensMain'], [-6.75, 'LensTele']]) {
+    add(cylZ(4.95, 0.32), 'LensChrome', px, pz + dz, -HD - 0.98);
+    add(cylZ(4.25, 0.34), 'LensBezel', px, pz + dz, -HD - 0.99);
+    add(cylZ(3.6, 0.36), 'Lens', px, pz + dz, -HD - 1.00);
+    add(cylZ(2.55, 0.38), 'LensChrome', px, pz + dz, -HD - 1.01);
+    add(cylZ(2.35, 0.40), 'LensCoat', px, pz + dz, -HD - 1.02);
+    add(cylZ(1.3, 0.42), 'LensRing', px, pz + dz, -HD - 1.03);
+    add(cylZ(1.15, 0.44), 'LensInner', px, pz + dz, -HD - 1.04);
+    add(cylZ(0.45, 0.46), 'LensCore', px, pz + dz, -HD - 1.05);
+    const anchor = new THREE.Object3D();
+    anchor.name = lname;
+    anchor.position.set(px * MM, (pz + dz) * MM, (-HD - 1.06) * MM);
+    root.add(anchor);
   }
   // Вспышка и знак ○×○
   add(cylZ(2.0, 0.15), 'Flash', px - 10.7, pz + 6.75, -HD - 0.05);
@@ -352,9 +420,35 @@ export function createOY0X7E({ phone, scale, isRunning }) {
   }
   redraw();
 
-  const parts = { sw: null, swBase: 0, torchMat: null };
+  const parts = { sw: null, swBase: 0, torchMat: null, lensMain: null, lensTele: null };
   const torchTarget = new THREE.Color(0xffffff);
   const torchCur = new THREE.Color(0xffffff);
+
+  const lensMat = new THREE.MeshPhysicalMaterial({
+    name: 'Lens', color: 0x05070B, metalness: 0.08, roughness: 0.03,
+    clearcoat: 1.0, clearcoatRoughness: 0.03, envMapIntensity: 0.65,
+  });
+  const lensBezelMat = new THREE.MeshStandardMaterial({
+    name: 'LensBezel', color: 0x1E2128, metalness: 0.45, roughness: 0.36, envMapIntensity: 1.15,
+  });
+  const lensRingMat = new THREE.MeshStandardMaterial({
+    name: 'LensRing', color: 0x7A8292, metalness: 0.94, roughness: 0.22, envMapIntensity: 1.55,
+  });
+  const lensChromeMat = new THREE.MeshStandardMaterial({
+    name: 'LensChrome', color: 0xD2D6DC, metalness: 0.98, roughness: 0.14, envMapIntensity: 1.65,
+  });
+  const lensCoatMat = new THREE.MeshPhysicalMaterial({
+    name: 'LensCoat', color: 0x223886, metalness: 0.52, roughness: 0.06,
+    clearcoat: 1.0, clearcoatRoughness: 0.04, iridescence: 0.85, iridescenceIOR: 1.55, envMapIntensity: 1.55,
+  });
+  const lensInnerMat = new THREE.MeshPhysicalMaterial({
+    name: 'LensInner', color: 0x0C1A3D, metalness: 0.68, roughness: 0.05,
+    clearcoat: 1.0, clearcoatRoughness: 0.04, iridescence: 0.5, iridescenceIOR: 1.5, envMapIntensity: 1.25,
+  });
+  const lensCoreMat = new THREE.MeshPhysicalMaterial({
+    name: 'LensCore', color: 0x355CA8, metalness: 0.72, roughness: 0.04,
+    clearcoat: 1.0, clearcoatRoughness: 0.03, iridescence: 0.9, iridescenceIOR: 1.6, envMapIntensity: 2.0,
+  });
 
   function setup(root) {
     const byName = {};
@@ -372,15 +466,18 @@ export function createOY0X7E({ phone, scale, isRunning }) {
           case 'Switch': return switchMat;
           case 'AntBand': return antMat;
           case 'Screen': return screenMat;
+          case 'Lens': return lensMat;
+          case 'LensBezel': return lensBezelMat;
+          case 'LensRing': return lensRingMat;
+          case 'LensChrome': return lensChromeMat;
+          case 'LensCoat': return lensCoatMat;
+          case 'LensInner': return lensInnerMat;
+          case 'LensCore': return lensCoreMat;
           default: return m;
         }
       };
       o.material = Array.isArray(o.material) ? o.material.map(pick) : pick(o.material);
     });
-    if (byName.Lens) { const m = byName.Lens; m.envMapIntensity = 0.55; m.roughness = 0.04; if ('clearcoat' in m) m.clearcoat = 1; }
-    if (byName.LensCoat) { const m = byName.LensCoat; m.color.set(0x140F33); m.metalness = 0.5; m.roughness = 0.06; m.envMapIntensity = 0.9; }
-    if (byName.LensInner) { const m = byName.LensInner; m.color.set(0x05070C); m.metalness = 0.6; m.roughness = 0.1; }
-    if (byName.LensChrome) { const m = byName.LensChrome; m.metalness = 1; m.roughness = 0.18; m.envMapIntensity = 1.4; }
     parts.torchMat = byName.TorchGlow || null;
     if (parts.torchMat) {
       parts.torchMat.emissive = new THREE.Color(0xffffff);
@@ -389,6 +486,8 @@ export function createOY0X7E({ phone, scale, isRunning }) {
     }
     parts.sw = root.getObjectByName('Switch');
     parts.swBase = parts.sw?.position.y ?? 0;
+    parts.lensMain = root.getObjectByName('LensMain');
+    parts.lensTele = root.getObjectByName('LensTele');
     stepColors(1);
   }
 

@@ -55,7 +55,7 @@ SIDE_Y = 0.0                # центр плоской грани
 PILL_W, PILL_H = 12.6, 27.2   # вертикальная «пилюля», минималистичная
 PILL_UP = 0.9                 # ультранизкий выступ: всего 0,9 мм
 PILL_TOP = BACK + PILL_UP
-LENS_R = 4.85
+LENS_R = 4.95
 LENS_DZ = 6.75                # стереобаза 13,5 мм — для «Объёма»
 PILL_BX = -HW + 6.4 + PILL_W / 2
 PILL_Z = HH - 6.4 - PILL_H / 2
@@ -86,11 +86,13 @@ make_mat("Island", FRAME_HEX, metallic=0.88, rough=0.28)              # пилю
 make_mat("PowerKey", FRAME_HEX, metallic=0.85, rough=0.24)            # питание с отпечатком (жёлтый у «Макета»)
 make_mat("Switch", "#C8102E", metallic=0.35, rough=0.32)              # сигнально-красный язычок «Рубильника»
 make_mat("AntBand", "#BDBBB4", metallic=0.0, rough=0.55)              # деликатные антенные вставки в раме
-make_mat("Lens", "#020306", rough=0.02, coat=1.0)
-make_mat("LensBezel", "#0A0B0E", metallic=0.2, rough=0.32)
-make_mat("LensChrome", "#B2B4B8", metallic=1.0, rough=0.18)
-make_mat("LensCoat", "#14102E", metallic=0.3, rough=0.04, coat=1.0)
-make_mat("LensInner", "#05070C", metallic=0.4, rough=0.08, coat=1.0)
+make_mat("Lens", "#040508", metallic=0.05, rough=0.03, coat=1.0)
+make_mat("LensBezel", "#1B1D23", metallic=0.45, rough=0.38)
+make_mat("LensRing", "#646B78", metallic=0.92, rough=0.24)
+make_mat("LensChrome", "#C8CCD2", metallic=1.0, rough=0.15)
+make_mat("LensCoat", "#1E3074", metallic=0.52, rough=0.06, coat=1.0)
+make_mat("LensInner", "#0B1836", metallic=0.65, rough=0.06, coat=1.0)
+make_mat("LensCore", "#29488C", metallic=0.72, rough=0.04, coat=1.0)
 make_mat("Engrave", "#2A2B2E", metallic=0.4, rough=0.55)
 make_mat("Screen", "#020203", rough=0.18, emission="#000000", strength=1.0)
 make_mat("Glass", "#030304", rough=0.05, coat=1.0)
@@ -189,28 +191,65 @@ b.build(parent=root)
 # ----------------------------------------------------------------------------
 
 px, pz = back_pt(PILL_BX, PILL_Z)
-b = Builder("Island", ["Island", "LensChrome", "LensBezel", "Dark", "Lens", "LensCoat", "LensInner"])
+b = Builder("Island", ["Island", "LensChrome", "LensBezel", "LensRing", "Dark", "Lens", "LensCoat", "LensInner", "LensCore"])
 # деликатная подложка и чёткая тонкая пилюля
 b.prism(rrect(PILL_W + 1.0, PILL_H + 1.0, (PILL_W + 1.0) / 2, seg=18, cx=px, cy=pz), "Y", BACK - 0.2, BACK + 0.25, "Island", bevel_end=0.25, seg=3)
 b.prism(rrect(PILL_W, PILL_H, PILL_W / 2, seg=18, cx=px, cy=pz), "Y", BACK, PILL_TOP, "Island", bevel_end=0.35, seg=4)
 
 
-def lens(b, bx, z, r, base=PILL_TOP):
-    """Объектив: тонкое кольцо, тёмный колодец, купольное стекло и просветление."""
+def lens_rim_profile(r_out, r_in, base, top):
+    """Точёная металлическая оправа объектива с мягкой внешней и внутренней фаской."""
+    bevel_out = 0.18
+    bevel_in = 0.14
+    pts = [(r_out, base - 0.12), (r_out, top - bevel_out)]
+    for k in range(1, 7):
+        a = math.radians(90 * k / 6)
+        pts.append((r_out - bevel_out + bevel_out * math.cos(a), top - bevel_out + bevel_out * math.sin(a)))
+    pts.append((r_in + bevel_in, top))
+    for k in range(1, 6):
+        a = math.radians(90 + 90 * k / 5)
+        pts.append((r_in + bevel_in + bevel_in * math.cos(a), top - bevel_in + bevel_in * math.sin(a)))
+    pts.append((r_in, base - 0.04))
+    return pts
+
+
+def lens(b, bx, z, r, base=PILL_TOP, coat_k=0.66, inner_k=0.35):
+    """Многоэлементный объектив: точёный обод, ступенчатая бленда, кольца диафрагмы, просветлённая оптика."""
     x, zz = back_pt(bx, z)
-    b.tube(r - 0.38, r, "Y", x, zz, base - 0.4, base + 0.14, "LensChrome", seg=128)
-    b.tube(r - 1.35, r - 0.38, "Y", x, zz, base - 0.4, base + 0.06, "LensBezel", seg=128)
-    rg = r - 1.35
-    g = base + 0.01
-    b.prism(circle(rg, 128, x, zz), "Y", base - 0.5, g, "Dark")
-    b.dome(rg, 0.12, x, zz, g, "Lens", seg=128, rings=10)
-    b.dome(rg * 0.62, 0.06, x, zz, g + 0.07, "LensCoat", seg=96, rings=6)
-    b.dome(rg * 0.24, 0.04, x, zz, g + 0.10, "LensInner", seg=64, rings=4)
+    r_in = r - 0.68
+    rim_top = base + 0.32
+    # 1. Внешняя точёная металлическая оправа (ловит блики по всему кругу)
+    b.lathe(lens_rim_profile(r, r_in, base, rim_top), x, zz, "LensChrome", seg=128)
+    # 2. Тёмная ступенчатая бленда с тонким металлическим разделительным кольцом
+    b.tube(r_in - 0.58, r_in + 0.02, "Y", x, zz, base - 0.18, base + 0.11, "LensBezel", seg=128)
+    b.tube(r_in - 0.72, r_in - 0.56, "Y", x, zz, base - 0.12, base + 0.14, "LensRing", seg=128)
+    rg = r_in - 0.70
+    # 3. Глубокий оптический колодец и внешнее стекло (строго без перекрытия внутренних элементов)
+    g = base + 0.03
+    b.prism(circle(rg + 0.04, 128, x, zz), "Y", base - 0.25, g, "Dark")
+    b.dome(rg, 0.055, x, zz, g, "Lens", seg=128, rings=8)
+    # 4. Под стеклом: яркое металлическое кольцо оправы линзы + купол с сине-фиолетовым просветлением
+    r_coat = rg * coat_k
+    b.tube(r_coat - 0.02, r_coat + 0.22, "Y", x, zz, g + 0.03, g + 0.115, "LensChrome", seg=96)
+    b.dome(r_coat, 0.095, x, zz, g + 0.08, "LensCoat", seg=96, rings=8)
+    # 5. Внутреннее кольцо диафрагмы, глубокий зрачок и центральный оптический блик
+    r_inner = rg * inner_k
+    b.tube(r_inner - 0.02, r_inner + 0.16, "Y", x, zz, g + 0.14, g + 0.195, "LensRing", seg=64)
+    b.dome(r_inner, 0.068, x, zz, g + 0.165, "LensInner", seg=64, rings=6)
+    b.dome(r_inner * 0.42, 0.038, x, zz, g + 0.218, "LensCore", seg=48, rings=4)
 
 
-lens(b, PILL_BX, PILL_Z + LENS_DZ, LENS_R)      # основная 50 Мп — сверху
-lens(b, PILL_BX, PILL_Z - LENS_DZ, LENS_R)      # телевик 2× — снизу
+lens(b, PILL_BX, PILL_Z + LENS_DZ, LENS_R, coat_k=0.68, inner_k=0.37)      # основная 50 Мп f/1.6 — сверху
+lens(b, PILL_BX, PILL_Z - LENS_DZ, LENS_R, coat_k=0.61, inner_k=0.31)      # телевик 50 Мп 2× f/2.2 — снизу
 b.build(parent=root, sharp_angle=60.0)
+
+# Опорные точки центров объективов — для точной 3D-привязки выносок на сайте
+for lname, lz in (("LensMain", PILL_Z + LENS_DZ), ("LensTele", PILL_Z - LENS_DZ)):
+    lx, lzz = back_pt(PILL_BX, lz)
+    anchor = bpy.data.objects.new(lname, None)
+    anchor.location = (lx, PILL_TOP + 0.16, lzz)
+    anchor.parent = root
+    coll().objects.link(anchor)
 
 # Вспышка и микрофон — справа от пилюли, по одной вертикальной оси
 pill_right = PILL_BX + PILL_W / 2

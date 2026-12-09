@@ -219,6 +219,22 @@ export function createStage(canvas, createModel, { forceFallback = false, fitCan
     return { fallback };
   })();
 
+  const projV = new THREE.Vector3();
+  function project(obj) {
+    if (!obj || !modelReady) return null;
+    phone.updateMatrixWorld(true);
+    if (obj.isObject3D) obj.getWorldPosition(projV);
+    else projV.copy(obj).applyMatrix4(modelRoot.matrixWorld);
+    projV.project(camera);
+    const w = fitCanvas ? canvas.clientWidth || 1 : window.innerWidth;
+    const h = fitCanvas ? canvas.clientHeight || 1 : window.innerHeight;
+    return {
+      x: (projV.x * 0.5 + 0.5) * w,
+      y: (-projV.y * 0.5 + 0.5) * h,
+      z: projV.z,
+    };
+  }
+
   return {
     ready,
     renderer,
@@ -227,6 +243,7 @@ export function createStage(canvas, createModel, { forceFallback = false, fitCan
       for (const k in values) if (k in target && Number.isFinite(values[k])) target[k] = values[k];
     },
     snap,
+    project,
     setPointer(x, y) { pointer.tx = x; pointer.ty = y; },
     setActive(v) {
       wantActive = v;

@@ -41,13 +41,35 @@
   <a class="skip-link" href="#main">Перейти к содержанию</a>
 
   <div class="loader m-loader" id="loader" role="status" aria-live="polite">
-    <span class="m-loader__dot" aria-hidden="true"></span>
+    <svg class="m-loader__mark" viewBox="0 0 64 24" aria-hidden="true">
+      <circle class="m-loader__o1" cx="10" cy="12" r="8.2"/>
+      <path class="m-loader__x1" d="M28 6.5l8 11"/>
+      <path class="m-loader__x2" d="M36 6.5l-8 11"/>
+      <circle class="m-loader__o2" cx="54" cy="12" r="8.2"/>
+    </svg>
     <span class="loader__label mono">OY 0X7 Essential</span>
+    <span class="m-loader__track" aria-hidden="true"><i class="m-loader__bar"></i></span>
   </div>
 
   <div class="m-bg" aria-hidden="true"></div>
   <div class="m-dim" aria-hidden="true"></div>
   <canvas class="stage" id="stage" aria-hidden="true"></canvas>
+
+  <!-- Выносные линии к 3D-объективам в сцене «Камеры» -->
+  <svg class="m-cam-lines" id="cam-lines" aria-hidden="true" focusable="false">
+    <g class="m-cam-line" data-cam-line="main">
+      <path class="m-cam-line__halo" d="" />
+      <path class="m-cam-line__path" d="" />
+      <circle class="m-cam-line__ring" cx="0" cy="0" r="8" />
+      <circle class="m-cam-line__dot" cx="0" cy="0" r="3" />
+    </g>
+    <g class="m-cam-line" data-cam-line="tele">
+      <path class="m-cam-line__halo" d="" />
+      <path class="m-cam-line__path" d="" />
+      <circle class="m-cam-line__ring" cx="0" cy="0" r="8" />
+      <circle class="m-cam-line__dot" cx="0" cy="0" r="3" />
+    </g>
+  </svg>
 
   <header class="site-header" id="top">
     <!--#gnav-->
@@ -57,8 +79,10 @@
   <nav class="m-rail" aria-label="Сцены страницы">
     <a href="#hero" aria-label="Начало" aria-current="location"></a>
     <a href="#form" aria-label="Корпус"></a>
+    <a href="#screen" aria-label="Экран"></a>
     <a href="#edges" aria-label="Грани"></a>
     <a href="#eyes" aria-label="Камеры"></a>
+    <a href="#power" aria-label="Питание"></a>
     <a href="#studio" aria-label="Цвета и осмотр"></a>
     <a href="#buy" aria-label="Купить"></a>
   </nav>
@@ -68,14 +92,17 @@
     <section class="m-s m-s--hero" id="hero" aria-labelledby="hero-title">
       <div class="m-wrap">
         <div class="m-col">
-          <p class="m-k">OY 0X7&nbsp;Essential · весна 2038</p>
-          <h1 class="m-h1" id="hero-title">Просто телефон.</h1>
-          <p class="m-p">Без&nbsp;титана, без&nbsp;двухсот мегапикселей и&nbsp;без&nbsp;кредита на&nbsp;три года.</p>
-          <p class="m-hero__price">
+          <p class="m-k" data-intro="1">OY 0X7&nbsp;Essential · весна 2038</p>
+          <h1 class="m-h1" id="hero-title" data-intro="2">
+            <span class="m-h1__line"><span>Просто</span></span>
+            <span class="m-h1__line"><span>телефон.</span></span>
+          </h1>
+          <p class="m-p" data-intro="3">Без&nbsp;титана, без&nbsp;двухсот мегапикселей и&nbsp;без&nbsp;кредита на&nbsp;три года.</p>
+          <p class="m-hero__price" data-intro="4">
             <span>от&nbsp;<b>$319</b></span>
             <small>€369 · C$439 · 3&nbsp;690&nbsp;kr</small>
           </p>
-          <div class="m-hero__cta">
+          <div class="m-hero__cta" data-intro="5">
             <a class="btn btn--accent" href="#buy">Выбрать</a>
             <a class="btn btn--ghost" href="/0x7e/specs/">Характеристики</a>
           </div>
@@ -99,7 +126,23 @@
       </div>
     </section>
 
-    <!-- 3. ГРАНИ: РУБИЛЬНИК · ФОНАРЬ · 3,5 ММ -->
+    <!-- 3. ЭКРАН -->
+    <section class="m-s m-s--screen" id="screen" aria-labelledby="screen-title">
+      <div class="m-wrap">
+        <div class="m-col" data-reveal>
+          <p class="m-k">Экран · 6,4″ LTPO</p>
+          <h2 class="m-h2" id="screen-title">Плоский. Без&nbsp;водопадов.</h2>
+          <p class="m-p">Симметричные рамки 1,7&nbsp;мм, матовый «Антиблик&nbsp;3» и&nbsp;ни&nbsp;одной просьбы войти в&nbsp;аккаунт при&nbsp;первом включении.</p>
+          <div class="m-pills" role="radiogroup" aria-label="Состояние экрана" data-screen-demo>
+            <button type="button" class="m-pill-btn" role="radio" data-value="lock" aria-checked="true">Блокировка</button>
+            <button type="button" class="m-pill-btn" role="radio" data-value="setup" aria-checked="false" tabindex="-1">Первый запуск</button>
+          </div>
+          <p class="m-whisper">1–144&nbsp;Гц · 3800&nbsp;нит · CamelOS&nbsp;4 Horizon</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. ГРАНИ: РУБИЛЬНИК · ФОНАРЬ · 3,5 ММ -->
     <section class="m-s m-s--edges" id="edges" aria-labelledby="edges-title">
       <div class="m-wrap">
         <div class="m-col" data-reveal>
@@ -141,19 +184,62 @@
       </div>
     </section>
 
-    <!-- 4. СПИНКА И КАМЕРЫ -->
+    <!-- 5. КАМЕРЫ (МАКРО-ЗУМ + АНИМИРОВАННЫЕ ВЫНОСКИ К ОБЪЕКТИВАМ) -->
     <section class="m-s m-s--eyes" id="eyes" aria-labelledby="eyes-title">
       <div class="m-wrap">
-        <div class="m-col" data-reveal>
-          <p class="m-k">Спинка</p>
-          <h2 class="m-h2" id="eyes-title">Две камеры. Обе настоящие.</h2>
-          <p class="m-p">Ни&nbsp;одной затычки на&nbsp;два мегапикселя ради красоты. И&nbsp;да&nbsp;— он&nbsp;не&nbsp;дорисовывает Луну, а&nbsp;снимает то,&nbsp;что перед&nbsp;вами. Извините.</p>
-          <p class="m-whisper">Выступ 0,9&nbsp;мм · 50&nbsp;Мп + 2× · стерео «Объём» для&nbsp;0X6&nbsp;Texas</p>
+        <div class="m-col m-col--eyes">
+          <div class="m-eyes__head" data-reveal>
+            <p class="m-k">Оптика · выступ 0,9&nbsp;мм</p>
+            <h2 class="m-h2" id="eyes-title">Две камеры. Обе настоящие.</h2>
+          </div>
+
+          <div class="m-cam-stack">
+            <article class="m-cam-item" data-cam-item="main">
+              <p class="m-cam-item__mp mono">50&nbsp;Мп</p>
+              <h3 class="m-cam-item__title" data-cam-anchor="main">Основная камера</h3>
+              <ul class="m-cam-item__list">
+                <li>Фокусное 24&nbsp;мм · сенсор 1/1,3″</li>
+                <li>Диафрагма f/1.6 · оптическая стабилизация</li>
+                <li>Антибликовое просветление линз</li>
+                <li>Видео 4K&nbsp;120&nbsp;к/с · честный RAW</li>
+              </ul>
+            </article>
+
+            <article class="m-cam-item" data-cam-item="tele">
+              <p class="m-cam-item__mp mono">50&nbsp;Мп</p>
+              <h3 class="m-cam-item__title" data-cam-anchor="tele">Телеобъектив 2×</h3>
+              <ul class="m-cam-item__list">
+                <li>Фокусное 48&nbsp;мм · оптический зум 2×</li>
+                <li>Диафрагма f/2.2 · OIS</li>
+                <li>Режимы «Портрет» и&nbsp;стерео «Объём»</li>
+                <li>База 13,5&nbsp;мм для&nbsp;0X6&nbsp;Texas</li>
+              </ul>
+            </article>
+          </div>
+
+          <p class="m-eyes__irony">Ни&nbsp;одной затычки на&nbsp;два мегапикселя ради красоты. Луну не&nbsp;дорисовывает. Извините.</p>
         </div>
       </div>
     </section>
 
-    <!-- 5. СТУДИЯ 360° И ПЯТЬ ОТТЕНКОВ -->
+    <!-- 6. ПИТАНИЕ И QI2.2 -->
+    <section class="m-s m-s--power" id="power" aria-labelledby="power-title">
+      <div class="m-wrap">
+        <div class="m-col" data-reveal>
+          <p class="m-k">Питание · Cesium&nbsp;7</p>
+          <h2 class="m-h2" id="power-title">Зарядка. Любая.</h2>
+          <p class="m-p">Мы&nbsp;убрали зарядку сквозь металл, потому что она требовала нашу плиту. Теперь подойдёт та,&nbsp;что уже лежит у&nbsp;вас на&nbsp;тумбочке.</p>
+          <p class="m-dim-tag">
+            <span><b>5600</b>&nbsp;мАч</span>
+            <span><b>45</b>&nbsp;Вт</span>
+            <span>Qi2.2&nbsp;<b>15</b>&nbsp;Вт</span>
+            <span><b>2</b>&nbsp;нм</span>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. СТУДИЯ 360° И ПЯТЬ ОТТЕНКОВ -->
     <section class="m-s m-s--studio" id="studio" aria-labelledby="studio-title">
       <div class="m-studio__top">
         <p class="m-k">Четыре спокойных. Один&nbsp;— нет.</p>
@@ -180,7 +266,7 @@
       </div>
     </section>
 
-    <!-- 6. ПОКУПКА -->
+    <!-- 8. ПОКУПКА -->
     <section class="m-s m-s--buy" id="buy" aria-labelledby="buy-title">
       <div class="m-wrap">
         <div class="m-buy" data-reveal>
