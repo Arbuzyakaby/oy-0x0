@@ -14,6 +14,57 @@ if (hashId && OLD_IDS.includes(hashId)) location.replace(`/0x0/${location.search
 const root = document.documentElement;
 const reduce = matchMedia('(prefers-reduced-motion: reduce)');
 
+/* ---------- Баннер «Фестиваль Новинок 2038»: параллакс и пауза ---------- */
+
+const fest = document.getElementById('festival');
+if (fest) {
+  const toggle = fest.querySelector('[data-fest-toggle]');
+  let paused = reduce.matches;
+
+  const syncPause = () => {
+    fest.classList.toggle('is-paused', paused);
+    if (toggle) {
+      toggle.setAttribute('aria-pressed', String(paused));
+      toggle.setAttribute('aria-label', paused ? 'Возобновить анимацию баннера' : 'Приостановить анимацию баннера');
+    }
+    if (paused) {
+      fest.style.setProperty('--mx', '0');
+      fest.style.setProperty('--my', '0');
+    }
+  };
+  syncPause();
+
+  toggle?.addEventListener('click', () => {
+    paused = !paused;
+    syncPause();
+  });
+
+  // Мягкий 3D-параллакс от указателя на десктопе
+  if (matchMedia('(pointer: fine)').matches) {
+    let tx = 0, ty = 0, cx = 0, cy = 0, raf = 0;
+    const tick = () => {
+      raf = 0;
+      if (paused) return;
+      cx += (tx - cx) * 0.1;
+      cy += (ty - cy) * 0.1;
+      fest.style.setProperty('--mx', cx.toFixed(4));
+      fest.style.setProperty('--my', cy.toFixed(4));
+      if (Math.abs(tx - cx) > 0.002 || Math.abs(ty - cy) > 0.002) {
+        raf = requestAnimationFrame(tick);
+      }
+    };
+    const wake = () => { if (!raf && !paused) raf = requestAnimationFrame(tick); };
+    fest.addEventListener('pointermove', (e) => {
+      if (paused) return;
+      const r = fest.getBoundingClientRect();
+      tx = ((e.clientX - r.left) / r.width) * 2 - 1;
+      ty = ((e.clientY - r.top) / r.height) * 2 - 1;
+      wake();
+    }, { passive: true });
+    fest.addEventListener('pointerleave', () => { tx = 0; ty = 0; wake(); });
+  }
+}
+
 /* ---------- Появление: плитки и секции мягко выходят при прокрутке ---------- */
 
 if ('IntersectionObserver' in window && !reduce.matches) {

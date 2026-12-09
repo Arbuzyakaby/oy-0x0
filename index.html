@@ -49,6 +49,160 @@
   <main id="main">
     <h1 class="sr-only">Fyr и&nbsp;телефоны OY</h1>
 
+    <section class="fest" id="festival" aria-labelledby="fest-title" data-theme="emerald">
+      <script>
+        try {
+          var t = ['emerald', 'crimson', 'cobalt'];
+          var prev = sessionStorage.getItem('oy-fest-theme');
+          var idx = prev === null ? Math.floor(Math.random() * t.length) : (Number(prev) + 1) % t.length;
+          sessionStorage.setItem('oy-fest-theme', String(idx));
+          document.getElementById('festival').dataset.theme = t[idx];
+        } catch (e) {}
+      </script>
+
+      <div class="fest__grid">
+        <!-- 1. Левая высокая колонка: Fyr Osmium X0 -->
+        <a class="fest__cell fest__cell--left" href="/fyr/" aria-label="Fyr Osmium X0">
+          <span class="fest__aura" aria-hidden="true"></span>
+          <img class="fest__img fest__img--float-a" src="/img/home/osmium-1x.webp" srcset="/img/home/osmium-1x.webp 1x, /img/home/osmium.webp 2x" width="324" height="633" alt="" fetchpriority="high" decoding="async">
+        </a>
+
+        <!-- 2. Верхний левый акцент: OY 0X010 — возвращение к корням -->
+        <a class="fest__cell fest__cell--top-l" href="/0x010/" aria-label="OY 0X010 — возвращение к корням">
+          <span class="fest__frame" aria-hidden="true">
+            <img class="fest__img fest__img--float-b" src="/img/home/0x010-1x.webp" srcset="/img/home/0x010-1x.webp 1x, /img/home/0x010.webp 2x" width="255" height="589" alt="" fetchpriority="high" decoding="async">
+          </span>
+        </a>
+
+        <!-- 3. Нижний левый паттерн: живая мозаика смартфонов OY -->
+        <div class="fest__cell fest__cell--mosaic" aria-hidden="true">
+          <div class="fest__mosaic-track">
+            <div class="fest__mosaic-row">
+              <img src="/img/home/0x6-1x.webp" width="245" height="582" alt="" decoding="async">
+              <img src="/img/home/0x010-1x.webp" width="255" height="589" alt="" decoding="async">
+              <img src="/img/home/0x6plus-1x.webp" width="245" height="584" alt="" decoding="async">
+              <img src="/img/home/0x6q-1x.webp" width="250" height="587" alt="" decoding="async">
+              <img src="/img/home/0x6-1x.webp" width="245" height="582" alt="" decoding="async">
+              <img src="/img/home/0x010-1x.webp" width="255" height="589" alt="" decoding="async">
+            </div>
+            <div class="fest__mosaic-row fest__mosaic-row--alt">
+              <img src="/img/home/0x6e-1x.webp" width="248" height="581" alt="" decoding="async">
+              <img src="/img/home/h1-1x.webp" width="208" height="474" alt="" decoding="async">
+              <img src="/img/home/0x6ultra-1x.webp" width="320" height="596" alt="" decoding="async">
+              <img src="/img/home/0x6-1x.webp" width="245" height="582" alt="" decoding="async">
+              <img src="/img/home/0x6e-1x.webp" width="248" height="581" alt="" decoding="async">
+              <img src="/img/home/h1-1x.webp" width="208" height="474" alt="" decoding="async">
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. Узкая графическая лента-ритм -->
+        <div class="fest__cell fest__cell--strip" aria-hidden="true">
+          <div class="fest__strip-track">
+            <span class="fest__arc"></span><span class="fest__arc"></span>
+            <span class="fest__arc"></span><span class="fest__arc"></span>
+            <span class="fest__arc"></span><span class="fest__arc"></span>
+            <span class="fest__arc"></span><span class="fest__arc"></span>
+          </div>
+        </div>
+
+        <!-- 5. Центральный верхний квадрат: праздничная эмблема OY 0X0 -->
+        <div class="fest__cell fest__cell--emblem" aria-hidden="true">
+          <svg class="fest__logo" viewBox="0 0 280 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <pattern id="fest-stripes" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(-40)">
+                <rect width="12" height="12" fill="var(--f-p1)"/>
+                <rect width="5.5" height="12" fill="var(--f-p3)"/>
+              </pattern>
+              <pattern id="fest-dots" width="12" height="12" patternUnits="userSpaceOnUse">
+                <rect width="12" height="12" fill="var(--f-p2)"/>
+                <circle cx="6" cy="6" r="3" fill="var(--f-p3)"/>
+              </pattern>
+              <pattern id="fest-checks" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(28)">
+                <rect width="14" height="14" fill="var(--f-p1)"/>
+                <rect width="7" height="7" fill="var(--f-p2)"/>
+                <rect x="7" y="7" width="7" height="7" fill="var(--f-p3)"/>
+              </pattern>
+            </defs>
+            <!-- Левое «0» — полосы и дуга -->
+            <g class="fest__logo-o1">
+              <circle cx="64" cy="92" r="44" fill="url(#fest-stripes)"/>
+              <circle cx="64" cy="92" r="20" fill="var(--f-cream)"/>
+              <path d="M64 48 A44 44 0 0 1 108 92 L84 92 A20 20 0 0 0 64 72 Z" fill="var(--f-p2)"/>
+            </g>
+            <!-- Центральный «X» — секретный узел -->
+            <g class="fest__logo-x">
+              <rect x="129" y="54" width="22" height="76" rx="11" transform="rotate(42 140 92)" fill="url(#fest-checks)"/>
+              <rect x="129" y="54" width="22" height="76" rx="11" transform="rotate(-42 140 92)" fill="var(--f-p1)"/>
+              <circle cx="140" cy="92" r="7" fill="var(--f-cream)"/>
+            </g>
+            <!-- Правое «0» — горох и сектор -->
+            <g class="fest__logo-o2">
+              <circle cx="216" cy="92" r="44" fill="url(#fest-dots)"/>
+              <circle cx="216" cy="92" r="20" fill="var(--f-cream)"/>
+              <path d="M216 136 A44 44 0 0 1 172 92 L196 92 A20 20 0 0 0 216 112 Z" fill="var(--f-p1)"/>
+            </g>
+            <!-- Декоративная искра-год -->
+            <text x="140" y="164" text-anchor="middle" class="fest__logo-year">2038</text>
+          </svg>
+        </div>
+
+        <!-- 6. Главный текстовый блок: Фестиваль Новинок 2038 -->
+        <div class="fest__cell fest__cell--hero">
+          <p class="fest__eyebrow">0X7 · Секретные проекты · Возвращение к&nbsp;корням</p>
+          <h2 class="fest__title" id="fest-title">Фестиваль Новинок 2038.</h2>
+          <p class="fest__copy">Линейка&nbsp;0X7 и&nbsp;проекты из&nbsp;закрытых лабораторий уже на&nbsp;пороге&nbsp;— возвращение к&nbsp;корням, каким его ещё не&nbsp;видели.</p>
+          <p class="fest__cta">
+            <a class="pill fest__pill" href="#fyr">Смотреть витрину</a>
+            <a class="fest__link" href="/0x0/">С&nbsp;чего всё началось</a>
+          </p>
+        </div>
+
+        <!-- 7. Верхний правый центр: Fyr KBook 1 -->
+        <a class="fest__cell fest__cell--laptop" href="/fyr/kbook/" aria-label="Fyr KBook 1">
+          <span class="fest__kbook-glow" aria-hidden="true"></span>
+          <img class="fest__img fest__img--float-c" src="/img/home/kbook-1x.webp" srcset="/img/home/kbook-1x.webp 1x, /img/home/kbook.webp 2x" width="539" height="394" alt="" fetchpriority="high" decoding="async">
+        </a>
+
+        <!-- 8. Нижний правый центр: диагональный веер телефонов OY -->
+        <a class="fest__cell fest__cell--fan" href="#phones" aria-label="Линейка смартфонов OY">
+          <div class="fest__fan">
+            <img class="fest__fan-item fest__fan-item--1" src="/img/home/0x6ultra-1x.webp" srcset="/img/home/0x6ultra-1x.webp 1x, /img/home/0x6ultra.webp 2x" width="320" height="596" alt="" decoding="async">
+            <img class="fest__fan-item fest__fan-item--2" src="/img/home/0x6-1x.webp" srcset="/img/home/0x6-1x.webp 1x, /img/home/0x6.webp 2x" width="245" height="582" alt="" decoding="async">
+            <img class="fest__fan-item fest__fan-item--3" src="/img/home/0x6plus-1x.webp" srcset="/img/home/0x6plus-1x.webp 1x, /img/home/0x6plus.webp 2x" width="245" height="584" alt="" decoding="async">
+          </div>
+        </a>
+
+        <!-- 9. Узкая высокая колонка справа: OY 0X5 Halo -->
+        <a class="fest__cell fest__cell--tall" href="/0x5halo/" aria-label="OY 0X5 Halo">
+          <img class="fest__img fest__img--float-d" src="/img/home/0x5halo-1x.webp" srcset="/img/home/0x5halo-1x.webp 1x, /img/home/0x5halo.webp 2x" width="234" height="592" alt="" decoding="async">
+        </a>
+
+        <!-- 10. Правый верхний угол: каскад умных очков OY 0X6 Texas -->
+        <a class="fest__cell fest__cell--cascade" href="/0x6texas/" aria-label="Умные очки OY 0X6 Texas">
+          <div class="fest__cascade-track" aria-hidden="true">
+            <img src="/img/home/0x6texas-1x.webp" width="436" height="152" alt="" decoding="async">
+            <img src="/img/home/0x6texas-1x.webp" width="436" height="152" alt="" decoding="async">
+            <img src="/img/home/0x6texas-1x.webp" width="436" height="152" alt="" decoding="async">
+            <img src="/img/home/0x6texas-1x.webp" width="436" height="152" alt="" decoding="async">
+            <img src="/img/home/0x6texas-1x.webp" width="436" height="152" alt="" decoding="async">
+            <img src="/img/home/0x6texas-1x.webp" width="436" height="152" alt="" decoding="async">
+          </div>
+        </a>
+
+        <!-- 11. Правый нижний угол: дуэт Fyr H1 и OY 0X6Q -->
+        <a class="fest__cell fest__cell--pair" href="/0x6q/" aria-label="OY 0X6Q и Fyr H1">
+          <img class="fest__pair-a" src="/img/home/h1-1x.webp" srcset="/img/home/h1-1x.webp 1x, /img/home/h1.webp 2x" width="208" height="474" alt="" decoding="async">
+          <img class="fest__pair-b" src="/img/home/0x6q-1x.webp" srcset="/img/home/0x6q-1x.webp 1x, /img/home/0x6q.webp 2x" width="250" height="587" alt="" decoding="async">
+        </a>
+      </div>
+
+      <button class="fest__toggle" type="button" data-fest-toggle aria-pressed="false" aria-label="Приостановить анимацию баннера">
+        <svg class="fest__ico-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="5.5" width="3.2" height="13" rx="1.2"/><rect x="13.8" y="5.5" width="3.2" height="13" rx="1.2"/></svg>
+        <svg class="fest__ico-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5.8l10 6.2-10 6.2z"/></svg>
+      </button>
+    </section>
+
     <section class="tiles" id="fyr" aria-label="Устройства Fyr и телефоны OY">
       <article class="tile tile--hero tile--x010">
         <div class="tile__text">
