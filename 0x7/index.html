@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="ru" data-x7 data-color="graphite">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>OY 0X7 — тридцатый. без лишнего</title>
+  <meta name="description" content="OY 0X7 — 30-й смартфон OY (весна 2038). От $639: Fyr GP50, впервые CPix Lite в базовой линейке, две камеры (200 Мп + 50 Мп ширик), тепловизор и лазерный дальномер «Спектр» в знаке X, два трёхпозиционных «Рубильника», Tesseract 7 и 5800 мАч. Концепт.">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#ECEEF1">
+  <link rel="canonical" href="https://oy0x.online/0x7/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="OY">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:url" content="https://oy0x.online/0x7/">
+  <meta property="og:title" content="OY 0X7 — тридцатый. без лишнего">
+  <meta property="og:description" content="30-й смартфон OY. Fyr GP50, CPix Lite без выреза, две камеры и блок «Спектр» (тепловизор + дальномер) в знаке X, два трёхпозиционных «Рубильника». От $639. Концепт.">
+  <meta property="og:image" content="https://oy0x.online/og-0x7.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="OY 0X7 цвета «Графит» с горизонтальной капсулой ○X○, германиевым окном «Спектра» и двумя рубильниками">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; worker-src 'self' blob:; form-action 'none'; base-uri 'none'; object-src 'none';">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23202329'/%3E%3Ccircle cx='18' cy='32' r='8.5' fill='none' stroke='%23F2F2EE' stroke-width='3.5'/%3E%3Ccircle cx='46' cy='32' r='8.5' fill='none' stroke='%23F2F2EE' stroke-width='3.5'/%3E%3Cpath d='M28 26l8 12M36 26l-8 12' stroke='%23D1862C' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E">
+
+  <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/fonts.css">
+  <link rel="stylesheet" href="/css/core.css">
+  <link rel="stylesheet" href="/css/0x7.css">
+
+  <script>document.documentElement.classList.add('js');try{var c=localStorage.getItem('oy-x7-color');if(/^(graphite|limestone|indigo|moss|bordeaux)$/.test(c))document.documentElement.dataset.color=c}catch(e){}</script>
+  <script type="module" src="/js/pages/0x7.js"></script>
+</head>
+<body>
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7.5 3v5.5c0 4.4-3.2 8.2-7.5 9.5-4.3-1.3-7.5-5.1-7.5-9.5V6z"/></symbol>
+    </defs>
+  </svg>
+
+  <a class="skip-link" href="#main">Перейти к содержанию</a>
+
+  <div class="loader m-loader" id="loader" role="status" aria-live="polite">
+    <svg class="m-loader__mark" viewBox="0 0 64 24" aria-hidden="true">
+      <circle class="m-loader__o1" cx="10" cy="12" r="8.2"/>
+      <path class="m-loader__x1" d="M28 6.5l8 11"/>
+      <path class="m-loader__x2" d="M36 6.5l-8 11"/>
+      <circle class="m-loader__o2" cx="54" cy="12" r="8.2"/>
+    </svg>
+    <span class="loader__label mono">OY 0X7 · №30</span>
+    <span class="m-loader__track" aria-hidden="true"><i class="m-loader__bar"></i></span>
+  </div>
+
+  <div class="m-bg" aria-hidden="true"></div>
+  <div class="m-dim" aria-hidden="true"></div>
+  <canvas class="stage" id="stage" aria-hidden="true"></canvas>
+
+  <!-- Выносные линии к 3D-модулям капсулы ○X○ в сцене «Оптика и Спектр» -->
+  <svg class="m-cam-lines" id="cam-lines" aria-hidden="true" focusable="false">
+    <g class="m-cam-line" data-cam-line="main">
+      <path class="m-cam-line__halo" d="" />
+      <path class="m-cam-line__path" d="" />
+      <circle class="m-cam-line__ring" cx="0" cy="0" r="8" />
+      <circle class="m-cam-line__dot" cx="0" cy="0" r="3" />
+    </g>
+    <g class="m-cam-line" data-cam-line="spectrum">
+      <path class="m-cam-line__halo" d="" />
+      <path class="m-cam-line__path" d="" />
+      <circle class="m-cam-line__ring" cx="0" cy="0" r="8" />
+      <circle class="m-cam-line__dot" cx="0" cy="0" r="3" />
+    </g>
+    <g class="m-cam-line" data-cam-line="wide">
+      <path class="m-cam-line__halo" d="" />
+      <path class="m-cam-line__path" d="" />
+      <circle class="m-cam-line__ring" cx="0" cy="0" r="8" />
+      <circle class="m-cam-line__dot" cx="0" cy="0" r="3" />
+    </g>
+  </svg>
+
+  <header class="site-header" id="top">
+    <!--#gnav-->
+    <a class="btn btn--accent btn--sm" href="#buy">от&nbsp;$639</a>
+  </header>
+
+  <nav class="m-rail" aria-label="Сцены страницы">
+    <a href="#hero" aria-label="Начало" aria-current="location"></a>
+    <a href="#form" aria-label="Корпус"></a>
+    <a href="#cpix" aria-label="CPix Lite"></a>
+    <a href="#edges" aria-label="Два рубильника и фонарь"></a>
+    <a href="#eyes" aria-label="Камеры и Спектр"></a>
+    <a href="#spectrum" aria-label="Тепловизор и дальномер"></a>
+    <a href="#chip" aria-label="Fyr GP50 и Tesseract 7"></a>
+    <a href="#power" aria-label="Питание"></a>
+    <a href="#studio" aria-label="Цвета и осмотр"></a>
+    <a href="#buy" aria-label="Купить"></a>
+  </nav>
+
+  <main id="main">
+    <!-- 1. ВХОД -->
+    <section class="m-s m-s--hero" id="hero" aria-labelledby="hero-title">
+      <div class="m-wrap">
+        <div class="m-col">
+          <p class="m-k" data-intro="1">OY 0X7 · весна 2038 · 30-й смартфон OY</p>
+          <h1 class="m-h1" id="hero-title" data-intro="2">
+            <span class="m-h1__line"><span>Тридцатый.</span></span>
+            <span class="m-h1__line"><span>Без&nbsp;лишнего.</span></span>
+          </h1>
+          <p class="m-p" data-intro="3">Мы&nbsp;убрали цветную спинку и&nbsp;молодёжный шум. Поставили Fyr&nbsp;GP50, сплошной экран с&nbsp;CPix&nbsp;Lite, два рубильника и&nbsp;тепловизор с&nbsp;дальномером прямо в&nbsp;знак&nbsp;X.</p>
+          <p class="m-hero__price" data-intro="4">
+            <span>от&nbsp;<b>$639</b></span>
+            <small>€729 · C$869 · 7&nbsp;290&nbsp;kr</small>
+          </p>
+          <div class="m-hero__cta" data-intro="5">
+            <a class="btn btn--accent" href="#buy">Выбрать</a>
+            <a class="btn btn--ghost" href="/0x7/specs/">Характеристики</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. СИЛУЭТ -->
+    <section class="m-s m-s--form" id="form" aria-labelledby="form-title">
+      <div class="m-wrap">
+        <div class="m-col" data-reveal>
+          <p class="m-k">Силуэт · без «Хамелеона»</p>
+          <h2 class="m-h2" id="form-title">Металл, матовое стекло и&nbsp;спокойный характер.</h2>
+          <p class="m-p">Базовый OY вырос. Отказ от&nbsp;электрохромного слоя 0X6 удешевил телефон на&nbsp;$160 и&nbsp;освободил место под&nbsp;аккумулятор 5800&nbsp;мАч, CPix&nbsp;Lite и&nbsp;германиевый модуль «Спектр».</p>
+          <p class="m-dim-tag">
+            <span><b>7,1</b>&nbsp;мм</span>
+            <span><b>176</b>&nbsp;г</span>
+            <span>IP68</span>
+            <span><b>5</b>&nbsp;спокойных цветов</span>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. ЭКРАН + CPIX LITE -->
+    <section class="m-s m-s--cpix" id="cpix" aria-labelledby="cpix-title">
+      <div class="m-wrap">
+        <div class="m-col" data-reveal>
+          <p class="m-k">Экран 6,36″ · впервые CPix&nbsp;Lite</p>
+          <h2 class="m-h2" id="cpix-title">Ноль вырезов. Впервые в&nbsp;базовом&nbsp;OY.</h2>
+          <p class="m-p">Сдвижной блок пикселей на&nbsp;магнитном приводе и&nbsp;пьезоподъём 32-мегапиксельной камеры за&nbsp;45&nbsp;мс. Без&nbsp;моторчиков, без&nbsp;дырки в&nbsp;экране&nbsp;— и&nbsp;камера обесточена, пока окно закрыто.</p>
+          <div class="m-pills" role="radiogroup" aria-label="Состояние CPix Lite" data-cpix-toggle>
+            <button type="button" class="m-pill-btn" role="radio" data-value="closed" aria-checked="true">Закрыто · сплошной экран</button>
+            <button type="button" class="m-pill-btn" role="radio" data-value="open" aria-checked="false" tabindex="-1">Открыть CPix&nbsp;Lite (45&nbsp;мс)</button>
+          </div>
+          <div class="m-veko" data-veko aria-live="polite">
+            <span class="m-veko__dot" aria-hidden="true"></span>
+            <span data-veko-text>Журнал «Веко»: <b>камера обесточена</b> · Tesseract&nbsp;7</span>
+          </div>
+          <p class="m-whisper">1–144&nbsp;Гц · 5500&nbsp;нит · рамки 1,3&nbsp;мм · «Антиблик&nbsp;4»</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. ГРАНИ: ДВА ТРЁХПОЗИЦИОННЫХ РУБИЛЬНИКА И ФОНАРЬ -->
+    <section class="m-s m-s--edges" id="edges" aria-labelledby="edges-title">
+      <div class="m-wrap">
+        <div class="m-col" data-reveal>
+          <p class="m-k">Грани · аппаратный контроль</p>
+          <h2 class="m-h2" id="edges-title">Два рубильника. Шесть честных состояний.</h2>
+
+          <div class="m-seg" role="radiogroup" aria-label="Грань телефона" data-edge-tabs>
+            <button type="button" role="radio" data-value="switches" aria-checked="true">Два рубильника</button>
+            <button type="button" role="radio" data-value="torch" aria-checked="false" tabindex="-1">Фонарь 5000&nbsp;м</button>
+          </div>
+
+          <div class="m-edge-panel" data-edge-panel="switches">
+            <p class="m-p">На&nbsp;левой грани стоят два независимых трёхпозиционных выключателя. Каждый физически разрывает питание на&nbsp;плате.</p>
+            <div class="m-sw-stack">
+              <div class="m-sw-card">
+                <div class="m-sw-card__head">
+                  <span class="m-sw-card__title"><i style="--sw-dot:#C8102E"></i>01 · «Эфир»</span>
+                  <span class="m-sw-card__label" data-sw-net-label>Всё включено</span>
+                </div>
+                <div class="m-pills" role="radiogroup" aria-label="Рубильник Эфир" data-sw-net>
+                  <button type="button" class="m-pill-btn" role="radio" data-value="1" aria-checked="false" tabindex="-1">Без&nbsp;радио</button>
+                  <button type="button" class="m-pill-btn" role="radio" data-value="0" aria-checked="true">Середина</button>
+                  <button type="button" class="m-pill-btn" role="radio" data-value="-1" aria-checked="false" tabindex="-1">Только сеть</button>
+                </div>
+              </div>
+
+              <div class="m-sw-card">
+                <div class="m-sw-card__head">
+                  <span class="m-sw-card__title"><i style="--sw-dot:#D1862C"></i>02 · «Органы»</span>
+                  <span class="m-sw-card__label" data-sw-sense-label>Всё включено</span>
+                </div>
+                <div class="m-pills" role="radiogroup" aria-label="Рубильник Органы" data-sw-sense>
+                  <button type="button" class="m-pill-btn" role="radio" data-value="1" aria-checked="false" tabindex="-1">Без&nbsp;микр.</button>
+                  <button type="button" class="m-pill-btn" role="radio" data-value="0" aria-checked="true">Середина</button>
+                  <button type="button" class="m-pill-btn" role="radio" data-value="-1" aria-checked="false" tabindex="-1">Тишина</button>
+                </div>
+              </div>
+            </div>
+            <p class="m-note" aria-live="polite" data-sw-note>Обе цепи замкнуты. Щёлкните любой рубильник и&nbsp;посмотрите на&nbsp;левую грань модели.</p>
+          </div>
+
+          <div class="m-edge-panel" data-edge-panel="torch" hidden>
+            <p class="m-p">Сигнальный фонарь на&nbsp;верхней грани рядом с&nbsp;ИК-портом: 5000&nbsp;метров красного света&nbsp;— память о&nbsp;том, с&nbsp;чего восемь спасателей начали OY.</p>
+            <div class="m-pills" role="radiogroup" aria-label="Режим фонаря" data-torch>
+              <button type="button" class="m-pill-btn" role="radio" data-value="off" aria-checked="true">Выкл</button>
+              <button type="button" class="m-pill-btn" role="radio" data-value="white" aria-checked="false" tabindex="-1">Белый</button>
+              <button type="button" class="m-pill-btn" role="radio" data-value="red" aria-checked="false" tabindex="-1">Красный</button>
+              <button type="button" class="m-pill-btn" role="radio" data-value="sos" aria-checked="false" tabindex="-1">SOS</button>
+            </div>
+            <p class="m-note" aria-live="polite" data-torch-note>Фонарь выключен. Включите красный&nbsp;— студия притушит свет.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. ОПТИКА И «СПЕКТР» (МАКРО-ЗУМ + ТРИ ВЫНОСКИ) -->
+    <section class="m-s m-s--eyes" id="eyes" aria-labelledby="eyes-title">
+      <div class="m-wrap">
+        <div class="m-col m-col--eyes">
+          <div class="m-eyes__head" data-reveal>
+            <p class="m-k">Капсула ○X○ · выступ 1,1&nbsp;мм</p>
+            <h2 class="m-h2" id="eyes-title">Два объектива. И&nbsp;«Спектр» в&nbsp;кресте&nbsp;X.</h2>
+          </div>
+
+          <div class="m-cam-stack">
+            <article class="m-cam-item" data-cam-item="main">
+              <p class="m-cam-item__mp mono">200&nbsp;Мп · основа</p>
+              <h3 class="m-cam-item__title" data-cam-anchor="main">Основная камера</h3>
+              <ul class="m-cam-item__list">
+                <li>24&nbsp;мм · сенсор 1/1,3″ · f/1.6 · OIS</li>
+                <li>Честный 2× кроп (48&nbsp;мм, 50&nbsp;Мп)</li>
+                <li>8K/30 · 4K/120 HDR10+ · 14-бит RAW</li>
+              </ul>
+            </article>
+
+            <article class="m-cam-item" data-cam-item="spectrum">
+              <p class="m-cam-item__mp mono">LWIR + ToF · в знаке X</p>
+              <h3 class="m-cam-item__title" data-cam-anchor="spectrum">Блок «Спектр»</h3>
+              <ul class="m-cam-item__list">
+                <li>Германиевое окно: тепловизор 256×192, 60&nbsp;Гц</li>
+                <li>Диапазон −20…+400&nbsp;°C · наложение на&nbsp;кадр</li>
+                <li>Лазерный дальномер до&nbsp;20&nbsp;м (±1&nbsp;мм)</li>
+              </ul>
+            </article>
+
+            <article class="m-cam-item" data-cam-item="wide">
+              <p class="m-cam-item__mp mono">50&nbsp;Мп · 122°</p>
+              <h3 class="m-cam-item__title" data-cam-anchor="wide">Сверхширокая</h3>
+              <ul class="m-cam-item__list">
+                <li>13&nbsp;мм · f/1.9 · автофокус · макро от&nbsp;2&nbsp;см</li>
+                <li>Видео 4K/60 HDR · единый цвет с&nbsp;основой</li>
+              </ul>
+            </article>
+          </div>
+
+          <p class="m-eyes__irony">Знак X между камерами больше не&nbsp;украшение. Под&nbsp;ним&nbsp;— настоящий инструмент, который работает без&nbsp;интернета.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. ИНТЕРАКТИВНЫЙ «СПЕКТР» НА ЭКРАНЕ -->
+    <section class="m-s m-s--spectrum" id="spectrum" aria-labelledby="spectrum-title">
+      <div class="m-wrap">
+        <div class="m-col" data-reveal>
+          <p class="m-k">«Спектр» · тепло и&nbsp;расстояние</p>
+          <h2 class="m-h2" id="spectrum-title">Видит сквозь темноту. Меряет до&nbsp;миллиметра.</h2>
+          <p class="m-p">Найти сквозняк в&nbsp;окне, горячую трубу в&nbsp;стене, перегретый автомат в&nbsp;щитке или&nbsp;человека в&nbsp;тумане. А&nbsp;потом замерить комнату лазером без&nbsp;рулетки.</p>
+
+          <div class="m-pills" role="radiogroup" aria-label="Режим блока Спектр" data-spec-mode>
+            <button type="button" class="m-pill-btn" role="radio" data-value="thermal" aria-checked="true">Тепло в&nbsp;темноте</button>
+            <button type="button" class="m-pill-btn" role="radio" data-value="wall" aria-checked="false" tabindex="-1">Трубы в&nbsp;стене</button>
+            <button type="button" class="m-pill-btn" role="radio" data-value="laser" aria-checked="false" tabindex="-1">Дальномер 20&nbsp;м</button>
+          </div>
+
+          <div class="m-spec-card" data-spec-card data-mode="thermal" aria-live="polite">
+            <span class="m-spec-card__val" data-spec-val>+36,7&nbsp;°C</span>
+            <span class="m-spec-card__desc" data-spec-desc>Тепловизор LWIR 8–14&nbsp;мкм · 60&nbsp;Гц · видит без&nbsp;единого луча света</span>
+          </div>
+          <p class="m-whisper">В&nbsp;режиме «Тишина» на&nbsp;втором рубильнике «Спектр» тоже обесточен.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. FYR GP50 & TESSERACT 7 -->
+    <section class="m-s m-s--chip" id="chip" aria-labelledby="chip-title">
+      <div class="m-wrap">
+        <div class="m-col" data-reveal>
+          <p class="m-k">Внутри · Стокгольм + амбар под&nbsp;Парижем</p>
+          <h2 class="m-h2" id="chip-title">Fyr&nbsp;GP50. И&nbsp;Tesseract&nbsp;7.</h2>
+          <p class="m-p">Новый 1,4-нанометровый флагманский чип Fyr с&nbsp;графикой FIG&nbsp;Seven и&nbsp;нейроядром на&nbsp;180&nbsp;TOPS. А&nbsp;все ключи, «Кошелёк» и&nbsp;журнал «Веко» живут отдельно&nbsp;— в&nbsp;Tesseract&nbsp;7.</p>
+
+          <div class="m-pills" role="radiogroup" aria-label="Тест GP50" data-bench-mode>
+            <button type="button" class="m-pill-btn" role="radio" data-value="antutu" aria-checked="true">AnTuTu&nbsp;11</button>
+            <button type="button" class="m-pill-btn" role="radio" data-value="gpu" aria-checked="false" tabindex="-1">FIG&nbsp;Seven</button>
+            <button type="button" class="m-pill-btn" role="radio" data-value="npu" aria-checked="false" tabindex="-1">Нейроядро</button>
+          </div>
+
+          <div class="m-bench" data-bench>
+            <div class="m-bench__row is-me"><span>0X7 · GP50</span><i><b data-bar="x7" style="width:100%"></b></i><span class="m-bench__val" data-val="x7">5,42M</span></div>
+            <div class="m-bench__row"><span>0X6 · GP35</span><i><b data-bar="x6" style="width:78%"></b></i><span class="m-bench__val" data-val="x6">4,21M</span></div>
+            <div class="m-bench__row"><span>0X5 · GP30 Duo</span><i><b data-bar="x5" style="width:71%"></b></i><span class="m-bench__val" data-val="x5">3,87M</span></div>
+          </div>
+
+          <ul class="m-sec-grid" role="list">
+            <li><b>Tesseract&nbsp;7</b><span>RISC-V, 512&nbsp;ГБ под ключи, своя ячейка 800&nbsp;мАч.</span></li>
+            <li><b>«Третья подпись»</b><span>Обновление ставят OY, Fyr и&nbsp;сам владелец.</span></li>
+            <li><b>Журнал «Веко»</b><span>Каждое открытие CPix&nbsp;Lite подписано чипом.</span></li>
+            <li><b>Испарительная 7200&nbsp;мм²</b><span>Холодный даже под&nbsp;длинной нагрузкой.</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. ПИТАНИЕ И ЭКОСИСТЕМА -->
+    <section class="m-s m-s--power" id="power" aria-labelledby="power-title">
+      <div class="m-wrap">
+        <div class="m-col" data-reveal>
+          <p class="m-k">Питание · связь NC7</p>
+          <h2 class="m-h2" id="power-title">5800&nbsp;мАч. И&nbsp;быстрее во&nbsp;всём.</h2>
+          <p class="m-p">Кремний-углеродный аккумулятор на&nbsp;800&nbsp;мАч больше, чем у&nbsp;0X6. Зарядка 80&nbsp;Вт по&nbsp;проводу за&nbsp;32&nbsp;минуты, Qi2.2 до&nbsp;25&nbsp;Вт и&nbsp;обратные 10&nbsp;Вт для&nbsp;очков <a class="m-link" href="/0x6texas/">0X6&nbsp;Texas</a>.</p>
+          <p class="m-dim-tag">
+            <span><b>5800</b>&nbsp;мАч</span>
+            <span><b>80</b>&nbsp;Вт</span>
+            <span>Qi2.2&nbsp;<b>25</b>&nbsp;Вт</span>
+            <span>USB-C&nbsp;<b>4</b></span>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. СТУДИЯ 360° И ПЯТЬ ВЗРОСЛЫХ ОТТЕНКОВ -->
+    <section class="m-s m-s--studio" id="studio" aria-labelledby="studio-title">
+      <div class="m-studio__top">
+        <p class="m-k">Ни&nbsp;одного кислотного. Пять спокойных.</p>
+        <h2 class="m-h2" id="studio-title">Покрутите.</h2>
+      </div>
+
+      <div class="m-orbit" data-orbit aria-label="Поверните телефон перетаскиванием по горизонтали"></div>
+
+      <div class="m-studio__foot">
+        <p class="m-orbit__hint">Потяните телефон, чтобы повернуть</p>
+        <div class="m-swatches" role="radiogroup" aria-label="Цвет корпуса" data-colors>
+          <button type="button" role="radio" data-value="graphite" aria-checked="true" style="--sw: #272A30"><i></i><span>Графит</span></button>
+          <button type="button" role="radio" data-value="limestone" aria-checked="false" tabindex="-1" style="--sw: #DFDBD1"><i></i><span>Известняк</span></button>
+          <button type="button" role="radio" data-value="indigo" aria-checked="false" tabindex="-1" style="--sw: #23304A"><i></i><span>Индиго</span></button>
+          <button type="button" role="radio" data-value="moss" aria-checked="false" tabindex="-1" style="--sw: #36443A"><i></i><span>Мох</span></button>
+          <button type="button" role="radio" data-value="bordeaux" aria-checked="false" tabindex="-1" style="--sw: #5A232B"><i></i><span>Бордо</span></button>
+        </div>
+        <p class="m-studio__cap" aria-live="polite" data-color-note>«Графит». Глубокий матовый тёмно-серый: строгий силуэт, на&nbsp;котором сразу читаются оба рубильника.</p>
+        <div class="m-studio__keys">
+          <button type="button" class="m-mini-btn" data-spin-left aria-label="Повернуть влево">← 60°</button>
+          <button type="button" class="m-mini-btn" data-spin-reset>Сбросить</button>
+          <button type="button" class="m-mini-btn" data-spin-right aria-label="Повернуть вправо">60° →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. ПОКУПКА -->
+    <section class="m-s m-s--buy" id="buy" aria-labelledby="buy-title">
+      <div class="m-wrap">
+        <div class="m-buy" data-reveal>
+          <p class="m-k">Весна 2038 · 30-й смартфон OY</p>
+          <h2 class="m-h2" id="buy-title">Шестьсот тридцать девять.</h2>
+          <p class="m-p">На&nbsp;$160 дешевле, чем стоил 0X6. При&nbsp;этом внутри Fyr&nbsp;GP50, CPix&nbsp;Lite, два рубильника и&nbsp;настоящий тепловизор с&nbsp;дальномером.</p>
+
+          <div class="m-panel">
+            <div>
+              <p class="m-panel__k">Где</p>
+              <div class="m-tabs" role="radiogroup" aria-label="Страна" data-cur>
+                <button type="button" role="radio" data-value="usd" aria-checked="true">США</button>
+                <button type="button" role="radio" data-value="cad" aria-checked="false" tabindex="-1">Канада</button>
+                <button type="button" role="radio" data-value="eur" aria-checked="false" tabindex="-1">ЕС</button>
+                <button type="button" role="radio" data-value="sek" aria-checked="false" tabindex="-1">Швеция</button>
+              </div>
+            </div>
+
+            <div>
+              <p class="m-panel__k">Память</p>
+              <div class="m-mem" role="radiogroup" aria-label="Память" data-mem>
+                <button type="button" role="radio" data-value="12/256" data-usd="639" data-eur="729" data-cad="869" data-sek="7290" aria-checked="true"><b>256&nbsp;ГБ</b><span>12&nbsp;ГБ ОЗУ</span></button>
+                <button type="button" role="radio" data-value="16/512" data-usd="739" data-eur="829" data-cad="999" data-sek="8290" aria-checked="false" tabindex="-1"><b>512&nbsp;ГБ</b><span>16&nbsp;ГБ ОЗУ</span></button>
+                <button type="button" role="radio" data-value="16/1024" data-usd="869" data-eur="969" data-cad="1179" data-sek="9690" aria-checked="false" tabindex="-1"><b>1&nbsp;ТБ</b><span>16&nbsp;ГБ ОЗУ</span></button>
+              </div>
+            </div>
+
+            <div>
+              <p class="m-panel__k">Цвет · <span data-buy-color>Графит</span></p>
+              <div class="m-swatches m-swatches--buy" role="radiogroup" aria-label="Цвет" data-colors-buy>
+                <button type="button" role="radio" data-value="graphite" aria-checked="true" aria-label="Графит" style="--sw: #272A30"><i></i></button>
+                <button type="button" role="radio" data-value="limestone" aria-checked="false" tabindex="-1" aria-label="Известняк" style="--sw: #DFDBD1"><i></i></button>
+                <button type="button" role="radio" data-value="indigo" aria-checked="false" tabindex="-1" aria-label="Индиго" style="--sw: #23304A"><i></i></button>
+                <button type="button" role="radio" data-value="moss" aria-checked="false" tabindex="-1" aria-label="Мох" style="--sw: #36443A"><i></i></button>
+                <button type="button" role="radio" data-value="bordeaux" aria-checked="false" tabindex="-1" aria-label="Бордо" style="--sw: #5A232B"><i></i></button>
+              </div>
+            </div>
+
+            <p class="m-total"><span data-total-k>Итого · США</span><b data-total>$639</b></p>
+            <p class="m-hex" data-total-hex>Fyr пишет: 0x27F $</p>
+            <button type="button" class="btn btn--accent btn--wide" data-buy>Купить</button>
+
+            <div class="m-panel__foot">
+              <a class="m-link" href="/0x7/specs/">Все характеристики →</a>
+              <a class="m-link" href="/compare/?models=0x7,0x6,0x7e">Сравнить с&nbsp;0X6 и&nbsp;0X7E</a>
+            </div>
+          </div>
+
+          <p class="m-disc-note">С&nbsp;выходом 0X7 снят с&nbsp;продажи <a class="m-link" href="/0x6/">OY 0X6</a>. Обновления и&nbsp;гарантия у&nbsp;него прежние.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer__inner">
+      <!--#sitemap-->
+      <p class="transit-plate"><b>Переходный период</b> <span>Марка OY у&nbsp;Fyr; 0X7 сделали вместе Fyr в&nbsp;Стокгольме и&nbsp;команда OY в&nbsp;амбаре под Парижем. Обновления, гарантию и&nbsp;поддержку телефонов OY ведёт Fyr. В&nbsp;Китае телефоны OY продаёт XZF (Huawei).</span> <a href="/fyr/chronicle/">Хроника →</a></p>
+      <div class="footer__brand">
+        <svg class="brand__mark" viewBox="0 0 64 24" aria-hidden="true"><circle cx="10" cy="12" r="8.2"/><path d="M28 6.5l8 11M36 6.5l-8 11"/><circle cx="54" cy="12" r="8.2"/></svg>
+        <span>OY · тридцатый. без лишнего</span>
+      </div>
+      <p class="footer__privacy"><svg aria-hidden="true"><use href="#i-shield"/></svg> Этот сайт не использует cookies и трекеры. Проверьте сами.</p>
+      <p class="footer__small mono">OY 0X7 · весна 2038 · 30-й смартфон OY · <a href="/0x7/specs/">Характеристики</a> · <a href="/0x6/">0X6</a> · <a href="/0x7e/">0X7&nbsp;Essential</a> · <a href="/compare/?models=0x7,0x6,0x7e">Сравнить</a></p>
+      <p class="footer__concept">Концепт. OY&nbsp;0X7, «Спектр», CPix&nbsp;Lite, Fyr GP50, FIG&nbsp;Seven, Tesseract&nbsp;7, Fyr, CamelOS и&nbsp;компания OY вымышлены: это демонстрационный сайт, телефон не&nbsp;продаётся. Исходный код&nbsp;— на&nbsp;<a href="https://github.com/Arbuzyakaby/oy-0x0" rel="noopener">GitHub</a>.</p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>
