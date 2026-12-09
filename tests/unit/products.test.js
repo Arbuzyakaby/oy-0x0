@@ -258,8 +258,10 @@ test('0X Nova: был от $999 / €1149, один цвет «Сверхнов�
   }
 });
 
-test('метка «Новинка» — у 0X6Q, 0X6 Ultra и 0X7 Essential', () => {
-  assert.deepEqual(Object.values(PRODUCTS).filter((p) => p.tag === 'Новинка').map((p) => p.id).sort(), ['0x6q', '0x6ultra', '0x7', '0x7e']);
+test('правило: плашка «Новинка» — только на одном, последнем вышедшем смартфоне (0X7)', () => {
+  const newest = Object.values(PRODUCTS).filter((p) => p.tag === 'Новинка').map((p) => p.id);
+  assert.equal(newest.length, 1, 'плашка «Новинка» должна быть ровно на одном смартфоне');
+  assert.deepEqual(newest, ['0x7']);
 });
 
 test('0X3 Essential: реверанс 0X0 — четыре kill switch и фонарь на 5000 м, Cesium 1, пять цветов без красного, был от $399 / €469; снят весной 2033-го; линейку продолжает 0X7 Essential', async () => {
@@ -669,7 +671,7 @@ test('0X6 Plus: тот же 0X6, только экран 7″ и периско�
 test('0X6 Ultra: один за троих — книжка с шайбой, E Ink и пером, Fyr GP40 UltraD на x86-64 вместе с AMD, FIG SixNV вместе с NVIDIA; «Новинка» от $1799, сменил Moth 2, 0X5 Pro и 0X5 Butterfly', async () => {
   const { COMPARE, COMPARE_MODELS, SHORT_NAMES, ON_SALE } = await import('../../js/data/products.js');
   const p = PRODUCTS['0x6ultra'];
-  assert.equal(p.tag, 'Новинка');
+  assert.equal(p.tag, undefined);
   assert.equal(p.href, '/0x6ultra/');
   assert.ok(!p.discontinued && p.eu && !p.cn && !p.successor);
   assert.deepEqual(p.configs.map((c) => [c.id, c.usd, c.eur]), [['16/512', 1799, 1999], ['24/1024', 1999, 2199], ['32/2048', 2399, 2599]]);
@@ -744,7 +746,7 @@ test('0X010: к десятилетию OY — снаружи 0X0 2027 года, 
 test('0X7 Essential: просто телефон — первый телефон 2038 года от $319, алюминиевая рама + композит, Cesium 7, Palladium 7, 4 спокойных цвета + «Макет»', async () => {
   const { COMPARE, COMPARE_MODELS, SHORT_NAMES, ON_SALE } = await import('../../js/data/products.js');
   const p = PRODUCTS['0x7e'];
-  assert.equal(p.tag, 'Новинка');
+  assert.equal(p.tag, undefined);
   assert.equal(p.href, '/0x7e/');
   assert.ok(!p.discontinued && p.eu && !p.cn && !p.successor);
   assert.deepEqual(p.configs.map((c) => [c.id, c.usd, c.eur]), [['8/128', 319, 369], ['8/256', 359, 419], ['12/256', 399, 459]]);
