@@ -11,7 +11,7 @@ import { fileURLToPath } from 'node:url';
 const BASE = 'http://127.0.0.1:5317/tools/render/';
 const OUT = new URL('../public/img/home/', import.meta.url);
 mkdirSync(OUT, { recursive: true });
-const ALL = ['0x010', '0x6q', '0x6ultra', '0x6plus', '0x6e', '0x5e', '0x4q', 'moth2', '0x6', '0x5pro', '0x5butterfly', '0x5halo', '0x6texas', 'h1', 'osmium', 'kbook'];
+const ALL = ['0x7e', '0x010', '0x6q', '0x6ultra', '0x6plus', '0x6e', '0x5e', '0x4q', 'moth2', '0x6', '0x5pro', '0x5butterfly', '0x5halo', '0x6texas', 'h1', 'osmium', 'kbook'];
 const ids = process.argv.slice(2).length ? process.argv.slice(2) : ALL;
 
 // Chromium из кеша Playwright; на Windows — с видеокартой через ANGLE

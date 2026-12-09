@@ -783,7 +783,7 @@ const COLOR_NOTES = {
   purple: '«Пурпур». Короткий цвет между бронзой и синью, около 270 °C: у кузнецов его поймать труднее всего.',
   scale: '«Окалина». Тёмно-серый матовый слой, как на поковке из горна. Отпечатков на нём почти не видно.',
 };
-const colorGrps = [$('[data-colors]'), $('[data-colors-buy]')];
+const colorGrps = [$('[data-colors]'), $('[data-colors-buy]')].filter(Boolean);
 const colorNote = $('[data-color-note]');
 const buyColor = $('[data-buy-color]');
 function applyColor(v, { instant = false, twirl = true } = {}) {
@@ -793,8 +793,8 @@ function applyColor(v, { instant = false, twirl = true } = {}) {
   colorGrps.forEach((g) => syncRadio(g, v));
   root.dataset.color = v;
   store.set('oy-e6-color', v);
-  colorNote.textContent = COLOR_NOTES[v];
-  buyColor.textContent = E6_COLORS[v].label;
+  if (colorNote) colorNote.textContent = COLOR_NOTES[v];
+  if (buyColor) buyColor.textContent = E6_COLORS[v].label;
   stage?.setBodyColor(v, instant);
   if (!mill.raf) mill.raf = requestAnimationFrame(millLoop);
   if (changed && twirl && !instant && !reducedMode) gsap.fromTo(demo, { twirl: 0 }, { twirl: 1, duration: 1.1, ease: 'power3.inOut', onComplete: () => { demo.twirl = 0; } });
@@ -849,10 +849,12 @@ function paintTotal(animate = true) {
   const o = { v: from };
   gsap.to(o, { v: total, duration: 0.6, ease: 'power2.out', onUpdate: () => { totalOut.textContent = CUR[cur].f(Math.round(o.v)); } });
 }
-initRadioGroup(curGrp, (v) => { syncRadio(curGrp, v); cur = v; paintTotal(); });
-initRadioGroup(memGrp, (v) => { syncRadio(memGrp, v); paintTotal(); });
-paintTotal(false);
-$('[data-buy]').addEventListener('click', () => toast('Купить здесь нельзя: это концепт. Но брусок был настоящий — у нас в голове.'));
+if (curGrp && memGrp && totalOut && totalK && totalHex) {
+  initRadioGroup(curGrp, (v) => { syncRadio(curGrp, v); cur = v; paintTotal(); });
+  initRadioGroup(memGrp, (v) => { syncRadio(memGrp, v); paintTotal(); });
+  paintTotal(false);
+}
+$('[data-buy]')?.addEventListener('click', () => toast('Купить здесь нельзя: это концепт. Но брусок был настоящий — у нас в голове.'));
 
 /* ---------- Хореография ---------- */
 

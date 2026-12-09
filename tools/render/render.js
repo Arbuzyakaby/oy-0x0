@@ -3,6 +3,7 @@
 import { createStage } from '../../js/core/stage.js';
 import { createOY0X5E } from '../../js/models/oy0x5e.js';
 import { createOY0X6E } from '../../js/models/oy0x6e.js';
+import { createOY0X7E } from '../../js/models/oy0x7e.js';
 import { createOY0X4Q, createOY0X6Q } from '../../js/models/oy0x4q.js';
 import { createOYMoth2 } from '../../js/models/oymoth.js';
 import { createOY0X5 } from '../../js/models/oy0x5.js';
@@ -22,6 +23,7 @@ const phone = (h, ry, extra = {}) => ({ x: 0, y: 0, fx: 0, fy: 0, fz: 0, rx: 0.0
 const SHOTS = {
   '0x5e': [createOY0X5E, 'blank', phone(156.4, -PI + 0.5, { seam: 1 })],
   '0x6e': [createOY0X6E, 'blue', phone(156.4, -PI + 0.5, { seam: 1 })],
+  '0x7e': [createOY0X7E, 'chalk', phone(155.8, PI - 0.44)],
   '0x4q': [createOY0X4Q, 'tuile', phone(150.4, -PI + 0.5)],
   '0x6q': [createOY0X6Q, 'tuile', phone(150.4, -PI + 0.5)],
   '0x010': [createOY0X010, 'red', phone(146, -PI + 0.5)],

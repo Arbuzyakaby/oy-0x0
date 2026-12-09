@@ -13,16 +13,17 @@
 // Устройства. group — ряд в выборе: телефоны OY в продаже, очки, Fyr, снятые.
 // img — картинка для выбора; tone — цвет лица модели: им подсвечивается полка
 export const DEVICES = {
+  '0x7e': { name: 'OY 0X7 Essential', short: '0X7 Essential', group: 'oy', href: '/0x7e/', img: '/img/home/0x7e-1x.webp', tone: '#EBE8E1', tag: 'Новинка', line: 'Первый 2038 года, 3,5 мм и обычный Qi2.2. Ничего лишнего — и к нему тоже.' },
   '0x6': { name: 'OY 0X6', short: '0X6', group: 'oy', href: '/0x6/', img: '/img/home/0x6-1x.webp', tone: '#B7E04A', line: 'Спинка меняет цвет. Чехол её не прячет, шнурок — в тон.' },
-  '0x6e': { name: 'OY 0X6 Essential', short: '0X6 Essential', group: 'oy', href: '/0x6e/', img: '/img/accessories/dev-0x6e.webp', tone: '#3459B5', line: 'Цельный алюминий, «Резонанс» сквозь металл и 3,5 мм. Всё, что к ним просится.' },
-  '0x6q': { name: 'OY 0X6Q', short: '0X6Q', group: 'oy', href: '/0x6q/', img: '/img/home/0x6q-1x.webp', tone: '#9A4A2E', tag: 'Новинка', line: 'Шесть «Планок» на одной спинке — те же, что у 0X4Q. Снимаются за секунду, в цвет рамки.' },
-  '0x6ultra': { name: 'OY 0X6 Ultra', short: '0X6 Ultra', group: 'oy', href: '/0x6ultra/', img: '/img/home/0x6ultra-1x.webp', tone: '#2A44B8', tag: 'Новинка', line: 'Книжка, которая встаёт на стол: шайба XMagnum, станция на ночь и USB4 до монитора.' },
+  '0x6q': { name: 'OY 0X6Q', short: '0X6Q', group: 'oy', href: '/0x6q/', img: '/img/home/0x6q-1x.webp', tone: '#9A4A2E', line: 'Шесть «Планок» на одной спинке — те же, что у 0X4Q. Снимаются за секунду, в цвет рамки.' },
+  '0x6ultra': { name: 'OY 0X6 Ultra', short: '0X6 Ultra', group: 'oy', href: '/0x6ultra/', img: '/img/home/0x6ultra-1x.webp', tone: '#2A44B8', line: 'Книжка, которая встаёт на стол: шайба XMagnum, станция на ночь и USB4 до монитора.' },
   '0x5halo': { name: 'OY 0X5 Halo', short: '0X5 Halo', group: 'oy', href: '/0x5halo/', img: '/img/home/0x5halo-1x.webp', tone: '#C9A66B', line: 'Чехла у Halo нет и не будет: экран со всех сторон. Зато есть где его поставить.' },
   '0x6texas': { name: 'OY 0X6 Texas', short: '0X6 Texas', group: 'glasses', href: '/0x6texas/', img: '/img/home/0x6texas-1x.webp', tone: '#C29F70', line: 'Очки, которые видят только вас. Шнурок, ночное место и тишина в кармане.' },
   h1: { name: 'Fyr H1', short: 'H1', group: 'fyr', href: '/fyr/h1/', img: '/img/home/h1-1x.webp', tone: '#3E7FA8', line: 'Спинка из замороженного стекла — и чехол, который выглядит так же.' },
   osmium: { name: 'Fyr Osmium X0', short: 'Osmium X0', group: 'fyr', href: '/fyr/', img: '/img/home/osmium-1x.webp', tone: '#2F6BFF', line: 'Фторэластомер, титан и шайба без прошивки.' },
   kbook: { name: 'Fyr KBook 1', short: 'KBook 1', group: 'fyr', href: '/fyr/kbook/', img: '/img/home/kbook-1x.webp', tone: '#7C8594', line: 'Войлок готландских овец и блок, который заряжает всё сразу.' },
 
+  '0x6e': { name: 'OY 0X6 Essential', short: '0X6 Essential', group: 'old', href: '/0x6e/' },
   '0x4q': { name: 'OY 0X4Q', short: '0X4Q', group: 'old', href: '/0x4q/' },
   '0x5butterfly': { name: 'OY 0X5 Butterfly', short: '0X5 Butterfly', group: 'old', href: '/0x5butterfly/' },
   '0x5pro': { name: 'OY 0X5 Pro', short: '0X5 Pro', group: 'old', href: '/0x5pro/' },
@@ -57,13 +58,13 @@ export const KINDS = ['Чехлы', 'Защита', 'Модули', 'Перо', 
 // Устройства в продаже — столбцы таблицы «Что к чему»
 export const CURRENT = Object.keys(DEVICES).filter((id) => DEVICES[id].group !== 'old');
 
-const NOW_PHONES = ['0x6', '0x6e', '0x6q', '0x6ultra', '0x5halo', 'h1'];
+const NOW_PHONES = ['0x7e', '0x6', '0x6q', '0x6ultra', '0x5halo', 'h1'];
 const OLD_PHONES = Object.keys(DEVICES).filter((id) => DEVICES[id].group === 'old');
 const PHONES = [...NOW_PHONES, ...OLD_PHONES];
 // XMagnum: магниты на спинке — по таблице сравнения
 const XMAGNUM = ['0x6', '0x6q', '0x4q', '0x6ultra', 'moth2', '0x5pro', '0x5butterfly', '0x5halo', '0x5', '0x4', 'butterfly', '0x2pro', '0x2', '0x2q', '0x1pro', '0x1q', 'moth'];
 // 3,5 мм
-const JACK = ['0x6e', '0x5halo', '0x5e', '0x2pro', '0x1pro', '0x2', '0x3e', '0x2e', '0x1', '0x1e', '0x0', 'pro'];
+const JACK = ['0x7e', '0x6e', '0x5halo', '0x5e', '0x2pro', '0x1pro', '0x2', '0x3e', '0x2e', '0x1', '0x1e', '0x0', 'pro'];
 // USB-C: у 0X2Q и 0X1Q разъёмов нет
 const USBC = [...PHONES.filter((id) => id !== '0x2q' && id !== '0x1q'), 'kbook'];
 
@@ -140,7 +141,7 @@ export const ACCESSORIES = [
     eur: 45,
     tag: 'Новинка',
     line: 'Штекер 3,5 мм. Не садятся, не теряются, не спариваются.',
-    text: 'Динамики 12&nbsp;мм, пульт с&nbsp;микрофоном на&nbsp;проводе и&nbsp;прямой штекер 3,5&nbsp;мм. Ни&nbsp;аккумулятора, ни&nbsp;Bluetooth, ни&nbsp;приложения: подключили&nbsp;— играют. Для 0X6&nbsp;Essential, 0X5&nbsp;Halo и&nbsp;всех OY, у&nbsp;которых разъём остался.',
+    text: 'Динамики 12&nbsp;мм, пульт с&nbsp;микрофоном на&nbsp;проводе и&nbsp;прямой штекер 3,5&nbsp;мм. Ни&nbsp;аккумулятора, ни&nbsp;Bluetooth, ни&nbsp;приложения: подключили&nbsp;— играют. Для 0X7&nbsp;Essential, 0X5&nbsp;Halo и&nbsp;всех OY, у&nbsp;которых разъём остался.',
     colors: [['#F1EFEA', 'Белые'], ['#1C1D20', 'Чёрные', 'black']],
     specs: [['Динамики', '12 мм, 16–22 000 Гц'], ['Провод', '1,2 м, плоский у штекера'], ['Пульт', 'Три кнопки и микрофон'], ['Аккумулятор', 'Нет. И не нужен']],
   },

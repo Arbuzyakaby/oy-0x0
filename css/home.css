@@ -1005,8 +1005,7 @@ a.fest__cell:hover .fest__img { scale: 1.05; }
   gap: 12px;
   padding-inline: 12px;
 }
-/* 7 карточек в сетке: ноутбук закрывает последнюю строку во всю ширину */
-.tiles__grid > .tile--kbook { grid-column: 1 / -1; }
+/* 6 карточек в сетке: три полных ряда по две без пустого места */
 
 .tile {
   --tile-bg: var(--hp-surface);
@@ -1156,6 +1155,7 @@ a.fest__cell:hover .fest__img { scale: 1.05; }
 .tile--osmium { --tile-eyebrow: var(--hp-light-muted); --tile-glow: rgba(255, 255, 255, .07); }
 
 /* светлые плитки: нейтральный студийный серый, чтобы цвет корпуса был единственным акцентом */
+.tile--e7 { --tile-bg: #F3F1EC; --tile-glow: rgba(200, 16, 46, .08); }
 .tile--h1,
 .tile--kbook { --tile-eyebrow: var(--hp-muted); }
 

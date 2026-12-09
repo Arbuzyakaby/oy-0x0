@@ -244,7 +244,11 @@ function renderStage(el = stageEl) {
 function renderLists() {
   const g = shelfGroups();
   const ownEl = $('[data-own]');
-  ownEl.innerHTML = g.own.length ? listHTML(g.own) : '<p class="acc-rest__note">Своих аксессуаров у&nbsp;него не&nbsp;осталось: склад разобрали. Общие&nbsp;— ниже.</p>';
+  const dev = DEVICES[state.device];
+  const emptyMsg = dev?.group === 'old'
+    ? 'Своих аксессуаров у&nbsp;него не&nbsp;осталось: склад разобрали. Общие&nbsp;— ниже.'
+    : 'Своих чехлов и&nbsp;переходников ему не&nbsp;нужно: работает с&nbsp;любым Qi2.2 и&nbsp;проводными наушниками. Общие аксессуары&nbsp;— ниже.';
+  ownEl.innerHTML = g.own.length ? listHTML(g.own) : `<p class="acc-rest__note">${emptyMsg}</p>`;
   const restWrap = $('[data-rest-wrap]');
   restWrap.hidden = !g.rest.length;
   if (g.rest.length) {
