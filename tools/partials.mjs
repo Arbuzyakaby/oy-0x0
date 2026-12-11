@@ -17,6 +17,7 @@ const FROM = (id) => `от $${PRODUCTS[id].configs[0].usd}`;
 const TAG = {
   '0x7e': 'Просто телефон. Первый 2038',
   '0x7': '30-й OY. «Спектр» и CPix Lite',
+  '0x7l1': '3,333 мм · 99 г · 0 камер и портов',
   '0x010': 'Десять лет OY, конец 2037',
   '0x6e': 'Тот же кусок, камеры стоя',
   '0x6q': 'Модули и E Ink на спинке',
@@ -31,7 +32,7 @@ const TAG = {
   '0x7t1': '12,4″ Tandem OLED · GP50 x86-64',
   '0x7t1air': '11,0″ IPS · GP45 Max ARM',
 };
-const NEWEST = '0x7';
+const NEWEST = '0x7l1';
 // снятые — от новых к старым, как в старой карте сайта
 const OLD = ['0x6', '0x6e', '0x4q', '0x5butterfly', '0x5pro', 'moth2', '0x5e', '0x5', 'butterfly', '0x2pro', 'nova', '0x4', '0x3e', '0x2q', 'moth', '0x2', '0x2e', '0x1pro', '0x1q', '0x1', '0x1e', '0x0', 'pro'];
 
@@ -80,7 +81,7 @@ function gnav(page) {
         <li class="gnav__item gnav__item--menu${inTablets ? ' is-here' : ''}">
           <a class="gnav__top" href="/0x7t1/"${cur('/0x7t1/', page)}>Планшеты</a>
           <div class="gnav__fly"><div class="gnav__fly-in">
-            <div class="gnav__col gnav__col--main"><p class="gnav__h">Планшеты OY · лето 2038</p><ul><li><a class="gnav__big" href="/0x7t1/"${cur('/0x7t1/', page)}><span>0X7T1 &amp; 0X7T1 Air <i class="gnav__new">Новинка</i></span><small>Первые планшеты OY · от $499 и от $829</small></a></li>${TABLETS.filter((id) => id !== '0x7t1').map(phone).join('')}</ul></div>
+            <div class="gnav__col gnav__col--main"><p class="gnav__h">Планшеты OY · лето 2038</p><ul><li><a class="gnav__big" href="/0x7t1/"${cur('/0x7t1/', page)}><span>0X7T1 &amp; 0X7T1 Air <i class="gnav__new">Новинка</i></span><small>Первые планшеты OY · от $499 и от $829</small></a></li></ul></div>
             <div class="gnav__col"><p class="gnav__h">Подробнее</p><ul><li><a href="/0x7t1/specs/"${cur('/0x7t1/specs/', page)}>Характеристики 0X7T1 и 0X7T1 Air</a></li><li><a href="/os/">CamelOS 4 Horizon</a></li></ul></div>
           </div></div>
         </li>
@@ -104,7 +105,7 @@ function sitemap(page) {
   return `<nav class="footer__map" aria-label="Карта сайта">
         <div><p class="footer__map-h">Fyr</p><ul>${FYR.map((d) => li(d.href, d.name)).join('')}${li('/fyr/chronicle/', 'Хроника: как OY стала Fyr')}</ul></div>
         <div><p class="footer__map-h">Телефоны OY</p><ul>${ON_SALE.map((id) => li(PRODUCTS[id].href, SHORT(id))).join('')}</ul></div>
-        <div><p class="footer__map-h">Планшеты OY</p><ul>${TABLETS.map((id) => li(PRODUCTS[id].href, SHORT(id))).join('')}${li('/0x7t1/specs/', '0X7T1 и Air: характеристики')}</ul></div>
+        <div><p class="footer__map-h">Планшеты OY</p><ul>${li('/0x7t1/', '0X7T1 и 0X7T1 Air')}${li('/0x7t1/specs/', '0X7T1 и Air: характеристики')}</ul></div>
         <div><p class="footer__map-h">Очки OY</p><ul>${GLASSES.map((id) => li(PRODUCTS[id].href, SHORT(id)) + li(`${PRODUCTS[id].href}specs/`, `${SHORT(id)}: характеристики`)).join('')}</ul></div>
         <div><p class="footer__map-h">Выбрать</p><ul>${li('/#phones', 'Все телефоны')}${li('/compare/', 'Сравнить модели')}${li('/accessories/', 'Аксессуары')}${li('/os/', 'CamelOS 2.0')}</ul></div>
         <div><p class="footer__map-h">Сняты с продажи</p><ul class="footer__map-old">${OLD.map((id) => li(PRODUCTS[id].href, SHORT(id))).join('')}</ul></div>
@@ -124,6 +125,7 @@ const MINI_CELLS = {
   citadel: {
     '0x7e': ['Palladium 7', '32 ГБ · «Пломба»'],
     '0x7': ['Tesseract 7', '512 ГБ · журнал «Веко»'],
+    '0x7l1': ['Tesseract 7 Nano', '512 ГБ · 0 портов'],
     '0x010': ['Tesseract 7', '512 ГБ · «Третья подпись»'],
     '0x6e': ['Palladium 6', '32 ГБ · «Пломба»'],
     '0x6q': ['Tesseract 6', '256 ГБ · «Ключ модуля»'],
@@ -135,6 +137,7 @@ const MINI_CELLS = {
   keys: {
     '0x7e': ['«Рубильник»', '«Эфир» и «Тишина»'],
     '0x7': ['Два «Рубильника»', '«Эфир» и «Органы»'],
+    '0x7l1': ['Микро-рубильник', 'Заподлицо в 3,333 мм'],
     '0x010': ['3 kill switch', 'Камеры, связь, GPS'],
     '0x6e': ['«Рубильник»', '«Эфир» и «Тишина»'],
     '0x6q': ['Кнопки «0» и «1»', 'Индикация на E Ink'],
@@ -146,6 +149,7 @@ const MINI_CELLS = {
   cams: {
     '0x7e': ['3 камеры', '50 Мп + 2× · «Объём»'],
     '0x7': ['2 + «Спектр»', '200 Мп, 50 Мп, тепловизор'],
+    '0x7l1': ['0 задних камер', 'Фронт 16 Мп MetaLens'],
     '0x010': ['3 камеры', 'Механическая шторка'],
     '0x6e': ['3 камеры', 'Стерео для 0X6 Texas'],
     '0x6q': ['4 камеры', '6 модулей «Планки»'],
@@ -157,6 +161,7 @@ const MINI_CELLS = {
   battery: {
     '0x7e': ['5600 мАч', '45 Вт · Qi2.2'],
     '0x7': ['5800 мАч', '80 Вт · Qi2.2 25 Вт'],
+    '0x7l1': ['4200 мАч Solid-State', '45 Вт · AirBus 60 ГГц'],
     '0x010': ['8000 мАч', '130 Вт · Si-C'],
     '0x6e': ['5300 мАч', '«Резонанс» 25 Вт'],
     '0x6q': ['7600 мАч', 'Замена за 15 мин'],
@@ -168,6 +173,7 @@ const MINI_CELLS = {
   protect: {
     '0x7e': ['IP68'],
     '0x7': ['IP68'],
+    '0x7l1': ['IP69K', '0 портов · до 10 м'],
     '0x010': ['IP68'],
     '0x6e': ['IP68'],
     '0x6q': ['IP68'],

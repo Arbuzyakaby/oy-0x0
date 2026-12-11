@@ -1612,3 +1612,47 @@ a.fest__cell:hover .fest__img { scale: 1.05; }
 @media (prefers-reduced-motion: reduce) {
   .tab-card:hover { transform: none; }
 }
+
+/* ---------- Дополнения Фестиваля 2038 (0X7T1 & Air) и плитка OY 0X7L1 ---------- */
+
+.fest__tablets {
+  position: relative;
+  z-index: 1;
+  width: 88%;
+  height: 82%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.fest__tab-svg {
+  position: absolute;
+  filter: drop-shadow(0 16px 26px rgba(0, 0, 0, .32));
+  transition: transform .55s var(--ease);
+}
+.fest__tab-svg--pro {
+  width: 76%;
+  transform: translate3d(calc(-10% + var(--mx) * 6px), calc(-10% + var(--my) * -5px), 0) rotate(-4deg);
+}
+.fest__tab-svg--air {
+  width: 64%;
+  transform: translate3d(calc(16% + var(--mx) * -7px), calc(18% + var(--my) * 6px), 0) rotate(5deg);
+}
+a.fest__cell--laptop:hover .fest__tab-svg--pro {
+  transform: translate3d(-14%, -14%, 0) rotate(-6deg) scale(1.04);
+}
+a.fest__cell--laptop:hover .fest__tab-svg--air {
+  transform: translate3d(20%, 22%, 0) rotate(7deg) scale(1.05);
+}
+
+.tile--x7l1 {
+  background: radial-gradient(60% 70% at 72% 48%, rgba(230, 28, 46, .22), transparent 68%), linear-gradient(180deg, #0C0E13 0%, #06070A 100%);
+  color: #F4F5F7;
+  --tile-accent: #E61C2E;
+  --tile-accent-hover: #FF2F42;
+  --tile-accent-ink: #FFFFFF;
+  --tile-outline-text: #F4F5F7;
+  --tile-outline-border: rgba(244, 245, 247, .38);
+}
+.tile--x7l1 .tile__eyebrow { color: #FF4052; }
+.tile--x7l1 .tile__sub,
+.tile--x7l1 .tile__meta { color: #A6ACB8; }
