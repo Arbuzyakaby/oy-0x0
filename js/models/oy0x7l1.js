@@ -11,7 +11,7 @@
    ========================================================================= */
 
 import * as THREE from 'three';
-import { MM, roundRect, slab, boxG, cylZ, makeBeam } from './oy0x0.js';
+import { MM, roundRect, rrShape, slab, boxG, cylZ, makeBeam } from './oy0x0.js';
 
 export const X7L1_COLORS = {
   mercury: {
@@ -468,13 +468,13 @@ function buildProceduralModel(mats) {
 
   // Основной ультратонкий корпус-плита (3.333 мм минус переднее стекло)
   const bodyD = D - 0.35;
-  const bodyMesh = new THREE.Mesh(slab(W, H, bodyD, R, 0.32), mats.frame);
+  const bodyMesh = new THREE.Mesh(slab(W, H, R, bodyD, 0.28, 16), mats.frame);
   bodyMesh.position.z = -0.175 * MM;
   outerShell.add(bodyMesh);
 
   // Ровная задняя панель без камер
-  const backPlate = new THREE.Mesh(slab(W - 0.8, H - 0.8, 0.08, R - 0.4, 0.02), mats.back);
-  backPlate.position.z = (-HD + 0.03) * MM;
+  const backPlate = new THREE.Mesh(slab(W - 0.8, H - 0.8, R - 0.4, 0.12, 0.02, 16), mats.back);
+  backPlate.position.z = (-HD + 0.04) * MM;
   outerShell.add(backPlate);
 
   // Лазерная гравировка на спинке
@@ -541,7 +541,7 @@ function buildProceduralModel(mats) {
   const layerCoil = new THREE.Group();
   layerCoil.name = 'LayerCoil';
   layerCoil.userData.baseZ = zCoil;
-  const coilBase = new THREE.Mesh(slab(W - 8, H - 14, 0.22, R - 2, 0.02), mats.coilFilm);
+  const coilBase = new THREE.Mesh(slab(W - 8, H - 14, R - 2, 0.22, 0.02, 12), mats.coilFilm);
   layerCoil.add(coilBase);
   const coilRing = new THREE.Mesh(new THREE.RingGeometry(17 * MM, 26 * MM, 64), mats.copper);
   coilRing.position.set(0, -4 * MM, 0.14 * MM);
@@ -556,11 +556,11 @@ function buildProceduralModel(mats) {
   const layerCell = new THREE.Group();
   layerCell.name = 'LayerCell';
   layerCell.userData.baseZ = zCell;
-  const cellSlab = new THREE.Mesh(slab(W - 9, H - 44, 1.55, 4.5, 0.12), mats.cell);
+  const cellSlab = new THREE.Mesh(slab(W - 9, H - 44, 4.5, 1.55, 0.12, 12), mats.cell);
   cellSlab.position.y = -11 * MM;
   layerCell.add(cellSlab);
   // Плата с Fyr GP50 Blade (18 мкм) и Tesseract 7 Nano в верхней трети
-  const pcb = new THREE.Mesh(slab(W - 10, 26, 0.65, 3, 0.05), mats.pcb);
+  const pcb = new THREE.Mesh(slab(W - 10, 26, 3.0, 0.65, 0.05, 10), mats.pcb);
   pcb.position.y = 51 * MM;
   layerCell.add(pcb);
   const soc = new THREE.Mesh(boxG(14, 14, 0.85), mats.silicon);
@@ -575,7 +575,7 @@ function buildProceduralModel(mats) {
   const layerFrame = new THREE.Group();
   layerFrame.name = 'LayerFrame';
   layerFrame.userData.baseZ = zFrame;
-  const framePlate = new THREE.Mesh(slab(W - 5, H - 5, 0.40, R - 1.5, 0.04), mats.graphene);
+  const framePlate = new THREE.Mesh(slab(W - 5, H - 5, R - 1.5, 0.40, 0.04, 12), mats.graphene);
   layerFrame.add(framePlate);
   internals.add(layerFrame);
 
@@ -583,7 +583,7 @@ function buildProceduralModel(mats) {
   const layerOled = new THREE.Group();
   layerOled.name = 'LayerOled';
   layerOled.userData.baseZ = zOled;
-  const oledPlate = new THREE.Mesh(slab(SCR.w, SCR.h, 0.22, R - 1.0, 0.02), mats.oledBack);
+  const oledPlate = new THREE.Mesh(slab(SCR.w, SCR.h, R - 1.0, 0.22, 0.02, 12), mats.oledBack);
   layerOled.add(oledPlate);
   internals.add(layerOled);
 
@@ -595,12 +595,19 @@ function buildProceduralModel(mats) {
   frontGroup.userData.baseZ = 0;
 
   // Чёрная рамка-стекло 0,9 мм
-  const glassPlate = new THREE.Mesh(slab(W - 0.4, H - 0.4, 0.34, R - 0.2, 0.08), mats.glass);
+  const glassPlate = new THREE.Mesh(slab(W - 0.4, H - 0.4, R - 0.2, 0.34, 0.08, 16), mats.glass);
   glassPlate.position.z = (HD - 0.17) * MM;
   frontGroup.add(glassPlate);
 
-  // Живая плоскость экрана
-  const screenMesh = new THREE.Mesh(new THREE.PlaneGeometry(SCR.w * MM, SCR.h * MM), mats.screen);
+  // Живая плоскость экрана со скруглёнными углами под рамку 0,9 мм
+  const scrGeo = new THREE.ShapeGeometry(rrShape(SCR.w, SCR.h, R - BEZEL), 14);
+  const sPos = scrGeo.attributes.position;
+  const sUv = scrGeo.attributes.uv;
+  for (let i = 0; i < sPos.count; i++) {
+    sUv.setXY(i, (sPos.getX(i) + SCR.w / 2) / SCR.w, (sPos.getY(i) + SCR.h / 2) / SCR.h);
+  }
+  scrGeo.scale(MM, MM, MM);
+  const screenMesh = new THREE.Mesh(scrGeo, mats.screen);
   screenMesh.position.z = (HD + 0.015) * MM;
   frontGroup.add(screenMesh);
 
@@ -861,7 +868,7 @@ export function createOY0X7L1({ phone, scale, isRunning }) {
   }
 
   return {
-    url: '/models/oy0x7l1.glb',
+    url: null,
     state: { swPos: 0, cpix: 0, explode: 0, puck: 0, torch: 0, screen: 1 },
     parts,
     setup,

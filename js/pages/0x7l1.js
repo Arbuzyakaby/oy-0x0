@@ -579,7 +579,10 @@ function updateBuyUI() {
 }
 
 if (memGrp) {
-  initRadioGroup(memGrp, (_val, btn) => {
+  initRadioGroup(memGrp, (val) => {
+    const btn = memGrp.querySelector(`[data-value="${val}"]`);
+    if (!btn) return;
+    syncRadio(memGrp, val);
     selectedMem = {
       id: btn.dataset.value,
       usd: Number(btn.dataset.usd),

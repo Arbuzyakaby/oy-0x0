@@ -192,7 +192,7 @@ export function createStage(canvas, createModel, { forceFallback = false, fitCan
   const ready = (async () => {
     let fallback = forceFallback;
     let root = null;
-    if (!fallback) {
+    if (!fallback && model.url) {
       // модели на сайте сжаты meshopt (tools/glb.mjs); исходники в models/ — без сжатия
       const load = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(model.url);
       try {
