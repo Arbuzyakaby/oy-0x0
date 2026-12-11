@@ -65,7 +65,7 @@ const R = 9.2;
 const BEZEL = 0.9;
 const SCR = { w: W - BEZEL * 2, h: H - BEZEL * 2 };
 const TOP_Y = HH * MM;
-const SW_STEP = 0.0024; // м: ход плоского микро-рубильника 2,4 мм
+const SW_STEP = 0.0034; // м: чёткий ход микро-рубильника 3,4 мм
 
 const clamp01 = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
 const pad2 = (n) => String(n).padStart(2, '0');
@@ -495,15 +495,27 @@ function buildProceduralModel(mats) {
   pwrBtn.position.set((HW + 0.15) * MM, 4 * MM, 0);
   outerShell.add(pwrBtn);
 
-  // Слева: один плоский титановый микро-рубильник
-  const swSlot = new THREE.Mesh(boxG(0.4, 14, 1.6), mats.darkMetal);
-  swSlot.position.set((-HW - 0.04) * MM, 34 * MM, 0);
+  // Слева: выраженный тактильный титановый микро-рубильник с насечками
+  const swFrame = new THREE.Mesh(boxG(0.75, 17.6, 2.45), mats.accentEdge);
+  swFrame.position.set((-HW - 0.08) * MM, 34 * MM, 0);
+  outerShell.add(swFrame);
+
+  const swSlot = new THREE.Mesh(boxG(0.65, 16.2, 2.15), mats.darkMetal);
+  swSlot.position.set((-HW - 0.16) * MM, 34 * MM, 0);
   outerShell.add(swSlot);
 
-  const swMesh = new THREE.Mesh(boxG(0.7, 6.2, 1.45), mats.sw);
-  swMesh.name = 'MicroSwitch';
-  swMesh.position.set((-HW - 0.18) * MM, 34 * MM, 0);
-  outerShell.add(swMesh);
+  const swGroup = new THREE.Group();
+  swGroup.name = 'MicroSwitch';
+  swGroup.position.set((-HW - 0.52) * MM, 34 * MM, 0);
+  const swCore = new THREE.Mesh(boxG(1.45, 8.4, 2.15), mats.sw);
+  swGroup.add(swCore);
+  // Три рельефные насечки на торце рубильника для читаемости силуэта
+  for (const dy of [-2.2, 0, 2.2]) {
+    const ridge = new THREE.Mesh(boxG(0.35, 0.7, 1.85), mats.darkMetal);
+    ridge.position.set(-0.74 * MM, dy * MM, 0);
+    swGroup.add(ridge);
+  }
+  outerShell.add(swGroup);
 
   // Верхняя грань: ЕДИНСТВЕННЫЙ верхний динамик (щель 0,35 мм) + лазерный Маяк-L
   const spkSlit = new THREE.Mesh(boxG(18, 0.35, 0.75), mats.darkMetal);
