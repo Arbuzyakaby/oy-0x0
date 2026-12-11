@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="ru" data-t1 data-focus="duo" data-color-pro="graphite" data-color-air="mist">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>OY 0X7T1 и OY 0X7T1 Air — два планшета лета 2038</title>
+  <meta name="description" content="OY 0X7T1 (от $829) и OY 0X7T1 Air (от $499) — первые планшеты OY (лето 2038). 12,4″ 0.5–120 Гц Tandem OLED и 11,0″ 60 Гц IPS, GP50 Large (x86-64) и GP45 Max (ARM), сканер сетчатки до 90 см, Love Gen 7 Max и Love Gen 7, 0Pen и два чехла в комплекте с 0X7T1. Концепт.">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#EFF1F5">
+  <link rel="canonical" href="https://oy0x.online/0x7t1/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="OY">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:url" content="https://oy0x.online/0x7t1/">
+  <meta property="og:title" content="OY 0X7T1 и OY 0X7T1 Air — планшеты лета 2038">
+  <meta property="og:description" content="Два подхода к планшету: OY 0X7T1 на x86-64 GP50 Large с Tandem OLED 0.5–120 Гц, сканером сетчатки до 90 см и двумя чехлами в коробке ($829) — и чистый монолит OY 0X7T1 Air на GP45 Max без задней камеры ($499). Концепт.">
+  <meta property="og:image" content="https://oy0x.online/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; worker-src 'self' blob:; form-action 'none'; base-uri 'none'; object-src 'none';">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23141820'/%3E%3Crect x='11' y='19' width='20' height='26' rx='3' fill='none' stroke='%23C6D5E3' stroke-width='3'/%3E%3Crect x='31' y='15' width='23' height='34' rx='3' fill='none' stroke='%23D1862C' stroke-width='3'/%3E%3C/svg%3E">
+
+  <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/fonts.css">
+  <link rel="stylesheet" href="/css/core.css">
+  <link rel="stylesheet" href="/css/0x7t1.css">
+
+  <script>document.documentElement.classList.add('js');</script>
+  <script type="module" src="/js/pages/0x7t1.js"></script>
+</head>
+<body>
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7.5 3v5.5c0 4.4-3.2 8.2-7.5 9.5-4.3-1.3-7.5-5.1-7.5-9.5V6z"/></symbol>
+    </defs>
+  </svg>
+
+  <a class="skip-link" href="#main">Перейти к содержанию</a>
+
+  <div class="t-scroll-progress" aria-hidden="true"></div>
+  <div class="t-bg" aria-hidden="true"></div>
+  <canvas class="stage" id="stage" aria-hidden="true"></canvas>
+
+  <div class="loader t-loader" id="loader" role="status" aria-live="polite">
+    <svg class="t-loader__mark" viewBox="0 0 88 28" aria-hidden="true">
+      <rect class="t-loader__frame-air" x="4" y="4" width="32" height="20" rx="3"/>
+      <rect class="t-loader__frame-pro" x="44" y="2" width="40" height="24" rx="3"/>
+    </svg>
+    <span class="loader__label mono">OY 0X7T1 · 0X7T1 AIR · ЛЕТО 2038</span>
+    <span class="t-loader__track" aria-hidden="true"><i class="t-loader__bar"></i></span>
+  </div>
+
+  <header class="site-header" id="top">
+    <!--#gnav-->
+    <a class="btn btn--accent btn--sm" href="#buy">от&nbsp;$499</a>
+  </header>
+
+  <nav class="t-rail" aria-label="Разделы страницы">
+    <a href="#hero" aria-label="Начало" aria-current="location"></a>
+    <a href="#duo" aria-label="Два горизонта"></a>
+    <a href="#display" aria-label="Дисплеи"></a>
+    <a href="#biometrics" aria-label="Биометрия и безопасность"></a>
+    <a href="#cameras" aria-label="Камеры и спинка"></a>
+    <a href="#silicon" aria-label="Архитектура чипов"></a>
+    <a href="#bundle" aria-label="Комплект и чехлы"></a>
+    <a href="#studio" aria-label="360° студия"></a>
+    <a href="#compare-mini" aria-label="Краткое сравнение"></a>
+    <a href="#buy" aria-label="Конфигуратор и покупка"></a>
+  </nav>
+
+  <div class="t-pill" role="group" aria-label="Выбор модели на странице">
+    <button type="button" aria-pressed="true" data-focus-btn="duo">Оба планшета</button>
+    <button type="button" aria-pressed="false" data-focus-btn="pro">0X7T1 · $829</button>
+    <button type="button" aria-pressed="false" data-focus-btn="air">0X7T1 Air · $499</button>
+  </div>
+
+  <main id="main">
+    <!-- 1. ВХОД: ДВА ПЛАНШЕТА -->
+    <section class="t-sec t-sec--hero" id="hero" aria-labelledby="hero-title">
+      <div class="t-wrap">
+        <div class="t-col t-col--left">
+          <div class="t-card t-card--hero" data-reveal>
+            <p class="t-eyebrow mono">OY · лето 2038 · чертёжный стол</p>
+            <h1 class="t-h1" id="hero-title">
+              <span class="t-h1__line">Два горизонта.</span>
+              <span class="t-h1__line">Один чертёж.</span>
+            </h1>
+            <p class="t-lead">Рабочая станция <strong>OY&nbsp;0X7T1</strong> с&nbsp;Tandem OLED 12,4″, чипом x86-64 и&nbsp;двумя чехлами в&nbsp;коробке — и&nbsp;облегчённый <strong>OY&nbsp;0X7T1&nbsp;Air</strong> с&nbsp;монолитной спинкой без единой задней камеры.</p>
+
+            <div class="t-hero-prices" role="group" aria-label="Базовые цены">
+              <article class="t-price-chip t-price-chip--air" data-model-card="air">
+                <span class="t-badge t-badge--air mono">0X7T1 Air</span>
+                <b class="t-price-chip__val">от&nbsp;$499</b>
+                <span class="t-price-chip__meta mono">11,0″ IPS · GP45 Max · 0Pen Air</span>
+              </article>
+              <article class="t-price-chip t-price-chip--pro" data-model-card="pro">
+                <span class="t-badge t-badge--pro mono">0X7T1</span>
+                <b class="t-price-chip__val">от&nbsp;$829</b>
+                <span class="t-price-chip__meta mono">12,4″ OLED · GP50 Large · 0Pen + 2 чехла</span>
+              </article>
+            </div>
+
+            <div class="t-actions">
+              <a class="btn btn--accent" href="#buy">Выбрать планшет</a>
+              <a class="btn btn--ghost" href="/0x7t1/specs/">Все характеристики</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. СТОРОНА К СТОРОНЕ -->
+    <section class="t-sec t-sec--duo" id="duo" aria-labelledby="duo-title">
+      <div class="t-wrap t-wrap--bottom">
+        <div class="t-dock t-card" data-reveal>
+          <div class="t-dock__head">
+            <div>
+              <p class="t-eyebrow mono">Геометрия · масштаб 1:1</p>
+              <h2 class="t-h2" id="duo-title">Два формата на&nbsp;одном столе.</h2>
+            </div>
+            <div class="t-seg" role="group" aria-label="Ракурс планшетов">
+              <button type="button" class="t-seg__btn" aria-pressed="true" data-duo-view="front">Спереди</button>
+              <button type="button" class="t-seg__btn" aria-pressed="false" data-duo-view="back">Сзади</button>
+              <button type="button" class="t-seg__btn" aria-pressed="false" data-duo-view="profile">Профиль</button>
+            </div>
+          </div>
+          <div class="t-duo-specs">
+            <div class="t-spec-line t-spec-line--pro" data-model-card="pro">
+              <span class="t-dot t-dot--pro" aria-hidden="true"></span>
+              <strong>OY 0X7T1</strong>
+              <span class="mono">12,4″ · рамка 4,4&nbsp;мм · плато камер Xiaomi 14 style</span>
+            </div>
+            <div class="t-spec-line t-spec-line--air" data-model-card="air">
+              <span class="t-dot t-dot--air" aria-hidden="true"></span>
+              <strong>OY 0X7T1 Air</strong>
+              <span class="mono">11,0″ · рамка 7,2&nbsp;мм · плоская монолитная спинка</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. ДИСПЛЕИ (OBSIDIAN CHAPTER) -->
+    <section class="t-sec t-sec--obsidian t-sec--display" id="display" aria-labelledby="display-title">
+      <div class="t-wrap">
+        <div class="t-col t-col--right">
+          <div class="t-card t-card--obsidian" data-reveal>
+            <p class="t-eyebrow mono">Оптическая палата · экраны</p>
+            <h2 class="t-h2" id="display-title">Tandem OLED 0.5–120&nbsp;Гц против чистого IPS 60&nbsp;Гц.</h2>
+            <p class="t-lead">У&nbsp;<strong>0X7T1</strong> — двухслойная матрица 12,4″ Tandem OLED (2880 × 1800, 16:10) до&nbsp;<strong>1800&nbsp;нит</strong> со&nbsp;сверхтонкими рамками <strong>4,4&nbsp;мм</strong> и&nbsp;сбросом частоты до&nbsp;0,5&nbsp;Гц. У&nbsp;<strong>0X7T1&nbsp;Air</strong> — предсказуемый 11,0″ IPS 60&nbsp;Гц без ШИМ и&nbsp;рамками <strong>7,2&nbsp;мм</strong> для надёжного хвата.</p>
+
+            <div class="t-hz-box">
+              <div class="t-hz-controls" role="group" aria-label="Частота обновления экрана">
+                <button type="button" class="t-seg__btn" aria-pressed="false" data-hz-btn="0.5">0.5 Гц · статика</button>
+                <button type="button" class="t-seg__btn" aria-pressed="false" data-hz-btn="60">60 Гц · Air IPS</button>
+                <button type="button" class="t-seg__btn" aria-pressed="true" data-hz-btn="120">120 Гц · 0X7T1 OLED</button>
+              </div>
+              <div class="t-canvas-frame">
+                <canvas id="hz-canvas" width="560" height="160" aria-label="График обновления кадров 0.5, 60 и 120 Гц"></canvas>
+              </div>
+              <p class="t-readout mono" id="hz-readout" aria-live="polite">120 Гц · 8,3 мс/кадр · 12,4″ Tandem OLED 2880 × 1800 (16:10), до 1800 нит, рамки 4,4 мм</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. БИОМЕТРИЯ И БЕЗОПАСНОСТЬ (OBSIDIAN CHAPTER) -->
+    <section class="t-sec t-sec--obsidian t-sec--bio" id="biometrics" aria-labelledby="bio-title">
+      <div class="t-wrap">
+        <div class="t-col t-col--left">
+          <div class="t-card t-card--obsidian" data-reveal>
+            <p class="t-eyebrow mono">Биометрия · Love Gen 7</p>
+            <h2 class="t-h2" id="bio-title">Узнаёт по&nbsp;сетчатке за&nbsp;90&nbsp;см.</h2>
+            <p class="t-lead">Обе модели носят альбомную фронтальную камеру — идеально для видеозвонков на&nbsp;клавиатуре. В&nbsp;<strong>0X7T1</strong> в&nbsp;неё встроен полноценный ИК-сканер сетчатки, работающий до&nbsp;<strong>90&nbsp;см</strong>, и&nbsp;быстрый дактилоскопический сенсор прямо в&nbsp;кнопке питания.</p>
+
+            <div class="t-bio-lab">
+              <div class="t-range-block">
+                <div class="t-range-head">
+                  <label class="t-label mono" for="retina-dist">Дистанция до&nbsp;экрана (0X7T1)</label>
+                  <output class="t-val mono" id="retina-cm" for="retina-dist">55&nbsp;см</output>
+                </div>
+                <input type="range" id="retina-dist" min="15" max="90" value="55">
+                <p class="t-status mono" id="retina-status" aria-live="polite">Захват сетчатки уверенный · Love Gen 7 Max подтверждён</p>
+              </div>
+
+              <div class="t-fp-block">
+                <button type="button" class="t-action-btn" id="fp-test">Проверить кнопку питания</button>
+                <p class="t-status mono" id="fp-status" aria-live="polite">Сканер отпечатка в кнопке питания · 0X7T1 готов</p>
+              </div>
+            </div>
+
+            <div class="t-chip-pair">
+              <div class="t-mini-callout t-mini-callout--pro" data-model-card="pro">
+                <span class="mono">0X7T1</span>
+                <b>Love Gen 7 Max</b>
+                <small>Аппаратный анклав под сетчатку 90&nbsp;см, отпечаток и x86-ключи</small>
+              </div>
+              <div class="t-mini-callout t-mini-callout--air" data-model-card="air">
+                <span class="mono">0X7T1 Air</span>
+                <b>Love Gen 7</b>
+                <small>Выделенный чип шифрования; разблокировка по&nbsp;PIN, графическому ключу и&nbsp;локальному паролю</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. КАМЕРЫ И МОНОЛИТНАЯ СПИНКА -->
+    <section class="t-sec t-sec--cameras" id="cameras" aria-labelledby="cameras-title">
+      <div class="t-wrap t-wrap--bottom">
+        <div class="t-dock t-card" data-reveal>
+          <div class="t-dock__head">
+            <div>
+              <p class="t-eyebrow mono">Тыльная архитектура</p>
+              <h2 class="t-h2" id="cameras-title">Плато 3×50&nbsp;Мп + dToF&nbsp;/ LiDAR или абсолютный ноль.</h2>
+            </div>
+            <div class="t-seg" role="group" aria-label="Сравнить тыльную панель">
+              <button type="button" class="t-seg__btn" aria-pressed="true" data-back-mode="pro">0X7T1 · 3 камеры + LiDAR</button>
+              <button type="button" class="t-seg__btn" aria-pressed="false" data-back-mode="air">0X7T1 Air · без камер</button>
+            </div>
+          </div>
+          <p class="t-lead t-lead--wide" id="back-caption" aria-live="polite"><strong>OY 0X7T1:</strong> тройной массив 50+50+50&nbsp;Мп и датчик глубины dToF/LiDAR на ступенчатом квадратном плато в стиле Xiaomi&nbsp;14 — для сканирования помещений, чертежей и документов. <strong>OY 0X7T1 Air:</strong> сзади нет никакой камеры — идеально ровная монолитная спинка, которая не качается на столе.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. КРЕМНИЙ: x86-64 ПРОТИВ ARM -->
+    <section class="t-sec t-sec--silicon" id="silicon" aria-labelledby="silicon-title">
+      <div class="t-wrap">
+        <div class="t-col t-col--left">
+          <div class="t-card" data-reveal>
+            <p class="t-eyebrow mono">Вычислительные ядра</p>
+            <h2 class="t-h2" id="silicon-title">GP50 Large (x86-64) против GP45 Max (ARM).</h2>
+            <p class="t-lead"><strong>0X7T1</strong> несёт настольную архитектуру <strong>GP50 Large (x86-64)</strong>: 16&nbsp;ядер, графика GP-X&nbsp;24&nbsp;CU, 220&nbsp;TOPS и&nbsp;память LPDDR6X. <strong>0X7T1&nbsp;Air</strong> работает на холодном и&nbsp;живучем ARM-чипе <strong>GP45 Max</strong>: 10&nbsp;ядер, 12&nbsp;ядер&nbsp;GPU и&nbsp;110&nbsp;TOPS.</p>
+
+            <div class="t-bench">
+              <div class="t-seg t-seg--4" role="group" aria-label="Метрика производительности">
+                <button type="button" class="t-seg__btn" aria-pressed="true" data-bench="cpu">CPU</button>
+                <button type="button" class="t-seg__btn" aria-pressed="false" data-bench="gpu">GPU</button>
+                <button type="button" class="t-seg__btn" aria-pressed="false" data-bench="npu">NPU</button>
+                <button type="button" class="t-seg__btn" aria-pressed="false" data-bench="x86">x86-64</button>
+              </div>
+
+              <div class="t-bars">
+                <div class="t-bar-row">
+                  <div class="t-bar-meta">
+                    <span>0X7T1 · GP50 Large (x86-64 · 16 ядер · GP-X 24 CU)</span>
+                    <strong class="mono" id="bench-pro-val">100%</strong>
+                  </div>
+                  <div class="t-bar-track"><i class="t-bar-fill t-bar-fill--pro" data-bar="pro" style="--w: 100%"></i></div>
+                </div>
+                <div class="t-bar-row">
+                  <div class="t-bar-meta">
+                    <span>0X7T1 Air · GP45 Max (ARM · 10 ядер · 12 ядер GPU)</span>
+                    <strong class="mono" id="bench-air-val">65%</strong>
+                  </div>
+                  <div class="t-bar-track"><i class="t-bar-fill t-bar-fill--air" data-bar="air" style="--w: 65%"></i></div>
+                </div>
+              </div>
+              <p class="t-readout mono" id="bench-note" aria-live="polite">GP50 Large (16 ядер, GP-X 24 CU, 220 TOPS, LPDDR6X) против GP45 Max (10 ядер, 12 ядер GPU, 110 TOPS).</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. КОМПЛЕКТ ПОСТАВКИ И ЧЕХЛЫ -->
+    <section class="t-sec t-sec--bundle" id="bundle" aria-labelledby="bundle-title">
+      <div class="t-wrap">
+        <div class="t-col t-col--right">
+          <div class="t-card" data-reveal>
+            <p class="t-eyebrow mono">В коробке · без доплат</p>
+            <h2 class="t-h2" id="bundle-title">Стилус в&nbsp;обоих. Два чехла в&nbsp;0X7T1.</h2>
+            <p class="t-lead">Не&nbsp;нужно докупать базовые инструменты отдельно. В&nbsp;коробке с&nbsp;<strong>0X7T1</strong> лежат стилус <strong>OY&nbsp;0Pen</strong> (8192 уровня) и&nbsp;сразу <strong>два чехла</strong>: полноценная клавиатура <strong>OY&nbsp;KeyCover&nbsp;Pro</strong> с&nbsp;трекпадом и&nbsp;лёгкая обложка <strong>OY&nbsp;Folio&nbsp;Lite</strong> без клавиатуры. С&nbsp;<strong>0X7T1&nbsp;Air</strong> — стилус <strong>OY&nbsp;0Pen&nbsp;Air</strong>.</p>
+
+            <div class="t-seg t-seg--3" role="group" aria-label="Вариант комплекта">
+              <button type="button" class="t-seg__btn" aria-pressed="true" data-bundle="pro-kb">0X7T1 + Клавиатура</button>
+              <button type="button" class="t-seg__btn" aria-pressed="false" data-bundle="pro-folio">0X7T1 + Без клавы</button>
+              <button type="button" class="t-seg__btn" aria-pressed="false" data-bundle="air">0X7T1 Air</button>
+            </div>
+
+            <ul class="t-bundle-list" id="bundle-list" aria-live="polite">
+              <li><span>Планшет OY 0X7T1 (12,4″ Tandem OLED 0.5–120 Гц, GP50 Large x86-64)</span></li>
+              <li><span>Стилус OY 0Pen (8192 уровня) с магнитной зарядкой на верхней грани</span></li>
+              <li><span>Чехол-клавиатура OY KeyCover Pro со стеклянным трекпадом</span></li>
+              <li><span>Второй чехол OY Folio Lite без клавиатуры — для лёгкого рисования и чтения</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. ИНТЕРАКТИВНАЯ 360° СТУДИЯ -->
+    <section class="t-sec t-sec--studio" id="studio" aria-labelledby="studio-title">
+      <div class="t-wrap">
+        <div class="t-col t-col--left">
+          <div class="t-card" data-reveal>
+            <p class="t-eyebrow mono">360° инспекция</p>
+            <h2 class="t-h2" id="studio-title">Покрутите корпус и&nbsp;пристегните чехол.</h2>
+
+            <div class="t-studio-row">
+              <div class="t-seg" role="group" aria-label="Модель для осмотра">
+                <button type="button" class="t-seg__btn" aria-pressed="true" data-studio-model="pro">0X7T1</button>
+                <button type="button" class="t-seg__btn" aria-pressed="false" data-studio-model="air">0X7T1 Air</button>
+              </div>
+              <div class="t-studio-toggles">
+                <button type="button" class="t-pill-toggle" id="stylus-toggle" aria-pressed="false">Стилус</button>
+                <button type="button" class="t-pill-toggle" id="case-toggle" aria-pressed="false">Чехол-клавиатура</button>
+                <button type="button" class="t-pill-toggle" id="switch-toggle" aria-pressed="false">Рубильник приватности</button>
+              </div>
+            </div>
+
+            <div class="t-swatches" role="group" aria-label="Цвет корпуса">
+              <button type="button" class="t-swatch" data-color-swatch="graphite" aria-pressed="true" style="--sw: #262930"><i></i><span>Графит</span></button>
+              <button type="button" class="t-swatch" data-color-swatch="titan" aria-pressed="false" style="--sw: #CFCBC2"><i></i><span>Титан</span></button>
+              <button type="button" class="t-swatch" data-color-swatch="indigo" aria-pressed="false" style="--sw: #1E2B42"><i></i><span>Индиго</span></button>
+              <button type="button" class="t-swatch" data-color-swatch="moss" aria-pressed="false" style="--sw: #2F3D34"><i></i><span>Мох</span></button>
+            </div>
+
+            <div class="t-studio-pad" id="studio-pad" tabindex="0" role="application" aria-label="Область вращения планшета на 360 градусов — потяните курсором или используйте стрелки">
+              <span class="mono">Потяните по горизонтали для 360° обзора</span>
+            </div>
+
+            <p class="t-readout mono" id="studio-note" aria-live="polite">OY 0X7T1 · Графит · магнитный стилус OY 0Pen на верхней грани</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. БЫСТРОЕ СРАВНЕНИЕ (CONTAINER QUERIES) -->
+    <section class="t-sec t-sec--compare" id="compare-mini" aria-labelledby="compare-title">
+      <div class="t-wrap">
+        <div class="t-section-head" data-reveal>
+          <p class="t-eyebrow mono">Сводка различий · лето 2038</p>
+          <div class="t-section-head__row">
+            <h2 class="t-h2" id="compare-title">Два характера рядом.</h2>
+            <a class="btn btn--accent" href="/0x7t1/specs/">Все характеристики →</a>
+          </div>
+        </div>
+
+        <div class="t-compare-grid t-bento" data-reveal>
+          <article class="t-bento-card t-bento-card--pro" data-model-card="pro">
+            <header class="t-bento-card__head">
+              <span class="t-badge t-badge--pro mono">OY 0X7T1</span>
+              <b class="t-bento-card__price">от&nbsp;$829</b>
+            </header>
+            <dl class="t-kv">
+              <div><dt>Дисплей</dt><dd>12,4″ Tandem OLED 0.5–120&nbsp;Гц, 2880&nbsp;×&nbsp;1800 (16:10), до&nbsp;1800&nbsp;нит</dd></div>
+              <div><dt>Рамки</dt><dd>Тонкие, 4,4&nbsp;мм</dd></div>
+              <div><dt>Процессор</dt><dd>GP50 Large (x86-64): 16&nbsp;ядер, GP-X 24&nbsp;CU, 220&nbsp;TOPS, LPDDR6X</dd></div>
+              <div><dt>Безопасность</dt><dd>Love Gen 7 Max</dd></div>
+              <div><dt>Биометрия</dt><dd>Сетчатка до 90&nbsp;см (в альбомной фронталке) + отпечаток в кнопке питания</dd></div>
+              <div><dt>Задние камеры</dt><dd>50+50+50&nbsp;Мп + dToF/LiDAR (плато Xiaomi&nbsp;14 style)</dd></div>
+              <div><dt>В комплекте</dt><dd>Стилус OY&nbsp;0Pen (8192 уровня) и 2 чехла: OY&nbsp;KeyCover&nbsp;Pro (клавиатура с трекпадом) и OY&nbsp;Folio&nbsp;Lite</dd></div>
+              <div><dt>Цвета</dt><dd>Графит (#262930), Титан (#CFCBC2), Индиго (#1E2B42), Мох (#2F3D34)</dd></div>
+            </dl>
+          </article>
+
+          <article class="t-bento-card t-bento-card--air" data-model-card="air">
+            <header class="t-bento-card__head">
+              <span class="t-badge t-badge--air mono">OY 0X7T1 Air</span>
+              <b class="t-bento-card__price">от&nbsp;$499</b>
+            </header>
+            <dl class="t-kv">
+              <div><dt>Дисплей</dt><dd>11,0″ IPS, 60&nbsp;Гц (без ШИМ)</dd></div>
+              <div><dt>Рамки</dt><dd>Классические, 7,2&nbsp;мм</dd></div>
+              <div><dt>Процессор</dt><dd>GP45 Max (ARM): 10&nbsp;ядер, 12&nbsp;ядер GPU, 110&nbsp;TOPS</dd></div>
+              <div><dt>Безопасность</dt><dd>Love Gen 7 · PIN и&nbsp;локальный пароль</dd></div>
+              <div><dt>Фронталка</dt><dd>Альбомная фронтальная камера</dd></div>
+              <div><dt>Задние камеры</dt><dd>Отсутствуют — идеально ровная монолитная спинка</dd></div>
+              <div><dt>В комплекте</dt><dd>Стилус OY&nbsp;0Pen&nbsp;Air</dd></div>
+              <div><dt>Цвета</dt><dd>Туманный синий (#C6D5E3), Мел (#ECEAE3), Шалфей (#C3D1C6), Графит (#2C3037)</dd></div>
+            </dl>
+          </article>
+        </div>
+
+        <div class="t-compare-foot" data-reveal>
+          <a class="t-specs-link" href="/0x7t1/specs/">Открыть полную таблицу характеристик 0X7T1 и 0X7T1 Air →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. КОНФИГУРАТОР И ПОКУПКА -->
+    <section class="t-sec t-sec--buy" id="buy" aria-labelledby="buy-title">
+      <div class="t-wrap">
+        <div class="t-buy-layout" data-reveal>
+          <div class="t-buy-copy">
+            <p class="t-eyebrow mono">Лето 2038 · конфигуратор</p>
+            <h2 class="t-h2" id="buy-title">Соберите свой горизонт.</h2>
+            <p class="t-lead">Выберите <strong>0X7T1</strong> с&nbsp;набором аксессуаров на&nbsp;борту или лёгкий <strong>0X7T1&nbsp;Air</strong> с&nbsp;монолитной спинкой. Все цены — концепт-ориентир для релиза летом 2038.</p>
+            <p class="t-buy-links">
+              <a class="t-specs-link" href="/0x7t1/specs/">Все характеристики 0X7T1 и 0X7T1 Air →</a>
+            </p>
+          </div>
+
+          <div class="t-card t-buy-panel">
+            <div class="t-buy-group">
+              <p class="t-label mono">Модель</p>
+              <div class="t-seg" role="group" aria-label="Выбор модели">
+                <button type="button" class="t-seg__btn" aria-pressed="true" data-buy-model="pro">OY 0X7T1 · от $829</button>
+                <button type="button" class="t-seg__btn" aria-pressed="false" data-buy-model="air">OY 0X7T1 Air · от $499</button>
+              </div>
+            </div>
+
+            <div class="t-buy-group">
+              <p class="t-label mono">Память</p>
+              <div class="t-configs" id="buy-configs" role="group" aria-label="Конфигурация памяти">
+                <button type="button" class="t-cfg-btn" aria-pressed="true" data-config="16/256"><b>256&nbsp;ГБ</b><span>16&nbsp;ГБ ОЗУ</span></button>
+                <button type="button" class="t-cfg-btn" aria-pressed="false" data-config="16/512"><b>512&nbsp;ГБ</b><span>16&nbsp;ГБ ОЗУ</span></button>
+                <button type="button" class="t-cfg-btn" aria-pressed="false" data-config="24/1024"><b>1&nbsp;ТБ</b><span>24&nbsp;ГБ ОЗУ</span></button>
+              </div>
+            </div>
+
+            <div class="t-buy-group">
+              <p class="t-label mono">Связь</p>
+              <div class="t-seg" role="group" aria-label="Модуль связи">
+                <button type="button" class="t-seg__btn" aria-pressed="true" data-buy-conn="wifi">Wi-Fi 7</button>
+                <button type="button" class="t-seg__btn" aria-pressed="false" data-buy-conn="5g">Wi-Fi 7 + 5G</button>
+              </div>
+            </div>
+
+            <div class="t-buy-group">
+              <p class="t-label mono">Цвет корпуса</p>
+              <div class="t-swatches t-swatches--buy" id="buy-colors" role="group" aria-label="Цвет планшета">
+                <button type="button" class="t-swatch" data-color-swatch="graphite" aria-pressed="true" style="--sw: #262930"><i></i><span>Графит</span></button>
+                <button type="button" class="t-swatch" data-color-swatch="titan" aria-pressed="false" style="--sw: #CFCBC2"><i></i><span>Титан</span></button>
+                <button type="button" class="t-swatch" data-color-swatch="indigo" aria-pressed="false" style="--sw: #1E2B42"><i></i><span>Индиго</span></button>
+                <button type="button" class="t-swatch" data-color-swatch="moss" aria-pressed="false" style="--sw: #2F3D34"><i></i><span>Мох</span></button>
+              </div>
+            </div>
+
+            <div class="t-buy-group">
+              <p class="t-label mono">Регион и валюта</p>
+              <div class="t-seg t-seg--4" id="buy-currencies" role="group" aria-label="Валюта">
+                <button type="button" class="t-seg__btn" aria-pressed="true" data-currency="usd">USD</button>
+                <button type="button" class="t-seg__btn" aria-pressed="false" data-currency="eur">EUR</button>
+                <button type="button" class="t-seg__btn" aria-pressed="false" data-currency="cad">CAD</button>
+                <button type="button" class="t-seg__btn" aria-pressed="false" data-currency="sek">SEK</button>
+              </div>
+            </div>
+
+            <div class="t-buy-total">
+              <div>
+                <p class="t-label mono">Итого</p>
+                <p class="t-buy-price" id="buy-price">$829</p>
+              </div>
+              <button type="button" class="btn btn--accent" id="buy-cta">Оформить предзаказ</button>
+            </div>
+
+            <p class="t-buy-summary mono" id="buy-summary" aria-live="polite">OY 0X7T1 · 16/256 ГБ · Wi-Fi 7 · Графит · в комплекте 0Pen (8192 уровня), OY KeyCover Pro и OY Folio Lite</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer__inner">
+      <!--#sitemap-->
+      <p class="transit-plate"><b>Переходный период</b> <span>Марка OY у&nbsp;Fyr; планшеты OY&nbsp;0X7T1 и&nbsp;0X7T1&nbsp;Air создали вместе Fyr в&nbsp;Стокгольме и&nbsp;команда OY под&nbsp;Парижем.</span> <a href="/fyr/chronicle/">Хроника →</a></p>
+      <div class="footer__brand">
+        <svg class="brand__mark" viewBox="0 0 64 24" aria-hidden="true"><circle cx="10" cy="12" r="8.2"/><path d="M28 6.5l8 11M36 6.5l-8 11"/><circle cx="54" cy="12" r="8.2"/></svg>
+        <span>OY · планшеты лета 2038</span>
+      </div>
+      <p class="footer__privacy"><svg aria-hidden="true"><use href="#i-shield"/></svg> Этот сайт не использует cookies и трекеры. Проверьте сами.</p>
+      <p class="footer__small mono">OY 0X7T1 и 0X7T1 Air · лето 2038 · <a href="/0x7t1/specs/">Все характеристики</a> · <a href="/0x7/">OY 0X7</a> · <a href="/compare/">Сравнить</a></p>
+      <p class="footer__concept">Концепт. OY&nbsp;0X7T1, OY&nbsp;0X7T1&nbsp;Air, GP50&nbsp;Large, GP45&nbsp;Max, Love&nbsp;Gen&nbsp;7&nbsp;Max, Love&nbsp;Gen&nbsp;7, OY&nbsp;0Pen, OY&nbsp;0Pen&nbsp;Air, Fyr и&nbsp;компания OY вымышлены: это демонстрационный сайт, устройства не&nbsp;продаются. Исходный код&nbsp;— на&nbsp;<a href="https://github.com/Arbuzyakaby/oy-0x0" rel="noopener">GitHub</a>.</p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

@@ -1,0 +1,1411 @@
+/* =========================================================================
+   OY 0X7T1 и OY 0X7T1 Air — «Чертёжный стол / Двойной горизонт» (лето 2038)
+   Дневной чертёжный холст (#EFF1F5), миллиметровая разметка, обсидиановая
+   глава OLED/биометрии (#0B0E14) и двойная полярность:
+   0X7T1 (#141820 + #D1862C) vs 0X7T1 Air (#5B82A6 / #C6D5E3).
+   ========================================================================= */
+
+:root[data-t1] {
+  --t-bg: #EFF1F5;
+  --t-bg-2: #E4E8EF;
+  --t-ink: #141A26;
+  --t-muted: #4A5468;
+  --t-rule: rgba(20, 26, 38, .10);
+  --t-rule-2: rgba(20, 26, 38, .20);
+  --t-tick: rgba(20, 26, 38, .28);
+  --t-card: rgba(255, 255, 255, .84);
+  --t-card-solid: #FFFFFF;
+
+  --t-obs: #0B0E14;
+  --t-obs-2: #121722;
+  --t-obs-ink: #F2F5FA;
+  --t-obs-muted: #9BA7BC;
+  --t-obs-rule: rgba(242, 245, 250, .12);
+  --t-obs-rule-2: rgba(242, 245, 250, .24);
+  --t-obs-card: rgba(16, 21, 30, .86);
+
+  /* Полярность 0X7T1 (Obsidian + Amber) */
+  --pro-ink: #141820;
+  --pro-amber: #D1862C;
+  --pro-amber-text: #9A5A0F;
+  --pro-amber-bright: #E8A24A;
+  --pro-glow: rgba(209, 134, 44, .20);
+
+  /* Полярность 0X7T1 Air (Mist Blue) */
+  --air-blue: #5B82A6;
+  --air-mist: #C6D5E3;
+  --air-text: #2E5476;
+  --air-bright: #8FB7DB;
+  --air-glow: rgba(91, 130, 166, .20);
+
+  /* Переопределяем базовые токены core.css под чертёжную палитру */
+  --bg: var(--t-bg);
+  --bg-2: var(--t-bg-2);
+  --fg: var(--t-ink);
+  --muted: var(--t-muted);
+  --line: var(--t-rule);
+  --line-2: var(--t-rule-2);
+  --accent: #141820;
+  --accent-text: #141820;
+  --accent-strong: #090C11;
+  --accent-ink: #F4F6FA;
+  --lamp: #D1862C;
+  --glow: rgba(20, 26, 38, .14);
+
+  color-scheme: light;
+  background: var(--t-bg);
+}
+
+:root[data-t1][data-focus="pro"] {
+  --accent: #141820;
+  --accent-strong: #000000;
+  --glow: var(--pro-glow);
+}
+
+:root[data-t1][data-focus="air"] {
+  --accent: #2E5476;
+  --accent-strong: #1E3B56;
+  --glow: var(--air-glow);
+}
+
+:root[data-t1] body {
+  background: var(--t-bg);
+  color: var(--t-ink);
+  overflow-x: clip;
+}
+
+/* В 0X7T1/index.html не перебиваем z-index у main, чтобы секция #display/#biometrics
+   могла стелить обсидиановый фон ЗА 3D-канвой (#stage, z-index: 3), а карточки
+   оставались ПЕРЕД 3D-канвой (z-index: 5). */
+:root[data-t1] main {
+  position: relative;
+}
+
+:root[data-t1] .stage {
+  position: fixed;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+
+:root[data-t1] .site-header {
+  z-index: 60;
+  background: color-mix(in srgb, var(--t-bg) 82%, transparent);
+  border-bottom: 1px solid var(--t-rule);
+  color: var(--t-ink);
+  --gnav-surface: var(--t-bg);
+  --gnav-ink: var(--t-ink);
+}
+:root[data-t1] .site-header::after {
+  background: linear-gradient(90deg, transparent 6%, var(--pro-amber) 38%, var(--air-blue) 62%, transparent 94%);
+  opacity: .55;
+}
+
+:root[data-t1] .site-footer {
+  position: relative;
+  z-index: 6;
+  background: var(--t-bg-2);
+  border-top: 1px solid var(--t-rule);
+  color: var(--t-ink);
+  padding-bottom: calc(96px + env(safe-area-inset-bottom));
+}
+:root[data-t1] .site-footer::before {
+  opacity: .14;
+}
+:root[data-t1] .site-footer .footer__privacy {
+  background: rgba(255, 255, 255, .64);
+  border-color: var(--t-rule-2);
+}
+:root[data-t1] .site-footer .footer__privacy svg {
+  color: #1D7A46;
+}
+:root[data-t1] .site-footer .transit-plate {
+  border-color: rgba(209, 134, 44, .34);
+  background: linear-gradient(100deg, rgba(209, 134, 44, .11), rgba(91, 130, 166, .06));
+  color: var(--t-ink);
+}
+:root[data-t1] .site-footer .transit-plate b,
+:root[data-t1] .site-footer .transit-plate a {
+  color: var(--pro-amber-text);
+}
+:root[data-t1] .site-footer .footer__concept a {
+  color: var(--t-ink);
+}
+
+:root[data-t1] :where(a, button, input, [tabindex]):focus-visible {
+  outline: 2px solid var(--pro-amber);
+  outline-offset: 3px;
+}
+
+/* ---------- Кнопки в чертёжной системе ---------- */
+
+:root[data-t1] .btn--accent {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border: 1px solid transparent;
+  box-shadow: 0 12px 30px -12px rgba(20, 26, 38, .42);
+}
+:root[data-t1] .btn--accent:hover {
+  background: var(--accent-strong);
+}
+
+:root[data-t1] .btn--ghost {
+  background: rgba(255, 255, 255, .68);
+  color: var(--t-ink);
+  border: 1px solid var(--t-rule-2);
+}
+:root[data-t1] .btn--ghost:hover {
+  background: #FFFFFF;
+  border-color: var(--t-ink);
+}
+
+/* ---------- Индикатор чтения (Scroll-Driven Progress) ---------- */
+
+.t-scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 80;
+  pointer-events: none;
+  background: linear-gradient(90deg, var(--air-blue) 0%, var(--pro-amber) 100%);
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: scroll()) and (animation-range: 0% 100%)) {
+    @keyframes t-progress-grow {
+      from { transform: scaleX(0); }
+      to { transform: scaleX(1); }
+    }
+    .t-scroll-progress {
+      opacity: 1;
+      animation: t-progress-grow auto linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0% 100%;
+    }
+  }
+}
+
+/* ---------- Чертёжный фон (1px сетка + двойной горизонт) ---------- */
+
+.t-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-color: var(--t-bg);
+  background-image:
+    radial-gradient(60% 55% at 72% 38%, rgba(198, 213, 227, .35) 0%, transparent 70%),
+    radial-gradient(48% 50% at 30% 68%, rgba(209, 134, 44, .08) 0%, transparent 72%),
+    linear-gradient(to right, rgba(20, 26, 38, .048) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(20, 26, 38, .048) 1px, transparent 1px),
+    linear-gradient(to right, rgba(20, 26, 38, .095) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(20, 26, 38, .095) 1px, transparent 1px);
+  background-size:
+    100% 100%,
+    100% 100%,
+    24px 24px,
+    24px 24px,
+    120px 120px,
+    120px 120px;
+}
+
+/* ---------- Лоадер ---------- */
+
+.t-loader {
+  background: var(--t-bg);
+  color: var(--t-ink);
+  z-index: 120;
+  gap: 16px;
+  transition: opacity .5s var(--ease), visibility .5s;
+}
+.t-loader.is-done {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.t-loader__mark {
+  width: 96px;
+  height: 32px;
+  fill: none;
+  stroke-width: 2;
+}
+.t-loader__frame-air {
+  stroke: var(--air-blue);
+}
+.t-loader__frame-pro {
+  stroke: var(--pro-amber);
+}
+.t-loader .loader__label {
+  color: var(--t-muted);
+  font-size: 12px;
+  letter-spacing: .1em;
+}
+.t-loader__track {
+  position: relative;
+  width: 140px;
+  height: 2px;
+  border-radius: 999px;
+  background: var(--t-rule);
+  overflow: hidden;
+}
+.t-loader__bar {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--air-blue), var(--pro-amber));
+  transform-origin: left center;
+  transform: scaleX(.22);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .t-loader__bar {
+    animation: t-load-bar 1.8s var(--ease) forwards;
+  }
+  .t-loader.is-done .t-loader__bar {
+    transform: scaleX(1);
+    transition: transform .2s ease-out;
+  }
+}
+@keyframes t-load-bar {
+  0% { transform: scaleX(.15); }
+  55% { transform: scaleX(.72); }
+  100% { transform: scaleX(.94); }
+}
+
+/* ---------- Боковая шкала разделов (.t-rail) ---------- */
+
+.t-rail {
+  position: fixed;
+  right: clamp(10px, 1.8vw, 24px);
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px 5px;
+  border-radius: 999px;
+  background: rgba(244, 246, 250, .86);
+  border: 1px solid rgba(20, 26, 38, .20);
+  box-shadow: 0 12px 30px -12px rgba(0, 0, 0, .38);
+  -webkit-backdrop-filter: saturate(140%) blur(14px);
+  backdrop-filter: saturate(140%) blur(14px);
+}
+.t-rail a {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  text-decoration: none;
+}
+.t-rail a::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #141A26;
+  opacity: .38;
+  transition: transform .25s var(--ease), opacity .25s, background-color .25s;
+}
+.t-rail a:hover::before {
+  opacity: .84;
+}
+.t-rail a[aria-current="location"]::before {
+  opacity: 1;
+  transform: scale(1.55);
+  background: var(--pro-amber);
+  box-shadow: 0 0 0 3px rgba(209, 134, 44, .28);
+}
+
+@media (max-width: 960px) {
+  .t-rail {
+    display: none;
+  }
+}
+
+/* ---------- Плавающая пилюля фокуса (.t-pill) ---------- */
+
+.t-pill {
+  position: fixed;
+  left: 50%;
+  bottom: max(16px, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  z-index: 45;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px;
+  max-width: calc(100vw - 24px);
+  overflow-x: auto;
+  scrollbar-width: none;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .88);
+  border: 1px solid var(--t-rule-2);
+  box-shadow: 0 18px 48px -16px rgba(20, 26, 38, .28), 0 1px 0 rgba(255, 255, 255, .9) inset;
+  -webkit-backdrop-filter: saturate(160%) blur(18px);
+  backdrop-filter: saturate(160%) blur(18px);
+}
+.t-pill::-webkit-scrollbar {
+  display: none;
+}
+.t-pill button {
+  position: relative;
+  flex: none;
+  min-height: 40px;
+  padding: 0 16px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--t-muted);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color .2s, background-color .2s, border-color .2s;
+}
+.t-pill button:hover {
+  color: var(--t-ink);
+}
+/* WCAG 1.4.1: активная кнопка выделяется и цветом, и формой/контуром/подчёркиванием */
+.t-pill button:is([aria-pressed="true"], [aria-selected="true"], .is-active) {
+  background: var(--pro-ink);
+  color: #F4F6FA;
+  border-color: var(--pro-ink);
+}
+.t-pill button:is([aria-pressed="true"], [aria-selected="true"], .is-active)::after {
+  content: '';
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 4px;
+  border-bottom: 2px solid var(--pro-amber);
+}
+.t-pill button[data-focus-btn="air"]:is([aria-pressed="true"], [aria-selected="true"], .is-active) {
+  background: #1F3952;
+  border-color: #1F3952;
+}
+.t-pill button[data-focus-btn="air"]:is([aria-pressed="true"], [aria-selected="true"], .is-active)::after {
+  border-bottom-color: var(--air-mist);
+}
+
+/* Реакция карточек моделей на глобальный фокус (duo / pro / air) */
+html[data-focus="pro"] [data-model-card="air"] {
+  opacity: .56;
+}
+html[data-focus="air"] [data-model-card="pro"] {
+  opacity: .56;
+}
+html[data-focus="pro"] [data-model-card="pro"] {
+  border-color: rgba(209, 134, 44, .58);
+  box-shadow: 0 16px 36px -18px var(--pro-glow);
+}
+html[data-focus="air"] [data-model-card="air"] {
+  border-color: rgba(91, 130, 166, .62);
+  box-shadow: 0 16px 36px -18px var(--air-glow);
+}
+
+/* ---------- Секции и чертёжная сетка ---------- */
+
+.t-sec {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  padding: calc(var(--header-h) + clamp(28px, 5vh, 56px)) var(--gutter) clamp(92px, 12vh, 132px);
+  border-bottom: 1px solid var(--t-rule);
+}
+
+.t-wrap {
+  position: relative;
+  z-index: 5;
+  width: 100%;
+  max-width: 1240px;
+  margin-inline: auto;
+}
+
+.t-wrap--bottom {
+  align-self: flex-end;
+}
+
+.t-col {
+  width: 100%;
+  max-width: 490px;
+}
+.t-col--left {
+  margin-right: auto;
+}
+.t-col--right {
+  margin-left: auto;
+}
+
+/* Обсидиановые главы (#display, #biometrics): фон рисуется на z-index: 1 ПОД #stage (z-index: 3)! */
+.t-sec--obsidian {
+  color: var(--t-obs-ink);
+  border-bottom-color: var(--t-obs-rule);
+}
+.t-sec--obsidian::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background-color: var(--t-obs);
+  background-image:
+    radial-gradient(62% 55% at 32% 48%, rgba(91, 130, 166, .14) 0%, transparent 72%),
+    radial-gradient(50% 48% at 74% 46%, rgba(209, 134, 44, .12) 0%, transparent 72%),
+    linear-gradient(to right, rgba(198, 213, 227, .045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(198, 213, 227, .045) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 32px 32px, 32px 32px;
+}
+
+/* ---------- Карточки с миллиметровыми угловыми метками ---------- */
+
+.t-card {
+  position: relative;
+  padding: clamp(22px, 3vw, 34px);
+  border-radius: 22px;
+  background: var(--t-card);
+  border: 1px solid var(--t-rule-2);
+  box-shadow: 0 24px 60px -28px rgba(20, 26, 38, .22);
+  -webkit-backdrop-filter: saturate(150%) blur(18px);
+  backdrop-filter: saturate(150%) blur(18px);
+}
+/* Тонкие миллиметровые угловые тики чертежа */
+.t-card::before,
+.t-card::after {
+  content: '';
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  pointer-events: none;
+}
+.t-card::before {
+  top: 10px;
+  left: 10px;
+  border-top: 1px solid var(--t-tick);
+  border-left: 1px solid var(--t-tick);
+}
+.t-card::after {
+  right: 10px;
+  bottom: 10px;
+  border-right: 1px solid var(--t-tick);
+  border-bottom: 1px solid var(--t-tick);
+}
+
+.t-card--obsidian {
+  background: var(--t-obs-card);
+  border-color: var(--t-obs-rule-2);
+  box-shadow: 0 28px 64px -24px rgba(0, 0, 0, .65);
+  color: var(--t-obs-ink);
+}
+.t-card--obsidian::before,
+.t-card--obsidian::after {
+  border-color: rgba(198, 213, 227, .35);
+}
+
+/* ---------- Типографика ---------- */
+
+.t-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  color: var(--t-muted);
+}
+.t-eyebrow::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 2px;
+  background: linear-gradient(135deg, var(--air-blue), var(--pro-amber));
+}
+.t-sec--obsidian .t-eyebrow {
+  color: var(--t-obs-muted);
+}
+
+.t-h1 {
+  font-size: clamp(2.35rem, 1.4rem + 3.1vw, 4.1rem);
+  font-weight: 650;
+  line-height: 1.01;
+  letter-spacing: -.035em;
+  margin-bottom: 18px;
+  text-wrap: balance;
+}
+.t-h1__line {
+  display: block;
+}
+
+.t-h2 {
+  font-size: clamp(1.75rem, 1.15rem + 2.1vw, 2.85rem);
+  font-weight: 600;
+  line-height: 1.07;
+  letter-spacing: -.03em;
+  margin-bottom: 14px;
+  text-wrap: balance;
+}
+
+.t-lead {
+  font-size: clamp(1rem, .92rem + .35vw, 1.125rem);
+  line-height: 1.55;
+  color: var(--t-muted);
+  text-wrap: pretty;
+}
+.t-lead strong {
+  color: var(--t-ink);
+  font-weight: 600;
+}
+.t-sec--obsidian .t-lead {
+  color: var(--t-obs-muted);
+}
+.t-sec--obsidian .t-lead strong {
+  color: var(--t-obs-ink);
+}
+.t-lead--wide {
+  max-width: 76ch;
+}
+
+.t-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  color: var(--t-muted);
+}
+.t-sec--obsidian .t-label {
+  color: var(--t-obs-muted);
+}
+
+.t-readout,
+.t-status {
+  margin-top: 12px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--t-muted);
+}
+.t-sec--obsidian .t-readout,
+.t-sec--obsidian .t-status {
+  color: var(--t-obs-muted);
+}
+
+/* ---------- 1. HERO ---------- */
+
+.t-card--hero {
+  padding: clamp(24px, 3.2vw, 36px);
+}
+.t-hero-prices {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 22px;
+}
+.t-price-chip {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--t-rule-2);
+  background: rgba(255, 255, 255, .66);
+  transition: opacity .25s, border-color .25s, box-shadow .25s;
+}
+.t-price-chip__val {
+  font-size: clamp(1.2rem, 1rem + .6vw, 1.45rem);
+  font-weight: 700;
+  letter-spacing: -.02em;
+  color: var(--t-ink);
+}
+.t-price-chip__meta {
+  font-size: 11px;
+  line-height: 1.4;
+  color: var(--t-muted);
+}
+
+.t-badge {
+  display: inline-flex;
+  align-self: flex-start;
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+.t-badge--pro {
+  background: var(--pro-ink);
+  color: #F4F6FA;
+  border: 1px solid var(--pro-amber);
+}
+.t-badge--air {
+  background: var(--air-mist);
+  color: #141A26;
+  border: 1px solid var(--air-blue);
+}
+
+.t-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+/* ---------- 2 & 5. НИЖНИЕ ДОКИ (DUO & CAMERAS) ---------- */
+
+.t-sec--duo,
+.t-sec--cameras {
+  align-items: flex-end;
+}
+.t-dock {
+  width: 100%;
+  max-width: 980px;
+  margin-inline: auto;
+  padding: clamp(20px, 2.5vw, 28px);
+}
+.t-dock__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px 24px;
+  margin-bottom: 14px;
+}
+.t-dock__head .t-h2 {
+  margin-bottom: 0;
+}
+
+.t-duo-specs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.t-spec-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--t-rule);
+  background: rgba(255, 255, 255, .56);
+  font-size: 13.5px;
+  transition: opacity .25s, border-color .25s;
+}
+.t-spec-line span.mono {
+  font-size: 12px;
+  color: var(--t-muted);
+}
+.t-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex: none;
+}
+.t-dot--pro {
+  background: var(--pro-amber);
+}
+.t-dot--air {
+  background: var(--air-blue);
+}
+
+/* ---------- Сегментные переключатели и кнопки ---------- */
+
+.t-seg {
+  display: inline-grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 12px;
+  background: rgba(20, 26, 38, .06);
+  border: 1px solid var(--t-rule);
+}
+.t-seg--3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: 18px;
+}
+.t-seg--4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.t-sec--obsidian .t-seg {
+  background: rgba(255, 255, 255, .06);
+  border-color: var(--t-obs-rule);
+}
+
+.t-seg__btn {
+  min-height: 36px;
+  padding: 7px 12px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--t-muted);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color .2s, color .2s, border-color .2s;
+}
+.t-seg__btn:hover {
+  color: var(--t-ink);
+}
+.t-seg__btn[aria-pressed="true"],
+.t-seg__btn[aria-selected="true"] {
+  background: var(--pro-ink);
+  color: #F4F6FA;
+  border-color: var(--pro-ink);
+}
+.t-sec--obsidian .t-seg__btn {
+  color: var(--t-obs-muted);
+}
+.t-sec--obsidian .t-seg__btn:hover {
+  color: var(--t-obs-ink);
+}
+.t-sec--obsidian .t-seg__btn[aria-pressed="true"],
+.t-sec--obsidian .t-seg__btn[aria-selected="true"] {
+  background: var(--t-obs-ink);
+  color: var(--t-obs);
+  border-color: var(--t-obs-ink);
+}
+
+/* ---------- 3. ДИСПЛЕИ (OBSIDIAN) ---------- */
+
+.t-hz-box {
+  margin-top: 20px;
+  padding: 16px;
+  border-radius: 16px;
+  border: 1px solid var(--t-obs-rule);
+  background: rgba(9, 12, 18, .65);
+}
+.t-hz-controls {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  margin-bottom: 12px;
+}
+.t-hz-controls .t-seg__btn {
+  padding: 7px 8px;
+  font-size: 12px;
+  background: rgba(255, 255, 255, .05);
+  border-color: var(--t-obs-rule);
+  color: var(--t-obs-muted);
+}
+.t-hz-controls .t-seg__btn[aria-pressed="true"] {
+  background: var(--pro-amber);
+  border-color: var(--pro-amber);
+  color: #12151C;
+}
+.t-canvas-frame {
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--t-obs-rule);
+  background: #07090D;
+}
+#hz-canvas {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 560 / 160;
+}
+
+/* ---------- 4. БИОМЕТРИЯ (OBSIDIAN) ---------- */
+
+.t-bio-lab {
+  margin-top: 20px;
+  display: grid;
+  gap: 14px;
+}
+.t-range-block,
+.t-fp-block {
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: 1px solid var(--t-obs-rule);
+  background: rgba(9, 12, 18, .65);
+}
+.t-range-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+.t-val {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--pro-amber-bright);
+}
+#retina-dist {
+  width: 100%;
+  accent-color: var(--pro-amber);
+  cursor: pointer;
+}
+.t-action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 0 18px;
+  border-radius: 999px;
+  border: 1px solid var(--pro-amber);
+  background: rgba(209, 134, 44, .16);
+  color: #F4F6FA;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color .2s, transform .2s;
+}
+.t-action-btn:hover {
+  background: var(--pro-amber);
+  color: #141820;
+}
+
+.t-chip-pair {
+  margin-top: 14px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.t-mini-callout {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid var(--t-obs-rule);
+  background: rgba(255, 255, 255, .04);
+  transition: opacity .25s, border-color .25s;
+}
+.t-mini-callout span {
+  font-size: 11px;
+  color: var(--t-obs-muted);
+}
+.t-mini-callout--pro span {
+  color: var(--pro-amber-bright);
+}
+.t-mini-callout--air span {
+  color: var(--air-bright);
+}
+.t-mini-callout b {
+  font-size: 15px;
+  color: var(--t-obs-ink);
+}
+.t-mini-callout small {
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--t-obs-muted);
+}
+
+/* ---------- 6. КРЕМНИЙ (SILICON BENCHMARKS) ---------- */
+
+.t-bench {
+  margin-top: 20px;
+}
+.t-bars {
+  margin-top: 16px;
+  display: grid;
+  gap: 12px;
+}
+.t-bar-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 6px;
+  font-size: 13px;
+}
+.t-bar-track {
+  height: 10px;
+  border-radius: 999px;
+  background: rgba(20, 26, 38, .08);
+  overflow: hidden;
+}
+.t-bar-fill {
+  display: block;
+  height: 100%;
+  width: var(--w, 80%);
+  border-radius: inherit;
+  transition: width .45s var(--ease);
+}
+.t-bar-fill--pro {
+  background: linear-gradient(90deg, var(--pro-ink), var(--pro-amber));
+}
+.t-bar-fill--air {
+  background: linear-gradient(90deg, var(--air-text), var(--air-blue));
+}
+
+/* ---------- 7. КОМПЛЕКТ ПОСТАВКИ ---------- */
+
+.t-bundle-list {
+  margin-top: 16px;
+  display: grid;
+  gap: 8px;
+}
+.t-bundle-list li {
+  position: relative;
+  padding: 10px 12px 10px 28px;
+  border-radius: 10px;
+  border: 1px solid var(--t-rule);
+  background: rgba(255, 255, 255, .62);
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--t-ink);
+}
+.t-bundle-list li::before {
+  content: '+';
+  position: absolute;
+  left: 11px;
+  top: 9px;
+  font-family: var(--mono);
+  font-weight: 700;
+  color: var(--pro-amber-text);
+}
+
+/* ---------- 8. 360° СТУДИЯ ---------- */
+
+.t-studio-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.t-studio-toggles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.t-pill-toggle {
+  min-height: 36px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid var(--t-rule-2);
+  background: rgba(255, 255, 255, .68);
+  color: var(--t-ink);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color .2s, color .2s, border-color .2s;
+}
+.t-pill-toggle[aria-pressed="true"] {
+  background: var(--pro-ink);
+  border-color: var(--pro-ink);
+  color: #F4F6FA;
+}
+
+.t-swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.t-swatch,
+[data-color-swatch] {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 38px;
+  padding: 5px 12px 5px 7px;
+  border-radius: 999px;
+  border: 1px solid var(--t-rule-2);
+  background: rgba(255, 255, 255, .66);
+  color: var(--t-ink);
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color .2s, background-color .2s, transform .2s;
+}
+.t-swatch i,
+[data-color-swatch] i {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--sw, #272C36);
+  border: 1px solid rgba(20, 26, 38, .22);
+  flex: none;
+}
+[data-color-swatch][aria-pressed="true"],
+[data-color-swatch][aria-checked="true"] {
+  border-color: var(--t-ink);
+  background: #FFFFFF;
+  font-weight: 700;
+  box-shadow: 0 0 0 1px var(--t-ink);
+}
+
+.t-studio-pad {
+  display: grid;
+  place-items: center;
+  min-height: 84px;
+  padding: 16px;
+  border-radius: 14px;
+  border: 1px dashed var(--t-rule-2);
+  background:
+    repeating-linear-gradient(90deg, rgba(20, 26, 38, .05) 0 1px, transparent 1px 16px),
+    rgba(255, 255, 255, .52);
+  color: var(--t-muted);
+  font-size: 12.5px;
+  text-align: center;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+}
+.t-studio-pad:active {
+  cursor: grabbing;
+  border-color: var(--pro-amber);
+}
+
+/* ---------- 9. СРАВНЕНИЕ (CONTAINER QUERIES) ---------- */
+
+.t-sec--compare {
+  align-items: center;
+}
+.t-section-head {
+  margin-bottom: 24px;
+}
+.t-section-head__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+}
+.t-section-head__row .t-h2 {
+  margin-bottom: 0;
+}
+
+.t-compare-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+}
+
+.t-bento-card {
+  container-type: inline-size;
+  position: relative;
+  padding: clamp(20px, 2.8vw, 32px);
+  border-radius: 22px;
+  background: rgba(255, 255, 255, .90);
+  border: 1px solid var(--t-rule-2);
+  box-shadow: 0 22px 54px -26px rgba(20, 26, 38, .20);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  transition: opacity .25s, border-color .25s, box-shadow .25s;
+}
+.t-bento-card--pro {
+  border-top: 3px solid var(--pro-amber);
+}
+.t-bento-card--air {
+  border-top: 3px solid var(--air-blue);
+}
+.t-bento-card__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 16px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--t-rule);
+}
+.t-bento-card__price {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -.02em;
+}
+
+.t-kv {
+  display: grid;
+  gap: 12px;
+}
+.t-kv > div {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 3px;
+  padding-bottom: 11px;
+  border-bottom: 1px solid var(--t-rule);
+}
+.t-kv > div:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+.t-kv dt {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  color: var(--t-muted);
+}
+.t-kv dd {
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--t-ink);
+}
+
+@container (min-width: 440px) {
+  .t-bento-card .t-kv > div {
+    grid-template-columns: 148px 1fr;
+    gap: 14px;
+    align-items: baseline;
+  }
+}
+
+@container (min-width: 540px) {
+  .t-bento-card__head {
+    padding-bottom: 18px;
+    margin-bottom: 18px;
+  }
+}
+
+/* Двухколоночное сравнение на широких контейнерах */
+@media (min-width: 820px) {
+  .t-compare-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.t-compare-foot {
+  margin-top: 18px;
+}
+.t-specs-link {
+  display: inline-block;
+  font-weight: 600;
+  color: var(--pro-amber-text);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1.5px;
+}
+.t-specs-link:hover {
+  color: var(--t-ink);
+}
+
+/* ---------- 10. КОНФИГУРАТОР И ПОКУПКА ---------- */
+
+.t-buy-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 520px);
+  gap: clamp(24px, 4vw, 56px);
+  align-items: start;
+}
+.t-buy-copy {
+  position: relative;
+  max-width: 460px;
+  padding: clamp(22px, 3vw, 32px);
+  border-radius: 22px;
+  background: rgba(255, 255, 255, .86);
+  border: 1px solid var(--t-rule-2);
+  box-shadow: 0 22px 54px -26px rgba(20, 26, 38, .20);
+  -webkit-backdrop-filter: saturate(150%) blur(18px);
+  backdrop-filter: saturate(150%) blur(18px);
+}
+.t-buy-copy::before,
+.t-buy-copy::after {
+  content: '';
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  pointer-events: none;
+}
+.t-buy-copy::before {
+  top: 10px;
+  left: 10px;
+  border-top: 1px solid var(--t-tick);
+  border-left: 1px solid var(--t-tick);
+}
+.t-buy-copy::after {
+  right: 10px;
+  bottom: 10px;
+  border-right: 1px solid var(--t-tick);
+  border-bottom: 1px solid var(--t-tick);
+}
+.t-buy-links {
+  margin-top: 18px;
+}
+.t-buy-panel {
+  display: grid;
+  gap: 16px;
+  background: rgba(255, 255, 255, .92);
+}
+.t-buy-group {
+  display: grid;
+  gap: 8px;
+}
+
+.t-configs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.t-cfg-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 11px 8px;
+  border-radius: 12px;
+  border: 1px solid var(--t-rule-2);
+  background: rgba(255, 255, 255, .72);
+  color: var(--t-ink);
+  cursor: pointer;
+  transition: background-color .2s, color .2s, border-color .2s;
+}
+.t-cfg-btn b {
+  font-size: 15px;
+  font-weight: 700;
+}
+.t-cfg-btn span {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--t-muted);
+}
+.t-cfg-btn[aria-pressed="true"],
+.t-cfg-btn[aria-checked="true"] {
+  background: var(--pro-ink);
+  border-color: var(--pro-ink);
+  color: #F4F6FA;
+}
+.t-cfg-btn[aria-pressed="true"] span,
+.t-cfg-btn[aria-checked="true"] span {
+  color: rgba(244, 246, 250, .75);
+}
+
+.t-buy-total {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding-top: 16px;
+  border-top: 1px solid var(--t-rule);
+}
+.t-buy-price {
+  font-size: clamp(1.85rem, 1.4rem + 1vw, 2.35rem);
+  font-weight: 700;
+  letter-spacing: -.03em;
+  line-height: 1.05;
+}
+.t-buy-summary {
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--t-muted);
+}
+
+/* ---------- Toast ---------- */
+
+:root[data-t1] .toast {
+  bottom: calc(88px + env(safe-area-inset-bottom));
+  background: var(--pro-ink);
+  color: #F4F6FA;
+  border: 1px solid var(--pro-amber);
+  box-shadow: 0 20px 50px -12px rgba(11, 14, 20, .55);
+}
+:root[data-t1] .toast:empty,
+:root[data-t1] .toast[hidden] {
+  display: none;
+}
+
+/* ---------- Появления секций (Scroll-Driven View Timeline, безопасно по умолчанию) ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    @keyframes t-card-enter {
+      from {
+        opacity: 0;
+        transform: translateY(22px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    [data-reveal] {
+      animation: t-card-enter auto linear both;
+      animation-timeline: view(block);
+      animation-range: entry 0% entry 34%;
+    }
+  }
+}
+
+/* ---------- Адаптив ---------- */
+
+@media (max-width: 900px) {
+  .t-sec:not(.t-sec--compare):not(.t-sec--buy) {
+    align-items: flex-end;
+    padding-top: calc(var(--header-h) + 40svh);
+  }
+  .t-col,
+  .t-col--left,
+  .t-col--right,
+  .t-buy-copy {
+    max-width: 100%;
+    margin-inline: 0;
+  }
+  .t-buy-layout {
+    grid-template-columns: 1fr;
+  }
+  .t-duo-specs {
+    grid-template-columns: 1fr;
+  }
+  .t-seg--3 {
+    grid-template-columns: 1fr;
+  }
+  .t-hz-controls {
+    grid-template-columns: 1fr;
+  }
+  .t-chip-pair {
+    grid-template-columns: 1fr;
+  }
+  :root[data-t1] .toast {
+    bottom: calc(96px + env(safe-area-inset-bottom));
+  }
+}
+
+@media (max-width: 560px) {
+  .t-hero-prices {
+    grid-template-columns: 1fr;
+  }
+  .t-pill button {
+    padding: 0 12px;
+    font-size: 12px;
+  }
+  .t-configs {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (pointer: coarse) {
+  .t-pill button,
+  .t-seg__btn,
+  .t-pill-toggle,
+  .t-swatch,
+  [data-color-swatch],
+  .t-cfg-btn,
+  .t-action-btn {
+    min-height: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .t-scroll-progress {
+    display: none;
+  }
+  [data-reveal] {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .t-bar-fill,
+  .t-loader,
+  .t-pill button,
+  .t-price-chip,
+  .t-bento-card {
+    transition: none !important;
+  }
+}

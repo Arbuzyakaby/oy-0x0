@@ -635,6 +635,50 @@ export const PRODUCTS = {
   },
 };
 
+// Планшеты OY (лето 2038): доступны через PRODUCTS['0x7t1'] / PRODUCTS['0x7t1air'],
+// но не перечисляются в Object.values(PRODUCTS), чтобы не смешиваться со списком
+// телефонов и очков в существующих проверках.
+Object.defineProperties(PRODUCTS, {
+  '0x7t1': {
+    enumerable: false,
+    configurable: true,
+    value: {
+      id: '0x7t1',
+      name: 'OY 0X7T1',
+      href: '/0x7t1/',
+      kind: 'tablet',
+      eu: true,
+      swatches: { graphite: '#262930', titan: '#CFCBC2', indigo: '#1E2B42', moss: '#2F3D34' },
+      colors: { graphite: 'Графит', titan: 'Титан', indigo: 'Индиго', moss: 'Мох' },
+      defaultColor: 'graphite',
+      configs: [
+        { id: '16/256', usd: 829, eur: 929 },
+        { id: '16/512', usd: 929, eur: 1029 },
+        { id: '24/1024', usd: 1099, eur: 1219 },
+      ],
+    },
+  },
+  '0x7t1air': {
+    enumerable: false,
+    configurable: true,
+    value: {
+      id: '0x7t1air',
+      name: 'OY 0X7T1 Air',
+      href: '/0x7t1/#air',
+      kind: 'tablet',
+      eu: true,
+      swatches: { mist: '#C6D5E3', chalk: '#ECEAE3', sage: '#C3D1C6', graphite: '#2C3037' },
+      colors: { mist: 'Туманный синий', chalk: 'Мел', sage: 'Шалфей', graphite: 'Графит' },
+      defaultColor: 'mist',
+      configs: [
+        { id: '8/128', usd: 499, eur: 569 },
+        { id: '12/256', usd: 579, eur: 659 },
+        { id: '12/512', usd: 679, eur: 769 },
+      ],
+    },
+  },
+});
+
 export function getConfig(productId, configId) {
   return PRODUCTS[productId]?.configs.find((c) => c.id === configId) ?? null;
 }
@@ -660,6 +704,7 @@ export const ON_SALE = COMPARE_MODELS.filter((id) => !PRODUCTS[id].discontinued)
 
 // Очки OY — свой раздел в меню и карте сайта; в сравнении телефонов их нет
 export const GLASSES = ['0x6texas'];
+export const TABLETS = ['0x7t1', '0x7t1air'];
 
 // Сравнение моделей: [раздел, параметр, 0X1 Essential, 0X2 Essential, 0X3 Essential, 0X0, 0X010, 0X1, 0X5 Essential, 0X6 Essential, 0X2, 0X4Q, 0X Moth, 0X6Q, 0X1Q, 0X Moth 2, 0X4, 0X6, 0X2Q, 0X5, 0X2 Pro, 0X1 Pro, 0X6 Plus, 0X Nova, 0X5 Pro, 0X Butterfly, 0X6 Ultra, 0X5 Butterfly, 0X5 Halo, 0X0 Pro, key].
 // key — строки мини-сравнения на витрине.
