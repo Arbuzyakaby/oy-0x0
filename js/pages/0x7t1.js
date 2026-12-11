@@ -197,61 +197,62 @@ function makePoses(vw, vh) {
   const mobile = vw <= 900;
   const shortH = vh <= 780;
   const isDuo = effectiveStageConfig().focus === 'duo';
-  const narrowDesktop = !mobile && vw <= 1150 ? 1 + (1150 - vw) / 1000 : 1;
-  const duoDist = (solo, duo) => (isDuo ? duo * narrowDesktop : solo);
+  const aspect = vw / Math.max(1, vh);
+  const aspectScale = !mobile ? Math.max(1, 1.56 / aspect) : 1;
+  const duoDist = (solo, duo) => (isDuo ? duo : solo) * aspectScale;
 
   const P = {
-    intro: { x: 0.28, y: -0.10, rx: 0.16, ry: -0.45, rz: -0.05, dist: duoDist(8.4, 13.4), float: 0 },
-    hero: { x: 0.21, y: 0.01, rx: 0.06, ry: -0.26, rz: 0.02, dist: duoDist(shortH ? 7.4 : 6.7, shortH ? 12.4 : 11.4), float: 1 },
+    intro: { x: 0.36, y: -0.06, rx: 0.14, ry: -0.42, rz: -0.04, dist: duoDist(10.6, 17.0), float: 0 },
+    hero: { x: 0.36, y: 0.0, rx: 0.05, ry: -0.22, rz: 0.01, dist: duoDist(shortH ? 10.2 : 9.2, shortH ? 16.4 : 15.2), float: 1 },
     duo: {
-      x: 0.0, y: 0.10, rx: 0.04, ry: demo.duoView === 'profile' ? 0.08 : -0.12, rz: 0,
-      dist: demo.duoView === 'profile' ? (isDuo ? 7.4 * narrowDesktop : 6.2) : duoDist(shortH ? 7.2 : 6.5, shortH ? 12.2 : 11.0),
-      float: 0.55,
+      x: 0.0, y: 0.18, rx: 0.04, ry: demo.duoView === 'profile' ? 0.06 : -0.10, rz: 0,
+      dist: demo.duoView === 'profile' ? (isDuo ? 9.6 * aspectScale : 7.6 * aspectScale) : duoDist(shortH ? 8.8 : 8.0, shortH ? 14.8 : 13.6),
+      float: 0.5,
     },
-    display: { x: -0.21, y: 0.01, rx: 0.03, ry: 0.16, rz: 0, dist: duoDist(shortH ? 7.0 : 6.3, shortH ? 11.8 : 10.8), float: 0.4 },
+    display: { x: -0.36, y: 0.0, rx: 0.03, ry: 0.18, rz: 0, dist: duoDist(shortH ? 9.8 : 8.8, shortH ? 16.0 : 14.8), float: 0.4 },
     biometrics: {
-      x: 0.20, y: -0.02,
-      fx: isDuo ? -0.95 : 0, fy: 0.44, fz: 0,
-      rx: 0.05, ry: -0.12, rz: 0,
-      dist: duoDist(shortH ? 5.6 : 5.0, shortH ? 8.8 : 7.8),
+      x: 0.36, y: -0.02,
+      fx: isDuo ? -0.95 : 0, fy: 0.42, fz: 0,
+      rx: 0.05, ry: -0.14, rz: 0,
+      dist: duoDist(shortH ? 7.8 : 7.0, shortH ? 11.4 : 10.4),
       float: 0.25,
     },
     cameras: demo.backMode === 'pro'
-      ? { x: 0.0, y: 0.14, fx: 0.86, fy: 0.42, fz: 0.05, rx: 0.08, ry: -0.22, rz: 0, dist: shortH ? 4.4 : 3.9, float: 0.15 }
-      : { x: 0.0, y: 0.14, fx: 0, fy: 0.02, fz: 0, rx: -0.08, ry: 0.26, rz: 0, dist: shortH ? 6.5 : 5.8, float: 0.35 },
-    silicon: { x: 0.21, y: 0.01, rx: -0.10, ry: -0.30, rz: 0.03, dist: duoDist(shortH ? 7.2 : 6.5, shortH ? 12.0 : 11.0), float: 0.65 },
+      ? { x: -0.36, y: 0.02, fx: 0, fy: 0.04, fz: 0, rx: 0.06, ry: 0.22, rz: 0, dist: (shortH ? 8.2 : 7.4) * aspectScale, float: 0.2 }
+      : { x: -0.36, y: 0.02, fx: 0, fy: 0.02, fz: 0, rx: -0.06, ry: 0.26, rz: 0, dist: (shortH ? 8.8 : 8.0) * aspectScale, float: 0.35 },
+    silicon: { x: 0.36, y: 0.0, rx: -0.08, ry: -0.26, rz: 0.02, dist: duoDist(shortH ? 10.0 : 9.0, shortH ? 16.2 : 15.0), float: 0.6 },
     bundle: {
-      x: -0.20, y: -0.02, fx: 0, fy: 0.05, fz: 0,
-      rx: demo.bundle === 'air' ? 0.06 : 0.22,
-      ry: demo.bundle === 'pro-folio' ? 0.34 : -0.34,
+      x: -0.38, y: 0.0, fx: 0, fy: 0.04, fz: 0,
+      rx: demo.bundle === 'air' ? 0.06 : 0.20,
+      ry: demo.bundle === 'pro-folio' ? 0.32 : -0.30,
       rz: 0,
-      dist: demo.bundle === 'air' ? (shortH ? 6.8 : 6.2) : (shortH ? 7.8 : 7.1),
+      dist: (demo.bundle === 'air' ? (shortH ? 9.2 : 8.4) : (shortH ? 10.4 : 9.6)) * aspectScale,
       float: 0.3,
     },
     studio: {
-      x: 0.22, y: 0.04,
+      x: 0.36, y: 0.02,
       rx: demo.studioKb && demo.studioModel === 'pro' ? 0.20 : 0.06,
       ry: -0.24,
       rz: 0,
-      dist: demo.studioKb && demo.studioModel === 'pro' ? (shortH ? 7.8 : 7.0) : duoDist(shortH ? 7.6 : 6.8, shortH ? 12.4 : 11.2),
+      dist: demo.studioKb && demo.studioModel === 'pro' ? (shortH ? 10.2 : 9.4) * aspectScale : duoDist(shortH ? 10.0 : 9.0, shortH ? 16.4 : 15.2),
       float: 0.35,
     },
-    'compare-mini': { x: 0.0, y: 0.0, rx: 0.04, ry: -0.12, rz: 0, dist: duoDist(shortH ? 7.6 : 7.0, shortH ? 12.6 : 11.6), float: 0.5 },
-    buy: { x: 0.28, y: 0.01, rx: 0.05, ry: -0.24, rz: 0.01, dist: shortH ? 7.4 : 6.8, float: 0.6 },
+    'compare-mini': { x: 0.0, y: 0.0, rx: 0.04, ry: -0.12, rz: 0, dist: duoDist(9.6, 15.4), float: 0.2 },
+    buy: { x: -0.38, y: 0.0, rx: 0.05, ry: 0.24, rz: 0.01, dist: (shortH ? 9.8 : 8.8) * aspectScale, float: 0.55 },
   };
 
   if (mobile) {
-    Object.assign(P.intro, { x: 0, y: 0.34, dist: duoDist(10.6, 15.8) });
-    Object.assign(P.hero, { x: 0, y: 0.42, dist: duoDist(9.4, 14.8) });
-    Object.assign(P.duo, { x: 0, y: 0.42, dist: demo.duoView === 'profile' ? 9.6 : duoDist(9.2, 14.4) });
-    Object.assign(P.display, { x: 0, y: 0.40, dist: duoDist(9.0, 14.2) });
-    Object.assign(P.biometrics, { x: 0, y: 0.42, dist: duoDist(7.2, 10.6) });
-    Object.assign(P.cameras, { x: 0, y: 0.44, dist: demo.backMode === 'pro' ? 5.6 : 8.6 });
-    Object.assign(P.silicon, { x: 0, y: 0.42, dist: duoDist(9.2, 14.4) });
+    Object.assign(P.intro, { x: 0, y: 0.36, dist: duoDist(10.6, 16.2) });
+    Object.assign(P.hero, { x: 0, y: 0.42, dist: duoDist(9.4, 15.0) });
+    Object.assign(P.duo, { x: 0, y: 0.42, dist: demo.duoView === 'profile' ? 9.6 : duoDist(9.2, 14.8) });
+    Object.assign(P.display, { x: 0, y: 0.40, dist: duoDist(9.0, 14.6) });
+    Object.assign(P.biometrics, { x: 0, y: 0.42, dist: duoDist(7.4, 11.0) });
+    Object.assign(P.cameras, { x: 0, y: 0.44, dist: demo.backMode === 'pro' ? 7.6 : 8.8 });
+    Object.assign(P.silicon, { x: 0, y: 0.42, dist: duoDist(9.2, 14.8) });
     Object.assign(P.bundle, { x: 0, y: 0.40, dist: demo.bundle === 'air' ? 8.8 : 9.8 });
-    Object.assign(P.studio, { x: 0, y: 0.36, dist: demo.studioKb && demo.studioModel === 'pro' ? 9.6 : duoDist(9.8, 15.0) });
-    Object.assign(P['compare-mini'], { x: 0, y: 0.42, dist: duoDist(9.4, 14.6) });
-    Object.assign(P.buy, { x: 0, y: 0.46, dist: 9.2 });
+    Object.assign(P.studio, { x: 0, y: 0.36, dist: demo.studioKb && demo.studioModel === 'pro' ? 9.8 : duoDist(9.8, 15.2) });
+    Object.assign(P['compare-mini'], { x: 0, y: 0.42, dist: duoDist(9.6, 15.0) });
+    Object.assign(P.buy, { x: 0, y: 0.46, dist: 9.4 });
   }
   return Object.fromEntries(Object.entries(P).map(([k, v]) => [k, { ...BASE, ...v }]));
 }
@@ -359,12 +360,12 @@ function computePose() {
   pose.stylusLift = current === 'studio' ? demo.stylusLift : 0;
   pose.swPos = demo.swPos;
 
-  // В секции сравнения мягко приглушаем 3D, чтобы таблица читалась чисто
+  // В секции сравнения мягко уводим 3D в 0, чтобы таблица была кристально чистой
   let cmpFade = 1;
   if (sections['compare-mini']) {
     const viewTop = y, viewBot = y + h;
     const overlap = Math.max(0, Math.min(cmpTop + cmpH, viewBot) - Math.max(cmpTop, viewTop)) / Math.max(1, Math.min(cmpH, h));
-    cmpFade = 1 - clamp01((overlap - 0.22) / 0.45) * 0.86;
+    cmpFade = 1 - clamp01((overlap - 0.12) / 0.32);
   }
 
   const footerFade = footerEl ? clamp01(((footerTop - y) - h * 0.35) / (h * 0.55)) : 1;
@@ -894,7 +895,7 @@ function formatConfigParts(id) {
   const [ram, sto] = String(id).split('/');
   return {
     storage: sto === '1024' ? '1\u00A0ТБ' : `${sto}\u00A0ГБ`,
-    ram: `${ram}\u00A0ГБ ОЗУ`,
+    ram: `${ram}\u00A0ГБ`,
   };
 }
 
@@ -914,14 +915,14 @@ function syncBuyConfigsInPlace() {
       const bEl = btn.querySelector('b');
       const sEl = btn.querySelector('span');
       if (bEl) bEl.textContent = parts.storage;
-      if (sEl) sEl.textContent = `${parts.ram} · $${num(cfg.usd)}`;
+      if (sEl) sEl.textContent = `${parts.ram} · $${cfg.usd}`;
       setBtnActive(btn, active);
     });
   } else {
     buyConfigsEl.innerHTML = list.map((cfg) => {
       const parts = formatConfigParts(cfg.id);
       const active = cfg.id === buy.config;
-      return `<button type="button" class="t-cfg-btn" aria-pressed="${active}" data-config="${cfg.id}"><b>${parts.storage}</b><span>${parts.ram} · $${num(cfg.usd)}</span></button>`;
+      return `<button type="button" class="t-cfg-btn" aria-pressed="${active}" data-config="${cfg.id}"><b>${parts.storage}</b><span>${parts.ram} · $${cfg.usd}</span></button>`;
     }).join('');
     bindButtonGroup($$('button', buyConfigsEl), (b) => b.dataset.config, selectBuyConfig);
   }

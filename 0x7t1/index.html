@@ -151,9 +151,9 @@
 
             <div class="t-hz-box">
               <div class="t-hz-controls" role="group" aria-label="Частота обновления экрана">
-                <button type="button" class="t-seg__btn" aria-pressed="false" data-hz-btn="0.5">0.5 Гц · статика</button>
-                <button type="button" class="t-seg__btn" aria-pressed="false" data-hz-btn="60">60 Гц · Air IPS</button>
-                <button type="button" class="t-seg__btn" aria-pressed="true" data-hz-btn="120">120 Гц · 0X7T1 OLED</button>
+                <button type="button" class="t-seg__btn" aria-pressed="false" data-hz-btn="0.5">0.5 Гц · AOD</button>
+                <button type="button" class="t-seg__btn" aria-pressed="false" data-hz-btn="60">60 Гц · Air</button>
+                <button type="button" class="t-seg__btn" aria-pressed="true" data-hz-btn="120">120 Гц · 0X7T1</button>
               </div>
               <div class="t-canvas-frame">
                 <canvas id="hz-canvas" width="560" height="160" aria-label="График обновления кадров 0.5, 60 и 120 Гц"></canvas>
@@ -209,19 +209,47 @@
 
     <!-- 5. КАМЕРЫ И МОНОЛИТНАЯ СПИНКА -->
     <section class="t-sec t-sec--cameras" id="cameras" aria-labelledby="cameras-title">
-      <div class="t-wrap t-wrap--bottom">
-        <div class="t-dock t-card" data-reveal>
-          <div class="t-dock__head">
-            <div>
-              <p class="t-eyebrow mono">Тыльная архитектура</p>
-              <h2 class="t-h2" id="cameras-title">Плато 3×50&nbsp;Мп + dToF&nbsp;/ LiDAR или абсолютный ноль.</h2>
-            </div>
-            <div class="t-seg" role="group" aria-label="Сравнить тыльную панель">
+      <div class="t-wrap">
+        <div class="t-col t-col--right">
+          <div class="t-card" data-reveal>
+            <p class="t-eyebrow mono">Оптика · тыл и фронт</p>
+            <h2 class="t-h2" id="cameras-title">Три камеры и LiDAR на&nbsp;плато — или абсолютный ноль.</h2>
+
+            <div class="t-seg t-seg--full" role="group" aria-label="Сравнить тыльную панель">
               <button type="button" class="t-seg__btn" aria-pressed="true" data-back-mode="pro">0X7T1 · 3 камеры + LiDAR</button>
               <button type="button" class="t-seg__btn" aria-pressed="false" data-back-mode="air">0X7T1 Air · без камер</button>
             </div>
+
+            <div class="t-cam-grid">
+              <article class="t-cam-cell">
+                <span class="mono">01 · Основная</span>
+                <b>50&nbsp;Мп</b>
+                <small>1/1,3″ · f/1.6 · OIS · 8K/30 и&nbsp;4K/120</small>
+              </article>
+              <article class="t-cam-cell">
+                <span class="mono">02 · Ширик</span>
+                <b>50&nbsp;Мп</b>
+                <small>122° · f/2.0 · автофокус · макро 2&nbsp;см</small>
+              </article>
+              <article class="t-cam-cell">
+                <span class="mono">03 · Телефото</span>
+                <b>50&nbsp;Мп 3×</b>
+                <small>оптический зум · f/2.4 · OIS</small>
+              </article>
+              <article class="t-cam-cell">
+                <span class="mono">04 · Глубина</span>
+                <b>dToF / LiDAR</b>
+                <small>3D-скан помещений и&nbsp;объектов до&nbsp;10&nbsp;м</small>
+              </article>
+            </div>
+
+            <div class="t-cam-front">
+              <span class="mono">Альбомные фронталки</span>
+              <p><strong>0X7T1:</strong> 16&nbsp;Мп (112°) + ИК-сканер сетчатки 90&nbsp;см в&nbsp;рамке 4,4&nbsp;мм. <strong>0X7T1 Air:</strong> 12&nbsp;Мп (108°), а&nbsp;сзади нет ни&nbsp;одной камеры — ровная спинка не&nbsp;качается на&nbsp;столе.</p>
+            </div>
+
+            <p class="t-readout mono" id="back-caption" aria-live="polite">OY 0X7T1: плато в стиле Xiaomi 14 — 3 камеры 50 Мп, датчик глубины dToF/LiDAR и вспышка.</p>
           </div>
-          <p class="t-lead t-lead--wide" id="back-caption" aria-live="polite"><strong>OY 0X7T1:</strong> тройной массив 50+50+50&nbsp;Мп и датчик глубины dToF/LiDAR на ступенчатом квадратном плато в стиле Xiaomi&nbsp;14 — для сканирования помещений, чертежей и документов. <strong>OY 0X7T1 Air:</strong> сзади нет никакой камеры — идеально ровная монолитная спинка, которая не качается на столе.</p>
         </div>
       </div>
     </section>
@@ -276,8 +304,8 @@
             <p class="t-lead">Не&nbsp;нужно докупать базовые инструменты отдельно. В&nbsp;коробке с&nbsp;<strong>0X7T1</strong> лежат стилус <strong>OY&nbsp;0Pen</strong> (8192 уровня) и&nbsp;сразу <strong>два чехла</strong>: полноценная клавиатура <strong>OY&nbsp;KeyCover&nbsp;Pro</strong> с&nbsp;трекпадом и&nbsp;лёгкая обложка <strong>OY&nbsp;Folio&nbsp;Lite</strong> без клавиатуры. С&nbsp;<strong>0X7T1&nbsp;Air</strong> — стилус <strong>OY&nbsp;0Pen&nbsp;Air</strong>.</p>
 
             <div class="t-seg t-seg--3" role="group" aria-label="Вариант комплекта">
-              <button type="button" class="t-seg__btn" aria-pressed="true" data-bundle="pro-kb">0X7T1 + Клавиатура</button>
-              <button type="button" class="t-seg__btn" aria-pressed="false" data-bundle="pro-folio">0X7T1 + Без клавы</button>
+              <button type="button" class="t-seg__btn" aria-pressed="true" data-bundle="pro-kb">С клавиатурой</button>
+              <button type="button" class="t-seg__btn" aria-pressed="false" data-bundle="pro-folio">Без клавы</button>
               <button type="button" class="t-seg__btn" aria-pressed="false" data-bundle="air">0X7T1 Air</button>
             </div>
 
@@ -385,17 +413,14 @@
     <!-- 10. КОНФИГУРАТОР И ПОКУПКА -->
     <section class="t-sec t-sec--buy" id="buy" aria-labelledby="buy-title">
       <div class="t-wrap">
-        <div class="t-buy-layout" data-reveal>
-          <div class="t-buy-copy">
-            <p class="t-eyebrow mono">Лето 2038 · конфигуратор</p>
-            <h2 class="t-h2" id="buy-title">Соберите свой горизонт.</h2>
-            <p class="t-lead">Выберите <strong>0X7T1</strong> с&nbsp;набором аксессуаров на&nbsp;борту или лёгкий <strong>0X7T1&nbsp;Air</strong> с&nbsp;монолитной спинкой. Все цены — концепт-ориентир для релиза летом 2038.</p>
-            <p class="t-buy-links">
-              <a class="t-specs-link" href="/0x7t1/specs/">Все характеристики 0X7T1 и 0X7T1 Air →</a>
-            </p>
-          </div>
-
+        <div class="t-col t-col--right t-col--buy" data-reveal>
           <div class="t-card t-buy-panel">
+            <div class="t-buy-head">
+              <p class="t-eyebrow mono">Лето 2038 · конфигуратор</p>
+              <h2 class="t-h2" id="buy-title">Соберите свой горизонт.</h2>
+              <p class="t-buy-sub">Цены-ориентиры для релиза летом 2038 · <a class="t-specs-link" href="/0x7t1/specs/">Все характеристики →</a></p>
+            </div>
+
             <div class="t-buy-group">
               <p class="t-label mono">Модель</p>
               <div class="t-seg" role="group" aria-label="Выбор модели">

@@ -1008,32 +1008,34 @@ export function createOY0X7T1(ctx = {}) {
     const cMode = modeState.casesMode;
 
     if (cMode === 'keyboard') {
+      const aligned = Math.abs(wrapAngle(parts.kbMountLocalRot.y - anim.proRy)) < 0.35;
       return {
         proX: parts.kbMountLocalPos.x,
         proY: CASE_BASE_Y + parts.kbMountLocalPos.y,
-        proZ: KB_BASE_Z + parts.kbMountLocalPos.z,
+        proZ: KB_BASE_Z + parts.kbMountLocalPos.z + 0.0022,
         proRx: parts.kbMountLocalRot.x,
         proRy: parts.kbMountLocalRot.y,
         proRz: parts.kbMountLocalRot.z,
         proS: 1,
-        airX: 0.36, airY: -0.05, airZ: -0.22,
-        airRx: 0, airRy: -0.35, airRz: 0, airS: 0.001,
-        kbReveal: 1, folioReveal: 0,
+        airX: 0.0, airY: -0.05, airZ: -1.6,
+        airRx: 0, airRy: 0, airRz: 0, airS: 0.001,
+        kbReveal: aligned ? 1 : 0, folioReveal: 0,
       };
     }
 
     if (cMode === 'folio') {
+      const aligned = Math.abs(wrapAngle(parts.folioMountLocalRot.y - anim.proRy)) < 0.35;
       return {
         proX: parts.folioMountLocalPos.x,
         proY: CASE_BASE_Y + parts.folioMountLocalPos.y,
-        proZ: FOLIO_BASE_Z + parts.folioMountLocalPos.z,
+        proZ: FOLIO_BASE_Z + parts.folioMountLocalPos.z + 0.0022,
         proRx: parts.folioMountLocalRot.x,
         proRy: parts.folioMountLocalRot.y,
         proRz: parts.folioMountLocalRot.z,
         proS: 1,
-        airX: 0.36, airY: -0.05, airZ: -0.22,
-        airRx: 0, airRy: -0.35, airRz: 0, airS: 0.001,
-        kbReveal: 0, folioReveal: 1,
+        airX: 0.0, airY: -0.05, airZ: -1.6,
+        airRx: 0, airRy: 0, airRz: 0, airS: 0.001,
+        kbReveal: 0, folioReveal: aligned ? 1 : 0,
       };
     }
 
@@ -1042,7 +1044,7 @@ export function createOY0X7T1(ctx = {}) {
       const rx = view === 'profile' ? 0.04 : 0;
       return {
         proX: 0, proY: 0, proZ: 0, proRx: rx, proRy: ry, proRz: 0, proS: 1,
-        airX: 0.34, airY: -0.04, airZ: -0.20, airRx: 0, airRy: ry - 0.3, airRz: 0, airS: 0.001,
+        airX: 0.0, airY: -0.04, airZ: -1.6, airRx: 0, airRy: ry, airRz: 0, airS: 0.001,
         kbReveal: 0, folioReveal: 0,
       };
     }
@@ -1051,7 +1053,7 @@ export function createOY0X7T1(ctx = {}) {
       const ry = view === 'back' ? Math.PI : view === 'profile' ? Math.PI / 2 - 0.14 : 0;
       const rx = view === 'profile' ? 0.04 : 0;
       return {
-        proX: -0.34, proY: -0.04, proZ: -0.20, proRx: 0, proRy: ry + 0.3, proRz: 0, proS: 0.001,
+        proX: 0.0, proY: -0.04, proZ: -1.6, proRx: 0, proRy: ry, proRz: 0, proS: 0.001,
         airX: 0, airY: 0, airZ: 0, airRx: rx, airRy: ry, airRz: 0, airS: 1,
         kbReveal: 0, folioReveal: 0,
       };
@@ -1081,13 +1083,13 @@ export function createOY0X7T1(ctx = {}) {
 
   function applyAnimToObjects(tNow) {
     if (parts.proPivot) {
-      parts.proPivot.visible = anim.proS > 0.025;
+      parts.proPivot.visible = anim.proS > 0.25;
       parts.proPivot.position.set(anim.proX, anim.proY, anim.proZ);
       parts.proPivot.rotation.set(anim.proRx, anim.proRy, anim.proRz);
       parts.proPivot.scale.setScalar(anim.proS);
     }
     if (parts.airPivot) {
-      parts.airPivot.visible = anim.airS > 0.025;
+      parts.airPivot.visible = anim.airS > 0.25;
       parts.airPivot.position.set(anim.airX, anim.airY, anim.airZ);
       parts.airPivot.rotation.set(anim.airRx, anim.airRy, anim.airRz);
       parts.airPivot.scale.setScalar(anim.airS);
@@ -1120,7 +1122,7 @@ export function createOY0X7T1(ctx = {}) {
     const now = performance.now();
     clockTime += dt || 0;
     const kColor = reduced ? 1 : 1 - Math.exp(-dt * 6.5);
-    const kPose = reduced ? 1 : 1 - Math.exp(-dt * 6.0);
+    const kPose = reduced ? 1 : 1 - Math.exp(-dt * 11.0);
     stepColors(kColor);
 
     const tgtPose = desiredPose();
