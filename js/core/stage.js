@@ -190,7 +190,7 @@ export function createStage(canvas, createModel, { forceFallback = false, fitCan
     renderer.render(scene, camera);
   }
   const ready = (async () => {
-    let fallback = forceFallback;
+    let fallback = forceFallback || !model.url;
     let root = null;
     if (!fallback && model.url) {
       // модели на сайте сжаты meshopt (tools/glb.mjs); исходники в models/ — без сжатия

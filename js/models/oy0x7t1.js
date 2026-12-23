@@ -68,7 +68,7 @@ export const T1_AIR_COLORS = {
   },
 };
 
-export const SCREEN_MODES = ['off', 'lock', 'desktop', 'retina', 'hz', 'privacy'];
+export const SCREEN_MODES = ['off', 'lock', 'desktop', 'retina', 'hz', 'privacy', 'silk'];
 
 const PRO_W = 275.0, PRO_H = 178.0, PRO_D = 5.3, PRO_R = 12.5, PRO_BEZEL = 4.4;
 const AIR_W = 246.0, AIR_H = 171.0, AIR_D = 5.9, AIR_R = 14.0, AIR_BEZEL = 7.2;
@@ -108,6 +108,29 @@ export function drawTabletScreen(canvas, tabletKind, mode, st = {}) {
   g.fillStyle = '#050608';
   g.fillRect(0, 0, w, h);
   if (mode === 'off') return;
+  if (mode === 'silk') {
+    const palette = isPro
+      ? ['#ffe2b7','#ff866a','#e23d65','#852564','#320f49']
+      : ['#defffe','#69d9ea','#5283e8','#5f41ad','#201446'];
+    g.save();
+    g.scale(w/1600,h/1000);
+    g.fillStyle = palette[4];
+    g.fillRect(0,0,1600,1000);
+    for (let i=0; i<10; i++) {
+      g.save();
+      g.translate(200+i*140, -650+i*235);
+      g.rotate(.8*Math.sin(i*.89));
+      const gradient = g.createLinearGradient(0,-510,0,200);
+      palette.forEach((color,j)=>gradient.addColorStop([0,.09,.38,.61,1][j],color));
+      g.fillStyle = gradient;
+      g.beginPath();
+      g.ellipse(0,0,1650,510,0,0,2*Math.PI);
+      g.fill();
+      g.restore();
+    }
+    g.restore();
+    return;
+  }
 
   g.textBaseline = 'middle';
   g.textAlign = 'center';

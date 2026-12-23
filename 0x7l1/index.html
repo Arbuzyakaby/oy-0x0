@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="ru" data-x7l1 data-color="mercury">
+<html lang="ru" data-device="phone">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>OY 0X7L1 — 3,333 мм. предел формы</title>
   <meta name="description" content="OY 0X7L1 — супертонкий смартфон 3,333 мм и 99 г (лето 2038, 31-й смартфон OY). Ноль задних камер, ноль портов, только верхний динамик, 6-слойный монокок Ti-Carbon, Fyr GP50 Blade 18 мкм, твердотельная батарея 4200 мАч и AirBus 60 ГГц. От $1299. Концепт.">
   <meta name="referrer" content="no-referrer">
-  <meta name="theme-color" content="#090A0D">
+  <meta name="theme-color" content="#f6f8fc">
   <link rel="canonical" href="https://oy0x.online/0x7l1/">
 
   <meta property="og:type" content="website">
@@ -26,10 +26,8 @@
   <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/fonts.css">
   <link rel="stylesheet" href="/css/core.css">
-  <link rel="stylesheet" href="/css/0x7l1.css">
-
-  <script>document.documentElement.classList.add('js');try{var c=localStorage.getItem('oy-x7l1-color');if(/^(mercury|laser|graphene|quartz|nitrogen)$/.test(c))document.documentElement.dataset.color=c}catch(e){}</script>
-  <script type="module" src="/js/pages/0x7l1.js"></script>
+  <link rel="stylesheet" href="/css/collection.css">
+  <script type="module" src="/js/pages/collection.js"></script>
 </head>
 <body>
   <svg class="sprite" aria-hidden="true" focusable="false">
@@ -39,319 +37,71 @@
   </svg>
 
   <a class="skip-link" href="#main">Перейти к содержанию</a>
-
-  <div class="l-loader" id="loader" role="status" aria-live="polite">
-    <span class="l-loader__blade" aria-hidden="true"></span>
-    <span class="l-loader__label mono">OY 0X7L1 · 3,333 мм</span>
-  </div>
-
-  <div class="l-bg" aria-hidden="true"></div>
-  <div class="l-dim" aria-hidden="true"></div>
-  <canvas class="stage" id="stage" aria-hidden="true"></canvas>
-
-  <!-- Телеметрия микрометра -->
-  <div class="l-hud mono" aria-hidden="true">
-    <span class="l-hud__dot"></span>
-    <span data-hud-chapter>01 · 3,333 мм</span>
-    <span>|</span>
-    <b data-hud-thick>3,333 мм</b>
-  </div>
-
   <header class="site-header" id="top">
     <!--#gnav-->
-    <a class="btn btn--accent btn--sm" href="#buy">от&nbsp;$1299</a>
+    <a class="btn btn--sm" href="#buy">от&nbsp;$1299</a>
   </header>
-
-  <nav class="l-rail" aria-label="Сцены страницы">
-    <a href="#hero" aria-label="Вход · 3,333 мм" aria-current="location"></a>
-    <a href="#blade" aria-label="Ребро 90°"></a>
-    <a href="#monolith" aria-label="Ноль задних камер"></a>
-    <a href="#layers" aria-label="3D-разрез 6 слоёв"></a>
-    <a href="#cpix" aria-label="CPix Paper и MetaLens"></a>
-    <a href="#top-sound" aria-label="Только верхний динамик и ноль портов"></a>
-    <a href="#wireless" aria-label="AirPuck 45W и 60 ГГц AirBus"></a>
-    <a href="#silicon" aria-label="Fyr GP50 Blade и микро-рубильник"></a>
-    <a href="#studio" aria-label="Студия 360° и цвета"></a>
-    <a href="#buy" aria-label="Купить"></a>
-  </nav>
-
   <main id="main">
-    <!-- 01. ВХОД -->
-    <section class="l-s l-s--hero" id="hero" aria-labelledby="hero-title">
-      <div class="l-wrap">
-        <div class="l-col">
-          <p class="l-k" data-intro="1">OY 0X7L1 · лето 2038 · технологический прорыв</p>
-          <h1 class="l-h1" id="hero-title" data-intro="2">
-            <span class="l-h1__num">3,333&nbsp;мм</span>
-            Предел формы.
-          </h1>
-          <p class="l-p" data-intro="3">Тридцать первый смартфон OY. Без&nbsp;задней камеры, без&nbsp;порта зарядки, с&nbsp;единственным верхним динамиком и&nbsp;массой 99&nbsp;граммов. Инженерный манифест, в&nbsp;котором не&nbsp;осталось ни&nbsp;одной лишней детали.</p>
-          <div class="l-hero__chips" data-intro="4">
-            <span>3,333 мм</span>
-            <span>99 г</span>
-            <span>0 задних камер</span>
-            <span>0 портов · IP69K</span>
-            <span>4200 мАч Solid-State</span>
-          </div>
-          <p class="l-hero__price" data-intro="5">
-            <span>от&nbsp;<b>$1&nbsp;299</b></span>
-            <small>€1&nbsp;449 · C$1&nbsp;749 · 14&nbsp;490&nbsp;kr · 0x513&nbsp;$</small>
-          </p>
-          <div class="l-hero__cta" data-intro="6">
-            <a class="btn btn--accent" href="#buy">Выбрать цвет</a>
-            <a class="btn btn--ghost" href="/0x7l1/specs/">Все характеристики</a>
-          </div>
+    <section class="opening" id="hero">
+      <div class="wrap">
+        <div>
+          <h1>OY 0X7L1</h1>
+          <p>Всего 3,333 мм толщиной.<br>И 99 граммов в руке.</p>
+          <div class="links"><a class="action" href="#buy">Выбрать от $1299</a><a href="/0x7l1/specs/">Характеристики</a></div>
+        </div>
+        <div class="portrait" aria-hidden="true">
+          <img fetchpriority="high" src="/img/back-7.webp" alt="">
+          <img fetchpriority="high" src="/img/front-7.webp" alt="">
         </div>
       </div>
     </section>
 
-    <!-- 02. РЕБРО 90° -->
-    <section class="l-s" id="blade" aria-labelledby="blade-title">
-      <div class="l-wrap">
-        <div class="l-col" data-reveal>
-          <p class="l-k">02 · Ребро 90°</p>
-          <h2 class="l-h2" id="blade-title">Тоньше, чем&nbsp;половина 0X7.</h2>
-          <p class="l-p">Цельный монокок из&nbsp;аморфного титаново-углеродного сплава держит изгиб в&nbsp;2,4&nbsp;раза жёстче титана Grade&nbsp;5. Телефон ощущается в&nbsp;руке как&nbsp;холодный лист металла и&nbsp;стекла&nbsp;— и&nbsp;весит меньше ста граммов.</p>
-          <div class="l-ruler" aria-label="Сравнение толщины смартфонов OY">
-            <div class="l-ruler__row">
-              <span>OY 0X0 (2027)</span>
-              <span class="l-ruler__bar"><i style="width:100%"></i></span>
-              <b>9,00 мм</b>
-            </div>
-            <div class="l-ruler__row">
-              <span>OY 0X7 (2038)</span>
-              <span class="l-ruler__bar"><i style="width:79%"></i></span>
-              <b>7,10 мм</b>
-            </div>
-            <div class="l-ruler__row">
-              <span>OY 0X4 (2032)</span>
-              <span class="l-ruler__bar"><i style="width:64%"></i></span>
-              <b>5,75 мм</b>
-            </div>
-            <div class="l-ruler__row is-me">
-              <span>OY 0X7L1</span>
-              <span class="l-ruler__bar"><i style="width:37%"></i></span>
-              <b>3,333 мм</b>
-            </div>
-          </div>
-          <p class="l-whisper">156,0 × 73,0 × 3,333 мм · ровно по всей площади, без утолщений</p>
+    <section class="cut" id="layers">
+      <div class="wrap">
+        <h2>Что помещается в 3,333 мм?</h2>
+        <img src="/img/edge-7.webp" alt="Вид на левую грань с рубильником">
+        <div class="notes">
+          <article><h3>Стекло и экран</h3><p>Под стеклом толщиной 0,35 мм лежит 6,55-дюймовый Tandem OLED. Фронтальную камеру на 16 Мп скрывают пиксели CPix Paper.</p></article>
+          <article><h3>Титан и углерод</h3><p>Каркас толщиной 0,42 мм держит форму корпуса. Внутри него работает Fyr GP50 Blade с кристаллом толщиной всего 18 микрон.</p></article>
+          <article><h3>4200 мА·ч</h3><p>Твердотельная батарея занимает половину толщины телефона. Магнитный диск AirPuck из комплекта заряжает её на мощности до 45 Вт.</p></article>
         </div>
+        <a href="#studio" data-explore="layers">Разобрать в 3D ↓</a>
       </div>
     </section>
-
-    <!-- 03. НОЛЬ ЗАДНИХ КАМЕР -->
-    <section class="l-s" id="monolith" aria-labelledby="monolith-title">
-      <div class="l-wrap">
-        <div class="l-col" data-reveal>
-          <p class="l-k">03 · Чистая спинка</p>
-          <h2 class="l-h2" id="monolith-title">Ноль задних камер. Ноль миллиметров выступа.</h2>
-          <p class="l-p">Оптика на&nbsp;спинке&nbsp;— главный враг тонкости. В&nbsp;0X7L1 мы&nbsp;убрали тыльные камеры полностью: на&nbsp;столе он&nbsp;лежит абсолютно плоско, не&nbsp;качается и&nbsp;не&nbsp;цепляет карман. Только лазерная гравировка ○X○ и&nbsp;клеймо&nbsp;3.333.</p>
-          <div class="l-facts">
-            <div class="l-fact">
-              <b>0,000 мм</b>
-              <span>выступ блока камер</span>
-            </div>
-            <div class="l-fact">
-              <b>100 %</b>
-              <span>монолитная плоскость</span>
-            </div>
-          </div>
-          <p class="l-whisper">Нужна тяжёлая оптика — для неё есть OY 0X7 с 200 Мп и «Спектром».</p>
-        </div>
-      </div>
+    <section class="wrap detail" id="monolith">
+      <img src="/img/back-7.webp" loading="lazy" alt="Гладкая задняя панель в цвете Ртуть">
+      <div><h2>Лежит ровно.</h2><p>У 0X7L1 нет задних камер. На столе он опирается на всю спинку и не качается, когда вы печатаете.</p>
+      <h3>Ни одного порта</h3><p>Файлы уходят на док по AirBus со скоростью до 40 Гбит/с. На нижней грани нет даже прорезей для звука. Единственный динамик спрятан сверху.</p>
+      <a href="/compare/?models=0x7l1,0x7,0x4">Сравнить с 0X7 и 0X4</a></div>
     </section>
-
-    <!-- 04. 3D-РАЗРЕЗ 6 СЛОЁВ -->
-    <section class="l-s" id="layers" aria-labelledby="layers-title">
-      <div class="l-wrap">
-        <div class="l-col" data-reveal>
-          <p class="l-k">04 · Послойный чертёж</p>
-          <h2 class="l-h2" id="layers-title">Шесть слоёв. Ровно 3&nbsp;333 микрона.</h2>
-          <p class="l-p">Потяните ползунок, чтобы разобрать 0X7L1 в&nbsp;3D. Твердотельная батарея не&nbsp;раздувается&nbsp;— поэтому внутри нет пустого зазора на&nbsp;«дыхание» ячейки.</p>
-          <div class="l-layers-ctrl">
-            <div class="l-layers-ctrl__top mono">
-              <span data-explode-val>Разрез · 88 %</span>
-              <button type="button" class="l-pill" data-explode-toggle>Собрать в 3,333 мм</button>
-            </div>
-            <input type="range" min="0" max="100" value="88" aria-label="Степень 3D-разреза корпуса" data-explode-range>
+    <section id="studio">
+      <div class="wrap" id="buy">
+        <div class="viewer">
+          <div class="preview">
+            <img src="/img/back-7.webp" alt="Внешний вид устройства">
+            <canvas tabindex="0" aria-label="Вращайте модель мышью или стрелками"></canvas>
           </div>
-          <ul class="l-stack" role="list">
-            <li style="--c:#94A3B8"><span>01 · Переднее стекло</span><b>0,350 мм</b></li>
-            <li style="--c:#38BDF8"><span>02 · Tandem LTPO OLED + тач</span><b>0,240 мм</b></li>
-            <li style="--c:#CBD5E1"><span>03 · Монокок Ti-Carbon + графен</span><b>0,420 мм</b></li>
-            <li style="--c:#E61C2E"><span>04 · Твердотельная Si-C ячейка</span><b>1,680 мм</b></li>
-            <li style="--c:#F59E0B"><span>05 · Плёнка Qi2.2 / 60 ГГц AirBus</span><b>0,243 мм</b></li>
-            <li style="--c:#94A3B8"><span>06 · Задняя пластина монокока</span><b>0,400 мм</b></li>
-            <li class="is-sum"><span>Итого по корпусу</span><b>3,333 мм</b></li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- 05. ЭКРАН И CPIX PAPER + METALENS -->
-    <section class="l-s" id="cpix" aria-labelledby="cpix-title">
-      <div class="l-wrap">
-        <div class="l-col" data-reveal>
-          <p class="l-k">05 · Tandem OLED 6,55″ · CPix Paper</p>
-          <h2 class="l-h2" id="cpix-title">Плоская металинза толщиной 1,85&nbsp;мм.</h2>
-          <p class="l-p">Рамки всего 0,9&nbsp;мм со&nbsp;всех сторон и&nbsp;никаких вырезов. Единственная камера&nbsp;— фронтальная 16&nbsp;Мп на&nbsp;наноструктурной металинзе без&nbsp;стопки стеклянных линз, спрятанная под&nbsp;сдвижным слоем CPix&nbsp;Paper.</p>
-          <div class="l-pills" role="radiogroup" aria-label="Состояние CPix Paper" data-cpix-toggle>
-            <button type="button" class="l-pill" role="radio" data-value="closed" aria-checked="true">Закрыто · сплошной экран</button>
-            <button type="button" class="l-pill" role="radio" data-value="open" aria-checked="false" tabindex="-1">Открыть MetaLens</button>
-          </div>
-          <div class="l-veko" data-veko aria-live="polite">
-            <span class="l-veko__dot" aria-hidden="true"></span>
-            <span data-veko-text>Журнал «Веко»: <b>камера обесточена</b> · Tesseract&nbsp;7&nbsp;Nano</span>
-          </div>
-          <p class="l-whisper">1280 × 2840 · 1–144 Гц · ШИМ 4320 Гц · 5500 нит · «Антиблик 4»</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- 06. ТОЛЬКО ВЕРХНИЙ ДИНАМИК И НОЛЬ ПОРТОВ -->
-    <section class="l-s" id="top-sound" aria-labelledby="sound-title">
-      <div class="l-wrap">
-        <div class="l-col" data-reveal>
-          <p class="l-k">06 · Акустика и герметичность</p>
-          <h2 class="l-h2" id="sound-title">Только верхний динамик. Снизу&nbsp;— глухой монолит.</h2>
-          <p class="l-p">Весь звук выведен в&nbsp;одну прецизионную щель 0,35&nbsp;мм на&nbsp;верхней кромке с&nbsp;MEMS-излучателем. Внизу нет ни&nbsp;динамика, ни&nbsp;USB-C, ни&nbsp;лотка SIM&nbsp;— благодаря этому корпус получил промышленную герметичность IP69K.</p>
-          <div class="l-pills" role="radiogroup" aria-label="Осмотр граней" data-edge-toggle>
-            <button type="button" class="l-pill" role="radio" data-value="top" aria-checked="true">Верхняя грань · динамик и Маяк-L</button>
-            <button type="button" class="l-pill" role="radio" data-value="bottom" aria-checked="false" tabindex="-1">Нижняя грань · 0 портов</button>
-          </div>
-          <p class="l-whisper" data-edge-note>Верхняя грань: единственный MEMS-динамик в щели 0,35 мм и плоский лазерно-фосфорный маяк «Маяк-L».</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- 07. НОЛЬ ПОРТОВ: AIRPUCK 45W И 60 ГГЦ AIRBUS -->
-    <section class="l-s" id="wireless" aria-labelledby="wireless-title">
-      <div class="l-wrap">
-        <div class="l-col" data-reveal>
-          <p class="l-k">07 · Питание и мост 60&nbsp;ГГц</p>
-          <h2 class="l-h2" id="wireless-title">45&nbsp;Вт и&nbsp;40&nbsp;Гбит/с&nbsp;— вообще без&nbsp;кабеля.</h2>
-          <p class="l-p">В&nbsp;коробке лежит магнитная шайба-док <b>OY AirPuck 45W</b>. Она заряжает твердотельную ячейку 4200&nbsp;мАч до&nbsp;50&nbsp;% за&nbsp;16&nbsp;минут и&nbsp;поднимает беспроводную шину 60&nbsp;ГГц AirBus&nbsp;— для&nbsp;«Колодца», вывода 4K/60 и&nbsp;открытия загрузчика.</p>
-          <div class="l-pills" role="radiogroup" aria-label="Магнитная шайба AirPuck" data-puck-toggle>
-            <button type="button" class="l-pill" role="radio" data-value="on" aria-checked="true">Примагнитить AirPuck 45W</button>
-            <button type="button" class="l-pill" role="radio" data-value="off" aria-checked="false" tabindex="-1">Отвести шайбу</button>
-          </div>
-          <div class="l-facts">
-            <div class="l-fact">
-              <b>4200 мАч</b>
-              <span>Solid-State Si-C · 2500 циклов</span>
-            </div>
-            <div class="l-fact">
-              <b>40 Гбит/с</b>
-              <span>60 ГГц AirBus · 0 контактов</span>
-            </div>
+          <div class="angles" hidden>
+            <div class="options" role="group" aria-label="Ракурс" data-group="view"></div>
+            <p>Потяните за модель или используйте стрелки</p>
           </div>
         </div>
-      </div>
-    </section>
+        <div class="config">
+          <h2>Ваш 0X7L1</h2>
 
-    <!-- 08. КРЕМНИЙ 18 МКМ, МИКРО-РУБИЛЬНИК И МАЯК-L -->
-    <section class="l-s" id="silicon" aria-labelledby="silicon-title">
-      <div class="l-wrap">
-        <div class="l-col" data-reveal>
-          <p class="l-k">08 · Fyr GP50 Blade &amp; Tesseract&nbsp;7&nbsp;Nano</p>
-          <h2 class="l-h2" id="silicon-title">Кремний 18&nbsp;микрон. И&nbsp;честный рубильник.</h2>
-          <p class="l-p">Гибкий кристалл <b>Fyr GP50 Blade</b> (1,4&nbsp;нм, 180&nbsp;TOPS) с&nbsp;жидкой трассировкой FlowTrace и&nbsp;чип безопасности <b>Tesseract&nbsp;7&nbsp;Nano</b> (512&nbsp;ГБ). Отсутствие USB-порта физически закрывает все проводные атаки.</p>
+          <fieldset><legend>Цвет корпуса · <span id="finish"></span></legend><div class="options" data-group="color"></div></fieldset>
+          <fieldset><legend>Память</legend><div class="options" data-group="memory"></div></fieldset>
 
-          <div class="l-pills" role="radiogroup" aria-label="Показатели прорыва" data-metric-toggle>
-            <button type="button" class="l-pill" role="radio" data-value="silicon" aria-checked="true">Кремний 18 мкм</button>
-            <button type="button" class="l-pill" role="radio" data-value="density" aria-checked="false" tabindex="-1">Плотность батареи</button>
-            <button type="button" class="l-pill" role="radio" data-value="antutu" aria-checked="false" tabindex="-1">AnTuTu 11</button>
+          <div class="total"><output aria-live="polite"></output>
+            <select aria-label="Валюта"><option>USD</option><option>EUR</option><option>CAD</option><option>SEK</option></select>
           </div>
-          <div class="l-bars" data-metric-bars></div>
-
-          <p class="l-subhead">Плоский микро-рубильник слева</p>
-          <div class="l-pills" role="radiogroup" aria-label="Положение микро-рубильника" data-sw-toggle>
-            <button type="button" class="l-pill" role="radio" data-value="1" aria-checked="false" tabindex="-1">Без микр.</button>
-            <button type="button" class="l-pill" role="radio" data-value="0" aria-checked="true">Всё вкл.</button>
-            <button type="button" class="l-pill" role="radio" data-value="-1" aria-checked="false" tabindex="-1">Тишина</button>
-          </div>
-          <p class="l-whisper" data-sw-note>Всё включено</p>
-
-          <p class="l-subhead">Лазерно-фосфорный «Маяк-L» сверху</p>
-          <div class="l-pills" role="radiogroup" aria-label="Режим фонаря Маяк-L" data-torch-toggle>
-            <button type="button" class="l-pill" role="radio" data-value="off" aria-checked="true">Выкл</button>
-            <button type="button" class="l-pill" role="radio" data-value="white" aria-checked="false" tabindex="-1">Белый</button>
-            <button type="button" class="l-pill" role="radio" data-value="red" aria-checked="false" tabindex="-1">Красный</button>
-            <button type="button" class="l-pill" role="radio" data-value="sos" aria-checked="false" tabindex="-1">SOS</button>
-          </div>
-          <p class="l-whisper" data-torch-note>«Маяк-L» выключен. Включите красный — студия притушит свет.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- 09. СТУДИЯ 360° И 5 ЦВЕТОВ -->
-    <section class="l-s l-s--studio" id="studio" aria-labelledby="studio-title">
-      <div class="l-wrap">
-        <div class="l-studio" data-studio-drag>
-          <div class="l-studio__top" data-reveal>
-            <p class="l-k">09 · Студия 360°</p>
-            <h2 class="l-h2" id="studio-title">Покрутите 3,333&nbsp;мм со&nbsp;всех сторон.</h2>
-          </div>
-          <div class="l-studio__dock">
-            <div class="l-swatches" role="radiogroup" aria-label="Цвет OY 0X7L1" data-color-group>
-              <button type="button" class="l-swatch" role="radio" data-value="mercury" aria-checked="true" style="--sw:#D5D8DD"><i></i>Ртуть</button>
-              <button type="button" class="l-swatch" role="radio" data-value="laser" aria-checked="false" tabindex="-1" style="--sw:#E61C2E"><i></i>Лазер</button>
-              <button type="button" class="l-swatch" role="radio" data-value="graphene" aria-checked="false" tabindex="-1" style="--sw:#1B1D21"><i></i>Графен</button>
-              <button type="button" class="l-swatch" role="radio" data-value="quartz" aria-checked="false" tabindex="-1" style="--sw:#EDEAE3"><i></i>Кварц</button>
-              <button type="button" class="l-swatch" role="radio" data-value="nitrogen" aria-checked="false" tabindex="-1" style="--sw:#B9D0E2"><i></i>Азот</button>
-            </div>
-            <p class="l-studio__note" data-color-note>«Ртуть». Сатинированный аморфный титаново-углеродный сплав без краски — лицо модели.</p>
-            <div class="l-studio__tools">
-              <button type="button" class="l-pill" data-studio-explode aria-pressed="false">Показать 6 слоёв в 3D</button>
-              <button type="button" class="l-pill" data-studio-reset>Сбросить ракурс</button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 10. КОНФИГУРАТОР -->
-    <section class="l-s" id="buy" aria-labelledby="buy-title">
-      <div class="l-wrap">
-        <div class="l-col" data-reveal>
-          <p class="l-k">10 · Лето 2038 · Швеция, ЕС, США и Канада</p>
-          <h2 class="l-h2" id="buy-title">Соберите свой OY&nbsp;0X7L1.</h2>
-          <p class="l-p">В&nbsp;коробке уже лежит магнитная шайба-док <b>OY AirPuck 45W</b> с&nbsp;мостом 60&nbsp;ГГц и&nbsp;плетёным кабелем USB4. Цвет: <b data-buy-color>Ртуть</b>.</p>
-
-          <p class="l-subhead">Цвет корпуса</p>
-          <div class="l-swatches" role="radiogroup" aria-label="Цвет для заказа" data-color-group>
-            <button type="button" class="l-swatch" role="radio" data-value="mercury" aria-checked="true" style="--sw:#D5D8DD"><i></i>Ртуть</button>
-            <button type="button" class="l-swatch" role="radio" data-value="laser" aria-checked="false" tabindex="-1" style="--sw:#E61C2E"><i></i>Лазер</button>
-            <button type="button" class="l-swatch" role="radio" data-value="graphene" aria-checked="false" tabindex="-1" style="--sw:#1B1D21"><i></i>Графен</button>
-            <button type="button" class="l-swatch" role="radio" data-value="quartz" aria-checked="false" tabindex="-1" style="--sw:#EDEAE3"><i></i>Кварц</button>
-            <button type="button" class="l-swatch" role="radio" data-value="nitrogen" aria-checked="false" tabindex="-1" style="--sw:#B9D0E2"><i></i>Азот</button>
-          </div>
-
-          <p class="l-subhead">Память LPDDR6X + UFS 5.0</p>
-          <div class="l-pills" role="radiogroup" aria-label="Объём памяти" data-mem-group>
-            <button type="button" class="l-pill" role="radio" data-value="16/512" data-usd="1299" data-eur="1449" data-cad="1749" data-sek="14 490" data-hex="0x513" aria-checked="true">16 / 512&nbsp;ГБ</button>
-            <button type="button" class="l-pill" role="radio" data-value="16/1024" data-usd="1449" data-eur="1599" data-cad="1949" data-sek="15 990" data-hex="0x5A9" aria-checked="false" tabindex="-1">16 / 1&nbsp;ТБ</button>
-            <button type="button" class="l-pill" role="radio" data-value="24/2048" data-usd="1699" data-eur="1879" data-cad="2299" data-sek="18 790" data-hex="0x6A3" aria-checked="false" tabindex="-1">24 / 2&nbsp;ТБ</button>
-          </div>
-
-          <div class="l-buy__price">
-            <strong data-price-usd>$1299</strong>
-            <span class="l-buy__hex mono" data-price-hex>0x513 $</span>
-          </div>
-          <p class="l-buy__sub" data-price-sub>€1449 · C$1749 · 14 490 kr</p>
-
-          <div class="l-buy__actions">
-            <button type="button" class="btn btn--accent" data-buy-btn>Оформить предзаказ</button>
-            <a class="btn btn--ghost" href="/0x7l1/specs/">Полные характеристики</a>
-            <a class="btn btn--ghost" href="/compare/?models=0x7l1,0x7,0x4">Сравнить</a>
-          </div>
+          <button class="action" id="confirm">Оформить предзаказ</button>
+          <p class="summary" role="status">Концепт. Устройство не продаётся.</p>
+          <a href="/0x7l1/specs/">Все характеристики</a>
         </div>
       </div>
     </section>
   </main>
-
-  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
-
   <footer class="site-footer">
     <div class="container footer__inner">
       <!--#sitemap-->

@@ -17,19 +17,19 @@
 }
 
 :root[data-x7t1-specs] {
-  --bg: #F5F5F7;
+  --bg: #f9f5fc;
   --bg-2: #E8E9ED;
-  --fg: #1D1D1F;
+  --fg: #291637;
   --muted: #5C5C62;
   --line: rgba(29, 29, 31, .10);
   --line-2: rgba(29, 29, 31, .20);
   --panel: rgba(255, 255, 255, .92);
   --panel-solid: #FFFFFF;
-  --accent: #1D1D1F;
-  --accent-text: #1D1D1F;
+  --accent: #291637;
+  --accent-text: #291637;
   --accent-strong: #000000;
   --accent-ink: #FFFFFF;
-  --accent-blue: #0066CC;
+  --accent-blue: #763394;
   --amber: #9E5908;
   --lamp: #8F4F00;
   --ok: #1D7A46;
@@ -56,8 +56,8 @@
   z-index: 60;
   background: color-mix(in srgb, var(--bg) 82%, transparent);
   border-bottom-color: var(--line);
-  --gnav-surface: #F5F5F7;
-  --gnav-ink: #1D1D1F;
+  --gnav-surface: #f9f5fc;
+  --gnav-ink: #291637;
 }
 
 :root[data-x7t1-specs] .site-header::after {
@@ -109,50 +109,28 @@
   padding: calc(var(--header-h) + clamp(32px, 6vh, 64px)) var(--gutter) 84px;
 }
 
-.t1-sp__head {
-  padding-bottom: 28px;
+.spec-intro {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:36px 0 52px;
+  gap:20px;
 }
-
-.t1-kicker {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px 12px;
-  font: 500 13px/1.4 var(--mono);
-  color: var(--muted);
-  margin-bottom: 14px;
+.spec-intro h1 {
+  margin:22px 0;
+  font-size:clamp(30px,5.1vw,68px);
+  letter-spacing:-.043em;
+  line-height:1.04;
+  font-weight:620;
 }
-
-.t1-kicker a {
-  color: var(--fg);
-  text-decoration: none;
-  font-weight: 600;
+.spec-intro p { color:var(--muted) }
+.spec-intro a { text-decoration:none; font-weight:550 }
+.spec-intro img { width:32%; height:245px; object-fit:contain; filter:drop-shadow(0 16px 14px #22154520) }
+@media(max-width:740px) {
+  .spec-intro { flex-direction:column-reverse; text-align:center; padding:0 0 28px }
+  .spec-intro img { height:130px; width:70% }
+  .spec-intro h1 { margin:12px 0 }
 }
-
-.t1-kicker a:hover {
-  color: var(--accent-blue);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
-.t1-title {
-  font-size: clamp(2rem, 1.35rem + 2.6vw, 3.35rem);
-  font-weight: 650;
-  letter-spacing: -.035em;
-  line-height: 1.06;
-  max-width: 22ch;
-  text-wrap: balance;
-}
-
-.t1-lead {
-  margin-top: 14px;
-  font-size: clamp(1rem, 0.94rem + 0.35vw, 1.1875rem);
-  line-height: 1.5;
-  color: var(--muted);
-  max-width: 62ch;
-  text-wrap: pretty;
-}
-
 /* ---------- Закреплённая панель фильтра и горизонтального оглавления ---------- */
 
 .t1-bar {
@@ -299,31 +277,15 @@
 /* ---------- Секции характеристик (18 разделов) ---------- */
 
 .t1-row {
-  display: grid;
-  grid-template-columns: minmax(190px, 248px) 1fr;
-  gap: 24px 44px;
-  padding: clamp(32px, 5vh, 52px) 0;
-  border-bottom: 1px solid var(--line);
-  scroll-margin-top: calc(var(--header-h) + 122px);
+  padding:42px 0;
+  scroll-margin-top:calc(var(--header-h) + 145px);
 }
-
 .t1-row__label h2 {
-  position: sticky;
-  top: calc(var(--header-h) + 124px);
-  font-size: 20px;
-  font-weight: 650;
-  letter-spacing: -.025em;
-  line-height: 1.25;
+  margin-bottom:22px;
+  font-size:clamp(24px,3vw,38px);
+  letter-spacing:-.035em;
+  line-height:1.15;
 }
-
-.t1-row__num {
-  display: block;
-  margin-bottom: 6px;
-  font: 500 11px/1.2 var(--mono);
-  color: var(--muted);
-  letter-spacing: .04em;
-}
-
 .t1-row__body {
   min-width: 0;
 }
@@ -697,15 +659,6 @@
 /* ---------- Адаптив ---------- */
 
 @media (max-width: 860px) {
-  .t1-row {
-    grid-template-columns: 1fr;
-    gap: 16px;
-  }
-
-  .t1-row__label h2 {
-    position: static;
-  }
-
   .t1-compare-grid {
     grid-template-columns: 1fr;
   }
