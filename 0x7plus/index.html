@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="ru" data-x7plus data-color="eclipse">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>OY 0X7 Plus — Увидеть больше. Даже за экраном.</title>
+  <meta name="description" content="OY 0X7 Plus. Пространственный экран 7,4″, Fyr GP55 Plus, система камер с LiDAR Depth X. От $929. Концепт, осень 2038.">
+  <meta name="theme-color" content="#110d12">
+  <link rel="canonical" href="https://oy0x.online/0x7plus/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="OY 0X7 Plus — Увидеть больше. Даже за экраном.">
+  <meta property="og:description" content="Пространственный экран 7,4″, Fyr GP55 Plus и LiDAR Depth X. Концепт.">
+  <meta property="og:url" content="https://oy0x.online/0x7plus/">
+  <meta property="og:image" content="https://oy0x.online/og-0x7plus.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; worker-src 'self' blob:; form-action 'none'; base-uri 'none'; object-src 'none';">
+  <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/fonts.css">
+  <link rel="stylesheet" href="/css/core.css">
+  <link rel="stylesheet" href="/css/0x7plus.css">
+  <script type="module" src="/js/pages/0x7plus.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к содержанию</a>
+  <header class="site-header" id="top">
+    <!--#gnav-->
+    <a class="btn btn--accent btn--sm" href="#buy">от $929</a>
+  </header>
+
+  <main id="main">
+    <section class="xp-hero" id="hero" aria-labelledby="hero-title">
+      <div class="xp-hero__light" aria-hidden="true"></div>
+      <div class="xp-shell xp-hero__inside">
+        <div class="xp-hero__copy">
+          <div class="xp-product">OY 0X7 Plus <span>Осень 2038</span></div>
+          <h1 id="hero-title">Увидеть больше.<br>Даже за экраном.</h1>
+          <p>Экран 7,4″ с объёмным изображением без очков. Три камеры и датчик глубины Depth X.</p>
+          <div class="xp-actions">
+            <a class="btn btn--accent" href="#volume">Попробовать «Объём»</a>
+            <a class="btn btn--ghost" href="/0x7plus/specs/">Характеристики</a>
+          </div>
+        </div>
+        <div class="xp-model xp-model--hero" data-model="hero" aria-hidden="true">
+          <div class="xp-render xp-render--front"><div></div></div>
+          <img class="xp-twin" src="/img/home/0x7plus.webp" width="513" height="1165" alt="" fetchpriority="high">
+          <canvas hidden></canvas>
+        </div>
+        <div class="xp-rail">
+          <a href="#volume"><span>Экран</span><strong>7,4″ Tandem OLED</strong></a>
+          <a href="#camera"><span>Главная камера</span><strong>200 Мп · 1″</strong></a>
+          <a href="#power"><span>Процессор</span><strong>Fyr GP55 Plus</strong></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="xp-section xp-volume" id="volume" aria-labelledby="volume-title">
+      <div class="xp-shell">
+        <div class="xp-heading">
+          <div><p class="xp-label">Пространственный дисплей</p><h2 id="volume-title">Изображение<br>с глубиной.</h2></div>
+          <p>В режиме «Объём» каждый глаз видит свой ракурс. Так фотографии, видео, игры и обои обретают глубину без очков. На сайте эффект имитирует параллакс. Двигайте ползунок и следите за арками на фоне гор.</p>
+        </div>
+        <figure class="xp-demo">
+          <div class="xp-depth" data-depth data-mode="volume" aria-hidden="true">
+            <div class="xp-depth__sky"></div>
+            <div class="xp-depth__sun"></div>
+            <div class="xp-depth__ridge xp-depth__ridge--far"></div>
+            <div class="xp-depth__ridge xp-depth__ridge--near"></div>
+            <div class="xp-depth__water"></div>
+            <div class="xp-depth__arch"><i></i><i></i><i></i></div>
+            <div class="xp-depth__foreground"></div>
+          </div>
+          <figcaption class="xp-demo__controls">
+            <div class="xp-options" role="radiogroup" aria-label="Режим изображения" data-depth-mode>
+              <button type="button" role="radio" data-value="volume" aria-checked="true">Объём</button>
+              <button type="button" role="radio" data-value="flat" aria-checked="false" tabindex="-1">Плоский кадр</button>
+            </div>
+            <label class="xp-view">Ракурс <input data-depth-range type="range" min="-100" max="100" value="0"></label>
+          </figcaption>
+        </figure>
+        <dl class="xp-stats">
+          <div><dt>7,4″</dt><dd>LTPO Tandem OLED</dd></div>
+          <div><dt>3600 × 1600</dt><dd>разрешение</dd></div>
+          <div><dt>1–165 Гц</dt><dd>частота обновления</dd></div>
+          <div><dt>6500 нит</dt><dd>пиковая яркость</dd></div>
+          <div><dt>0,9 мм</dt><dd>рамки дисплея</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="xp-section xp-camera" id="camera" aria-labelledby="camera-title">
+      <div class="xp-shell xp-camera__layout">
+        <div class="xp-model xp-model--camera" data-model="camera" aria-hidden="true">
+          <div class="xp-render xp-render--rear"><div></div></div>
+          <canvas hidden></canvas>
+        </div>
+        <div>
+          <p class="xp-label">Камеры и LiDAR</p>
+          <h2 id="camera-title">Снимайте<br>пространство.</h2>
+          <div class="xp-cameras" role="radiogroup" aria-label="Камера" data-cameras>
+            <button type="button" role="radio" data-value="main" aria-checked="true"><strong>200 Мп</strong><span>Основная · 1″</span></button>
+            <button type="button" role="radio" data-value="wide" aria-checked="false" tabindex="-1"><strong>64 Мп</strong><span>Сверхширокая · 128°</span></button>
+            <button type="button" role="radio" data-value="zoom" aria-checked="false" tabindex="-1"><strong>100 Мп</strong><span>Телефото · 3–7×</span></button>
+            <button type="button" role="radio" data-value="depth" aria-checked="false" tabindex="-1"><strong>30 м</strong><span>LiDAR Depth X</span></button>
+          </div>
+          <p class="xp-camera__note" data-camera-note aria-live="polite">Дюймовый сенсор и переменная диафрагма f/1.4–4.0.</p>
+          <div class="xp-camera__film"><strong>8K при 60 кадрах/с · 4K при 240 кадрах/с</strong><p>«Дуэт» снимает на основную камеру и перископ одновременно. Выберите ракурс после съёмки. Фронтальная камера на 50 Мп скрыта под экраном CPix Plus.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="xp-section xp-platform" id="power" aria-labelledby="power-title">
+      <div class="xp-shell">
+        <div class="xp-heading">
+          <div><p class="xp-label">Производительность</p><h2 id="power-title">Fyr GP55 Plus.</h2></div>
+          <p>Техпроцесс 1,2 нм, графика FIG Eight Plus и нейропроцессор на 260 TOPS. За защиту данных отвечает отдельный чип Tesseract 7 Plus.</p>
+        </div>
+        <div class="xp-platform__grid">
+          <div class="xp-platform__tile">
+            <strong>7800 <span>мА·ч</span></strong>
+            <p>120 Вт по кабелю, 50 Вт без провода, 20 Вт для обратной зарядки.</p>
+          </div>
+          <div class="xp-platform__tile">
+            <strong>10 800 <span>мм²</span></strong>
+            <p>Площадь испарительной камеры.</p>
+          </div>
+          <div class="xp-platform__tile">
+            <strong>IP68 + IP69</strong>
+            <p>Титановая рамка и матовое стекло. Толщина 7,8 мм, вес 218 г. Четыре стереодинамика.</p>
+          </div>
+        </div>
+        <dl class="xp-apps">
+          <div><dt>«Эфир»</dt><dd>Управление радиомодулями и связью.</dd></div>
+          <div><dt>«Органы»</dt><dd>Управление камерами, микрофонами и датчиками.</dd></div>
+          <div><dt>«Полотно»</dt><dd>Откройте три приложения рядом на одном экране.</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="xp-section xp-buy" id="buy" aria-labelledby="buy-title">
+      <div class="xp-shell xp-buy__layout">
+        <div class="xp-studio" data-studio>
+          <div class="xp-model xp-model--studio" data-model="studio" aria-hidden="true">
+            <div class="xp-render xp-render--rear"><div></div></div>
+            <canvas hidden></canvas>
+          </div>
+          <div class="xp-studio__controls" data-studio-controls hidden>
+            <button type="button" data-rotate="-1" aria-label="Повернуть влево">←</button>
+            <button type="button" data-rotate="1" aria-label="Повернуть вправо">→</button>
+          </div>
+        </div>
+        <div class="xp-config">
+          <p class="xp-label">Конфигурация</p>
+          <h2 id="buy-title">OY 0X7 Plus</h2>
+          <div class="xp-config__group">
+            <p>Цвет корпуса <strong data-color-label>Затмение</strong></p>
+            <div class="xp-swatches" role="radiogroup" aria-label="Цвет корпуса" data-colors>
+              <button type="button" role="radio" data-value="eclipse" aria-label="Затмение" aria-checked="true" style="--swatch:#25232d"></button>
+              <button type="button" role="radio" data-value="titanium" aria-label="Титан" aria-checked="false" tabindex="-1" style="--swatch:#aaa6a0"></button>
+              <button type="button" role="radio" data-value="porcelain" aria-label="Фарфор" aria-checked="false" tabindex="-1" style="--swatch:#e9dfd3"></button>
+              <button type="button" role="radio" data-value="blueberry" aria-label="Черника" aria-checked="false" tabindex="-1" style="--swatch:#514b8a"></button>
+              <button type="button" role="radio" data-value="fjord" aria-label="Фьорд" aria-checked="false" tabindex="-1" style="--swatch:#507983"></button>
+              <button type="button" role="radio" data-value="sunset" aria-label="Закат" aria-checked="false" tabindex="-1" style="--swatch:#ae674f"></button>
+            </div>
+          </div>
+          <div class="xp-config__group">
+            <p>Память</p>
+            <div class="xp-options xp-memory" role="radiogroup" aria-label="Память" data-memory>
+              <button type="button" role="radio" data-value="16/512" data-usd="929" data-eur="1029" aria-checked="true"><strong>512 ГБ</strong><span>16 ГБ ОЗУ</span></button>
+              <button type="button" role="radio" data-value="24/1024" data-usd="1129" data-eur="1229" aria-checked="false" tabindex="-1"><strong>1 ТБ</strong><span>24 ГБ ОЗУ</span></button>
+              <button type="button" role="radio" data-value="32/2048" data-usd="1429" data-eur="1529" aria-checked="false" tabindex="-1"><strong>2 ТБ</strong><span>32 ГБ ОЗУ</span></button>
+            </div>
+          </div>
+          <div class="xp-config__group">
+            <p>Валюта</p>
+            <div class="xp-options" role="radiogroup" aria-label="Валюта" data-currency>
+              <button type="button" role="radio" data-value="usd" aria-checked="true">USD</button>
+              <button type="button" role="radio" data-value="eur" aria-checked="false" tabindex="-1">EUR</button>
+            </div>
+          </div>
+          <div class="xp-total"><output data-price aria-live="polite">$929</output><button type="button" class="btn btn--accent" data-buy>Купить</button></div>
+          <p class="xp-config__links"><a href="/0x7plus/specs/">Все характеристики</a><a href="/compare/?models=0x7plus,0x7,0x6plus">Сравнить с 0X7 и 0X6 Plus</a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer__inner">
+      <!--#sitemap-->
+      <p class="transit-plate"><b>Переходный период</b> <span>Марка OY у Fyr. Линейку 0X7 сделали вместе Fyr в Стокгольме и команда OY под Парижем. Обновления, гарантию и поддержку ведёт Fyr. В Китае телефоны OY продаёт XZF (Huawei).</span> <a href="/fyr/chronicle/">Хроника →</a></p>
+      <p class="footer__small">OY 0X7 Plus · осень 2038</p>
+      <p class="footer__concept">Концепт. OY 0X7 Plus и его технологии вымышлены. Телефон не продаётся.</p>
+    </div>
+  </footer>
+  <div class="toast" id="toast" role="status" hidden></div>
+</body>
+</html>
+
