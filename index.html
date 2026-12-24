@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="ru" data-color="red">
+<html lang="ru">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Fyr — Osmium X0, KBook 1 и телефоны OY</title>
   <meta name="description" content="Устройства Fyr и телефоны OY: новый OY 0X7 Plus от $929, OY 0X7L1 (3,333 мм, лето 2038), планшеты OY 0X7T1 и 0X7T1 Air, OY 0X7 (30-й смартфон OY), OY 0X7 Essential, юбилейный OY 0X010, линейка 0X6, умные очки 0X6 Texas, Fyr H1, часы Osmium X0 и ноутбук KBook 1 на открытой CamelOS. Концепт.">
   <meta name="referrer" content="no-referrer">
-  <meta name="theme-color" content="#161617">
+  <meta name="theme-color" content="#ffffff">
   <link rel="canonical" href="https://oy0x.online/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Fyr">
@@ -25,6 +25,7 @@
   <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/fonts.css">
   <link rel="stylesheet" href="/css/core.css">
+  <link rel="stylesheet" href="/css/showroom.css">
   <link rel="stylesheet" href="/css/home.css">
 
   <script>document.documentElement.classList.add('js');</script>
@@ -34,6 +35,13 @@
   <svg class="sprite" aria-hidden="true" focusable="false">
     <defs>
       <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7.5 3v5.5c0 4.4-3.2 8.2-7.5 9.5-4.3-1.3-7.5-5.1-7.5-9.5V6z"/></symbol>
+      <symbol id="i-compare" viewBox="0 0 24 24"><path d="M5 20V10m7 10V4m7 16V7" stroke-width="2.3"/></symbol>
+      <symbol id="i-grid" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+      <symbol id="i-next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+      <symbol id="i-down" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol>
     </defs>
   </svg>
 
@@ -41,673 +49,134 @@
 
   <header class="site-header" id="top">
     <!--#gnav-->
-    <div class="header-actions">
-      <a class="btn btn--accent btn--sm header-cta" href="#phones">Выбрать<span class="header-cta__more">&nbsp;телефон</span></a>
-    </div>
+    <!--#actions-->
   </header>
+  <!--#search-->
 
-  <main id="main">
-    <h1 class="sr-only">Fyr и&nbsp;телефоны OY</h1>
-
-    <section class="fest" id="festival" aria-labelledby="fest-title" data-theme="emerald">
-      <script>
-        try {
-          var t = ['emerald', 'crimson', 'cobalt'];
-          var prev = sessionStorage.getItem('oy-fest-theme');
-          var idx = prev === null ? Math.floor(Math.random() * t.length) : (Number(prev) + 1) % t.length;
-          sessionStorage.setItem('oy-fest-theme', String(idx));
-          document.getElementById('festival').dataset.theme = t[idx];
-        } catch (e) {}
-      </script>
-
-      <div class="fest__grid">
-        <!-- 1. Левая высокая колонка: Fyr Osmium X0 -->
-        <a class="fest__cell fest__cell--left" href="/fyr/" aria-label="Fyr Osmium X0">
-          <span class="fest__aura" aria-hidden="true"></span>
-          <img class="fest__img fest__img--float-a" src="/img/home/osmium-1x.webp" srcset="/img/home/osmium-1x.webp 1x, /img/home/osmium.webp 2x" width="324" height="633" alt="" fetchpriority="high" decoding="async">
-        </a>
-
-        <!-- 2. Верхний левый акцент: OY 0X7L1 — 3,333 мм, лето 2038 -->
-        <a class="fest__cell fest__cell--top-l" href="/0x7l1/" aria-label="OY 0X7L1 — 3,333 мм, технологический прорыв лета 2038">
-          <span class="fest__frame" aria-hidden="true">
-            <img class="fest__img fest__img--float-b" src="/img/home/0x7l1-layers.webp" width="338" height="558" alt="" fetchpriority="high" decoding="async">
-          </span>
-        </a>
-
-        <!-- 3. Нижний левый паттерн: нарисованная кодом мозаика силуэтов OY -->
-        <div class="fest__cell fest__cell--mosaic" aria-hidden="true">
-          <div class="fest__mosaic-track">
-            <div class="fest__mosaic-row">
-              <div class="fest__mini fest__mini--a"><i class="fest__mini-cam"></i><i class="fest__mini-shutter"></i><span class="fest__mini-mark">0×0</span></div>
-              <div class="fest__mini fest__mini--b"><i class="fest__mini-pill"></i><span class="fest__mini-mark">0×0</span></div>
-              <div class="fest__mini fest__mini--c"><i class="fest__mini-bar"></i><i class="fest__mini-eink"></i><span class="fest__mini-mark">0×0</span></div>
-              <div class="fest__mini fest__mini--d"><i class="fest__mini-ring"></i><span class="fest__mini-mark">0×0</span></div>
-              <div class="fest__mini fest__mini--a"><i class="fest__mini-cam"></i><i class="fest__mini-shutter"></i><span class="fest__mini-mark">0×0</span></div>
-              <div class="fest__mini fest__mini--b"><i class="fest__mini-pill"></i><span class="fest__mini-mark">0×0</span></div>
-              <div class="fest__mini fest__mini--c"><i class="fest__mini-bar"></i><i class="fest__mini-eink"></i><span class="fest__mini-mark">0×0</span></div>
-              <div class="fest__mini fest__mini--d"><i class="fest__mini-ring"></i><span class="fest__mini-mark">0×0</span></div>
-            </div>
-            <div class="fest__mosaic-row fest__mosaic-row--alt">
-              <div class="fest__mini fest__mini--c"><i class="fest__mini-bar"></i><i class="fest__mini-eink"></i><span class="fest__mini-mark">0×0</span></div>
-              <div class="fest__mini fest__mini--d"><i class="fest__mini-ring"></i><span class="fest__mini-mark">0×0</span></div>
-              <div class="fest__mini fest__mini--a"><i class="fest__mini-cam"></i><i class="fest__mini-shutter"></i><span class="fest__mini-mark">0×0</span></div>
-              <div class="fest__mini fest__mini--b"><i class="fest__mini-pill"></i><span class="fest__mini-mark">0×0</span></div>
-              <div class="fest__mini fest__mini--c"><i class="fest__mini-bar"></i><i class="fest__mini-eink"></i><span class="fest__mini-mark">0×0</span></div>
-              <div class="fest__mini fest__mini--d"><i class="fest__mini-ring"></i><span class="fest__mini-mark">0×0</span></div>
-              <div class="fest__mini fest__mini--a"><i class="fest__mini-cam"></i><i class="fest__mini-shutter"></i><span class="fest__mini-mark">0×0</span></div>
-              <div class="fest__mini fest__mini--b"><i class="fest__mini-pill"></i><span class="fest__mini-mark">0×0</span></div>
-            </div>
-          </div>
-        </div>
-
-        <!-- 4. Узкая графическая лента-ритм -->
-        <div class="fest__cell fest__cell--strip" aria-hidden="true">
-          <div class="fest__strip-track">
-            <span class="fest__arc"></span><span class="fest__arc"></span>
-            <span class="fest__arc"></span><span class="fest__arc"></span>
-            <span class="fest__arc"></span><span class="fest__arc"></span>
-            <span class="fest__arc"></span><span class="fest__arc"></span>
-          </div>
-        </div>
-
-        <!-- 5. Центральный верхний квадрат: праздничная эмблема OY 0X0 -->
-        <div class="fest__cell fest__cell--emblem" aria-hidden="true">
-          <svg class="fest__logo" viewBox="0 0 280 180" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <pattern id="fest-stripes" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(-40)">
-                <rect width="12" height="12" fill="var(--f-p1)"/>
-                <rect width="5.5" height="12" fill="var(--f-p3)"/>
-              </pattern>
-              <pattern id="fest-dots" width="12" height="12" patternUnits="userSpaceOnUse">
-                <rect width="12" height="12" fill="var(--f-p2)"/>
-                <circle cx="6" cy="6" r="3" fill="var(--f-p3)"/>
-              </pattern>
-              <pattern id="fest-checks" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(28)">
-                <rect width="14" height="14" fill="var(--f-p1)"/>
-                <rect width="7" height="7" fill="var(--f-p2)"/>
-                <rect x="7" y="7" width="7" height="7" fill="var(--f-p3)"/>
-              </pattern>
-            </defs>
-            <!-- Левое «0» — полосы и дуга -->
-            <g class="fest__logo-o1">
-              <circle cx="64" cy="92" r="44" fill="url(#fest-stripes)"/>
-              <circle cx="64" cy="92" r="20" fill="var(--f-cream)"/>
-              <path d="M64 48 A44 44 0 0 1 108 92 L84 92 A20 20 0 0 0 64 72 Z" fill="var(--f-p2)"/>
-            </g>
-            <!-- Центральный «X» — секретный узел -->
-            <g class="fest__logo-x">
-              <rect x="129" y="54" width="22" height="76" rx="11" transform="rotate(42 140 92)" fill="url(#fest-checks)"/>
-              <rect x="129" y="54" width="22" height="76" rx="11" transform="rotate(-42 140 92)" fill="var(--f-p1)"/>
-              <circle cx="140" cy="92" r="7" fill="var(--f-cream)"/>
-            </g>
-            <!-- Правое «0» — горох и сектор -->
-            <g class="fest__logo-o2">
-              <circle cx="216" cy="92" r="44" fill="url(#fest-dots)"/>
-              <circle cx="216" cy="92" r="20" fill="var(--f-cream)"/>
-              <path d="M216 136 A44 44 0 0 1 172 92 L196 92 A20 20 0 0 0 216 112 Z" fill="var(--f-p1)"/>
-            </g>
-            <!-- Декоративная искра-год -->
-            <text x="140" y="164" text-anchor="middle" class="fest__logo-year">2038</text>
-          </svg>
-        </div>
-
-        <!-- 6. OY 0X7 Plus -->
-        <div class="fest__cell fest__cell--hero">
-          <p class="fest__eyebrow">Новинка · осень 2038</p>
-          <h2 class="fest__title" id="fest-title">OY 0X7 Plus</h2>
-          <p class="fest__copy">Экран 7,4″ с&nbsp;объёмом без очков. Три камеры и&nbsp;Depth&nbsp;X.</p>
-          <p class="fest__cta">
-            <a class="pill fest__pill" href="/0x7plus/">Подробнее</a>
-            <a class="pill fest__pill" href="/0x7plus/#buy">От $929</a>
-            <a class="fest__link" href="/0x7l1/">0X7L1</a>
-            <a class="fest__link" href="#tablets">Планшеты</a>
-          </p>
-        </div>
-
-        <!-- 7. Верхний правый центр: дуэт планшетов OY 0X7T1 и OY 0X7T1 Air -->
-        <a class="fest__cell fest__cell--laptop" href="/0x7t1/" aria-label="Планшеты OY 0X7T1 и OY 0X7T1 Air">
-          <span class="fest__kbook-glow" aria-hidden="true"></span>
-          <div class="fest__tablets" aria-hidden="true">
-            <img class="fest__tab-svg fest__tab-svg--pro" src="/img/pro-7.webp" alt="">
-            <img class="fest__tab-svg fest__tab-svg--air" src="/img/air-7.webp" alt="">
-          </div>
-        </a>
-
-        <!-- 8. Семейство 0X7 -->
-        <a class="fest__cell fest__cell--fan" href="/0x7plus/" aria-label="OY 0X7 Plus с тремя камерами и Depth X">
-          <div class="fest__fan">
-            <img class="fest__fan-item fest__fan-item--1" src="/img/home/0x7-1x.webp" srcset="/img/home/0x7.webp 2x" width="250" height="584" alt="" decoding="async">
-            <img class="fest__fan-item fest__fan-item--2" src="/img/home/0x7l1-1x.webp" srcset="/img/home/0x7l1.webp 2x" width="232" height="585" alt="" decoding="async">
-            <img class="fest__fan-item fest__fan-item--3" src="/img/home/0x7plus-1x.webp" srcset="/img/home/0x7plus.webp 2x" width="257" height="583" alt="" decoding="async">
-          </div>
-        </a>
-
-        <!-- 9. Узкая высокая колонка справа: OY 0X5 Halo -->
-        <a class="fest__cell fest__cell--tall" href="/0x5halo/" aria-label="OY 0X5 Halo">
-          <img class="fest__img fest__img--float-d" src="/img/home/0x5halo-1x.webp" srcset="/img/home/0x5halo-1x.webp 1x, /img/home/0x5halo.webp 2x" width="234" height="592" alt="" decoding="async">
-        </a>
-
-        <!-- 10. Правый верхний угол: графический каскад раскрытых книжек OY / KBook -->
-        <a class="fest__cell fest__cell--cascade" href="/0x6ultra/" aria-label="Складные устройства OY и Fyr">
-          <div class="fest__folds" aria-hidden="true">
-            <div class="fest__folds-track">
-              <svg class="fest__fold fest__fold--a" viewBox="0 0 120 74"><polygon points="10,4 78,4 110,36 42,36" fill="var(--f-p2)"/><polygon points="42,36 110,36 78,68 10,68" fill="var(--f-p3)"/><line x1="42" y1="36" x2="110" y2="36" stroke="var(--f-cream)" stroke-width="2.5"/></svg>
-              <svg class="fest__fold fest__fold--b" viewBox="0 0 120 74"><polygon points="10,4 78,4 110,36 42,36" fill="var(--f-cream)"/><polygon points="42,36 110,36 78,68 10,68" fill="var(--f-soft)"/><line x1="42" y1="36" x2="110" y2="36" stroke="var(--f-p1)" stroke-width="2.5"/></svg>
-              <svg class="fest__fold fest__fold--c" viewBox="0 0 120 74"><polygon points="10,4 78,4 110,36 42,36" fill="var(--f-p1)"/><polygon points="42,36 110,36 78,68 10,68" fill="var(--f-deep)"/><line x1="42" y1="36" x2="110" y2="36" stroke="var(--f-p2)" stroke-width="2.5"/></svg>
-              <svg class="fest__fold fest__fold--a" viewBox="0 0 120 74"><polygon points="10,4 78,4 110,36 42,36" fill="var(--f-soft)"/><polygon points="42,36 110,36 78,68 10,68" fill="var(--f-p1)"/><line x1="42" y1="36" x2="110" y2="36" stroke="var(--f-cream)" stroke-width="2.5"/></svg>
-              <svg class="fest__fold fest__fold--a" viewBox="0 0 120 74"><polygon points="10,4 78,4 110,36 42,36" fill="var(--f-p2)"/><polygon points="42,36 110,36 78,68 10,68" fill="var(--f-p3)"/><line x1="42" y1="36" x2="110" y2="36" stroke="var(--f-cream)" stroke-width="2.5"/></svg>
-              <svg class="fest__fold fest__fold--b" viewBox="0 0 120 74"><polygon points="10,4 78,4 110,36 42,36" fill="var(--f-cream)"/><polygon points="42,36 110,36 78,68 10,68" fill="var(--f-soft)"/><line x1="42" y1="36" x2="110" y2="36" stroke="var(--f-p1)" stroke-width="2.5"/></svg>
-              <svg class="fest__fold fest__fold--c" viewBox="0 0 120 74"><polygon points="10,4 78,4 110,36 42,36" fill="var(--f-p1)"/><polygon points="42,36 110,36 78,68 10,68" fill="var(--f-deep)"/><line x1="42" y1="36" x2="110" y2="36" stroke="var(--f-p2)" stroke-width="2.5"/></svg>
-              <svg class="fest__fold fest__fold--a" viewBox="0 0 120 74"><polygon points="10,4 78,4 110,36 42,36" fill="var(--f-soft)"/><polygon points="42,36 110,36 78,68 10,68" fill="var(--f-p1)"/><line x1="42" y1="36" x2="110" y2="36" stroke="var(--f-cream)" stroke-width="2.5"/></svg>
-            </div>
-          </div>
-        </a>
-
-        <!-- 11. Правый нижний угол: нарисованная кодом пара корпусов с живой шторкой OY -->
-        <a class="fest__cell fest__cell--pair" href="/0x0/" aria-label="Фирменная шторка камер OY">
-          <div class="fest__shutter-grid" aria-hidden="true">
-            <div class="fest__pod fest__pod--1">
-              <div class="fest__pod-bay">
-                <span class="fest__pod-lens"></span>
-                <span class="fest__pod-x"></span>
-                <span class="fest__pod-lens"></span>
-                <span class="fest__pod-door"></span>
+<main id="main">
+    <h1 class="sr-only">Устройства Fyr и OY</h1>
+    <section class="showcase" id="festival" aria-label="Новинки" aria-roledescription="Карусель">
+      <div class="folds" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="container">
+        <div class="slides" aria-live="polite">
+          <article class="slide" data-theme="sunset">
+            <div class="intro">
+              <p class="launch">Новинка</p>
+              <h2>OY 0X7 Plus</h2>
+              <p class="pitch">Объёмное изображение без очков.<br>Экран 7,4″ Tandem OLED.</p>
+              <div class="offer">
+                <a class="action" href="/0x7plus/">Подробнее <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+                <a href="/0x7plus/#buy">от $929</a>
               </div>
-              <span class="fest__pod-led"></span>
             </div>
-            <div class="fest__pod fest__pod--2">
-              <div class="fest__pod-bay">
-                <span class="fest__pod-lens"></span>
-                <span class="fest__pod-x"></span>
-                <span class="fest__pod-lens"></span>
-                <span class="fest__pod-door fest__pod-door--alt"></span>
-              </div>
-              <span class="fest__pod-led"></span>
-            </div>
-          </div>
-        </a>
-      </div>
-
-      <button class="fest__toggle" type="button" data-fest-toggle aria-pressed="false" aria-label="Приостановить анимацию баннера">
-        <svg class="fest__ico-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="5.5" width="3.2" height="13" rx="1.2"/><rect x="13.8" y="5.5" width="3.2" height="13" rx="1.2"/></svg>
-        <svg class="fest__ico-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5.8l10 6.2-10 6.2z"/></svg>
-      </button>
-    </section>
-
-    <section class="tiles" id="fyr" aria-label="Новые смартфоны OY">
-      <article class="tile tile--hero tile--x7plus">
-        <div class="tile__text">
-          <p class="tile__eyebrow">Новинка · осень 2038</p>
-          <h2 class="tile__name">OY 0X7 Plus</h2>
-          <p class="tile__sub">Увидеть больше. Даже за экраном.</p>
-          <p class="tile__meta">От&nbsp;$929 · 7,4″ Tandem OLED · Fyr GP55 Plus · 16&nbsp;+&nbsp;512&nbsp;ГБ</p>
-          <p class="tile__cta">
-            <a class="pill" href="/0x7plus/">Подробнее</a>
-            <a class="pill pill--line" href="/0x7plus/#buy">Купить</a>
-          </p>
-        </div>
-        <a class="tile__media" href="/0x7plus/" tabindex="-1" aria-hidden="true">
-          <img class="tile__img" src="/img/home/0x7plus-1x.webp" srcset="/img/home/0x7plus.webp 2x" width="257" height="583" alt="">
-          <img class="tile__img" src="/img/home/0x7plus-front-1x.webp" srcset="/img/home/0x7plus-front.webp 2x" width="262" height="581" alt="">
-        </a>
-      </article>
-
-      <article class="tile tile--hero tile--x7l1">
-        <div class="tile__text">
-          <p class="tile__eyebrow">Лето 2038 · 31-й смартфон OY</p>
-          <h2 class="tile__name">OY 0X7L1</h2>
-          <p class="tile__sub">Шесть слоёв. Всего 3,333&nbsp;мм.</p>
-          <p class="tile__meta">От&nbsp;$1299 · 99&nbsp;г · 0 задних камер · 0 портов · AirBus 60&nbsp;ГГц</p>
-          <p class="tile__cta">
-            <a class="pill" href="/0x7l1/" aria-label="Подробнее об OY 0X7L1">Подробнее</a>
-            <a class="pill pill--line" href="/0x7l1/#buy" aria-label="Купить OY 0X7L1">Купить</a>
-          </p>
-        </div>
-        <a class="tile__media" href="/0x7l1/" tabindex="-1" aria-hidden="true"><img class="tile__img" src="/img/home/0x7l1-layers-1x.webp" srcset="/img/home/0x7l1-layers-1x.webp 1x, /img/home/0x7l1-layers.webp 2x" width="338" height="558" alt="" fetchpriority="high" decoding="async"></a>
-      </article>
-
-    </section>
-
-    <section class="tab-band" id="tablets" aria-labelledby="tablets-title">
-      <div class="tab-band__in">
-        <div class="tab-band__head">
-          <div>
-            <p class="tab-band__eyebrow">Первые планшеты OY · Лето 2038</p>
-            <h2 class="tab-band__title" id="tablets-title">OY 0X7T1 и&nbsp;OY 0X7T1&nbsp;Air.</h2>
-            <p class="tab-band__lead">Стилус в&nbsp;коробке у&nbsp;обоих. Флагман 12,4″ с&nbsp;Tandem OLED 120&nbsp;Гц, GP50 x86-64 и&nbsp;двумя чехлами в&nbsp;комплекте&nbsp;— или лёгкий 11″ Air с&nbsp;идеально ровной спинкой без камер.</p>
-          </div>
-          <div class="tab-band__actions">
-            <a class="pill" href="/0x7t1/">Смотреть планшеты</a>
-            <a class="pill pill--line" href="/0x7t1/specs/">Все характеристики</a>
-          </div>
-        </div>
-        <div class="tab-band__cards">
-          <article class="tab-card">
-            <div>
-              <p class="tab-card__k">12,4″ · Tandem OLED · x86-64</p>
-              <h3 class="tab-card__name">OY 0X7T1</h3>
-              <p class="tab-card__price">от&nbsp;$829 <span class="mono tab-card__hex">(0x33D&nbsp;$)</span></p>
-              <p class="tab-card__desc">GP50 Large (16 ядер, 220&nbsp;TOPS), Love Gen&nbsp;7 Max, ИК-сканер сетчатки до&nbsp;90&nbsp;см, 3 камеры + dToF, 0Pen и&nbsp;чехол-клавиатура в&nbsp;комплекте.</p>
-              <p class="tab-card__links">
-                <a class="more" href="/0x7t1/">Подробнее о&nbsp;0X7T1</a>
-                <a class="more" href="/0x7t1/specs/">Характеристики</a>
-              </p>
-            </div>
-            <svg class="tab-card__art" viewBox="0 0 180 126" aria-hidden="true">
-              <defs>
-                <linearGradient id="tab-pro-grad" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stop-color="#1E2B42"/>
-                  <stop offset="55%" stop-color="#2D4A68"/>
-                  <stop offset="100%" stop-color="#C4781E" stop-opacity=".55"/>
-                </linearGradient>
-              </defs>
-              <rect x="8" y="8" width="164" height="106" rx="10" fill="#262930" stroke="rgba(255,255,255,.22)" stroke-width="1.5"/>
-              <rect x="13" y="13" width="154" height="96" rx="6" fill="url(#tab-pro-grad)"/>
-              <rect x="20" y="19" width="26" height="26" rx="6" fill="#17191E" stroke="rgba(255,255,255,.25)" stroke-width="1"/>
-              <circle cx="28" cy="27" r="3.5" fill="#0B0C0E" stroke="#6B7280" stroke-width=".9"/>
-              <circle cx="38" cy="27" r="3.5" fill="#0B0C0E" stroke="#6B7280" stroke-width=".9"/>
-              <circle cx="28" cy="37" r="3.5" fill="#0B0C0E" stroke="#6B7280" stroke-width=".9"/>
-              <circle cx="38" cy="37" r="2.2" fill="#D1862C"/>
-              <rect x="24" y="118" width="132" height="5" rx="2.5" fill="#CFCBC2"/>
-              <path d="M156 118l8 2.5-8 2.5z" fill="#E5E7EB"/>
-            </svg>
+            <a class="art" href="/0x7plus/" tabindex="-1" aria-hidden="true">
+              <img class="screen" src="/img/home/0x7plus-front-hero.webp" fetchpriority="high" alt="">
+              <img class="shell" src="/img/home/0x7plus-hero.webp" fetchpriority="high" alt="">
+            </a>
           </article>
-
-          <article class="tab-card">
-            <div>
-              <p class="tab-card__k">11,0″ · Ровная спинка · ARM</p>
-              <h3 class="tab-card__name">OY 0X7T1&nbsp;Air</h3>
-              <p class="tab-card__price">от&nbsp;$499 <span class="mono tab-card__hex">(0x1F3&nbsp;$)</span></p>
-              <p class="tab-card__desc">GP45 Max (10 ядер, 110&nbsp;TOPS), цельный алюминий 432&nbsp;г без тыльных камер, Love Gen&nbsp;7, физический рубильник и&nbsp;OY 0Pen Air в&nbsp;комплекте.</p>
-              <p class="tab-card__links">
-                <a class="more" href="/0x7t1/#air">Подробнее о&nbsp;0X7T1&nbsp;Air</a>
-                <a class="more" href="/0x7t1/specs/">Сравнить с&nbsp;0X7T1</a>
-              </p>
+          <article class="slide" data-theme="sky" hidden>
+            <div class="intro">
+              <p class="launch">Ультратонкий смартфон</p>
+              <h2>OY 0X7L1</h2>
+              <p class="pitch">Шесть слоёв в корпусе 3,333 мм.<br>Всего 99 граммов.</p>
+              <div class="offer">
+                <a class="action" href="/0x7l1/">Подробнее <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+                <a href="/0x7l1/#buy">от $1299</a>
+              </div>
             </div>
-            <svg class="tab-card__art" viewBox="0 0 180 126" aria-hidden="true">
-              <rect x="18" y="12" width="144" height="98" rx="10" fill="#C6D5E3" stroke="rgba(255,255,255,.35)" stroke-width="1.5"/>
-              <rect x="26" y="20" width="128" height="82" rx="5" fill="#9BB3C9" opacity=".45"/>
-              <circle cx="72" cy="61" r="6" fill="none" stroke="rgba(29,29,31,.45)" stroke-width="1.4"/>
-              <path d="M84 56l12 10M96 56L84 66" stroke="rgba(29,29,31,.45)" stroke-width="1.4" stroke-linecap="round"/>
-              <circle cx="108" cy="61" r="6" fill="none" stroke="rgba(29,29,31,.45)" stroke-width="1.4"/>
-              <rect x="34" y="116" width="112" height="4.5" rx="2.25" fill="#ECEAE3"/>
-              <path d="M146 116l7 2.25-7 2.25z" fill="#FFFFFF"/>
-            </svg>
+            <a class="art" href="/0x7l1/" tabindex="-1" aria-hidden="true"><img src="/img/home/0x7l1-layers.webp" loading="lazy" alt=""></a>
+          </article>
+          <article class="slide" data-theme="berry" hidden>
+            <div class="intro">
+              <p class="launch">Планшет</p>
+              <h2>OY 0X7T1</h2>
+              <p class="pitch">Экран 12,4″ Tandem OLED.<br>Стилус и клавиатура в комплекте.</p>
+              <div class="offer">
+                <a class="action" href="/0x7t1/">Подробнее <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+                <a href="/0x7t1/specs/">от $829</a>
+              </div>
+            </div>
+            <a class="art" href="/0x7t1/" tabindex="-1" aria-hidden="true"><img src="/img/pro-7.webp" loading="lazy" alt=""></a>
+          </article>
+          <article class="slide" data-theme="ice" hidden>
+            <div class="intro">
+              <p class="launch">Часы Fyr</p>
+              <h2>Osmium X0</h2>
+              <p class="pitch">Часы с тритиевой подсветкой<br>и безелем из осмиридия.</p>
+              <div class="offer">
+                <a class="action" href="/fyr/">Подробнее <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+                <a href="/fyr/#price">от $649</a>
+              </div>
+            </div>
+            <a class="art" href="/fyr/" tabindex="-1" aria-hidden="true"><img src="/img/home/osmium.webp" loading="lazy" alt=""></a>
           </article>
         </div>
+        <div class="slide-controls" role="group" aria-label="Выбрать новинку">
+          <button type="button" aria-label="Предыдущий слайд"><svg aria-hidden="true"><use href="#i-next"/></svg></button>
+          <button type="button" aria-label="Следующий слайд"><svg aria-hidden="true"><use href="#i-next"/></svg></button>
+          <div class="markers"></div>
+        </div>
       </div>
     </section>
 
-    <section class="tiles" aria-label="Устройства Fyr и телефоны OY">
-      <article class="tile tile--hero tile--x7">
-        <div class="tile__text">
-          <p class="tile__eyebrow">Весна 2038 · 30-й смартфон OY</p>
-          <h2 class="tile__name">OY 0X7</h2>
-          <p class="tile__sub">Тридцатый. Без&nbsp;лишнего.</p>
-          <p class="tile__meta">От&nbsp;$639 · «Спектр» · CPix Lite · Fyr GP50</p>
-          <p class="tile__cta">
-            <a class="pill" href="/0x7/" aria-label="Подробнее об OY 0X7">Подробнее</a>
-            <a class="pill pill--line" href="/0x7/#buy" aria-label="Купить OY 0X7">Купить</a>
-          </p>
+    <section class="catalog container" id="devices" aria-labelledby="devices-title">
+      <div class="catalog-head">
+        <h2 id="devices-title">Устройства</h2>
+        <div class="filters" role="group" aria-label="Категории устройств">
+          <button data-filter="devices" aria-pressed="true">Все</button>
+          <button data-filter="phones" id="phones" aria-pressed="false">Смартфоны</button>
+          <button data-filter="tablets" id="tablets" aria-pressed="false">Планшеты</button>
+          <button data-filter="computers" id="computers" aria-pressed="false">Ноутбуки</button>
+          <button data-filter="wear" id="wear" aria-pressed="false">Часы и очки</button>
+          <button data-filter="fyr" id="fyr" aria-pressed="false">Fyr</button>
         </div>
-        <a class="tile__media" href="/0x7/" tabindex="-1" aria-hidden="true"><img class="tile__img" src="/img/home/0x7-1x.webp" srcset="/img/home/0x7-1x.webp 1x, /img/home/0x7.webp 2x" width="250" height="584" alt="" fetchpriority="high" decoding="async"></a>
-      </article>
-
-      <article class="tile tile--hero tile--x010">
-        <div class="tile__text">
-          <p class="tile__eyebrow">Конец 2037 · десять лет OY</p>
-          <h2 class="tile__name">OY 0X010</h2>
-          <p class="tile__sub">Десять лет. Ноль компромиссов.</p>
-          <p class="tile__meta">От&nbsp;$449</p>
-          <p class="tile__cta">
-            <a class="pill" href="/0x010/" aria-label="Подробнее об OY 0X010">Подробнее</a>
-            <a class="pill pill--line" href="/0x010/#buy" aria-label="Купить OY 0X010">Купить</a>
-          </p>
-        </div>
-        <a class="tile__media" href="/0x010/" tabindex="-1" aria-hidden="true"><img class="tile__img" src="/img/home/0x010-1x.webp" srcset="/img/home/0x010-1x.webp 1x, /img/home/0x010.webp 2x" width="255" height="589" alt="" fetchpriority="high" decoding="async"></a>
-      </article>
-
-      <article class="tile tile--hero tile--x6u">
-        <div class="tile__text">
-          <p class="tile__eyebrow">Ultra · книжка</p>
-          <h2 class="tile__name">OY 0X6&nbsp;Ultra</h2>
-          <p class="tile__sub">Один за&nbsp;троих.</p>
-          <p class="tile__meta">От&nbsp;$1799</p>
-          <p class="tile__cta">
-            <a class="pill" href="/0x6ultra/" aria-label="Подробнее об OY 0X6 Ultra">Подробнее</a>
-            <a class="pill pill--line" href="/0x6ultra/#buy" aria-label="Купить OY 0X6 Ultra">Купить</a>
-          </p>
-        </div>
-        <a class="tile__media" href="/0x6ultra/" tabindex="-1" aria-hidden="true"><img class="tile__img" src="/img/home/0x6ultra-1x.webp" srcset="/img/home/0x6ultra-1x.webp 1x, /img/home/0x6ultra.webp 2x" width="320" height="596" alt="" loading="lazy" decoding="async"></a>
-      </article>
-
-      <article class="tile tile--hero tile--texas">
-        <div class="tile__text">
-          <p class="tile__eyebrow">Умные очки</p>
-          <h2 class="tile__name">OY 0X6 Texas</h2>
-          <p class="tile__sub">Видит только вас.</p>
-          <p class="tile__meta">От&nbsp;$1499</p>
-          <p class="tile__cta">
-            <a class="pill" href="/0x6texas/" aria-label="Подробнее об очках OY 0X6 Texas">Подробнее</a>
-            <a class="pill pill--line" href="/0x6texas/#buy" aria-label="Купить очки OY 0X6 Texas">Купить</a>
-          </p>
-        </div>
-        <a class="tile__media" href="/0x6texas/" tabindex="-1" aria-hidden="true"><img class="tile__img" src="/img/home/0x6texas.webp" width="872" height="304" alt="" loading="lazy" decoding="async"></a>
-      </article>
-
-      <article class="tile tile--hero tile--h1">
-        <div class="tile__text">
-          <p class="tile__eyebrow">Телефон Fyr</p>
-          <h2 class="tile__name">Fyr H1</h2>
-          <p class="tile__sub">Мы разморозили 0X00.</p>
-          <p class="tile__meta">От&nbsp;0x2BB&nbsp;$</p>
-          <p class="tile__cta">
-            <a class="pill" href="/fyr/h1/" aria-label="Подробнее о Fyr H1">Подробнее</a>
-            <a class="pill pill--line" href="/fyr/h1/#price" aria-label="Купить Fyr H1">Купить</a>
-          </p>
-        </div>
-        <a class="tile__media" href="/fyr/h1/" tabindex="-1" aria-hidden="true"><img class="tile__img" src="/img/home/h1-1x.webp" srcset="/img/home/h1-1x.webp 1x, /img/home/h1.webp 2x" width="208" height="474" alt="" loading="lazy" decoding="async"></a>
-      </article>
-
-      <div class="tiles__grid">
-        <article class="tile tile--halo">
-          <div class="tile__text">
-            <h2 class="tile__name">OY 0X5 Halo</h2>
-            <p class="tile__sub">Со&nbsp;всех сторон.</p>
-            <p class="tile__cta">
-              <a class="pill" href="/0x5halo/" aria-label="Подробнее об OY 0X5 Halo">Подробнее</a>
-              <a class="pill pill--line" href="/0x5halo/#buy" aria-label="Купить OY 0X5 Halo">Купить</a>
-            </p>
-          </div>
-          <a class="tile__media" href="/0x5halo/" tabindex="-1" aria-hidden="true"><img class="tile__img" src="/img/home/0x5halo-1x.webp" srcset="/img/home/0x5halo-1x.webp 1x, /img/home/0x5halo.webp 2x" width="234" height="592" alt="" loading="lazy" decoding="async"></a>
-        </article>
-
-        <article class="tile tile--x6p">
-          <div class="tile__text">
-            <h2 class="tile__name">OY 0X6&nbsp;Plus</h2>
-            <p class="tile__sub">Больше настроения.</p>
-            <p class="tile__cta">
-              <a class="pill" href="/0x6plus/" aria-label="Подробнее об OY 0X6 Plus">Подробнее</a>
-              <a class="pill pill--line" href="/0x6plus/#buy" aria-label="Купить OY 0X6 Plus">Купить</a>
-            </p>
-          </div>
-          <a class="tile__media" href="/0x6plus/" tabindex="-1" aria-hidden="true"><img class="tile__img" src="/img/home/0x6plus-1x.webp" srcset="/img/home/0x6plus-1x.webp 1x, /img/home/0x6plus.webp 2x" width="245" height="584" alt="" loading="lazy" decoding="async"></a>
-        </article>
-
-        <article class="tile tile--e7">
-          <div class="tile__text">
-            <p class="tile__eyebrow">Весна 2038</p>
-            <h2 class="tile__name">OY 0X7&nbsp;Essential</h2>
-            <p class="tile__sub">Просто телефон. От&nbsp;$319.</p>
-            <p class="tile__cta">
-              <a class="pill" href="/0x7e/" aria-label="Подробнее об OY 0X7 Essential">Подробнее</a>
-              <a class="pill pill--line" href="/0x7e/#buy" aria-label="Купить OY 0X7 Essential">Купить</a>
-            </p>
-          </div>
-          <a class="tile__media" href="/0x7e/" tabindex="-1" aria-hidden="true"><img class="tile__img" src="/img/home/0x7e-1x.webp" srcset="/img/home/0x7e-1x.webp 1x, /img/home/0x7e.webp 2x" width="255" height="582" alt="" loading="lazy" decoding="async"></a>
-        </article>
-
-        <article class="tile tile--osmium">
-          <div class="tile__text">
-            <p class="tile__eyebrow">Часы Fyr</p>
-            <h2 class="tile__name">Fyr Osmium X0</h2>
-            <p class="tile__sub">Год спустя.</p>
-            <p class="tile__cta">
-              <a class="pill" href="/fyr/" aria-label="Подробнее о часах Fyr Osmium X0">Подробнее</a>
-            </p>
-          </div>
-          <a class="tile__media" href="/fyr/" tabindex="-1" aria-hidden="true"><img class="tile__img" src="/img/home/osmium-1x.webp" srcset="/img/home/osmium-1x.webp 1x, /img/home/osmium.webp 2x" width="324" height="633" alt="" loading="lazy" decoding="async"></a>
-        </article>
-
-        <article class="tile tile--q4">
-          <div class="tile__text">
-            <p class="tile__eyebrow">Модульный</p>
-            <h2 class="tile__name">OY 0X6Q</h2>
-            <p class="tile__sub">Почти ничего не&nbsp;поменялось.</p>
-            <p class="tile__cta">
-              <a class="pill" href="/0x6q/" aria-label="Подробнее об OY 0X6Q">Подробнее</a>
-              <a class="pill pill--line" href="/0x6q/#buy" aria-label="Купить OY 0X6Q">Купить</a>
-            </p>
-          </div>
-          <a class="tile__media" href="/0x6q/" tabindex="-1" aria-hidden="true"><img class="tile__img" src="/img/home/0x6q-1x.webp" srcset="/img/home/0x6q-1x.webp 1x, /img/home/0x6q.webp 2x" width="250" height="587" alt="" loading="lazy" decoding="async"></a>
-        </article>
-
-        <article class="tile tile--kbook">
-          <div class="tile__text">
-            <p class="tile__eyebrow">Ноутбук Fyr</p>
-            <h2 class="tile__name">Fyr KBook 1</h2>
-            <p class="tile__sub">899 граммов.</p>
-            <p class="tile__cta">
-              <a class="pill" href="/fyr/kbook/" aria-label="Подробнее о ноутбуке Fyr KBook 1">Подробнее</a>
-            </p>
-          </div>
-          <a class="tile__media" href="/fyr/kbook/" tabindex="-1" aria-hidden="true"><img class="tile__img" src="/img/home/kbook-1x.webp" srcset="/img/home/kbook-1x.webp 1x, /img/home/kbook.webp 2x" width="539" height="394" alt="" loading="lazy" decoding="async"></a>
-        </article>
+      </div>
+      <ul class="devices" role="list"><!--#catalog--></ul>
+      <button class="more-devices" hidden>Все устройства <svg aria-hidden="true"><use href="#i-down"/></svg></button>
+      <div class="selection" hidden>
+        <span aria-live="polite"></span>
+        <a class="action action-small" href="/compare/">Сравнить</a>
+        <button aria-label="Очистить выбор"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
       </div>
     </section>
 
-    <section class="section line" id="phones" aria-labelledby="phones-title">
-      <div class="container">
-        <div class="section-head">
-          <h2 class="h2" id="phones-title">Какой OY ваш?</h2>
-          <a class="more" href="/compare/">Сравнить все модели</a>
-        </div>
+    <section class="summary container" id="mini" aria-labelledby="mini-title">
+      <div class="summary-head">
+        <h2 id="mini-title">Смартфоны OY</h2>
+        <a class="action" href="/compare/"><svg aria-hidden="true"><use href="#i-compare"/></svg>Сравнить модели</a>
       </div>
-      <ul class="line__row" role="list" data-line>
-        <li class="line__item" data-model="0x7e">
-          <a class="line__img" href="/0x7e/" tabindex="-1" aria-hidden="true"><img src="/img/home/0x7e-1x.webp" srcset="/img/home/0x7e-1x.webp 1x, /img/home/0x7e.webp 2x" width="255" height="582" alt="" loading="lazy" decoding="async"></a>
-          <span class="line__dots" aria-hidden="true"><i style="--c:#EBE8E1"></i><i style="--c:#2B2D31"></i><i style="--c:#475A4B"></i><i style="--c:#B5654D"></i><i style="--c:#D4D1C9"></i></span>
-          <p class="line__kind">Весна 2038</p>
-          <h3 class="line__name"><a href="/0x7e/">0X7&nbsp;Essential</a></h3>
-          <p class="line__tag">Просто телефон. Первый 2038 года.</p>
-          <p class="line__price">от&nbsp;$319</p>
-          <p class="line__cta">
-            <a class="pill pill--sm" href="/0x7e/#buy" aria-label="Купить OY 0X7 Essential">Купить</a>
-            <a class="more" href="/0x7e/" aria-label="Подробнее об OY 0X7 Essential">Подробнее</a>
-          </p>
-          <ul class="line__list" role="list">
-            <li>Алюминий, композит, 7,4&nbsp;мм и&nbsp;172&nbsp;г</li>
-            <li>Cesium&nbsp;7, Palladium&nbsp;7 и&nbsp;«Рубильник»</li>
-            <li>5600&nbsp;мАч, Qi2.2, 3,5&nbsp;мм, фонарь</li>
-          </ul>
-        </li>
-
-        <li class="line__item" data-model="0x010">
-          <a class="line__img" href="/0x010/" tabindex="-1" aria-hidden="true"><img src="/img/home/0x010-1x.webp" srcset="/img/home/0x010-1x.webp 1x, /img/home/0x010.webp 2x" width="255" height="589" alt="" loading="lazy" decoding="async"></a>
-          <span class="line__dots" aria-hidden="true"><i style="--c:#B3202A"></i><i style="--c:#DCE6EC"></i></span>
-          <p class="line__kind">Юбилейный · десять лет OY</p>
-          <h3 class="line__name"><a href="/0x010/">0X010</a></h3>
-          <p class="line__tag">Корпус 0X0 2027 года. Десять лет внутри.</p>
-          <p class="line__price">от $449</p>
-          <p class="line__cta">
-            <a class="pill pill--sm" href="/0x010/#buy" aria-label="Купить OY 0X010">Купить</a>
-            <a class="more" href="/0x010/" aria-label="Подробнее об OY 0X010">Подробнее</a>
-          </p>
-          <ul class="line__list" role="list">
-            <li>Шторка камер и&nbsp;три kill switch</li>
-            <li>Fyr GP40 и&nbsp;Tesseract&nbsp;7</li>
-            <li>8000&nbsp;мАч, 130&nbsp;Вт, фонарь до&nbsp;10&nbsp;000&nbsp;м</li>
-          </ul>
-        </li>
-
-        <li class="line__item" data-model="0x7">
-          <a class="line__img" href="/0x7/" tabindex="-1" aria-hidden="true"><img src="/img/home/0x7-1x.webp" srcset="/img/home/0x7-1x.webp 1x, /img/home/0x7.webp 2x" width="250" height="584" alt="" loading="lazy" decoding="async"></a>
-          <span class="line__dots" aria-hidden="true"><i style="--c:#272A30"></i><i style="--c:#DFDBD1"></i><i style="--c:#23304A"></i><i style="--c:#36443A"></i><i style="--c:#5A232B"></i></span>
-          <p class="line__kind">Весна 2038 · 30-й OY</p>
-          <h3 class="line__name"><a href="/0x7/">0X7</a></h3>
-          <p class="line__tag">Тепловизор «Спектр», CPix Lite и&nbsp;два рубильника.</p>
-          <p class="line__price">от&nbsp;$639</p>
-          <p class="line__cta">
-            <a class="pill pill--sm" href="/0x7/#buy" aria-label="Купить OY 0X7">Купить</a>
-            <a class="more" href="/0x7/" aria-label="Подробнее об OY 0X7">Подробнее</a>
-          </p>
-          <ul class="line__list" role="list">
-            <li>Fyr GP50, FIG&nbsp;Seven и&nbsp;Tesseract&nbsp;7</li>
-            <li>200&nbsp;Мп + 50&nbsp;Мп + «Спектр» в&nbsp;«X»</li>
-            <li>5800&nbsp;мАч, 80&nbsp;Вт, Qi2.2&nbsp;25&nbsp;Вт</li>
-          </ul>
-        </li>
-
-        <li class="line__item" data-model="0x6q">
-          <a class="line__img" href="/0x6q/" tabindex="-1" aria-hidden="true"><img src="/img/home/0x6q-1x.webp" srcset="/img/home/0x6q-1x.webp 1x, /img/home/0x6q.webp 2x" width="250" height="587" alt="" loading="lazy" decoding="async"></a>
-          <span class="line__dots" aria-hidden="true"><i style="--c:#9A4A2E"></i><i style="--c:#55665A"></i><i style="--c:#D3C8B2"></i><i style="--c:#24272B"></i></span>
-          <p class="line__kind">Модульный</p>
-          <h3 class="line__name"><a href="/0x6q/">0X6Q</a></h3>
-          <p class="line__tag">Шесть модулей «Планки» и&nbsp;E&nbsp;Ink на&nbsp;спинке.</p>
-          <p class="line__price">от $699</p>
-          <p class="line__cta">
-            <a class="pill pill--sm" href="/0x6q/#buy" aria-label="Купить OY 0X6Q">Купить</a>
-            <a class="more" href="/0x6q/" aria-label="Подробнее об OY 0X6Q">Подробнее</a>
-          </p>
-          <ul class="line__list" role="list">
-            <li>Совместим с&nbsp;модулями 0X4Q</li>
-            <li>E&nbsp;Ink 3,2″, Fyr GP35 и&nbsp;NC6</li>
-            <li>7600&nbsp;мАч и&nbsp;CamelOS&nbsp;4 Horizon</li>
-          </ul>
-        </li>
-
-        <li class="line__item" data-model="0x7plus">
-          <a class="line__img" href="/0x7plus/" tabindex="-1" aria-hidden="true"><img src="/img/home/0x7plus-1x.webp" srcset="/img/home/0x7plus-1x.webp 1x, /img/home/0x7plus.webp 2x" width="257" height="583" alt="" loading="lazy" decoding="async"></a>
-          <span class="line__dots" aria-hidden="true"><i style="--c:#25232D"></i><i style="--c:#AAA6A0"></i><i style="--c:#E9DFD3"></i><i style="--c:#514B8A"></i><i style="--c:#507983"></i><i style="--c:#AE674F"></i></span>
-          <p class="line__kind line__kind--new">Новинка · осень 2038</p>
-          <h3 class="line__name"><a href="/0x7plus/">0X7&nbsp;Plus</a></h3>
-          <p class="line__tag">Объёмное изображение без очков.</p>
-          <p class="line__price">от $929</p>
-          <p class="line__cta">
-            <a class="pill pill--sm" href="/0x7plus/#buy" aria-label="Купить OY 0X7 Plus">Купить</a>
-            <a class="more" href="/0x7plus/" aria-label="Подробнее об OY 0X7 Plus">Подробнее</a>
-          </p>
-          <ul class="line__list" role="list">
-            <li>7,4″ Tandem OLED, 165&nbsp;Гц</li>
-            <li>Три камеры и&nbsp;LiDAR Depth X</li>
-            <li>7800&nbsp;мАч, 120&nbsp;Вт, 7,8&nbsp;мм</li>
-          </ul>
-        </li>
-
-        <li class="line__item" data-model="0x6plus">
-          <a class="line__img" href="/0x6plus/" tabindex="-1" aria-hidden="true"><img src="/img/home/0x6plus-1x.webp" srcset="/img/home/0x6plus-1x.webp 1x, /img/home/0x6plus.webp 2x" width="245" height="584" alt="" loading="lazy" decoding="async"></a>
-          <span class="line__dots" aria-hidden="true"><i style="--c:#3FA9F5"></i><i style="--c:#2B2D31"></i><i style="--c:#ECEBE6"></i></span>
-          <p class="line__kind">Большой</p>
-          <h3 class="line__name"><a href="/0x6plus/">0X6&nbsp;Plus</a></h3>
-          <p class="line__tag">Экран 7″ и&nbsp;перископ 5× «Монокль».</p>
-          <p class="line__price">от $949</p>
-          <p class="line__cta">
-            <a class="pill pill--sm" href="/0x6plus/#buy" aria-label="Купить OY 0X6 Plus">Купить</a>
-            <a class="more" href="/0x6plus/" aria-label="Подробнее об OY 0X6 Plus">Подробнее</a>
-          </p>
-          <ul class="line__list" role="list">
-            <li>7″ LTPO AMOLED до&nbsp;5000&nbsp;нит</li>
-            <li>Три камеры: 200&nbsp;Мп и&nbsp;зум 5×</li>
-            <li>5600&nbsp;мАч, 65&nbsp;Вт, 7,4&nbsp;мм</li>
-          </ul>
-        </li>
-
-        <li class="line__item" data-model="0x7l1">
-          <a class="line__img" href="/0x7l1/" tabindex="-1" aria-hidden="true"><img src="/img/home/0x7l1-1x.webp" srcset="/img/home/0x7l1-1x.webp 1x, /img/home/0x7l1.webp 2x" width="232" height="585" alt="" loading="lazy" decoding="async"></a>
-          <span class="line__dots" aria-hidden="true"><i style="--c:#D5D8DD"></i><i style="--c:#E61C2E"></i><i style="--c:#1B1D21"></i><i style="--c:#EDEAE3"></i><i style="--c:#B9D0E2"></i></span>
-          <p class="line__kind">Ультратонкий</p>
-          <h3 class="line__name"><a href="/0x7l1/">0X7L1</a></h3>
-          <p class="line__tag">3,333&nbsp;мм, 99&nbsp;г. 0 задних камер и&nbsp;0 портов.</p>
-          <p class="line__price">от&nbsp;$1299</p>
-          <p class="line__cta">
-            <a class="pill pill--sm" href="/0x7l1/#buy" aria-label="Купить OY 0X7L1">Купить</a>
-            <a class="more" href="/0x7l1/" aria-label="Подробнее об OY 0X7L1">Подробнее</a>
-          </p>
-          <ul class="line__list" role="list">
-            <li>Монокок Ti-Carbon 3,333&nbsp;мм и&nbsp;IP69K</li>
-            <li>Fyr GP50 Blade 18&nbsp;мкм и&nbsp;CPix Paper</li>
-            <li>4200&nbsp;мАч Solid-State · 60&nbsp;ГГц AirBus</li>
-          </ul>
-        </li>
-
-        <li class="line__item" data-model="0x6ultra">
-          <a class="line__img" href="/0x6ultra/" tabindex="-1" aria-hidden="true"><img src="/img/home/0x6ultra-1x.webp" srcset="/img/home/0x6ultra-1x.webp 1x, /img/home/0x6ultra.webp 2x" width="320" height="596" alt="" loading="lazy" decoding="async"></a>
-          <span class="line__dots" aria-hidden="true"><i style="--c:#2A44B8"></i><i style="--c:#F28C28"></i><i style="--c:#1E4650"></i><i style="--c:#4A1430"></i><i style="--c:#3A3C40"></i></span>
-          <p class="line__kind">Ultra</p>
-          <h3 class="line__name"><a href="/0x6ultra/">0X6&nbsp;Ultra</a></h3>
-          <p class="line__tag">Книжка 8,1″, «Тубус&nbsp;2» 20× и&nbsp;x86-64.</p>
-          <p class="line__price">от $1799</p>
-          <p class="line__cta">
-            <a class="pill pill--sm" href="/0x6ultra/#buy" aria-label="Купить OY 0X6 Ultra">Купить</a>
-            <a class="more" href="/0x6ultra/" aria-label="Подробнее об OY 0X6 Ultra">Подробнее</a>
-          </p>
-          <ul class="line__list" role="list">
-            <li>8,1″ внутри, 6,4″ снаружи, E&nbsp;Ink</li>
-            <li>Fyr GP40 UltraD и&nbsp;0Pen&nbsp;3</li>
-            <li>6400&nbsp;мАч, 120&nbsp;Вт, 4,4&nbsp;мм</li>
-          </ul>
-        </li>
-
-        <li class="line__item" data-model="0x5halo">
-          <a class="line__img" href="/0x5halo/" tabindex="-1" aria-hidden="true"><img src="/img/home/0x5halo-1x.webp" srcset="/img/home/0x5halo-1x.webp 1x, /img/home/0x5halo.webp 2x" width="234" height="592" alt="" loading="lazy" decoding="async"></a>
-          <span class="line__dots" aria-hidden="true"><i style="--c:#C9C4B8"></i><i style="--c:#3B5596"></i><i style="--c:#D4AE5E"></i><i style="--c:#2A2B2F"></i></span>
-          <p class="line__kind">Экран вокруг</p>
-          <h3 class="line__name"><a href="/0x5halo/">0X5 Halo</a></h3>
-          <p class="line__tag">98,3&nbsp;% поверхности&nbsp;— сплошной экран.</p>
-          <p class="line__price">от $3999</p>
-          <p class="line__cta">
-            <a class="pill pill--sm" href="/0x5halo/#buy" aria-label="Купить OY 0X5 Halo">Купить</a>
-            <a class="more" href="/0x5halo/" aria-label="Подробнее об OY 0X5 Halo">Подробнее</a>
-          </p>
-          <ul class="line__list" role="list">
-            <li>8,2″ раскрыт, 6,5″ с&nbsp;каждой стороны</li>
-            <li>Fyr GP35 Ultra и&nbsp;камеры CPix&nbsp;3</li>
-            <li>Титан снизу, USB-C и&nbsp;3,5&nbsp;мм</li>
-          </ul>
-        </li>
-      </ul>
-      <div class="container">
-        <p class="line__bye"><a href="/0x0/">Спасибо, 0X0 · 2027–2031</a> (<a href="/0x010/">вернулся в&nbsp;2037-м</a>) · архив снятых моделей&nbsp;— в&nbsp;карте сайта ниже.</p>
-      </div>
-    </section>
-
-    <section class="section mini" id="mini" aria-labelledby="mini-title">
-      <div class="container">
-        <div class="section-head">
-          <h2 class="h2" id="mini-title">Главные различия</h2>
-          <a class="more" href="/compare/">Сравнить подробно</a>
-        </div>
-        <div class="specs-wrap" tabindex="0" role="region" aria-labelledby="mini-title">
-          <table class="cmp cmp--mini">
+      <details>
+        <summary>Главные различия <svg aria-hidden="true"><use href="#i-down"/></svg></summary>
+        <div class="spec-scroll" tabindex="0" role="region" aria-label="Характеристики телефонов">
+          <table>
             <caption class="sr-only">Основные различия моделей OY в продаже</caption>
             <thead><!--#mini-head--></thead>
             <tbody><!--#mini-rows--></tbody>
           </table>
         </div>
-      </div>
+      </details>
     </section>
 
-    <section class="section os-band" id="os" aria-labelledby="os-title">
+    <section id="os">
       <div class="container">
-        <div class="os-band__head" data-reveal>
-          <p class="os-band__k">CamelOS</p>
-          <h2 class="h2" id="os-title">Одна система. Ничего лишнего.</h2>
-          <p class="os-band__lead">На&nbsp;всех устройствах Fyr и&nbsp;телефонах OY&nbsp;— без аккаунтов, подписок и&nbsp;слежки.</p>
+        <div>
+          <h2>CamelOS</h2>
+          <p>Одна система. Ничего лишнего.</p>
+          <a class="action" href="/os/">О системе <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
         </div>
-        <ul class="os-band__grid" role="list">
-          <li class="os-band__item" data-reveal>
-            <h3>Без аккаунта</h3>
-            <p>Телефон работает из&nbsp;коробки. Первая настройка спрашивает только язык, цвет и&nbsp;шрифт.</p>
-          </li>
-          <li class="os-band__item" data-reveal>
-            <h3>Без слежки</h3>
-            <p>Ни&nbsp;рекламного ID, ни&nbsp;телеметрии, ни&nbsp;встроенных рекомендаций и&nbsp;облачных подписок.</p>
-          </li>
-          <li class="os-band__item" data-reveal>
-            <h3>Караван</h3>
-            <p>Буфер обмена, файлы и&nbsp;звонки между телефоном, часами и&nbsp;ноутбуком напрямую, без серверов.</p>
-          </li>
-          <li class="os-band__item" data-reveal>
-            <h3>Открытый код</h3>
-            <p>Ядро Oasis, система и&nbsp;прошивки чипов. Воспроизводимая сборка&nbsp;— проверьте хеш сами.</p>
-          </li>
-        </ul>
-        <p class="os-band__links" data-reveal>
-          <a class="more" href="/os/">Подробнее о&nbsp;CamelOS</a>
-          <a class="more" href="/fyr/chronicle/">Как OY стала Fyr</a>
-        </p>
+        <div class="os-copy">
+          <h3>Без аккаунта</h3>
+          <p>Для первого запуска достаточно выбрать язык, цвет и шрифт. В системе нет рекламного ID и телеметрии.</p>
+          <h3>Обмен напрямую</h3>
+          <p>«Караван» передаёт файлы, звонки и содержимое буфера обмена между телефоном, часами и ноутбуком без облачных серверов.</p>
+          <h3>Открытый код</h3>
+          <p>Можно проверить всё, от ядра Oasis до прошивок чипов.</p>
+        </div>
       </div>
     </section>
+    <nav class="archive container" aria-label="История OY">
+      <a href="/0x0/">Спасибо, 0X0</a><a href="/fyr/chronicle/">Как OY стала Fyr</a>
+    </nav>
   </main>
 
   <footer class="site-footer">
@@ -715,10 +184,10 @@
       <!--#sitemap-->
       <div class="footer__brand">
         <svg class="brand__mark" viewBox="0 0 64 24" aria-hidden="true"><circle cx="10" cy="12" r="8.2"/><path d="M28 6.5l8 11M36 6.5l-8 11"/><circle cx="54" cy="12" r="8.2"/></svg>
-        <span>Fyr · Стокгольм · устройства Fyr и&nbsp;телефоны OY</span>
+        <span>Fyr и OY, Стокгольм</span>
       </div>
-      <p class="footer__privacy"><svg aria-hidden="true"><use href="#i-shield"/></svg> Этот сайт не использует cookies и трекеры. Проверьте сами.</p>
-      <p class="footer__concept">Концепт. Все устройства Fyr и&nbsp;телефоны OY вымышлены: это демонстрационный сайт, устройства не&nbsp;продаются. Мы не&nbsp;знаем, сколько у&nbsp;нас посетителей. Серьёзно, нам нечем считать. Исходный код&nbsp;— на&nbsp;<a href="https://github.com/Arbuzyakaby/oy-0x0" rel="noopener">GitHub</a>.</p>
+      <p class="footer__privacy"><svg aria-hidden="true"><use href="#i-shield"/></svg> Без cookies и трекеров</p>
+      <p class="footer__concept">Концепт. Устройства Fyr и OY вымышлены и не продаются. Исходный код на <a href="https://github.com/Arbuzyakaby/oy-0x0" rel="noopener">GitHub</a>.</p>
     </div>
   </footer>
 </body>

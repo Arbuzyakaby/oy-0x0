@@ -324,12 +324,20 @@ test('хроника /fyr/chronicle/: восемь глав по порядку,
   assert.ok(existsSync(join(ROOT, 'og-fyr-chronicle.jpg')));
 });
 
-test('главная — плитки как у Apple: 0X6 Ultra, 0X6 Plus, Texas, H1, телефоны, Osmium X0 и KBook 1 над модельным рядом, одна h1, ссылка на хронику, 0X2 Pro — №1 только в хронике', () => {
+test('главная — в каталоге есть устройства Fyr и OY, один h1, ссылки на модели и хронику', () => {
   const html = read('index.html');
   assert.equal((html.match(/<h1\b/g) || []).length, 1);
-  for (const t of ['x7plus', 'x7l1', 'e7', 'x010', 'x6u', 'x6p', 'texas', 'h1', 'halo', 'x6', 'q4', 'osmium', 'kbook']) {
-    const at = html.indexOf(`class="tile tile--${t}`) >= 0 ? html.indexOf(`class="tile tile--${t}`) : html.indexOf(`tile--${t}"`);
-    assert.ok(at > 0 && at < html.indexOf('id="phones"'), `нет плитки ${t} над модельным рядом`);
+  const catalog = html.match(/<ul class="devices"[^>]*>([\s\S]*?)<\/ul>/)[1];
+  const cards = [...catalog.matchAll(/<li class="device"[^>]*data-model="([^"]+)"[^>]*>([\s\S]*?)<\/li>/g)];
+  const fyr = { h1: '/fyr/h1/', osmium: '/fyr/', kbook: '/fyr/kbook/' };
+  const expected = [...ON_SALE, '0x6texas', '0x7t1', '0x7t1air', ...Object.keys(fyr)];
+  assert.deepEqual(cards.map(match => match[1]).sort(), expected.sort());
+  for (const [, id, card] of cards) {
+    const href = fyr[id] ?? PRODUCTS[id].href;
+    assert.ok(card.includes(`href="${href}"`), id);
+    assert.ok(existsSync(join(PUBLIC, card.match(/<img src="([^"]+)"/)[1])), id);
+    assert.equal(card.includes('class="device-compare"'), ON_SALE.includes(id), id);
+    if (PRODUCTS[id]) assert.ok(card.includes(`от $${PRODUCTS[id].configs[0].usd}`), id);
   }
   // на главной нет ни одной живой 3D-сцены: картинки сняты заранее
   assert.ok(!html.includes('<canvas'), 'на главной остался canvas');
@@ -379,7 +387,7 @@ test('страница /fyr/h1/: первый телефон Fyr — главы 
     const nav = read(p).match(/<nav class="site-nav"[^>]*>([\s\S]*?)<\/nav>/);
     if (nav) assert.ok(nav[1].includes('<a class="site-nav__fyr" href="/fyr/h1/">H1</a>'), `${p}: нет H1 в шапке`);
   }
-  assert.ok(read('index.html').includes('class="tile tile--hero tile--h1"'), 'нет плитки H1 на главной');
+  assert.ok(read('index.html').includes('data-model="h1"'), 'нет карточки H1 на главной');
   assert.ok(read('os/index.html').includes('href="/fyr/h1/"'), 'H1 нет в списке CamelOS 2.0');
 });
 
@@ -974,7 +982,7 @@ test('страница /0x6ultra/: книга в тринадцать глав �
   assert.ok(existsSync(join(ROOT, 'og-0x6ultra.jpg')));
   assert.ok(read('os/index.html').includes('href="/0x6ultra/"'), '0X6 Ultra нет в списке CamelOS');
   assert.ok(read('index.html').includes('data-model="0x6ultra"'), '0X6 Ultra нет на витрине');
-  assert.ok(read('index.html').includes('tile--x6u'), 'нет плитки 0X6 Ultra на главной');
+  assert.ok(read('index.html').includes('src="/img/home/0x6ultra.webp"'), 'нет рендера 0X6 Ultra на главной');
 });
 
 test('страница /0x6ultra/specs/: все разделы, одна h1, оглавление сходится, цены из данных, x86-64 вместе с AMD', () => {
@@ -1064,7 +1072,7 @@ test('страница /0x010/: оммаж 0X0 к десятилетию OY — 
   assert.ok(existsSync(join(ROOT, 'models', 'oy0x010.glb')));
   assert.ok(existsSync(join(ROOT, 'og-0x010.jpg')));
   assert.ok(read('os/index.html').includes('href="/0x010/"'), '0X010 нет в списке CamelOS');
-  assert.ok(read('index.html').includes('data-model="0x010"') && read('index.html').includes('tile--x010'), '0X010 нет на главной');
+  assert.ok(read('index.html').includes('data-model="0x010"') && read('index.html').includes('src="/img/home/0x010.webp"'), '0X010 нет на главной');
   assert.ok(read('0x0/index.html').includes('href="/0x010/"'), 'со страницы 0X0 нет пути к 0X010');
   assert.ok(read('js/pages/compare.js').includes("'0x010': createOY0X010"), '0X010 нет в «Сравнении»');
 });

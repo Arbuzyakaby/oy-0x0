@@ -1,9 +1,5 @@
-/* =========================================================================
-   Главная — минималистичная витрина в духе apple.com: плитки с предрендеренными
-   кадрами, модельный ряд, таблица различий и тихий раздел о CamelOS.
-   Ни three.js, ни GSAP, ни Lenis: картинки сняты 3D-сценой заранее
-   (tools/render.mjs), таблица различий собрана при сборке (tools/partials.mjs).
-   ========================================================================= */
+import '../core/showroom.js';
+import { $, $$ } from '../core/ui.js';
 
 // Старые ссылки на секции страницы 0X0 (/#buy и т. п.) — туда, где они теперь живут
 const OLD_IDS = ['zero', 'shutter', 'switches', 'compare', 'nogoogle', 'journal', 'features', 'network', 'security',
@@ -11,94 +7,114 @@ const OLD_IDS = ['zero', 'shutter', 'switches', 'compare', 'nogoogle', 'journal'
 const hashId = location.hash.slice(1);
 if (hashId && OLD_IDS.includes(hashId)) location.replace(`/0x0/${location.search}${location.hash}`);
 
-const root = document.documentElement;
-const reduce = matchMedia('(prefers-reduced-motion: reduce)');
-
-/* ---------- Баннер «Фестиваль Новинок 2038»: параллакс и пауза ---------- */
-
-const fest = document.getElementById('festival');
-if (fest) {
-  const toggle = fest.querySelector('[data-fest-toggle]');
-  let paused = reduce.matches;
-
-  const syncPause = () => {
-    fest.classList.toggle('is-paused', paused);
-    if (toggle) {
-      toggle.setAttribute('aria-pressed', String(paused));
-      toggle.setAttribute('aria-label', paused ? 'Возобновить анимацию баннера' : 'Приостановить анимацию баннера');
-    }
-    if (paused) {
-      fest.style.setProperty('--mx', '0');
-      fest.style.setProperty('--my', '0');
-    }
-  };
-  syncPause();
-
-  toggle?.addEventListener('click', () => {
-    paused = !paused;
-    syncPause();
+const banner = $('.showcase');
+const slides = $$('.slide');
+let current = 0;
+const markers = slides.map((slide, i) => {
+  const button = document.createElement('button');
+  button.setAttribute('aria-label', $('h2', slide).textContent);
+  button.addEventListener('click', () => showSlide(i));
+  $('.markers').append(button);
+  return button;
+});
+function showSlide(index) {
+  if (index !== current) banner.classList.add('switched');
+  current = (index + slides.length) % slides.length;
+  slides.forEach((slide, i) => {
+    slide.hidden = i !== current;
+    markers[i].setAttribute('aria-pressed', String(i === current));
   });
+  banner.dataset.tone = slides[current].dataset.theme;
+}
+showSlide(0);
 
-  // Мягкий 3D-параллакс от указателя на десктопе
-  if (matchMedia('(pointer: fine)').matches) {
-    let tx = 0, ty = 0, cx = 0, cy = 0, raf = 0;
-    const tick = () => {
-      raf = 0;
-      if (paused) return;
-      cx += (tx - cx) * 0.1;
-      cy += (ty - cy) * 0.1;
-      fest.style.setProperty('--mx', cx.toFixed(4));
-      fest.style.setProperty('--my', cy.toFixed(4));
-      if (Math.abs(tx - cx) > 0.002 || Math.abs(ty - cy) > 0.002) {
-        raf = requestAnimationFrame(tick);
-      }
-    };
-    const wake = () => { if (!raf && !paused) raf = requestAnimationFrame(tick); };
-    fest.addEventListener('pointermove', (e) => {
-      if (paused) return;
-      const r = fest.getBoundingClientRect();
-      tx = ((e.clientX - r.left) / r.width) * 2 - 1;
-      ty = ((e.clientY - r.top) / r.height) * 2 - 1;
-      wake();
-    }, { passive: true });
-    fest.addEventListener('pointerleave', () => { tx = 0; ty = 0; wake(); });
+$$('.slide-controls > button').forEach((btn, i) => {
+  btn.addEventListener('click', () => showSlide(current + (i ? 1 : -1)));
+});
+let start;
+banner.addEventListener('touchstart', e => { start = e.touches[0]; }, { passive: true });
+banner.addEventListener('touchend', e => {
+  if (!start) return;
+  const end = e.changedTouches[0];
+  const dx = end.clientX - start.clientX;
+  if (Math.abs(dx) > Math.max(50, Math.abs(end.clientY - start.clientY))) showSlide(current + (dx < 0 ? 1 : -1));
+  start = null;
+});
+
+const filters = $$('[data-filter]');
+const devices = $$('.device');
+const more = $('.more-devices');
+const narrow = matchMedia('(max-width: 760px)');
+const tablet = matchMedia('(min-width: 761px) and (max-width: 960px)');
+let expanded = false;
+let category = 'devices';
+function renderDevices() {
+  const count = tablet.matches ? 6 : narrow.matches ? 4 : 8;
+  devices.forEach((device, i) => {
+    device.hidden = category === 'devices' ? !expanded && i >= count
+      : category === 'fyr' ? !$('h3', device).textContent.startsWith('Fyr ') : device.dataset.group !== category;
+  });
+  more.hidden = category !== 'devices' || devices.length <= count;
+  more.setAttribute('aria-expanded', String(expanded));
+  more.firstChild.textContent = expanded ? 'Свернуть' : 'Все устройства (' + devices.length + ')';
+  filters.forEach(btn => btn.setAttribute('aria-pressed', String(btn.dataset.filter === category)));
+}
+function useHash() {
+  const active = filters.find(btn => btn.dataset.filter === location.hash.slice(1));
+  category = active?.dataset.filter ?? 'devices';
+  expanded = false;
+  renderDevices();
+  if (active) {
+    $('.filters').scrollLeft = active.offsetLeft - $('.filters').clientWidth / 2;
+    $('.catalog').scrollIntoView({ behavior: 'instant' });
   }
 }
+filters.forEach(btn => btn.addEventListener('click', () => {
+  category = btn.dataset.filter;
+  history.replaceState(null, '', '#' + category);
+  expanded = false;
+  renderDevices();
+  btn.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+}));
+more.addEventListener('click', () => {
+  expanded = !expanded;
+  renderDevices();
+  if (!expanded) $('.catalog').scrollIntoView();
+});
+useHash();
+window.addEventListener('hashchange', useHash);
+tablet.addEventListener('change', renderDevices);
 
-/* ---------- Появление: плитки и секции мягко выходят при прокрутке ---------- */
-
-if ('IntersectionObserver' in window && !reduce.matches) {
-  root.classList.add('reveal-on');
-  const io = new IntersectionObserver((entries) => {
-    for (const e of entries) if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
-  }, { rootMargin: '0px 0px -6% 0px' });
-  // .line__row наблюдаем целиком, чтобы правые карточки карусели не застревали невидимыми
-  document.querySelectorAll('.tile, [data-reveal], .line__row').forEach((el) => io.observe(el));
+const selected = new Set();
+const tray = $('.selection');
+const compare = $('a', tray);
+const toggles = $$('.device-compare');
+function updateTray() {
+  const limit = narrow.matches ? 2 : 3;
+  tray.hidden = selected.size === 0;
+  $('span', tray).textContent = 'Выбрано ' + selected.size + ' из ' + limit;
+  compare.setAttribute('aria-disabled', String(selected.size < 2));
+  if (selected.size > 1) compare.href = '/compare/?models=' + [...selected].join(',');
+  else compare.removeAttribute('href');
+  toggles.forEach(btn => {
+    const on = selected.has(btn.closest('.device').dataset.model);
+    btn.setAttribute('aria-pressed', String(on));
+    btn.title = on ? 'Убрать из сравнения' : 'Добавить к сравнению';
+    btn.disabled = !on && selected.size >= limit;
+  });
 }
-
-/* ---------- Модельный ряд: стрелки прокрутки, как у Apple ---------- */
-
-for (const row of document.querySelectorAll('[data-line]')) {
-  const nav = document.createElement('div');
-  nav.className = 'paddles';
-  nav.setAttribute('role', 'group');
-  nav.setAttribute('aria-label', 'Прокрутка модельного ряда');
-  nav.innerHTML = '<button type="button" class="paddle paddle--prev" aria-label="Предыдущие модели"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg></button>'
-    + '<button type="button" class="paddle paddle--next" aria-label="Следующие модели"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5L16 12l-6.5 6.5"/></svg></button>';
-  row.after(nav);
-  const [prev, next] = nav.querySelectorAll('button');
-  const step = () => Math.max(row.clientWidth * 0.72, 260);
-  prev.addEventListener('click', () => row.scrollBy({ left: -step(), behavior: reduce.matches ? 'auto' : 'smooth' }));
-  next.addEventListener('click', () => row.scrollBy({ left: step(), behavior: reduce.matches ? 'auto' : 'smooth' }));
-  const sync = () => {
-    const max = row.scrollWidth - row.clientWidth - 2;
-    prev.disabled = row.scrollLeft <= 2;
-    next.disabled = row.scrollLeft >= max;
-    nav.hidden = max <= 0;
-  };
-  row.addEventListener('scroll', sync, { passive: true });
-  new ResizeObserver(sync).observe(row);
-}
+toggles.forEach(btn => btn.addEventListener('click', () => {
+  const id = btn.closest('.device').dataset.model;
+  if (selected.has(id)) selected.delete(id);
+  else selected.add(id);
+  updateTray();
+}));
+$('button', tray).addEventListener('click', () => { selected.clear(); updateTray(); });
+narrow.addEventListener('change', () => {
+  if (narrow.matches && selected.size > 2) selected.delete([...selected].pop());
+  renderDevices();
+  updateTray();
+});
 
 /* ---------- Следующая страница почти наверняка с 3D: библиотеки — в кеш заранее ---------- */
 

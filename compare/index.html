@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="ru" data-color="red">
+<html lang="ru">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Сравнение моделей OY</title>
-  <meta name="description" content="Сравнение характеристик смартфонов OY: новый 0X7 Essential (2038), юбилейный 0X010, линейка 0X6, 0X5 Halo и архивные модели с ценами и наглядным выбором. Концепт.">
+  <meta name="description" content="Сравните два или три смартфона OY, от первого 0X0 до 0X7 Plus. Цены, камеры, экраны, автономность и безопасность. Концепт.">
   <meta name="referrer" content="no-referrer">
-  <meta name="theme-color" content="#161617">
+  <meta name="theme-color" content="#ffffff">
   <link rel="canonical" href="https://oy0x.online/compare/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Fyr">
@@ -25,6 +25,7 @@
   <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/fonts.css">
   <link rel="stylesheet" href="/css/core.css">
+  <link rel="stylesheet" href="/css/showroom.css">
   <link rel="stylesheet" href="/css/compare.css">
 
   <script>document.documentElement.classList.add('js');</script>
@@ -34,6 +35,13 @@
   <svg class="sprite" aria-hidden="true" focusable="false">
     <defs>
       <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7.5 3v5.5c0 4.4-3.2 8.2-7.5 9.5-4.3-1.3-7.5-5.1-7.5-9.5V6z"/></symbol>
+      <symbol id="i-compare" viewBox="0 0 24 24"><path d="M5 20V10m7 10V4m7 16V7" stroke-width="2.3"/></symbol>
+      <symbol id="i-grid" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+      <symbol id="i-next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+      <symbol id="i-down" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol>
     </defs>
   </svg>
 
@@ -41,108 +49,48 @@
 
   <header class="site-header" id="top">
     <!--#gnav-->
-    <div class="header-actions">
-      <a class="btn btn--accent btn--sm header-cta" href="/#phones">Выбрать<span class="header-cta__more">&nbsp;телефон</span></a>
-    </div>
+    <!--#actions-->
   </header>
+  <!--#search-->
 
-  <main id="main">
-    <section class="cx-page" id="compare" aria-labelledby="cmp-title">
-      <div class="container">
-        <header class="cx-head">
-          <h1 class="cx-title" id="cmp-title">Сравнение моделей&nbsp;OY</h1>
-          <p class="cx-lead">Выберите модели рядом&nbsp;— или начните с&nbsp;готового набора.</p>
-          <div class="cx-presets" role="group" aria-label="Готовые наборы" data-presets></div>
-          <p class="cx-links"><a class="cx-link" href="/">Все модели на витрине</a> <a class="cx-link" href="/accessories/">Аксессуары</a></p>
-        </header>
-
-        <div class="cx-scrim" data-scrim aria-hidden="true"></div>
-        <div class="cx-cols" data-cols>
-          <div class="cx-col" data-col="0">
-            <div class="cx-pick" data-picker>
-              <button type="button" class="cx-pick__btn" id="cx-pick-0" aria-haspopup="dialog" aria-expanded="false" aria-controls="cx-menu-0" data-pick-btn>
-                <span class="sr-only">Модель 1:</span><i class="cx-mini" data-pick-mini aria-hidden="true"></i><span class="cx-pick__txt"><b data-pick-name></b><small data-pick-sub></small></span><svg class="cx-pick__chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg>
-              </button>
-              <div class="cx-menu" id="cx-menu-0" role="dialog" aria-label="Выбор модели 1" data-menu></div>
-            </div>
-            <a class="cx-stage" data-stage-link tabindex="-1" aria-hidden="true"><canvas class="cx-canvas"></canvas></a>
-            <div class="cx-colors" role="radiogroup" aria-label="Цвет" data-swatches></div>
-            <p class="cx-cname" data-cname></p>
-            <div class="cx-buy">
-              <p class="cx-tag" data-tag></p>
-              <p class="cx-price" data-price></p>
-              <p class="cx-eur" data-eur></p>
-              <div class="cx-buy__actions">
-                <a class="cx-btn" data-buy></a>
-                <a class="cx-more" data-more>Подробнее <span aria-hidden="true">›</span></a>
-              </div>
-            </div>
-          </div>
-
-          <div class="cx-col" data-col="1">
-            <div class="cx-pick" data-picker>
-              <button type="button" class="cx-pick__btn" id="cx-pick-1" aria-haspopup="dialog" aria-expanded="false" aria-controls="cx-menu-1" data-pick-btn>
-                <span class="sr-only">Модель 2:</span><i class="cx-mini" data-pick-mini aria-hidden="true"></i><span class="cx-pick__txt"><b data-pick-name></b><small data-pick-sub></small></span><svg class="cx-pick__chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg>
-              </button>
-              <div class="cx-menu" id="cx-menu-1" role="dialog" aria-label="Выбор модели 2" data-menu></div>
-            </div>
-            <a class="cx-stage" data-stage-link tabindex="-1" aria-hidden="true"><canvas class="cx-canvas"></canvas></a>
-            <div class="cx-colors" role="radiogroup" aria-label="Цвет" data-swatches></div>
-            <p class="cx-cname" data-cname></p>
-            <div class="cx-buy">
-              <p class="cx-tag" data-tag></p>
-              <p class="cx-price" data-price></p>
-              <p class="cx-eur" data-eur></p>
-              <div class="cx-buy__actions">
-                <a class="cx-btn" data-buy></a>
-                <a class="cx-more" data-more>Подробнее <span aria-hidden="true">›</span></a>
-              </div>
-            </div>
-          </div>
-
-          <div class="cx-col" data-col="2">
-            <div class="cx-pick" data-picker>
-              <button type="button" class="cx-pick__btn" id="cx-pick-2" aria-haspopup="dialog" aria-expanded="false" aria-controls="cx-menu-2" data-pick-btn>
-                <span class="sr-only">Модель 3:</span><i class="cx-mini" data-pick-mini aria-hidden="true"></i><span class="cx-pick__txt"><b data-pick-name></b><small data-pick-sub></small></span><svg class="cx-pick__chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg>
-              </button>
-              <div class="cx-menu" id="cx-menu-2" role="dialog" aria-label="Выбор модели 3" data-menu></div>
-            </div>
-            <a class="cx-stage" data-stage-link tabindex="-1" aria-hidden="true"><canvas class="cx-canvas"></canvas></a>
-            <div class="cx-colors" role="radiogroup" aria-label="Цвет" data-swatches></div>
-            <p class="cx-cname" data-cname></p>
-            <div class="cx-buy">
-              <p class="cx-tag" data-tag></p>
-              <p class="cx-price" data-price></p>
-              <p class="cx-eur" data-eur></p>
-              <div class="cx-buy__actions">
-                <a class="cx-btn" data-buy></a>
-                <a class="cx-more" data-more>Подробнее <span aria-hidden="true">›</span></a>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="cx-sticky" aria-hidden="true" data-sticky>
-          <div class="cx-sticky__inner" data-sticky-names></div>
-          <div class="cx-sticky__nav" data-sticky-nav></div>
-        </div>
-
-        <div class="cx-tools" data-tools>
-          <nav class="cx-secnav" aria-label="Разделы сравнения" data-secnav></nav>
-          <div class="cx-tools__right">
-            <label class="cmp-toggle">
-              <input type="checkbox" data-diff>
-              <span class="cmp-toggle__track" aria-hidden="true"></span>
-              <span>Только различия</span>
-            </label>
-            <button type="button" class="cx-share" data-share>Скопировать ссылку</button>
-          </div>
-        </div>
-
-        <div class="cx-body" data-body aria-live="polite"></div>
-        <p class="cx-note">Характеристики и&nbsp;цены указаны для США. «—» означает, что у&nbsp;модели этой функции нет. Это концепт: устройства Fyr и&nbsp;телефоны OY вымышлены и&nbsp;не&nbsp;продаются.</p>
+<main id="main" class="container comparison">
+    <div class="comparison-head" id="compare">
+      <h1>Сравнение моделей</h1>
+      <div class="count-control" role="group" aria-label="Количество моделей">
+        <button data-count="2" aria-label="Сравнить две модели">2</button>
+        <button data-count="3" aria-label="Сравнить три модели">3</button>
       </div>
-    </section>
+      <button class="share" data-share>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 9H5a2 2 0 0 0-2 2v9h18v-9a2 2 0 0 0-2-2h-3M12 14V2m-5 5 5-5 5 5"/></svg>
+        <span>Поделиться</span>
+      </button>
+    </div>
+    <div class="presets" role="group" aria-label="Готовые подборки" data-presets></div>
+    <div class="models" data-cols></div>
+    <div class="comparison-bar">
+      <div class="names"></div>
+      <div class="tools">
+        <nav class="jump" aria-label="Характеристики"></nav>
+        <label class="difference"><input type="checkbox" role="switch" data-diff>Только различия</label>
+      </div>
+    </div>
+    <div class="specifications" data-body></div>
+    <p class="note">Цены указаны для США и Европы. Прочерк означает, что функции нет. Все модели вымышлены и не продаются.</p>
+    <dialog class="picker" aria-labelledby="picker-title">
+      <div class="picker-head">
+        <h2 id="picker-title">Выберите модель</h2>
+        <button aria-label="Закрыть" data-close><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+      </div>
+      <label class="model-query">
+        <svg aria-hidden="true"><use href="#i-search"/></svg>
+        <input type="search" autofocus placeholder="Найти модель или серию" aria-label="Найти модель или серию">
+      </label>
+      <div class="availability">
+        <label><input type="checkbox" data-sale> Только в продаже</label>
+        <span aria-live="polite"></span>
+      </div>
+      <div class="choices"></div>
+    </dialog>
   </main>
 
   <footer class="site-footer">
@@ -151,10 +99,10 @@
       <p class="transit-plate"><b>Поддержка OY</b> <span>Обновления, гарантию и&nbsp;поддержку телефонов OY ведёт Fyr.</span> <a href="/fyr/chronicle/">История перехода ›</a></p>
       <div class="footer__brand">
         <svg class="brand__mark" viewBox="0 0 64 24" aria-hidden="true"><circle cx="10" cy="12" r="8.2"/><path d="M28 6.5l8 11M36 6.5l-8 11"/><circle cx="54" cy="12" r="8.2"/></svg>
-        <span>Fyr · Стокгольм · устройства Fyr и&nbsp;телефоны OY</span>
+        <span>Fyr и OY, Стокгольм</span>
       </div>
-      <p class="footer__privacy"><svg aria-hidden="true"><use href="#i-shield"/></svg> Этот сайт не использует cookies и трекеры. Проверьте сами.</p>
-      <p class="footer__concept">Концепт. Все устройства Fyr и&nbsp;телефоны OY вымышлены: это демонстрационный сайт, устройства не&nbsp;продаются. Мы не&nbsp;знаем, сколько у&nbsp;нас посетителей. Серьёзно, нам нечем считать. Исходный код&nbsp;— на&nbsp;<a href="https://github.com/Arbuzyakaby/oy-0x0" rel="noopener">GitHub</a>.</p>
+      <p class="footer__privacy"><svg aria-hidden="true"><use href="#i-shield"/></svg> Без cookies и трекеров</p>
+      <p class="footer__concept">Концепт. Устройства Fyr и OY вымышлены и не продаются. Исходный код на <a href="https://github.com/Arbuzyakaby/oy-0x0" rel="noopener">GitHub</a>.</p>
     </div>
   </footer>
 

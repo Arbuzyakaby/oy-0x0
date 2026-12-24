@@ -11,6 +11,8 @@
 // Модели, цены и «снято с продажи» берутся из js/data/products.js.
 import { PRODUCTS, ON_SALE, GLASSES, TABLETS, COMPARE, COMPARE_MODELS } from '../js/data/products.js';
 
+import { catalog, actions, search } from './showroom.mjs';
+
 const SHORT = (id) => PRODUCTS[id].name.replace(/^OY /, '');
 const FROM = (id) => `от $${PRODUCTS[id].configs[0].usd}`;
 // одной строкой, как в подписи под моделью на полке
@@ -221,6 +223,10 @@ const RE_MAP = /<nav class="footer__map"[^>]*>[\s\S]*?<\/nav>/g;
 export function applyPartials(html, page) {
   const hasNav = html.includes(GNAV);
   let out = html.replaceAll(GNAV, () => gnav(page)).replaceAll(MAP, () => sitemap(page));
+  if (out.includes('<!--#actions-->')) {
+    out = out.replace('<!--#actions-->', actions(page)).replace('<!--#search-->', search);
+  }
+  if (out.includes('<!--#catalog-->')) out = out.replace('<!--#catalog-->', catalog);
   if (out.includes(MINI_ROWS)) { const m = mini(); out = out.replace(MINI_HEAD, m.head).replace(MINI_ROWS, m.rows); }
   if (hasNav) out = out.replace('</head>', '  <script type="module" src="/js/core/gnav.js"></script>\n</head>');
   return out.replace('</head>', `  ${SPECULATION}\n</head>`);
