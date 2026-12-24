@@ -639,7 +639,7 @@ a.fest__cell:hover .fest__img { scale: 1.05; }
 }
 .fest__fan-item--3 {
   z-index: 3;
-  transform: translate3d(calc(56% + var(--mx) * 10px), calc(-6% + var(--my) * -8px), 0) rotate(-32deg);
+  transform: translate3d(calc(56% + var(--mx) * 10px), calc(6% + var(--my) * -8px), 0) rotate(-32deg);
   animation: fest-fan-3 6.4s ease-in-out infinite;
 }
 .fest__cell--fan:hover .fest__fan-item--1 {
@@ -649,7 +649,7 @@ a.fest__cell:hover .fest__img { scale: 1.05; }
   transform: translate3d(0%, 2%, 0) rotate(-32deg) scale(1.06);
 }
 .fest__cell--fan:hover .fest__fan-item--3 {
-  transform: translate3d(66%, -12%, 0) rotate(-29deg) scale(1.04);
+  transform: translate3d(60%, 3%, 0) rotate(-29deg) scale(1.04);
 }
 
 /* 9. Узкая высокая колонка справа — OY 0X5 Halo */
@@ -1656,3 +1656,24 @@ a.fest__cell--laptop:hover .fest__tab-svg--air {
 .tile--x7l1 .tile__eyebrow { color: #FF4052; }
 .tile--x7l1 .tile__sub,
 .tile--x7l1 .tile__meta { color: #A6ACB8; }
+
+.tile--x7plus {
+  background: radial-gradient(ellipse at 50% 95%, #974f42, #40222c 40%, #110d12 80%);
+  color: #fff6f1;
+  --tile-accent: #f1bdac;
+  --tile-accent-hover: #ffd1c2;
+  --tile-accent-ink: #27141c;
+  --tile-outline-text: #fff6f1;
+  --tile-outline-border: #f1bdac99;
+}
+.tile--x7plus .tile__eyebrow { color: #f1bdac; }
+.tile--x7plus .tile__sub { color: #fff1ec; }
+.tile--x7plus .tile__meta { color: #dfc7c7; }
+.tile--x7plus .tile__img:first-child { rotate: -12deg; }
+.tile--x7plus .tile__img:last-child { rotate: 12deg; margin-left: -3%; translate: 0 16%; }
+.tile--x7l1 .tile__img { rotate: -9deg; translate: 0 5%; }
+.fest__cta { max-width: 270px; gap: 8px 16px; }
+.fest__cell--hero .fest__link { font-size: 13px; }
+@media (max-width: 440px) {
+  .tile--x7plus .tile__img { height: 74vw; }
+}

@@ -4,6 +4,7 @@ import { createStage } from '../../js/core/stage.js';
 import { createOY0X5E } from '../../js/models/oy0x5e.js';
 import { createOY0X6E } from '../../js/models/oy0x6e.js';
 import { createOY0X7E } from '../../js/models/oy0x7e.js';
+import { createOY0X7L1 } from '../../js/models/oy0x7l1.js';
 import { createOY0X7Plus } from '../../js/models/oy0x7plus.js';
 import { createOY0X7 } from '../../js/models/oy0x7.js';
 import { createOY0X4Q, createOY0X6Q } from '../../js/models/oy0x4q.js';
@@ -26,6 +27,9 @@ const SHOTS = {
   '0x5e': [createOY0X5E, 'blank', phone(156.4, -PI + 0.5, { seam: 1 })],
   '0x6e': [createOY0X6E, 'blue', phone(156.4, -PI + 0.5, { seam: 1 })],
   '0x7e': [createOY0X7E, 'chalk', phone(155.8, PI - 0.44)],
+  '0x7l1': [createOY0X7L1, 'laser', phone(156, .56)],
+  '0x7l1-layers': [createOY0X7L1, 'laser', phone(156, 1.02, { explode: .82, rx: .16, dist: 4.4 })],
+  '0x7plus-front': [createOY0X7Plus, 'sunset', phone(172.5, -.38)],
   '0x7plus': [createOY0X7Plus, 'titanium', phone(172.5, PI - 0.44)],
   '0x7': [createOY0X7, 'graphite', phone(150.8, PI - 0.44)],
   '0x4q': [createOY0X4Q, 'tuile', phone(150.4, -PI + 0.5)],

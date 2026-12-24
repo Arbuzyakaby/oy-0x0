@@ -327,7 +327,7 @@ test('хроника /fyr/chronicle/: восемь глав по порядку,
 test('главная — плитки как у Apple: 0X6 Ultra, 0X6 Plus, Texas, H1, телефоны, Osmium X0 и KBook 1 над модельным рядом, одна h1, ссылка на хронику, 0X2 Pro — №1 только в хронике', () => {
   const html = read('index.html');
   assert.equal((html.match(/<h1\b/g) || []).length, 1);
-  for (const t of ['e7', 'x010', 'x6u', 'x6p', 'texas', 'h1', 'halo', 'x6', 'q4', 'osmium', 'kbook']) {
+  for (const t of ['x7plus', 'x7l1', 'e7', 'x010', 'x6u', 'x6p', 'texas', 'h1', 'halo', 'x6', 'q4', 'osmium', 'kbook']) {
     const at = html.indexOf(`class="tile tile--${t}`) >= 0 ? html.indexOf(`class="tile tile--${t}`) : html.indexOf(`tile--${t}"`);
     assert.ok(at > 0 && at < html.indexOf('id="phones"'), `нет плитки ${t} над модельным рядом`);
   }
