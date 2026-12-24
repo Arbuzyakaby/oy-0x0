@@ -2,7 +2,7 @@ import { PRODUCTS, ON_SALE } from '../js/data/products.js';
 
 const devices = [
   ['0x7plus', 'phones', '7,4″ Tandem OLED, камера 200 Мп'],
-  ['0x7l1', 'phones', 'Толщина 3,333 мм, вес 99 г', 'home/0x7l1-layers'],
+  ['0x7l1', 'phones', 'Толщина 3,333 мм, вес 99 г'],
   ['0x7t1', 'tablets', '12,4″ Tandem OLED и стилус 0Pen', 'pro-7'],
   ['osmium', 'wear', 'Часы с тритиевой подсветкой', 'home/osmium', 'Fyr Osmium X0', '/fyr/', 649],
   ['0x7', 'phones', 'Камера 200 Мп и тепловизор'],
