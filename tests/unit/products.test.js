@@ -68,7 +68,7 @@ test('в продаже шесть моделей OY: весной 2031-го с�
     assert.ok(!PRODUCTS[id].returned, id);
   }
   // 0X010 к десятилетию OY: в меню и на витрине с конца 2036-го, выйдет в конце 2037-го
-  assert.deepEqual(ON_SALE, ['0x7e', '0x010', '0x7', '0x6q', '0x7plus', '0x6plus', '0x7l1', '0x6ultra', '0x5halo']);
+  assert.deepEqual(ON_SALE, ['0x7e', '0x010', '0x7', '0x6q', '0x8', '0x7plus', '0x6plus', '0x7l1', '0x6ultra', '0x5halo']);
 });
 
 test('у снятых моделей есть преемник в продаже', () => {
@@ -141,7 +141,7 @@ test('0X2 Pro: 17, 21, 29 ГБ от $889, четыре цвета, первый 
   assert.equal(PRODUCTS['0x2pro'].defaultColor, 'sky');
   // дешевле предшественника
   assert.ok(PRODUCTS['0x2pro'].configs[0].usd < PRODUCTS['0x1pro'].configs[0].usd);
-  assert.deepEqual(Object.values(PRODUCTS).filter((p) => p.eu).map((p) => p.id), ['0x3e', '0x5e', '0x6e', '0x7e', '0x010', 'moth', 'moth2', '0x2pro', 'nova', '0x4q', '0x6q', '0x4', '0x5', '0x6', '0x7', '0x7plus', '0x7l1', '0x6plus', '0x5pro', 'butterfly', '0x5butterfly', '0x6ultra', '0x5halo', '0x6texas']);
+  assert.deepEqual(Object.values(PRODUCTS).filter((p) => p.eu).map((p) => p.id), ['0x3e', '0x5e', '0x6e', '0x7e', '0x010', 'moth', 'moth2', '0x2pro', 'nova', '0x4q', '0x6q', '0x4', '0x5', '0x6', '0x7', '0x8', '0x7plus', '0x7l1', '0x6plus', '0x5pro', 'butterfly', '0x5butterfly', '0x6ultra', '0x5halo', '0x6texas']);
 });
 
 test('цены и цвета 0X1 Pro', () => {
@@ -259,10 +259,10 @@ test('0X Nova: был от $999 / €1149, один цвет «Сверхнов�
   }
 });
 
-test('правило: плашка «Новинка» — только на одном, последнем вышедшем смартфоне (0X7 Plus)', () => {
+test('правило: плашка «Новинка» — только на одном, последнем вышедшем смартфоне (0X8)', () => {
   const newest = Object.values(PRODUCTS).filter((p) => p.tag === 'Новинка').map((p) => p.id);
   assert.equal(newest.length, 1, 'плашка «Новинка» должна быть ровно на одном смартфоне');
-  assert.deepEqual(newest, ['0x7plus']);
+  assert.deepEqual(newest, ['0x8']);
 });
 
 test('0X3 Essential: реверанс 0X0 — четыре kill switch и фонарь на 5000 м, Cesium 1, пять цветов без красного, был от $399 / €469; снят весной 2033-го; линейку продолжает 0X7 Essential', async () => {
@@ -397,8 +397,8 @@ test('0X5: два сердца — OY Vitals на двух GP30 Duo, FIG Four, T
   assert.equal(p.defaultColor, 'puls');
   assert.deepEqual(Object.keys(p.swatches), Object.keys(p.colors));
   assert.equal(SHORT_NAMES['0x5'], '0X5');
-  // по цене — между снятыми 0X4/0X2Q ($799) и 0X2 Pro ($889)
-  assert.equal(COMPARE_MODELS[COMPARE_MODELS.indexOf('0x5') - 1], '0x2q');
+  // по цене — между 0X8 ($799) и 0X2 Pro ($889)
+  assert.equal(COMPARE_MODELS[COMPARE_MODELS.indexOf('0x5') - 1], '0x8');
   assert.equal(COMPARE_MODELS[COMPARE_MODELS.indexOf('0x5') + 1], '0x2pro');
   const i = 2 + COMPARE_MODELS.indexOf('0x5');
   const get = (label) => COMPARE.find((r) => r[1] === label)[i];
@@ -778,7 +778,7 @@ test('0X7 Essential: просто телефон — первый телефон
 test('0X7: 30-й смартфон OY — весна 2038, от $639, Fyr GP50, CPix Lite, «Спектр» в X, два рубильника, сменил 0X6', async () => {
   const { COMPARE, COMPARE_MODELS, SHORT_NAMES, ON_SALE } = await import('../../js/data/products.js');
   const p = PRODUCTS['0x7'];
-  assert.equal(COMPARE_MODELS.length, 32);
+  assert.equal(COMPARE_MODELS.length, 33);
   assert.equal(p.tag, undefined);
   assert.equal(p.href, '/0x7/');
   assert.ok(!p.discontinued && p.eu && !p.cn && !p.successor);

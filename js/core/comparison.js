@@ -1,6 +1,7 @@
 import { COMPARE_MODELS } from '../data/products.js';
 
 export const presets = [
+  ['Новый 0X8', ['0x8', '0x7', '0x7plus']],
   ['Серия 0X7', ['0x7plus', '0x7', '0x7l1']],
   ['Флагманы', ['0x6ultra', '0x5halo', '0x6plus']],
   ['Недорогие', ['0x7e', '0x010', '0x6q']],
@@ -18,7 +19,7 @@ export function readModels(value) {
   const valid = value?.split(',').filter(id => COMPARE_MODELS.includes(id));
   const result = [...new Set(valid)].slice(0, 3);
   if (!result.length) return [...presets[0][1]];
-  if (result.length === 1) result.push(presets[0][1].find(id => !result.includes(id)));
+  if (result.length === 1) result.push(result[0] === '0x8' ? '0x7' : '0x8');
   return result;
 }
 

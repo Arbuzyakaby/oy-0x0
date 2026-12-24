@@ -168,3 +168,11 @@ summary::-webkit-details-marker { display: none; }
   #os .container { grid-template-columns: 1fr; }
   .spec-scroll tr th:first-child { font-size: 12px; min-width: 104px; }
 }
+.showcase[data-tone="mercury"] {
+  --paper: #eff8ff;
+  --light: #cde2f4;
+  --middle: #a7c7e4;
+  --deep: #2b7399;
+  --shade: #122a49;
+}
+[data-theme="mercury"] .art img { filter: drop-shadow(12px 24px 24px #071d4966); }

@@ -1,6 +1,7 @@
 import { PRODUCTS, ON_SALE } from '../js/data/products.js';
 
 const devices = [
+  ['0x8', 'phones', 'Жидкие ядра и камеры в растворе'],
   ['0x7plus', 'phones', '7,4″ Tandem OLED, камера 200 Мп'],
   ['0x7l1', 'phones', 'Толщина 3,333 мм, вес 99 г'],
   ['0x7t1', 'tablets', '12,4″ Tandem OLED и стилус 0Pen', 'pro-7'],

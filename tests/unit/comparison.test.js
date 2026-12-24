@@ -5,7 +5,7 @@ import { COMPARE_MODELS } from '../../js/data/products.js';
 
 test('сравнение принимает от двух до трёх разных смартфонов и обрабатывает старые ссылки', () => {
   assert.deepEqual(readModels('0x7,0x7,0x7t1,unknown,0x6q'), ['0x7', '0x6q']);
-  assert.deepEqual(readModels('0x7plus'), ['0x7plus', '0x7']);
+  assert.deepEqual(readModels('0x7plus'), ['0x7plus', '0x8']);
   assert.deepEqual(readModels('0x0,0x1,0x2,0x3e'), ['0x0', '0x1', '0x2']);
   assert.deepEqual(readModels('constructor,0x6texas'), readModels(null));
   for (const [, ids] of presets) {

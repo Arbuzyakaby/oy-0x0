@@ -5,6 +5,7 @@ import { createOY0X5E } from '../../js/models/oy0x5e.js';
 import { createOY0X6E } from '../../js/models/oy0x6e.js';
 import { createOY0X7E } from '../../js/models/oy0x7e.js';
 import { createOY0X7L1 } from '../../js/models/oy0x7l1.js';
+import { createOY0X8 } from '../../js/models/oy0x8.js';
 import { createOY0X7Plus } from '../../js/models/oy0x7plus.js';
 import { createOY0X7 } from '../../js/models/oy0x7.js';
 import { createOY0X4Q, createOY0X6Q } from '../../js/models/oy0x4q.js';
@@ -24,6 +25,11 @@ import { createFyrKBook } from '../../js/models/fyrkbook.js';
 const PI = Math.PI;
 const phone = (h, ry, extra = {}) => ({ x: 0, y: 0, fx: 0, fy: 0, fz: 0, rx: 0.06, ry, rz: 0, dist: 4.1 * (h / 160), float: 0, screen: 1, ...extra });
 const SHOTS = {
+  '0x8': [createOY0X8, 'meteor', phone(161, PI - .42)],
+  '0x8-front': [createOY0X8, 'meteor', phone(161, -.36)],
+  '0x8-layers': [createOY0X8, 'meteor', phone(161, PI - 1.13, { open: 1, dist: 4.65 })],
+  '0x8-camera': [createOY0X8, 'meteor', phone(161, PI - .4, { fy: .57, floatLens: 1, dist: 2.03 })],
+  '0x8-selfie': [createOY0X8, 'meteor', phone(161, .83, { fy: .69, lift: 1, dist: 1.24 })],
   '0x5e': [createOY0X5E, 'blank', phone(156.4, -PI + 0.5, { seam: 1 })],
   '0x6e': [createOY0X6E, 'blue', phone(156.4, -PI + 0.5, { seam: 1 })],
   '0x7e': [createOY0X7E, 'chalk', phone(155.8, PI - 0.44)],
