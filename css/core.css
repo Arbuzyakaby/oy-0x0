@@ -759,8 +759,6 @@ sup.fn a:hover, sup.fn a:focus-visible { opacity: 1; text-decoration: underline;
 
 @media (max-width: 480px) {
   .header-cta__more { display: none; }
-  /* место под ленту меню: на телефоне в логотипе остаются «fyr / OY» */
-  .site-header .brand .brand__mark { display: none; }
   .site-header { gap: 8px; }
 }
 @media (max-width: 400px) {

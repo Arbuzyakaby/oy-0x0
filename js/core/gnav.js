@@ -1,6 +1,5 @@
 // Глобальное меню (разметка — tools/partials.mjs, стили — css/core.css).
-// На компьютере панели «Fyr» и «Телефоны» открываются наведением и фокусом
-// чистым CSS. Здесь — только телефон: «гамбургер», Esc, закрытие по ссылке.
+// На компьютере панели открываются по наведению и фокусу, на телефоне кнопками.
 // И подстраховка для браузеров без Speculation Rules (Safari, Firefox):
 // при наведении на ссылку страница заранее скачивается в кеш.
 const root = document.documentElement;
@@ -14,13 +13,38 @@ function setOpen(open) {
 }
 
 if (nav && btn) {
+  for (const menu of nav.querySelectorAll('.gnav__item--menu')) {
+    const toggle = document.createElement('button');
+    toggle.type = 'button';
+    toggle.className = 'gnav-toggle';
+    toggle.setAttribute('aria-label', 'Раздел «' + menu.firstElementChild.textContent + '»');
+    toggle.setAttribute('aria-expanded', 'false');
+    toggle.addEventListener('click', () => {
+      const expand = toggle.getAttribute('aria-expanded') === 'false';
+      for (const item of nav.querySelectorAll('.gnav-toggle')) {
+        item.setAttribute('aria-expanded', String(expand && item === toggle));
+      }
+      toggle.scrollIntoView({ block: 'nearest' });
+    });
+    menu.querySelector('.gnav__fly').before(toggle);
+  }
   btn.addEventListener('click', () => setOpen(!root.classList.contains('gnav-open')));
-  nav.addEventListener('click', (e) => { if (e.target.closest('a')) setOpen(false); });
+  function dismiss() {
+    setOpen(false);
+    if (nav.contains(document.activeElement)) document.activeElement.blur();
+    nav.classList.add('dismissed');
+  }
+  nav.addEventListener('click', e => { if (e.target.closest('a')) dismiss(); });
+  nav.addEventListener('pointerleave', () => nav.classList.remove('dismissed'));
+  nav.addEventListener('focusin', () => nav.classList.remove('dismissed'));
+  nav.addEventListener('pointerover', e => {
+    if (e.target.closest('.gnav__top')) nav.classList.remove('dismissed');
+  });
   addEventListener('keydown', (e) => {
     if (e.key !== 'Escape') return;
     if (root.classList.contains('gnav-open')) { setOpen(false); btn.focus(); return; }
     // на компьютере Esc закрывает панель, открытую фокусом с клавиатуры
-    if (nav.contains(document.activeElement)) document.activeElement.blur();
+    if (nav.matches(':hover, :focus-within')) dismiss();
   });
   matchMedia('(min-width: 901px)').addEventListener('change', (m) => { if (m.matches) setOpen(false); });
 }

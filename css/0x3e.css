@@ -127,3 +127,7 @@
 
 .perf .lead, .assist .lead { margin-top: 18px; max-width: 60ch; }
 .family { list-style: none; padding: 0; }
+
+@media (max-width: 420px) {
+  main .btn--ghost { padding-inline: 14px; white-space: normal; text-align: center; max-width: 100%; }
+}

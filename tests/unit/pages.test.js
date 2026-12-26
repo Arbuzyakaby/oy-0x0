@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, existsSync as fsExists } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { PRODUCTS, ON_SALE } from '../../js/data/products.js';
+import { PRODUCTS, ON_SALE, COMPARE_MODELS } from '../../js/data/products.js';
 import { ACCESSORIES, DEVICES } from '../../js/data/accessories.js';
 import { applyPartials } from '../../tools/partials.mjs';
 
@@ -1105,4 +1105,29 @@ test('0X7 Plus — цены и комплектации совпадают на 
   }
   for (const color of Object.keys(product.colors)) assert.ok(page.includes(`data-value="${color}"`));
   assert.ok(existsSync(join(ROOT, 'models', 'oy0x7plus.glb')));
+});
+
+test('на главной есть отдельный кадр для телефона и локальный фильм без автозапуска', () => {
+  const page = read('index.html');
+  const cover = page.match(/<source media="[^"]+" srcset="\/([^"]+)"/)[1];
+  const movie = page.match(/class="play-film" href="\/([^"]+\.mp4)"/)[1];
+  for (const file of [cover, movie]) assert.ok(fsExists(join(PUBLIC, file)), file);
+  const video = page.match(/<video\b[^>]*>/)[0];
+  assert.match(video, /controls/);
+  assert.match(video, /preload="none"/);
+  assert.doesNotMatch(video, /autoplay/);
+});
+
+test('из каждого обзора можно сравнить открытый телефон с тремя другими', () => {
+  for (const id of COMPARE_MODELS) {
+    const html = read(PRODUCTS[id].href.slice(1) + 'index.html');
+    const nav = html.match(/<nav class="compare-next"[\s\S]*?<\/nav>/)[0];
+    const pairs = [...nav.matchAll(/href="\/compare\/\?models=([^,]+),([^"]+)"/g)];
+    assert.equal(new Set(pairs.map(pair => pair[2])).size, 3, id);
+    for (const [, current, other] of pairs) {
+      assert.equal(current, id);
+      assert.notEqual(current, other);
+      assert.ok(ON_SALE.includes(other));
+    }
+  }
 });

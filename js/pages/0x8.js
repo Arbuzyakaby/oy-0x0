@@ -165,6 +165,7 @@ function update() {
   if (lift.textContent !== action) lift.textContent = action;
   state.press = active === 5 ? force.valueAsNumber / 1024 : 0;
   motion.setTarget(state);
+  stageEl.style.setProperty('--dusk', 1 - clamp01((pos - stops[0].start) / frameHeight));
   stageEl.style.setProperty('--ripples', .3 + state.floatLens * .45 + state.press * .55);
   stageEl.style.setProperty('--wave', 1 + .24 * state.press);
   stageEl.style.setProperty('--sun', state.sun);

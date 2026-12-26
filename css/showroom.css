@@ -9,9 +9,9 @@
   --lamp: #bf3d12;
   --ok: #16725b;
   --accent-text: #bc4219;
-  --maxw: 1560px;
+  --maxw: 1420px;
   --gutter: clamp(20px, 5.2vw, 82px);
-  --header-h: 76px;
+  --header-h: 58px;
 }
 [hidden] { display: none !important; }
 body::after, .site-header::after, .site-footer::before { display: none; }
@@ -26,28 +26,11 @@ button svg, dialog svg { stroke: currentColor; stroke-width: 1.7; stroke-linejoi
 h1, h2, h3 { font-weight: 610; line-height: 1.07; letter-spacing: -.038em; }
 h2 { font-size: clamp(34px, 3.35vw, 54px); }
 
-.site-header {
-  padding-inline: max(var(--gutter), (100vw - var(--maxw)) / 2 + var(--gutter));
-  background: rgb(255 255 255 / .96);
-}
-.brand { gap: 12px; }
-.brand__name { display: none; }
-.brand__fyr { width: 47px; height: 32px; stroke-width: 3.25; }
-.brand__fyr-beam { animation: none; fill: #ff622b; opacity: 1; }
-.brand__fyr-lamp { fill: #ff622b; filter: none; }
-.brand__mark { width: 57px; height: 24px; stroke-width: 3.35; }
-.brand__mark circle { stroke: currentColor; }
-.brand__sep { color: #b7b7bb; font-weight: 300; font-size: 21px; }
 .gnav__list > li:has(> [href="/compare/"]) { display: none; }
-.gnav__fly-in { max-width: 1230px; }
-.gnav__fly { background: white; }
-.gnav__top { font-weight: 500; }
-@media (min-width: 901px) {
-  .gnav__top { font-size: clamp(13px, 1.1vw, 16px); opacity: 1; padding: 12px 4px; }
-  .gnav__top:hover { color: var(--lamp); }
-  .gnav__list { gap: clamp(8px, 2.1vw, 36px); }
-}
-.header-actions { gap: clamp(12px, 1.6vw, 25px); }
+.header-actions { gap: clamp(10px, 1.2vw, 22px); }
+.header-actions .action-small { min-height: 34px; padding: 8px 16px; font-size: 13px; font-weight: 540; gap: 7px; color: var(--fg); background: #f0f0f2; }
+.header-actions .action-small:hover { background: #e6e6e8; }
+.header-actions .action-small svg { width: 16px; height: 16px; }
 .search-open, .finder button, .picker-head button { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; }
 .search-open svg { width: 23px; height: 23px; }
 .action {
@@ -96,11 +79,10 @@ dialog::backdrop { background: #16161f59; backdrop-filter: blur(7px); }
   .action-small { padding: 10px 14px; }
 }
 @media (max-width: 900px) {
-  :root { --header-h: 64px; }
+  :root { --header-h: 54px; }
   .gnav__burger { order: 2; }
   .header-actions { gap: 8px; }
   .site-header { gap: 12px; }
-  .site-header .brand .brand__mark { display: block; }
   .gnav__burger span { width: 22px; background: currentColor; }
 }
 @media (max-width: 600px) {

@@ -72,7 +72,7 @@ a:hover > .fy-logo .fyr-logo__beam { opacity: .9; }
 .fy--wide .fy__text, .fy__text--center { max-width: 920px; }
 .fy__text--center { margin: 0 auto; text-align: center; }
 .fy__text--center .lead { margin-inline: auto; }
-.fy__h { margin-top: 10px; font-size: clamp(34px, 4.2vw, 66px); line-height: 1.02; letter-spacing: -.04em; text-transform: lowercase; max-width: 16ch; }
+.fy__h { margin-top: 10px; font-size: clamp(34px, 4.2vw, 66px); line-height: 1.02; letter-spacing: -.04em; max-width: 16ch; }
 .fy__text--center .fy__h { margin-inline: auto; }
 .fy .lead { margin-top: 18px; color: rgba(244, 247, 255, .72); max-width: 44ch; }
 .fy .eyebrow { color: var(--accent-text); }
@@ -93,16 +93,15 @@ a.fy-next__hex:hover, a.fy-next__hex:focus-visible { color: var(--fg); text-deco
 .fy-list b { color: var(--fg); font-weight: 600; }
 
 /* 0. Перехват */
-.fy--hero { align-items: end; overflow: hidden; }
-.fy-type { font-size: 13px; letter-spacing: .1em; color: var(--accent-text); min-height: 1.2em; }
+.fy--hero { align-items: center; overflow: hidden; }
+.fy-type { display: none; font-size: 13px; letter-spacing: .1em; color: var(--accent-text); min-height: 1.2em; }
 .fy-type::after { content: '▌'; margin-left: 2px; animation: fy-caret 1s steps(2) infinite; }
 @keyframes fy-caret { 50% { opacity: 0; } }
 .fy-hero__title { display: grid; gap: 8px; margin-top: 16px; }
 .fy-hero__model { font-size: clamp(20px, 1.8vw, 28px); font-weight: 600; letter-spacing: -.02em; color: var(--accent-text); }
 .fy-hero__big {
-  font-size: clamp(54px, 8vw, 140px); font-weight: 760; letter-spacing: -.055em; line-height: .92; text-transform: lowercase;
-  background: linear-gradient(100deg, #FFFFFF 15%, #7FA4FF 60%, #2F6BFF 100%); -webkit-background-clip: text; background-clip: text; color: transparent;
-  /* градиент обрезается по строке: место под хвосты «у», «р» */
+  font-size: clamp(44px, 5.2vw, 87px); font-weight: 620; letter-spacing: -.058em; line-height: 1.02;
+  color: var(--fg); text-wrap: balance;
   padding-bottom: .16em; margin-bottom: -.16em;
 }
 .fy-hero__buy { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 28px; }

@@ -7,39 +7,19 @@ const OLD_IDS = ['zero', 'shutter', 'switches', 'compare', 'nogoogle', 'journal'
 const hashId = location.hash.slice(1);
 if (hashId && OLD_IDS.includes(hashId)) location.replace(`/0x0/${location.search}${location.hash}`);
 
-const banner = $('.showcase');
-const slides = $$('.slide');
-let current = 0;
-const markers = slides.map((slide, i) => {
-  const button = document.createElement('button');
-  button.setAttribute('aria-label', $('h2', slide).textContent);
-  button.addEventListener('click', () => showSlide(i));
-  $('.markers').append(button);
-  return button;
+const cinema = $('.cinema');
+const film = $('video', cinema);
+$('.play-film').addEventListener('click', event => {
+  if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  cinema.showModal();
+  if (!film.src) film.src = event.currentTarget.href;
+  film.play().catch(() => { /* Оставляем доступным стандартный плеер. */ });
 });
-function showSlide(index) {
-  if (index !== current) banner.classList.add('switched');
-  current = (index + slides.length) % slides.length;
-  slides.forEach((slide, i) => {
-    slide.hidden = i !== current;
-    markers[i].setAttribute('aria-pressed', String(i === current));
-  });
-  banner.dataset.tone = slides[current].dataset.theme;
-}
-showSlide(0);
-
-$$('.slide-controls > button').forEach((btn, i) => {
-  btn.addEventListener('click', () => showSlide(current + (i ? 1 : -1)));
+cinema.addEventListener('click', event => {
+  if (event.target === cinema || event.target.closest('button')) cinema.close();
 });
-let start;
-banner.addEventListener('touchstart', e => { start = e.touches[0]; }, { passive: true });
-banner.addEventListener('touchend', e => {
-  if (!start) return;
-  const end = e.changedTouches[0];
-  const dx = end.clientX - start.clientX;
-  if (Math.abs(dx) > Math.max(50, Math.abs(end.clientY - start.clientY))) showSlide(current + (dx < 0 ? 1 : -1));
-  start = null;
-});
+cinema.addEventListener('close', () => film.pause());
 
 const filters = $$('[data-filter]');
 const devices = $$('.device');

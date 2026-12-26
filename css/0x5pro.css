@@ -97,7 +97,7 @@ html.o-dark .o--switch .o-lead, html.o-dark .o--switch .o-small { color: rgba(23
 .o-pin { position: relative; height: 100vh; height: 100svh; overflow: hidden; }
 .o-wrap { position: relative; z-index: 2; width: 100%; max-width: var(--maxw); margin: 0 auto; padding: clamp(130px, 18vh, 200px) var(--gutter) clamp(90px, 13vh, 150px) calc(var(--gutter) + 140px); }
 .o-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; min-height: 100vh; }
-.o-split__text { grid-column: 1; max-width: 600px; }
+.o-split__text { grid-column: 1; min-width: 0; max-width: min(100%, 600px); overflow-wrap: anywhere; }
 .o-split--right .o-split__text { grid-column: 2; justify-self: end; }
 .o-head { max-width: 860px; }
 .o-head--center { margin: 0 auto; text-align: center; }

@@ -55,9 +55,13 @@ const BRAND = `<a class="brand" href="/" aria-label="Fyr и телефоны OY 
 
 const cur = (href, page) => (href === page ? ' aria-current="page"' : '');
 
+const latest = [NEWEST, '0x7plus', '0x7l1'];
+const phoneMenu = [...latest, ...ON_SALE.filter(id => !latest.includes(id))];
+const thumb = id => `<img class="gnav-thumb" loading="lazy" src="/img/home/${id}-1x.webp" alt="">`;
+
 function gnav(page) {
-  const phone = (id) => `<li><a class="gnav__big" href="${PRODUCTS[id].href}"${cur(PRODUCTS[id].href, page)}><span>${SHORT(id)}${id === NEWEST ? ' <i class="gnav__new">Новинка</i>' : PRODUCTS[id].soon ? ' <i class="gnav__new gnav__new--soon">Скоро</i>' : ''}</span><small>${TAG[id]} · ${FROM(id)}</small></a></li>`;
-  const fyr = (d) => `<li><a class="gnav__big" href="${d.href}"${cur(d.href, page)}><span>${d.name}</span><small>${d.tag}</small></a></li>`;
+  const phone = (id) => `<li><a class="gnav__big" href="${PRODUCTS[id].href}"${cur(PRODUCTS[id].href, page)}>${thumb(id)}<span>${SHORT(id)}${id === NEWEST ? ' <i class="gnav__new">Новинка</i>' : PRODUCTS[id].soon ? ' <i class="gnav__new gnav__new--soon">Скоро</i>' : ''}</span><small>${FROM(id)}</small></a></li>`;
+  const fyr = (d) => `<li><a class="gnav__big" href="${d.href}"${cur(d.href, page)}>${thumb(d.href.split('/')[2] || 'osmium')}<span>${d.name}</span><small>${d.tag}</small></a></li>`;
   const old = (id) => `<li><a href="${PRODUCTS[id].href}"${cur(PRODUCTS[id].href, page)}>${SHORT(id)}</a></li>`;
   const inPhones = [...ON_SALE, ...OLD].some((id) => PRODUCTS[id].href === page);
   const inFyr = FYR.some((d) => d.href === page) || page === '/fyr/chronicle/';
@@ -71,13 +75,13 @@ function gnav(page) {
           <a class="gnav__top" href="/fyr/">Fyr</a>
           <div class="gnav__fly"><div class="gnav__fly-in">
             <div class="gnav__col gnav__col--main"><p class="gnav__h">Устройства Fyr</p><ul>${FYR.map(fyr).join('')}</ul></div>
-            <div class="gnav__col"><p class="gnav__h">О Fyr</p><ul><li><a href="/fyr/chronicle/"${cur('/fyr/chronicle/', page)}>Хроника: как OY стала Fyr</a></li><li><a href="/os/">CamelOS 2.0</a></li></ul></div>
+            <div class="gnav__col"><p class="gnav__h">О Fyr</p><ul><li><a href="/fyr/chronicle/"${cur('/fyr/chronicle/', page)}>Как OY стала Fyr</a></li><li><a href="/os/">CamelOS 2.0</a></li></ul></div>
           </div></div>
         </li>
         <li class="gnav__item gnav__item--menu${inPhones ? ' is-here' : ''}">
-          <a class="gnav__top" href="/#phones">Телефоны</a>
+          <a class="gnav__top" href="/#phones">Смартфоны</a>
           <div class="gnav__fly"><div class="gnav__fly-in">
-            <div class="gnav__col gnav__col--main gnav__col--wide"><p class="gnav__h">Телефоны OY в продаже</p><ul>${ON_SALE.map(phone).join('')}</ul></div>
+            <div class="gnav__col gnav__col--main gnav__col--wide"><p class="gnav__h">Смартфоны OY</p><ul>${phoneMenu.map(phone).join('')}</ul></div>
             <div class="gnav__col"><p class="gnav__h">Выбрать</p><ul><li><a href="/compare/">Сравнить модели</a></li><li><a href="/accessories/">Аксессуары</a></li><li><a href="/#phones">Все телефоны</a></li></ul></div>
             <div class="gnav__col"><p class="gnav__h">Сняты с продажи</p><ul class="gnav__old">${OLD.map(old).join('')}</ul></div>
           </div></div>
@@ -85,7 +89,7 @@ function gnav(page) {
         <li class="gnav__item gnav__item--menu${inTablets ? ' is-here' : ''}">
           <a class="gnav__top" href="/0x7t1/"${cur('/0x7t1/', page)}>Планшеты</a>
           <div class="gnav__fly"><div class="gnav__fly-in">
-            <div class="gnav__col gnav__col--main"><p class="gnav__h">Планшеты OY · лето 2038</p><ul><li><a class="gnav__big" href="/0x7t1/"${cur('/0x7t1/', page)}><span>0X7T1 &amp; 0X7T1 Air <i class="gnav__new">Новинка</i></span><small>Первые планшеты OY · от $499 и от $829</small></a></li></ul></div>
+            <div class="gnav__col gnav__col--main"><p class="gnav__h">Планшеты OY</p><ul><li><a class="gnav__big" href="/0x7t1/"${cur('/0x7t1/', page)}><img class="gnav-thumb" loading="lazy" src="/img/pro-7.webp" alt=""><span>0X7T1 &amp; 0X7T1 Air <i class="gnav__new">Новинка</i></span><small>Air от $499, 0X7T1 от $829</small></a></li></ul></div>
             <div class="gnav__col"><p class="gnav__h">Подробнее</p><ul><li><a href="/0x7t1/specs/"${cur('/0x7t1/specs/', page)}>Характеристики 0X7T1 и 0X7T1 Air</a></li><li><a href="/os/">CamelOS 4 Horizon</a></li></ul></div>
           </div></div>
         </li>
@@ -104,11 +108,26 @@ function gnav(page) {
     <button class="gnav__burger" type="button" aria-controls="gnav" aria-expanded="false" aria-label="Меню"><span></span><span></span></button>`;
 }
 
+function compareNext(page) {
+  const model = COMPARE_MODELS.find(id => PRODUCTS[id].href === page.replace(/specs\/$/, ''));
+  if (!model) return '';
+  const choices = phoneMenu.filter(id => id !== model).slice(0, 3);
+  const links = choices.map(id => `<a href="/compare/?models=${model},${id}" aria-label="Сравнить ${SHORT(model)} и ${SHORT(id)}">
+    <img src="/img/home/${id}-1x.webp" alt="" loading="lazy">
+    <span>${SHORT(id)}</span><small>${FROM(id)}</small>
+  </a>`);
+  return `<nav class="compare-next" aria-label="Сравнение моделей">
+    <div><p>С чем сравнить <br>${PRODUCTS[model].name}?</p>
+    <a href="/#phones">Все смартфоны</a></div>
+    ${links.join('')}
+  </nav>`;
+}
+
 function sitemap(page) {
   const li = (href, label, cls = '') => `<li><a${cls} href="${href}"${cur(href, page)}>${label}</a></li>`;
   return `<nav class="footer__map" aria-label="Карта сайта">
         <div><p class="footer__map-h">Fyr</p><ul>${FYR.map((d) => li(d.href, d.name)).join('')}${li('/fyr/chronicle/', 'Хроника: как OY стала Fyr')}</ul></div>
-        <div><p class="footer__map-h">Телефоны OY</p><ul>${ON_SALE.map((id) => li(PRODUCTS[id].href, SHORT(id))).join('')}</ul></div>
+        <div><p class="footer__map-h">Смартфоны OY</p><ul>${phoneMenu.map((id) => li(PRODUCTS[id].href, SHORT(id))).join('')}</ul></div>
         <div><p class="footer__map-h">Планшеты OY</p><ul>${li('/0x7t1/', '0X7T1 и 0X7T1 Air')}${li('/0x7t1/specs/', '0X7T1 и Air: характеристики')}</ul></div>
         <div><p class="footer__map-h">Очки OY</p><ul>${GLASSES.map((id) => li(PRODUCTS[id].href, SHORT(id)) + li(`${PRODUCTS[id].href}specs/`, `${SHORT(id)}: характеристики`)).join('')}</ul></div>
         <div><p class="footer__map-h">Выбрать</p><ul>${li('/#phones', 'Все телефоны')}${li('/compare/', 'Сравнить модели')}${li('/accessories/', 'Аксессуары')}${li('/os/', 'CamelOS 2.0')}</ul></div>
@@ -228,12 +247,13 @@ const RE_MAP = /<nav class="footer__map"[^>]*>[\s\S]*?<\/nav>/g;
 
 export function applyPartials(html, page) {
   const hasNav = html.includes(GNAV);
-  let out = html.replaceAll(GNAV, () => gnav(page)).replaceAll(MAP, () => sitemap(page));
+  let out = html.replaceAll(GNAV, () => gnav(page)).replaceAll(MAP, () => compareNext(page) + sitemap(page));
   if (out.includes('<!--#actions-->')) {
     out = out.replace('<!--#actions-->', actions(page)).replace('<!--#search-->', search);
   }
   if (out.includes('<!--#catalog-->')) out = out.replace('<!--#catalog-->', catalog);
   if (out.includes(MINI_ROWS)) { const m = mini(); out = out.replace(MINI_HEAD, m.head).replace(MINI_ROWS, m.rows); }
+  if (html.includes(MAP)) out = out.replace('</head>', '  <link rel="stylesheet" href="/css/site.css">\n</head>');
   if (hasNav) out = out.replace('</head>', '  <script type="module" src="/js/core/gnav.js"></script>\n</head>');
   return out.replace('</head>', `  ${SPECULATION}\n</head>`);
 }

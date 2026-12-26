@@ -60,7 +60,7 @@ html:not(.js) body {
 /* ---------- Главы ---------- */
 
 .nv { position: relative; min-height: 100vh; min-height: 100svh; display: grid; align-items: center; padding: calc(var(--header-h) + 40px) 0 clamp(60px, 10vh, 120px); }
-.nv__inner { width: 100%; max-width: var(--maxw); margin: 0 auto; padding: 0 var(--gutter); }
+.nv__inner { min-width: 0; width: 100%; max-width: var(--maxw); margin: 0 auto; padding: 0 var(--gutter); }
 .nv__text { max-width: min(560px, 46vw); position: relative; }
 .nv--left .nv__text { margin-left: auto; }
 .nv--wide .nv__text { max-width: 1100px; }
